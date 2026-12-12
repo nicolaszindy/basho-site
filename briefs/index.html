@@ -1,22 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');</script>
+<script>
+(function(){
+  const t=localStorage.getItem('basho-theme')||localStorage.getItem('theme');
+  if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');
+  const l=localStorage.getItem('basho-lang')||localStorage.getItem('lang')||'en';
+  document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+})();
+</script>
 <style>
 :root{--bg:#FAF9F6;--surface:#FFFFFF;--subtle:#F3F1EB;--border:#E4E0D8;--ink:#141413;--muted:#5A5853;--forest:#1B4332;--forest-bg:rgba(27,67,50,.08);--brass:#9A743B}
 html.dark{--bg:#0D0E10;--surface:#15171A;--subtle:#1C1F24;--border:#26292E;--ink:#F3F4F6;--muted:#9CA3AF;--forest:#52B788;--forest-bg:rgba(82,183,136,.12);--brass:#D4A359}
+html[data-lang="en"] .fr{display:none!important}html[data-lang="fr"] .en{display:none!important}
+.icon-sun{display:none}html.dark .icon-sun{display:block}html.dark .icon-moon{display:none}
 *{box-sizing:border-box}body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--forest);text-decoration:none}a:hover{text-decoration:underline}
 .topbar{border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:10}
 .topbar-in{max-width:1040px;margin:0 auto;padding:0 1.25rem;height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.2rem;color:var(--ink);letter-spacing:-.02em}.logo:hover{text-decoration:none}
-.nav{display:flex;align-items:center;gap:1.25rem;font-size:.875rem;font-weight:500}.nav a{color:var(--muted)}.nav a:hover,.nav a.active{color:var(--ink);text-decoration:none}
-.theme-btn{background:var(--subtle);border:1px solid var(--border);color:var(--muted);padding:.4rem .65rem;border-radius:8px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.75rem}
+.nav{display:flex;align-items:center;gap:1.15rem;font-size:.875rem;font-weight:500;flex-wrap:wrap}.nav a{color:var(--muted)}.nav a:hover,.nav a.active{color:var(--ink);text-decoration:none}
+.controls{display:flex;align-items:center;gap:.5rem}
+.lang-switch{display:inline-flex;padding:2px;border-radius:8px;background:var(--subtle);border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.75rem}
+.lang-switch button{background:transparent;border:0;color:var(--muted);padding:.25rem .55rem;border-radius:6px;cursor:pointer;font-family:inherit;font-weight:500}
+.lang-switch button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--subtle);border:1px solid var(--border);color:var(--muted);padding:.45rem;border-radius:8px;cursor:pointer}.icon-btn:hover{color:var(--ink)}
 .wrap{max-width:1040px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
 .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--brass);margin-bottom:.5rem}
 h1{font-size:clamp(1.65rem,3vw,2.35rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 .6rem}
-.sub{color:var(--muted);font-size:1rem;max-width:720px;margin-bottom:1.75rem}
+.sub{color:var(--muted);font-size:1rem;max-width:740px;margin-bottom:1.75rem}
 h2{font-family:'JetBrains Mono',monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--brass);margin:2.5rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.15rem 1.35rem;margin-bottom:.85rem}
 .meta{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted);margin-bottom:.45rem;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
@@ -25,15 +38,23 @@ h2{font-family:'JetBrains Mono',monospace;font-size:.85rem;text-transform:upperc
 .summary{color:var(--muted);font-size:.93rem}
 .trades{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--forest);margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--border)}
 .cta{background:var(--subtle);border:1px solid var(--border);border-left:4px solid #1B4332;border-radius:10px;padding:1.25rem 1.4rem;margin:1.5rem 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
-.btn{display:inline-block;background:#1B4332;color:#fff !important;font-weight:600;font-size:.875rem;padding:.65rem 1.15rem;border-radius:8px;white-space:nowrap}.btn:hover{background:#143326;text-decoration:none}
+.btn{display:inline-block;background:#1B4332;color:#fff!important;font-weight:600;font-size:.875rem;padding:.65rem 1.15rem;border-radius:8px;white-space:nowrap}.btn:hover{background:#143326;text-decoration:none}
 footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 </style><title>Bashō — Regional Pre-RFP &amp; Permit Briefs</title></head><body><header class="topbar"><div class="topbar-in">
 <a href="/" class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4332" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="12" x2="12" y2="21"/></svg><span>Bashō</span></a>
-<nav class="nav"><a href="/">Home</a><a href="/briefs/" class="active">All Briefs</a><a href="/briefs/quebec.html">Québec</a><a href="/briefs/ontario.html">Ontario</a><a href="/briefs/west.html">West</a></nav>
-<button class="theme-btn" onclick="document.documentElement.classList.toggle('dark');localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light')">Theme</button>
-</div></header><main class="wrap">
-<div class="eyebrow">Live Intelligence Feeds · Updated 2026-12-12</div>
-<h1>Regional Pre-RFP &amp; Permit Briefs</h1><div class="sub">Nightly-parsed council capital budgets, debenture bylaws, and $500K+ commercial/multi-unit permits across 13 Canadian municipalities.</div>
-<div class="card"><div class="meta"><span class="badge">36 active signals</span><span>Updated 2026-12-12</span></div><div class="title"><a href="quebec.html">Québec &amp; Lévis — Bulletin Pré-Appel d&#x27;Offres &amp; Permis &rarr;</a></div><div class="summary">Décisions du conseil, budgets d&#x27;immobilisations et chantiers majeurs avant SEAO</div></div><div class="card"><div class="meta"><span class="badge">22 active signals</span><span>Updated 2026-12-12</span></div><div class="title"><a href="ontario.html">Ontario (Toronto, Ottawa, Mississauga, Hamilton, Brampton) &rarr;</a></div><div class="summary">Active $500K+ commercial/multi-unit permits &amp; municipal council pre-RFP signals</div></div><div class="card"><div class="meta"><span class="badge">26 active signals</span><span>Updated 2026-12-12</span></div><div class="title"><a href="west.html">Western Canada (Calgary, Vancouver, Edmonton) &rarr;</a></div><div class="summary">Issued $500K+ commercial/multi-unit permits (with GC names) &amp; council capital signals</div></div>
-<footer><span>Bashō · Modular Venture &amp; Public Tender Intelligence · Nicolas Zindy, Ph.D., MBA</span><a href="/">basho.ca</a></footer>
-</main></body></html>
+<nav class="nav"><a href="/" class=""><span class="en">Home</span><span class="fr">Accueil</span></a><a href="/briefs/" class="active"><span class="en">All Regions</span><span class="fr">Régions</span></a><a href="/briefs/quebec.html" class=""><span class="en">Québec Region</span><span class="fr">Région de Québec</span></a><a href="/briefs/montreal.html" class=""><span class="en">Montréal Region</span><span class="fr">Région de Montréal</span></a><a href="/briefs/ontario.html" class=""><span class="en">Ontario</span><span class="fr">Ontario</span></a><a href="/briefs/west.html" class=""><span class="en">West</span><span class="fr">Ouest</span></a></nav>
+<div class="controls">
+<div class="lang-switch" role="group" aria-label="Language switcher"><button id="btn-en" type="button" onclick="setLang('en')">EN</button><button id="btn-fr" type="button" onclick="setLang('fr')">FR</button></div>
+<button class="icon-btn" type="button" onclick="toggleTheme()" aria-label="Toggle color theme">
+<svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+<svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button></div></div></header><main class="wrap">
+<div class="eyebrow"><span class="en">Live Intelligence Feeds · Updated 2026-12-12</span><span class="fr">Veille en direct · Mise à jour 2026-12-12</span></div>
+<h1><span class="en">Regional Pre-RFP &amp; Permit Briefs</span><span class="fr">Bulletins régionaux Pré-Appels d&#x27;Offres &amp; Permis</span></h1><div class="sub"><span class="en">Nightly-parsed council capital budgets, borrowing bylaws, and $500K+ commercial/multi-unit permits across Canada.</span><span class="fr">Budgets d&#x27;immobilisations, règlements d&#x27;emprunt et permis commerciaux/multilogements (500 k$+) analysés chaque nuit au Canada.</span></div>
+<div class="card"><div class="meta"><span class="badge"><span class="en">26 active signals</span><span class="fr">26 signaux actifs</span></span><span>2026-12-12</span></div><div class="title"><a href="quebec.html"><span class="en">Québec Region — Pre-RFP &amp; Commercial Permits →</span><span class="fr">Région de Québec — Pré-Appels d&#x27;Offres &amp; Permis →</span></a></div><div class="summary"><span class="en">Québec City &amp; Lévis: council capital budgets, borrowing bylaws, and major projects before SEAO.</span><span class="fr">Québec et Lévis : budgets d&#x27;immobilisations, règlements d&#x27;emprunt et chantiers majeurs avant SEAO.</span></div></div><div class="card"><div class="meta"><span class="badge"><span class="en">12 active signals</span><span class="fr">12 signaux actifs</span></span><span>2026-12-12</span></div><div class="title"><a href="montreal.html"><span class="en">Montréal Region — Pre-RFP &amp; Commercial Permits →</span><span class="fr">Région de Montréal — Pré-Appels d&#x27;Offres &amp; Permis →</span></a></div><div class="summary"><span class="en">Greater Montréal: $500K+ commercial/multi-unit permits and municipal capital signals before SEAO.</span><span class="fr">Grand Montréal : permis commerciaux et multilogements (500 k$+) et projets municipaux avant SEAO.</span></div></div><div class="card"><div class="meta"><span class="badge"><span class="en">22 active signals</span><span class="fr">22 signaux actifs</span></span><span>2026-12-12</span></div><div class="title"><a href="ontario.html"><span class="en">Ontario — Pre-RFP &amp; Commercial Permits →</span><span class="fr">Ontario — Pré-Appels d&#x27;Offres &amp; Permis →</span></a></div><div class="summary"><span class="en">Toronto, Ottawa, Mississauga, Hamilton &amp; Brampton: $500K+ commercial permits &amp; council signals.</span><span class="fr">Toronto, Ottawa, Mississauga, Hamilton et Brampton : permis commerciaux (500 k$+) et décisions municipales.</span></div></div><div class="card"><div class="meta"><span class="badge"><span class="en">26 active signals</span><span class="fr">26 signaux actifs</span></span><span>2026-12-12</span></div><div class="title"><a href="west.html"><span class="en">Western Canada — Pre-RFP &amp; Commercial Permits →</span><span class="fr">Ouest canadien — Pré-Appels d&#x27;Offres &amp; Permis →</span></a></div><div class="summary"><span class="en">Calgary, Vancouver &amp; Edmonton: $500K+ commercial permits (with GC names) &amp; council approvals.</span><span class="fr">Calgary, Vancouver et Edmonton : permis commerciaux (500 k$+, avec entrepreneurs) et approbations municipales.</span></div></div>
+<footer><span>Bashō · Nicolas Zindy, Ph.D., MBA</span><a href="/">basho.ca</a></footer>
+</main><script>
+function setLang(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;localStorage.setItem('lang',l);localStorage.setItem('basho-lang',l);document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');}
+function toggleTheme(){const d=document.documentElement.classList.toggle('dark');const v=d?'dark':'light';localStorage.setItem('theme',v);localStorage.setItem('basho-theme',v);}
+setLang(document.documentElement.getAttribute('data-lang')||'en');
+</script></body></html>
