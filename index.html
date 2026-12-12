@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bashō — Applied AI & Public Tender Intelligence</title>
+  <meta name="description" content="Bashō distills complex public tender documents into page-cited 4-page Go/No-Go briefs and builds modular AI ventures from Québec City." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            paper: '#F3F1EB',
+            ink: '#141413',
+            slateMuted: '#5A5853',
+            hairline: '#E4E0D8',
+            forest: '#1B4332',
+            brass: '#A6824B',
+            obsidian: '#0D0E10',
+            graphite: '#15171A',
+            darkBorder: '#26292E',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F1EB;
+      --border-hairline: #E4E0D8;
+      --border-strong: #CFC9BC;
+      --text-primary: #141413;
+      --text-secondary: #5A5853;
+      --text-tertiary: #848078;
+      --accent-primary: #1B4332;
+      --accent-primary-bg: rgba(27, 67, 50, 0.08);
+      --accent-primary-border: rgba(27, 67, 50, 0.22);
+      --accent-brass: #9A743B;
+      --accent-brass-bg: rgba(154, 116, 59, 0.09);
+      --accent-brass-border: rgba(154, 116, 59, 0.25);
+    }
+
+    html.dark {
+      --bg-canvas: #0D0E10;
+      --bg-surface: #15171A;
+      --bg-subtle: #1C1F24;
+      --border-hairline: #26292E;
+      --border-strong: #383D45;
+      --text-primary: #F2F0EB;
+      --text-secondary: #A19F99;
+      --text-tertiary: #73726E;
+      --accent-primary: #52B788;
+      --accent-primary-bg: rgba(82, 183, 136, 0.11);
+      --accent-primary-border: rgba(82, 183, 136, 0.26);
+      --accent-brass: #D4B47C;
+      --accent-brass-bg: rgba(212, 180, 124, 0.11);
+      --accent-brass-border: rgba(212, 180, 124, 0.26);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .surface-card-hover:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 30px -16px rgba(20, 20, 19, 0.09);
+    }
+
+    html.dark .surface-card-hover:hover {
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    .bg-subtle { background-color: var(--bg-subtle); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-tertiary { color: var(--text-tertiary); }
+    .border-hairline { border-color: var(--border-hairline); }
+
+    .accent-text { color: var(--accent-primary); }
+    .brass-text { color: var(--accent-brass); }
+
+    .badge-active {
+      color: var(--accent-primary);
+      background-color: var(--accent-primary-bg);
+      border: 1px solid var(--accent-primary-border);
+    }
+
+    .badge-advisory {
+      color: var(--accent-brass);
+      background-color: var(--accent-brass-bg);
+      border: 1px solid var(--accent-brass-border);
+    }
+
+    .badge-modular {
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Subtle architectural scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Clean print stylesheet */
+    @media print {
+      header, #mobile-drawer, #toast-container, #venture-modal, button, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #141413 !important;
+      }
+      .surface-card {
+        border: 1px solid #D1D5DB !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#1B4332]/15 selection:text-[#1B4332] dark:selection:bg-[#52B788]/20 dark:selection:text-[#52B788]">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY ARCHITECTURAL HEADER                                        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF9F6]/90 dark:bg-[#0D0E10]/90 border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark + Minimal Geometric Mark -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <svg class="w-5 h-5 accent-text shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="12" y1="12" x2="12" y2="21"></line>
+        </svg>
+        <span class="text-xl font-bold tracking-tight">Bashō</span>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-secondary" aria-label="Primary">
+        <a href="#methodology" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.methodology">Methodology</a>
+        <a href="#studio" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.studio">Bashō Studio</a>
+        <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Right Controls: EN|FR, Theme, CTA, Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-medium transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium transition-all">FR</button>
+        </div>
+
+        <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Open menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline bg-[#FAF9F6] dark:bg-[#0D0E10] px-4 py-4 space-y-2">
+      <a href="#methodology" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.methodology">Methodology</a>
+      <a href="#studio" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.studio">Bashō Studio</a>
+      <a href="#contact" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- =================================================================== -->
+    <!-- 2. EXECUTIVE ARCHITECTURAL HERO                                     -->
+    <!-- =================================================================== -->
+    <section class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24">
+        <div class="max-w-3xl space-y-6 reveal is-visible">
+          <!-- Eyebrow -->
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] dark:bg-[#52B788]"></span>
+            <span data-i18n="hero.eyebrow">Public Tender Intelligence & Modular Venture Studio</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.06]" data-i18n="hero.h1">
+            Executive clarity for public tenders.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="hero.subtitle">
+            Bashō distills complex municipal, provincial, federal, and institutional tender packages into page-cited 4-page Go/No-Go briefs—and serves as a modular studio for applied AI and industrial automation ventures.
+          </p>
+
+          <!-- CTA -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#methodology" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium surface-card surface-card-hover transition-colors" data-i18n="hero.ctaSecondary">
+              Our methodology
+            </a>
+          </div>
+        </div>
+
+        <!-- Static Architectural Capability Strip -->
+        <div class="mt-16 pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <div class="space-y-1.5">
+            <div class="font-mono text-[11px] uppercase tracking-wider brass-text">01</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c1Title">4-Page Go/No-Go Briefs</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c1Sub">Concise executive dossiers built for estimating desks.</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-mono text-[11px] uppercase tracking-wider brass-text">02</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c2Title">Page-Cited Compliance Gates</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c2Sub">Every requirement traced to exact document and page.</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-mono text-[11px] uppercase tracking-wider brass-text">03</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c3Title">Bilingual EN / FR</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c3Sub">Native public procurement terminology across Canada.</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-mono text-[11px] uppercase tracking-wider brass-text">04</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c4Title">Modular Venture Platform</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c4Sub">Designed to launch and scale focused applied AI lines.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. 01 · METHODOLOGY                                                 -->
+    <!-- =================================================================== -->
+    <section id="methodology" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="method.eyebrow">01 · Methodology</div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="method.title">
+            From dense public tender packages to decision-ready briefs.
+          </h2>
+          <p class="text-sm sm:text-base text-secondary mt-3 leading-relaxed" data-i18n="method.subtitle">
+            A disciplined four-stage process built to surface disqualifiers, hidden schedule traps, and commercial risks before your team commits estimating hours.
+          </p>
+        </div>
+
+        <!-- 4-Step Architectural Process -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-md bg-subtle border border-hairline">01</span>
+                <span class="font-mono text-xs text-tertiary">→</span>
+              </div>
+              <h3 class="text-base font-bold tracking-tight" data-i18n="method.s1Title">Public Tender Ingestion</h3>
+              <p class="text-sm text-secondary mt-2.5 leading-relaxed" data-i18n="method.s1Desc">
+                Collects municipal, provincial, federal, and institutional notices, ITTs, technical specifications, drawings indexes, and addenda upon release.
+              </p>
+            </div>
+          </div>
+
+          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-md bg-subtle border border-hairline">02</span>
+                <span class="font-mono text-xs text-tertiary">→</span>
+              </div>
+              <h3 class="text-base font-bold tracking-tight" data-i18n="method.s2Title">Requirement & Risk Extraction</h3>
+              <p class="text-sm text-secondary mt-2.5 leading-relaxed" data-i18n="method.s2Desc">
+                Isolates mandatory pass/fail criteria, site-visit RSVP deadlines, security clearances, bonding walls, and clause contradictions with exact page citations.
+              </p>
+            </div>
+          </div>
+
+          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-md bg-subtle border border-hairline">03</span>
+                <span class="font-mono text-xs text-tertiary">→</span>
+              </div>
+              <h3 class="text-base font-bold tracking-tight" data-i18n="method.s3Title">Executive Synthesis & Gating</h3>
+              <p class="text-sm text-secondary mt-2.5 leading-relaxed" data-i18n="method.s3Desc">
+                Distills hundreds of pages into a structured Go, Conditional Go, or No-Go assessment calibrated for rapid executive review.
+              </p>
+            </div>
+          </div>
+
+          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-md bg-subtle border border-hairline">04</span>
+                <span class="font-mono text-xs accent-text">✓</span>
+              </div>
+              <h3 class="text-base font-bold tracking-tight" data-i18n="method.s4Title">Direct Delivery to Estimating</h3>
+              <p class="text-sm text-secondary mt-2.5 leading-relaxed" data-i18n="method.s4Desc">
+                Delivers a clean 4-page English or French PDF directly to your estimating desk so your team focuses strictly on winnable bids.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deliverable Specification Grid -->
+        <div class="mt-10 surface-card rounded-2xl p-6 sm:p-8 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-hairline">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider brass-text" data-i18n="spec.eyebrow">Deliverable Specification</span>
+              <h3 class="text-lg font-bold tracking-tight mt-1" data-i18n="spec.title">What every 4-page Bashō brief contains</h3>
+            </div>
+            <span class="font-mono text-xs text-secondary" data-i18n="spec.format">Format: PDF · EN / FR · 4 Pages</span>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+            <div class="space-y-1">
+              <div class="font-semibold" data-i18n="spec.i1Title">Executive Verdict & Scope</div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="spec.i1Desc">Clear Go / Conditional Go / No-Go summary, contract structure, and core technical scope.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="font-semibold" data-i18n="spec.i2Title">Mandatory Compliance Gates</div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="spec.i2Desc">Pass/fail eligibility, reference thresholds, licensing, and local-content rules with exact page numbers.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="font-semibold" data-i18n="spec.i3Title">Critical Deadlines & Site Visits</div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="spec.i3Desc">Mandatory RSVP cutoffs, site-visit logistics, enquiry windows, and submission closing times.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="font-semibold" data-i18n="spec.i4Title">Bonding & Security Clearances</div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="spec.i4Desc">Bid security, performance/labour bonds, insurance minimums, and personnel clearance requirements.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="font-semibold" data-i18n="spec.i5Title">Commercial & Document Risks</div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="spec.i5Desc">Liquidated damages, schedule constraints, and ambiguities requiring formal contracting enquiries.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="font-semibold" data-i18n="spec.i6Title">Direct Source Traceability</div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="spec.i6Desc">Exact filename and page references so estimators verify any clause in seconds without rereading.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. 02 · BASHŌ STUDIO (MODULAR VENTURES)                             -->
+    <!-- =================================================================== -->
+    <section id="studio" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="studio.eyebrow">02 · Bashō Studio</div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="studio.title">
+            A modular platform built to evolve.
+          </h2>
+          <p class="text-sm sm:text-base text-secondary mt-3 leading-relaxed" data-i18n="studio.subtitle">
+            Public Tender Intelligence is our flagship operating line. Bashō is architected to incubate, advise, and launch focused applied AI verticals as opportunities mature.
+          </p>
+        </div>
+
+        <!-- Dynamically populated from SITE_CONFIG.ventures -->
+        <div id="ventures-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. 03 · CONTACT                                                     -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Principal Card -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="contact.eyebrow">03 · Contact</div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="contact.title">
+                Direct principal access.
+              </h2>
+              <p class="text-sm sm:text-base text-secondary mt-3 leading-relaxed" data-i18n="contact.subtitle">
+                Reach out regarding public tender coverage, a sample brief for your trade, or an applied AI engagement.
+              </p>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6 space-y-4 text-sm">
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono text-xs uppercase text-secondary pt-0.5" data-i18n="contact.principalLabel">Principal</span>
+                <span id="info-principal" class="font-semibold text-right">Nicolas Zindy, Ph.D., MBA</span>
+              </div>
+
+              <div class="border-t border-hairline pt-4 flex items-center justify-between gap-3">
+                <span class="font-mono text-xs uppercase text-secondary" data-i18n="contact.emailLabel">Email</span>
+                <div class="flex items-center gap-2">
+                  <a id="info-email-link" href="mailto:nicolas@basho.ca" class="font-mono font-medium hover:underline">nicolas@basho.ca</a>
+                  <button type="button" onclick="copyEmail()" class="px-2.5 py-1 rounded-md bg-subtle border border-hairline text-[11px] font-mono text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="contact.copyBtn">Copy</button>
+                </div>
+              </div>
+
+              <div class="border-t border-hairline pt-4 flex items-start justify-between gap-4">
+                <span class="font-mono text-xs uppercase text-secondary pt-0.5" data-i18n="contact.locationLabel">Location</span>
+                <span id="info-location" class="font-medium text-right">Québec City, QC, Canada</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Minimal Contact Form -->
+          <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 reveal">
+            <form id="contact-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-name" class="block font-mono text-xs uppercase tracking-wider text-secondary mb-1.5" data-i18n="form.nameLabel">Name *</label>
+                  <input id="input-name" type="text" required class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#1B4332] dark:focus:border-[#52B788] transition-colors" />
+                </div>
+                <div>
+                  <label for="input-email" class="block font-mono text-xs uppercase tracking-wider text-secondary mb-1.5" data-i18n="form.emailLabel">Work Email *</label>
+                  <input id="input-email" type="email" required class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#1B4332] dark:focus:border-[#52B788] transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="input-venture" class="block font-mono text-xs uppercase tracking-wider text-secondary mb-1.5" data-i18n="form.focusLabel">Focus / Venture</label>
+                <select id="input-venture" class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#1B4332] dark:focus:border-[#52B788] transition-colors">
+                  <!-- Populated from SITE_CONFIG.ventures -->
+                </select>
+              </div>
+
+              <div>
+                <label for="input-note" class="block font-mono text-xs uppercase tracking-wider text-secondary mb-1.5" data-i18n="form.noteLabel">Note</label>
+                <textarea id="input-note" rows="4" placeholder="" class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#1B4332] dark:focus:border-[#52B788] transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Inline Validation Error -->
+              <div id="form-error" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs font-medium"></div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-ink text-white hover:bg-neutral-800 dark:bg-[#F2F0EB] dark:text-[#0D0E10] dark:hover:bg-white transition-colors">
+                <span data-i18n="form.submit">Send Note</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="form-success" class="hidden space-y-5 py-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-active font-mono text-xs font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] dark:bg-[#52B788]"></span>
+                <span data-i18n="form.successBadge">NOTE READY</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight" data-i18n="form.successTitle">Your note is ready for nicolas@basho.ca</h3>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="form.successDesc">
+                Your email client should open automatically. If it did not, open the draft below or copy your formatted note.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a id="mailto-launch-btn" href="mailto:nicolas@basho.ca" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-ink text-white hover:bg-neutral-800 dark:bg-[#F2F0EB] dark:text-[#0D0E10] dark:hover:bg-white transition-colors" data-i18n="form.openMail">
+                  Open Email Draft
+                </a>
+                <button type="button" onclick="copyFormattedNote()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium surface-card surface-card-hover transition-colors" data-i18n="form.copyNote">
+                  Copy Note
+                </button>
+                <button type="button" onclick="resetContactForm()" class="px-3 py-2.5 text-xs font-medium text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="form.resetBtn">
+                  New Note
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 6. ARCHITECTURAL FOOTER                                               -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="text-lg font-bold tracking-tight">Bashō</div>
+          <div class="text-xs text-secondary">Nicolas Zindy, Ph.D., MBA · <a href="mailto:nicolas@basho.ca" class="font-mono hover:underline">nicolas@basho.ca</a> · <span class="font-mono">basho.ca</span></div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-6 text-xs font-medium text-secondary">
+          <a href="#methodology" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.methodology">Methodology</a>
+          <a href="#studio" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.studio">Bashō Studio</a>
+          <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="border-t border-hairline pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-tertiary">
+        <span data-i18n="footer.rights">© 2026–2027 Bashō. All rights reserved.</span>
+        <span data-i18n="footer.casl">CASL Identification: Bashō (Nicolas Zindy, Ph.D., MBA). To opt out of email communications, reply "Unsubscribe" or contact nicolas@basho.ca.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VENTURE DETAILS MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="venture-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" onclick="if(event.target === this) closeVentureModal()">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-status" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold"></span>
+          <h3 id="modal-title" class="text-xl font-bold tracking-tight mt-2.5"></h3>
+          <p id="modal-tagline" class="text-xs text-secondary mt-1"></p>
+        </div>
+        <button type="button" onclick="closeVentureModal()" class="p-1.5 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <p id="modal-summary" class="text-sm text-secondary leading-relaxed"></p>
+
+      <div class="space-y-2">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-secondary" data-i18n="modal.deliverables">Key Deliverables</div>
+        <ul id="modal-deliverables" class="space-y-1.5 text-sm"></ul>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-subtle border border-hairline text-xs">
+        <span class="font-mono uppercase text-secondary mr-1.5" data-i18n="modal.idealFor">Ideal for:</span>
+        <span id="modal-ideal" class="font-medium"></span>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeVentureModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-ink text-white hover:bg-neutral-800 dark:bg-[#F2F0EB] dark:text-[#0D0E10] dark:hover:bg-white transition-colors" data-i18n="modal.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                                          -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CENTRALIZED CONFIGURATION & APPLICATION LOGIC                         -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * SITE_CONFIG — SINGLE SOURCE OF TRUTH
+     * Edit `ventures` below to add, rename, or pivot business lines.
+     * The Bashō Studio cards, Detail Modal, and Contact selector sync automatically.
+     * =========================================================================
+     */
+    const SITE_CONFIG = {
+      brand: {
+        name: "Bashō",
+        domain: "basho.ca",
+        principal: "Nicolas Zindy, Ph.D., MBA",
+        email: "nicolas@basho.ca",
+        location: "Québec City, QC, Canada",
+        formspreeEndpoint: "" // Optional: paste your Formspree endpoint URL here
+      },
+      ventures: [
+        {
+          id: "public-tender-intelligence",
+          status: "ACTIVE",
+          visible: true,
+          en: {
+            statusLabel: "Active",
+            title: "Public Tender Intelligence",
+            tagline: "Page-cited 4-page Go/No-Go briefs for public procurements",
+            summary: "Structured analysis of municipal, provincial, federal, and institutional tender packages. Built to surface disqualifiers, mandatory compliance gates, and commercial risks before estimating begins.",
+            deliverables: [
+              "Curated 4-page Go/No-Go executive briefs (EN & FR)",
+              "Page-cited mandatory criteria, clearances & site-visit audits",
+              "Direct delivery to estimating and bid-management desks"
+            ],
+            idealFor: "General, civil, electrical, mechanical, and engineering contractors pursuing public tenders."
+          },
+          fr: {
+            statusLabel: "Actif",
+            title: "Veille d'appels d'offres publics",
+            tagline: "Notes Go/No-Go de 4 pages citées par page pour marchés publics",
+            summary: "Analyse structurée des appels d'offres municipaux, provinciaux, fédéraux et institutionnels afin de repérer les critères éliminatoires et risques commerciaux avant l'estimation.",
+            deliverables: [
+              "Notes exécutives Go/No-Go de 4 pages (FR et EN)",
+              "Audit cité par page des exigences, cotes et visites de site",
+              "Livraison directe aux équipes d'estimation"
+            ],
+            idealFor: "Entrepreneurs généraux, civils, électriques, mécaniques et firmes d'ingénierie."
+          }
+        },
+        {
+          id: "applied-ai-automation",
+          status: "ADVISORY",
+          visible: true,
+          en: {
+            statusLabel: "Advisory",
+            title: "Applied AI & Industrial Automation",
+            tagline: "Sovereign document pipelines & operational decision systems",
+            summary: "Custom AI workflows and technical document extraction systems engineered for reliability, auditability, and Canadian data residency.",
+            deliverables: [
+              "Private LLM document parsing for specs, RFPs & SOPs",
+              "Workflow automation for engineering and operations teams",
+              "Local or Canadian-hosted architecture and advisory"
+            ],
+            idealFor: "Industrial, engineering, and construction operators modernizing document-heavy workflows."
+          },
+          fr: {
+            statusLabel: "Conseil",
+            title: "IA appliquée & Automatisation industrielle",
+            tagline: "Pipelines documentaires souverains et systèmes décisionnels",
+            summary: "Flux d'IA sur mesure et systèmes d'extraction documentaire conçus pour la fiabilité, la traçabilité et l'hébergement au Canada.",
+            deliverables: [
+              "Analyse privée par LLM de devis, appels d'offres et procédures",
+              "Automatisation de processus pour équipes d'ingénierie et d'opérations",
+              "Architecture locale ou infonuagique souveraine au Canada"
+            ],
+            idealFor: "Opérateurs industriels et d'ingénierie modernisant leurs flux documentaires."
+          }
+        },
+        {
+          id: "venture-incubation",
+          status: "MODULAR",
+          visible: true,
+          en: {
+            statusLabel: "Modular Slot",
+            title: "Venture Incubation / Next Vertical",
+            tagline: "Expandable studio slot for co-developed B2B software",
+            summary: "Bashō is structured as a modular holding and product studio. This slot accommodates upcoming vertical tools, research spin-outs, or joint ventures with domain operators.",
+            deliverables: [
+              "Rapid prototyping of domain-specific B2B tools",
+              "Technical architecture & applied AI R&D",
+              "Co-development partnerships with industry specialists"
+            ],
+            idealFor: "Domain experts and operators looking to turn recurring operational bottlenecks into software."
+          },
+          fr: {
+            statusLabel: "Volet modulaire",
+            title: "Incubation / Prochaine verticale",
+            tagline: "Volet évolutif du studio pour logiciels B2B co-développés",
+            summary: "Bashō est conçu comme un studio modulaire. Ce volet accueille les prochains outils verticaux, projets de R&D appliquée ou coentreprises avec des opérateurs métier.",
+            deliverables: [
+              "Prototypage rapide d'outils B2B spécialisés",
+              "Architecture technique et R&D en IA appliquée",
+              "Partenariats de co-développement avec des experts sectoriels"
+            ],
+            idealFor: "Experts métier souhaitant transformer un goulot d'étranglement opérationnel en logiciel."
+          }
+        }
+      ],
+      i18n: {
+        en: {
+          "nav.methodology": "Methodology",
+          "nav.studio": "Bashō Studio",
+          "nav.contact": "Contact",
+          "hero.eyebrow": "Public Tender Intelligence & Modular Venture Studio",
+          "hero.h1": "Executive clarity for public tenders.",
+          "hero.subtitle": "Bashō distills complex municipal, provincial, federal, and institutional tender packages into page-cited 4-page Go/No-Go briefs—and serves as a modular studio for applied AI and industrial automation ventures.",
+          "hero.ctaSecondary": "Our methodology",
+          "cap.c1Title": "4-Page Go/No-Go Briefs",
+          "cap.c1Sub": "Concise executive dossiers built for estimating desks.",
+          "cap.c2Title": "Page-Cited Compliance Gates",
+          "cap.c2Sub": "Every requirement traced to exact document and page.",
+          "cap.c3Title": "Bilingual EN / FR",
+          "cap.c3Sub": "Native public procurement terminology across Canada.",
+          "cap.c4Title": "Modular Venture Platform",
+          "cap.c4Sub": "Designed to launch and scale focused applied AI lines.",
+          "method.eyebrow": "01 · Methodology",
+          "method.title": "From dense public tender packages to decision-ready briefs.",
+          "method.subtitle": "A disciplined four-stage process built to surface disqualifiers, hidden schedule traps, and commercial risks before your team commits estimating hours.",
+          "method.s1Title": "Public Tender Ingestion",
+          "method.s1Desc": "Collects municipal, provincial, federal, and institutional notices, ITTs, technical specifications, drawings indexes, and addenda upon release.",
+          "method.s2Title": "Requirement & Risk Extraction",
+          "method.s2Desc": "Isolates mandatory pass/fail criteria, site-visit RSVP deadlines, security clearances, bonding walls, and clause contradictions with exact page citations.",
+          "method.s3Title": "Executive Synthesis & Gating",
+          "method.s3Desc": "Distills hundreds of pages into a structured Go, Conditional Go, or No-Go assessment calibrated for rapid executive review.",
+          "method.s4Title": "Direct Delivery to Estimating",
+          "method.s4Desc": "Delivers a clean 4-page English or French PDF directly to your estimating desk so your team focuses strictly on winnable bids.",
+          "spec.eyebrow": "Deliverable Specification",
+          "spec.title": "What every 4-page Bashō brief contains",
+          "spec.format": "Format: PDF · EN / FR · 4 Pages",
+          "spec.i1Title": "Executive Verdict & Scope",
+          "spec.i1Desc": "Clear Go / Conditional Go / No-Go summary, contract structure, and core technical scope.",
+          "spec.i2Title": "Mandatory Compliance Gates",
+          "spec.i2Desc": "Pass/fail eligibility, reference thresholds, licensing, and local-content rules with exact page numbers.",
+          "spec.i3Title": "Critical Deadlines & Site Visits",
+          "spec.i3Desc": "Mandatory RSVP cutoffs, site-visit logistics, enquiry windows, and submission closing times.",
+          "spec.i4Title": "Bonding & Security Clearances",
+          "spec.i4Desc": "Bid security, performance/labour bonds, insurance minimums, and personnel clearance requirements.",
+          "spec.i5Title": "Commercial & Document Risks",
+          "spec.i5Desc": "Liquidated damages, schedule constraints, and ambiguities requiring formal contracting enquiries.",
+          "spec.i6Title": "Direct Source Traceability",
+          "spec.i6Desc": "Exact filename and page references so estimators verify any clause in seconds without rereading.",
+          "studio.eyebrow": "02 · Bashō Studio",
+          "studio.title": "A modular platform built to evolve.",
+          "studio.subtitle": "Public Tender Intelligence is our flagship operating line. Bashō is architected to incubate, advise, and launch focused applied AI verticals as opportunities mature.",
+          "studio.details": "View details →",
+          "contact.eyebrow": "03 · Contact",
+          "contact.title": "Direct principal access.",
+          "contact.subtitle": "Reach out regarding public tender coverage, a sample brief for your trade, or an applied AI engagement.",
+          "contact.principalLabel": "Principal",
+          "contact.emailLabel": "Email",
+          "contact.copyBtn": "Copy",
+          "contact.locationLabel": "Location",
+          "form.nameLabel": "Name *",
+          "form.emailLabel": "Work Email *",
+          "form.focusLabel": "Focus / Venture",
+          "form.noteLabel": "Note",
+          "form.submit": "Send Note",
+          "form.errRequired": "Please enter your name and a valid work email address.",
+          "form.successBadge": "NOTE READY",
+          "form.successTitle": "Your note is ready for nicolas@basho.ca",
+          "form.successDesc": "Your email client should open automatically. If it did not, open the draft below or copy your formatted note.",
+          "form.openMail": "Open Email Draft",
+          "form.copyNote": "Copy Note",
+          "form.resetBtn": "New Note",
+          "modal.deliverables": "Key Deliverables",
+          "modal.idealFor": "Ideal for:",
+          "modal.close": "Close",
+          "footer.rights": "© 2026–2027 Bashō. All rights reserved.",
+          "footer.casl": "CASL Identification: Bashō (Nicolas Zindy, Ph.D., MBA). To opt out of email communications, reply \"Unsubscribe\" or contact nicolas@basho.ca.",
+          "toast.emailCopied": "Email copied: nicolas@basho.ca",
+          "toast.noteCopied": "Note copied to clipboard."
+        },
+        fr: {
+          "nav.methodology": "Méthodologie",
+          "nav.studio": "Bashō Studio",
+          "nav.contact": "Contact",
+          "hero.eyebrow": "Intelligence d'appels d'offres publics & Studio de projets modulaire",
+          "hero.h1": "Clarté exécutive pour les appels d'offres publics.",
+          "hero.subtitle": "Bashō synthétise les dossiers d'appels d'offres municipaux, provinciaux, fédéraux et institutionnels en notes Go/No-Go de 4 pages citées par page — et opère comme studio modulaire en IA appliquée et automatisation industrielle.",
+          "hero.ctaSecondary": "Notre méthodologie",
+          "cap.c1Title": "Notes Go/No-Go de 4 pages",
+          "cap.c1Sub": "Dossiers exécutifs concis conçus pour les estimateurs.",
+          "cap.c2Title": "Critères cités par page",
+          "cap.c2Sub": "Chaque exigence reliée au document et à la page exacte.",
+          "cap.c3Title": "Bilingue FR / EN",
+          "cap.c3Sub": "Terminologie native des marchés publics au Canada.",
+          "cap.c4Title": "Plateforme modulaire",
+          "cap.c4Sub": "Conçue pour lancer et faire évoluer des verticales IA.",
+          "method.eyebrow": "01 · Méthodologie",
+          "method.title": "Des dossiers d'appels d'offres publics aux décisions éclairées.",
+          "method.subtitle": "Un processus rigoureux en quatre étapes pour révéler les critères éliminatoires, contraintes d'échéancier et risques commerciaux avant d'engager vos heures d'estimation.",
+          "method.s1Title": "Ingestion des appels d'offres publics",
+          "method.s1Desc": "Recueille les avis municipaux, provinciaux, fédéraux et institutionnels, devis techniques, index de plans et addendas dès leur publication.",
+          "method.s2Title": "Extraction des exigences et risques",
+          "method.s2Desc": "Isole les critères éliminatoires, dates limites de visite de site, cotes de sécurité, cautionnements et contradictions avec citations de page exactes.",
+          "method.s3Title": "Synthèse exécutive et filtrage",
+          "method.s3Desc": "Condense des centaines de pages en un verdict structuré Go, Go conditionnel ou No-Go calibré pour une révision rapide.",
+          "method.s4Title": "Livraison directe à l'estimation",
+          "method.s4Desc": "Un PDF propre de 4 pages en français ou en anglais livré directement à votre bureau d'estimation pour cibler les soumissions gagnables.",
+          "spec.eyebrow": "Spécification du livrable",
+          "spec.title": "Contenu de chaque note Bashō de 4 pages",
+          "spec.format": "Format : PDF · FR / EN · 4 pages",
+          "spec.i1Title": "Verdict exécutif et portée",
+          "spec.i1Desc": "Synthèse Go / Go conditionnel / No-Go, structure contractuelle et portée technique essentielle.",
+          "spec.i2Title": "Critères de conformité obligatoires",
+          "spec.i2Desc": "Admissibilité réussite/échec, seuils de références, licences et contenu local avec numéros de page.",
+          "spec.i3Title": "Échéances critiques et visites de site",
+          "spec.i3Desc": "Dates limites d'inscription aux visites, logistique terrain, périodes de questions et clôtures.",
+          "spec.i4Title": "Cautionnements et cotes de sécurité",
+          "spec.i4Desc": "Garanties de soumission, d'exécution, assurances minimales et exigences de sécurité du personnel.",
+          "spec.i5Title": "Risques commerciaux et documentaires",
+          "spec.i5Desc": "Pénalités, contraintes d'échéancier et ambiguïtés nécessitant une demande de clarification.",
+          "spec.i6Title": "Traçabilité directe aux sources",
+          "spec.i6Desc": "Nom de fichier et page exacte permettant aux estimateurs de vérifier toute clause en quelques secondes.",
+          "studio.eyebrow": "02 · Bashō Studio",
+          "studio.title": "Une plateforme modulaire conçue pour évoluer.",
+          "studio.subtitle": "La veille d'appels d'offres publics est notre verticale phare. Bashō est structuré pour incuber, conseiller et lancer de nouvelles lignes en IA appliquée.",
+          "studio.details": "Voir les détails →",
+          "contact.eyebrow": "03 · Contact",
+          "contact.title": "Accès direct au fondateur.",
+          "contact.subtitle": "Écrivez-nous pour une veille d'appels d'offres publics, une note échantillon ou un mandat en IA appliquée.",
+          "contact.principalLabel": "Principal",
+          "contact.emailLabel": "Courriel",
+          "contact.copyBtn": "Copier",
+          "contact.locationLabel": "Emplacement",
+          "form.nameLabel": "Nom *",
+          "form.emailLabel": "Courriel professionnel *",
+          "form.focusLabel": "Volet / Projet",
+          "form.noteLabel": "Note",
+          "form.submit": "Envoyer la note",
+          "form.errRequired": "Veuillez saisir votre nom et un courriel professionnel valide.",
+          "form.successBadge": "NOTE PRÊTE",
+          "form.successTitle": "Votre note est prête pour nicolas@basho.ca",
+          "form.successDesc": "Votre messagerie devrait s'ouvrir automatiquement. Sinon, ouvrez le brouillon ci-dessous ou copiez votre note.",
+          "form.openMail": "Ouvrir le brouillon",
+          "form.copyNote": "Copier la note",
+          "form.resetBtn": "Nouvelle note",
+          "modal.deliverables": "Livrables clés",
+          "modal.idealFor": "Idéal pour :",
+          "modal.close": "Fermer",
+          "footer.rights": "© 2026–2027 Bashō. Tous droits réservés.",
+          "footer.casl": "Identification LCAP : Bashō (Nicolas Zindy, Ph.D., MBA). Pour vous désabonner, répondez « Désabonner » ou écrivez à nicolas@basho.ca.",
+          "toast.emailCopied": "Courriel copié : nicolas@basho.ca",
+          "toast.noteCopied": "Note copiée dans le presse-papiers."
+        }
+      }
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let lang = "en";
+    let lastFormattedNote = "";
+
+    // =========================================================================
+    // CLIPBOARD & TOASTS
+    // =========================================================================
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "pointer-events-auto surface-card px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-300";
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] dark:bg-[#52B788]"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(6px)";
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function copyEmail() {
+      copyText(SITE_CONFIG.brand.email);
+      showToast(SITE_CONFIG.i18n[lang]["toast.emailCopied"]);
+    }
+
+    function copyFormattedNote() {
+      if (!lastFormattedNote) return;
+      copyText(lastFormattedNote);
+      showToast(SITE_CONFIG.i18n[lang]["toast.noteCopied"]);
+    }
+
+    // =========================================================================
+    // THEME, LANGUAGE & MOBILE MENU
+    // =========================================================================
+    function setLang(newLang) {
+      lang = newLang;
+      try { localStorage.setItem("basho-lang", lang); } catch (e) {}
+      document.documentElement.lang = lang;
+      renderAll();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("basho-theme", isDark ? "dark" : "light"); } catch (e) {}
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById("mobile-drawer");
+      if (typeof forceState === "boolean") {
+        drawer.classList.toggle("hidden", !forceState);
+      } else {
+        drawer.classList.toggle("hidden");
+      }
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function statusBadgeClass(status) {
+      if (status === "ACTIVE") return "badge-active";
+      if (status === "ADVISORY") return "badge-advisory";
+      return "badge-modular";
+    }
+
+    function renderStaticText() {
+      const dict = SITE_CONFIG.i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const activeBtn = "bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10]";
+      const inactiveBtn = "text-secondary hover:text-ink dark:hover:text-white";
+      document.getElementById("btn-lang-en").className = `px-2.5 py-1 rounded-md font-medium transition-all ${lang === "en" ? activeBtn : inactiveBtn}`;
+      document.getElementById("btn-lang-fr").className = `px-2.5 py-1 rounded-md font-medium transition-all ${lang === "fr" ? activeBtn : inactiveBtn}`;
+    }
+
+    function renderVentures() {
+      const grid = document.getElementById("ventures-grid");
+      const select = document.getElementById("input-venture");
+      const currentVal = select.value;
+      const dict = SITE_CONFIG.i18n[lang];
+      const visibleVentures = SITE_CONFIG.ventures.filter((v) => v.visible);
+
+      grid.innerHTML = visibleVentures.map((v, idx) => {
+        const d = v[lang];
+        return `
+          <div onclick="openVentureModal('${v.id}')" class="cursor-pointer surface-card surface-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="font-mono text-xs text-tertiary">0${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold ${statusBadgeClass(v.status)}">${d.statusLabel}</span>
+              </div>
+              <h3 class="text-lg font-bold tracking-tight group-hover:underline decoration-1 underline-offset-4">${d.title}</h3>
+              <p class="text-xs font-medium accent-text mt-1.5">${d.tagline}</p>
+              <p class="text-sm text-secondary mt-3 leading-relaxed">${d.summary}</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between text-xs font-semibold">
+              <span class="text-secondary group-hover:text-ink dark:group-hover:text-white transition-colors">${dict["studio.details"]}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      select.innerHTML = visibleVentures.map((v) => `
+        <option value="${v.id}">${v[lang].title}</option>
+      `).join("");
+
+      if (currentVal && visibleVentures.some((v) => v.id === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function openVentureModal(ventureId) {
+      const v = SITE_CONFIG.ventures.find((x) => x.id === ventureId);
+      if (!v) return;
+      const d = v[lang];
+
+      const badge = document.getElementById("modal-status");
+      badge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold ${statusBadgeClass(v.status)}`;
+      badge.textContent = d.statusLabel;
+
+      document.getElementById("modal-title").textContent = d.title;
+      document.getElementById("modal-tagline").textContent = d.tagline;
+      document.getElementById("modal-summary").textContent = d.summary;
+      document.getElementById("modal-ideal").textContent = d.idealFor;
+      document.getElementById("modal-deliverables").innerHTML = d.deliverables.map((item) => `
+        <li class="flex items-start gap-2 text-xs text-secondary">
+          <span class="accent-text font-mono">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join("");
+
+      const modal = document.getElementById("venture-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeVentureModal() {
+      const modal = document.getElementById("venture-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // CONTACT FORM HANDLING
+    // =========================================================================
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("form-error");
+      errBox.classList.add("hidden");
+
+      const name = document.getElementById("input-name").value.trim();
+      const email = document.getElementById("input-email").value.trim();
+      const ventureId = document.getElementById("input-venture").value;
+      const note = document.getElementById("input-note").value.trim();
+
+      if (!name || !email || !email.includes("@")) {
+        errBox.textContent = SITE_CONFIG.i18n[lang]["form.errRequired"];
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const ventureObj = SITE_CONFIG.ventures.find((v) => v.id === ventureId);
+      const ventureTitle = ventureObj ? ventureObj[lang].title : ventureId;
+
+      lastFormattedNote = [
+        `Focus: ${ventureTitle}`,
+        `Name: ${name}`,
+        `Work Email: ${email}`,
+        `Language: ${lang.toUpperCase()}`,
+        `Note:\n${note || "—"}`
+      ].join("\n");
+
+      const subject = encodeURIComponent(`[Bashō] ${ventureTitle} — ${name}`);
+      const mailtoHref = `mailto:${SITE_CONFIG.brand.email}?subject=${subject}&body=${encodeURIComponent(lastFormattedNote)}`;
+      document.getElementById("mailto-launch-btn").href = mailtoHref;
+
+      if (SITE_CONFIG.brand.formspreeEndpoint) {
+        try {
+          await fetch(SITE_CONFIG.brand.formspreeEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ focus: ventureTitle, name, email, note, lang })
+          });
+        } catch (err) {}
+      } else {
+        window.location.href = mailtoHref;
+      }
+
+      document.getElementById("contact-form").classList.add("hidden");
+      document.getElementById("form-success").classList.remove("hidden");
+    });
+
+    function resetContactForm() {
+      document.getElementById("contact-form").reset();
+      document.getElementById("form-success").classList.add("hidden");
+      document.getElementById("contact-form").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    function renderAll() {
+      renderStaticText();
+      renderVentures();
+    }
+
+    (function init() {
+      try {
+        if (localStorage.getItem("basho-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+        const savedLang = localStorage.getItem("basho-lang");
+        if (savedLang === "fr" || savedLang === "en") {
+          lang = savedLang;
+        }
+      } catch (e) {}
+
+      document.getElementById("info-principal").textContent = SITE_CONFIG.brand.principal;
+      document.getElementById("info-location").textContent = SITE_CONFIG.brand.location;
+      const emailLink = document.getElementById("info-email-link");
+      emailLink.textContent = SITE_CONFIG.brand.email;
+      emailLink.href = `mailto:${SITE_CONFIG.brand.email}`;
+
+      renderAll();
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
