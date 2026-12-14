@@ -16,7 +16,8 @@
 - GET /v1/entity ($0.25): Cross-referenced contractor dossier across permits, awards & risk (required: name; optional: neq)
 - GET /v1/rulings ($0.15): Bilingual CITT & Quebec AMP procurement/construction rulings (max 10 rows; params: jurisdiction, tribunal, topic, q, limit, offset)
 - GET /v1/lobbying ($0.10): Quebec Carrefour Lobby mandates & Federal OCL registrations/communications (max 15 rows; params: source, jurisdiction, record_type, client, neq, lobbyist, institution, active_only, q, limit, offset)
+- GET /v1/radar ($0.25): Cross-dataset pre-tender radar joining active lobbying, municipal council signals & open tenders (params: q, region, institution, days, limit)
 - POST /v1/rfp/extract ($1.50): Async Canadian RFP PDF extraction (multipart/form-data file or raw application/pdf, max 25 MB; returns poll_url)
 - POST /v1/rfp/diff ($2.50): Async RFP base vs. 1–5 addenda diff & clause risk extraction (multipart/form-data fields: base, addenda; max 35 MB total; returns poll_url)
 - POST /v1/compliance/check ($1.00): Contractor eligibility & compliance audit across Federal OSIC, Quebec AMP RENA, RBQ active licences & CITT/AMP rulings (JSON body: name, neq, rbq_licence, jurisdiction, required_subcategories)
-- POST /mcp ($0.05–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing search_permits, search_council_signals, search_contracts, search_tenders, lookup_entity, search_rulings, search_lobbying, check_compliance
+- POST /mcp ($0.05–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing search_permits, search_council_signals, search_contracts, search_tenders, lookup_entity, search_rulings, search_lobbying, pre_tender_radar, check_compliance
