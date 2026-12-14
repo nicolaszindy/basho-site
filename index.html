@@ -176,6 +176,7 @@
       <!-- Center Navigation -->
       <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-secondary" aria-label="Primary">
         <a href="#methodology" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.methodology">Methodology</a>
+        <a href="#api" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.api">API &amp; MCP</a>
         <a href="#studio" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.studio">Bashō Studio</a>
         <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.contact">Contact</a>
       </nav>
@@ -210,6 +211,7 @@
     <!-- Mobile Drawer -->
     <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline bg-[#FAF9F6] dark:bg-[#0D0E10] px-4 py-4 space-y-2">
       <a href="#methodology" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.methodology">Methodology</a>
+      <a href="#api" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.api">API &amp; MCP</a>
       <a href="#studio" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.studio">Bashō Studio</a>
       <a href="#contact" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.contact">Contact</a>
     </div>
@@ -243,6 +245,9 @@
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a href="/briefs/" data-i18n="hero.ctaBriefs" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-[#1B4332] hover:bg-[#143326] text-white transition-colors">
               Live Regional Briefs &rarr;
+            </a>
+            <a href="#api" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium surface-card surface-card-hover transition-colors" data-i18n="hero.ctaApi">
+              API &amp; MCP Docs
             </a>
             <a href="#methodology" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium surface-card surface-card-hover transition-colors" data-i18n="hero.ctaSecondary">
               Our methodology
@@ -387,12 +392,189 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. 02 · BASHŌ STUDIO (MODULAR VENTURES)                             -->
+    <!-- 3B. 02 · DATA API & MCP SERVER                                      -->
+    <!-- =================================================================== -->
+    <section id="api" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="api.eyebrow">02 · Procurement Data API &amp; MCP</div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="api.title">
+              Programmatic Canadian procurement intelligence.
+            </h2>
+            <p class="text-sm sm:text-base text-secondary mt-3 leading-relaxed" data-i18n="api.subtitle">
+              Query permits, council pre-RFP signals, awarded contracts, active tenders, contractor risk audits, and tribunal rulings via REST or Model Context Protocol (MCP). Updated nightly and billed per call.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl surface-card font-mono text-xs self-start lg:self-auto">
+            <span class="w-2 h-2 rounded-full bg-[#1B4332] dark:bg-[#52B788] animate-pulse"></span>
+            <span data-i18n="api.liveBadge">LIVE · BASE MAINNET (eip155:8453)</span>
+          </div>
+        </div>
+
+        <!-- Live Dataset Telemetry Strip (populated from GET /) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8 reveal">
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-permits" class="font-mono text-xl font-bold tracking-tight">130</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cPermits">Permits ($500K+)</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-signals" class="font-mono text-xl font-bold tracking-tight">440</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cSignals">Council Signals</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-contracts" class="font-mono text-xl font-bold tracking-tight">3,529</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cContracts">Contracts</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-tenders" class="font-mono text-xl font-bold tracking-tight">195</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cTenders">Active Tenders</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-entities" class="font-mono text-xl font-bold tracking-tight">3,464</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cEntities">Entities</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-risk" class="font-mono text-xl font-bold tracking-tight">1,783</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRisk">RENA Risk</div>
+          </div>
+          <div class="surface-card rounded-xl p-4 col-span-2 sm:col-span-1">
+            <div id="stat-rulings" class="font-mono text-xl font-bold tracking-tight">24</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRulings">AMP &amp; CITT Rulings</div>
+          </div>
+        </div>
+
+        <!-- Endpoints Table + Payment & MCP Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+          <!-- Left: REST Endpoints & Pricing -->
+          <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline">
+                <h3 class="text-base font-bold tracking-tight" data-i18n="api.endpointsTitle">REST Endpoints &amp; Per-Call Pricing</h3>
+                <a href="https://basho-api.basho-ca.workers.dev/" target="_blank" rel="noopener" class="font-mono text-xs accent-text hover:underline">basho-api.basho-ca.workers.dev ↗</a>
+              </div>
+              <div class="overflow-x-auto mt-4">
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-hairline font-mono text-[11px] uppercase text-tertiary">
+                      <th class="py-2 pr-3" data-i18n="api.colEndpoint">Endpoint</th>
+                      <th class="py-2 pr-3" data-i18n="api.colPrice">USD</th>
+                      <th class="py-2" data-i18n="api.colDesc">Coverage</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/permits</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epPermits">Canadian $500K+ commercial &amp; multi-unit permits</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/signals</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epSignals">Municipal council pre-RFP signals &amp; capital budgets</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/contracts</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epContracts">Municipal contract awards, suppliers &amp; renewal leads</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/tenders</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epTenders">Active CanadaBuys &amp; SEAO public tenders</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/rulings</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRulings">Bilingual Quebec AMP &amp; federal CITT procurement rulings</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/entity</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">Contractor cross-reference across permits, awards &amp; RENA risk</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/rfp/extract</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$1.50</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRfp">Async RFP PDF extraction into structured Go/No-Go JSON</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Copyable Quickstart -->
+            <div class="mt-6 pt-5 border-t border-hairline">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">Quickstart · cURL</span>
+                <button type="button" onclick="copySnippet('snippet-curl')" class="px-2.5 py-1 rounded-md bg-subtle border border-hairline text-[11px] font-mono text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="api.copyBtn">Copy</button>
+              </div>
+              <pre id="snippet-curl" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed">curl -H "Authorization: Bearer $BASHO_KEY" \
+  "https://basho-api.basho-ca.workers.dev/v1/entity?name=Pomerleau"</pre>
+            </div>
+          </div>
+
+          <!-- Right: Dual Payment Rails + MCP Tools -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <!-- Dual Payment Rails -->
+            <div class="surface-card rounded-2xl p-6 space-y-4">
+              <h3 class="text-base font-bold tracking-tight" data-i18n="api.authTitle">Dual Payment Rails</h3>
+              <div class="p-3.5 rounded-xl bg-subtle border border-hairline space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold accent-text" data-i18n="api.x402Title">x402 · USDC on Base Mainnet</span>
+                  <span class="font-mono text-[10px] text-tertiary">eip155:8453</span>
+                </div>
+                <p class="text-xs text-secondary leading-relaxed" data-i18n="api.x402Desc">Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-subtle border border-hairline space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold" data-i18n="api.bearerTitle">Prepaid Bearer API Keys</span>
+                  <span class="font-mono text-[10px] text-tertiary">HTTP Bearer</span>
+                </div>
+                <p class="text-xs text-secondary leading-relaxed" data-i18n="api.bearerDesc">Prepaid USD credits for engineering teams, ERPs, and production pipelines.</p>
+                <div class="pt-1">
+                  <a href="#contact" onclick="document.getElementById('input-venture').value='procurement-api'" class="font-mono text-xs accent-text hover:underline" data-i18n="api.requestKey">Request a prepaid API key →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- MCP Server Card -->
+            <div class="surface-card rounded-2xl p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 6 Tools</h3>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded-md badge-active">POST /mcp</span>
+                </div>
+                <p class="text-xs text-secondary leading-relaxed" data-i18n="api.mcpDesc">Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.</p>
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_permits</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_council_signals</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_contracts</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_tenders</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">lookup_entity</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_rulings</span>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">MCP Endpoint</span>
+                  <button type="button" onclick="copySnippet('snippet-mcp')" class="px-2.5 py-1 rounded-md bg-subtle border border-hairline text-[11px] font-mono text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="api.copyBtn">Copy</button>
+                </div>
+                <pre id="snippet-mcp" class="p-3 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto">https://basho-api.basho-ca.workers.dev/mcp</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. 03 · BASHŌ STUDIO (MODULAR VENTURES)                             -->
     <!-- =================================================================== -->
     <section id="studio" class="py-20 sm:py-28 border-b border-hairline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-14 reveal">
-          <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="studio.eyebrow">02 · Bashō Studio</div>
+          <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="studio.eyebrow">03 · Bashō Studio</div>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="studio.title">
             A modular platform built to evolve.
           </h2>
@@ -402,7 +584,7 @@
         </div>
 
         <!-- Dynamically populated from SITE_CONFIG.ventures -->
-        <div id="ventures-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div id="ventures-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
           <!-- Rendered by JS -->
         </div>
       </div>
@@ -418,7 +600,7 @@
           <!-- Left Column: Principal Card -->
           <div class="lg:col-span-5 space-y-6 reveal">
             <div>
-              <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="contact.eyebrow">03 · Contact</div>
+              <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="contact.eyebrow">04 · Contact</div>
               <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="contact.title">
                 Direct principal access.
               </h2>
@@ -525,6 +707,7 @@
 
         <nav class="flex flex-wrap items-center gap-6 text-xs font-medium text-secondary">
           <a href="#methodology" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.methodology">Methodology</a>
+          <a href="#api" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.api">API &amp; MCP</a>
           <a href="#studio" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.studio">Bashō Studio</a>
           <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.contact">Contact</a>
         </nav>
@@ -627,6 +810,35 @@
           }
         },
         {
+          id: "procurement-api",
+          status: "ACTIVE",
+          visible: true,
+          en: {
+            statusLabel: "Active",
+            title: "Procurement Data & MCP API",
+            tagline: "Pay-per-call Canadian permits, contracts, risk & rulings API",
+            summary: "Edge-hosted REST and MCP server serving ~9,500+ nightly-updated Canadian procurement records, contractor RENA risk cross-references, and bilingual tribunal rulings via Base Mainnet x402 USDC or prepaid API keys.",
+            deliverables: [
+              "7 REST endpoints + 6-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "Contractor entity resolution & Quebec RENA risk checks",
+              "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
+            ],
+            idealFor: "AI agent builders, construction tech platforms, bond underwriters, and estimating teams."
+          },
+          fr: {
+            statusLabel: "Actif",
+            title: "API Données publiques & serveur MCP",
+            tagline: "API à l'usage : permis, contrats, risque RENA et décisions",
+            summary: "Serveur REST et MCP distribué en périphérie donnant accès à ~9 500+ dossiers publics canadiens mis à jour chaque nuit, audits de risque RENA et décisions AMP/TCCE via x402 USDC (Base Mainnet) ou clés API prépayées.",
+            deliverables: [
+              "7 points de terminaison REST + serveur MCP à 6 outils (/mcp)",
+              "Résolution d'entités et vérification du risque RENA au Québec",
+              "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
+            ],
+            idealFor: "Développeurs d'agents IA, plateformes construction-tech, courtiers en cautionnement et estimateurs."
+          }
+        },
+        {
           id: "applied-ai-automation",
           status: "ADVISORY",
           visible: true,
@@ -688,6 +900,41 @@
       i18n: {
         en: {
           "nav.methodology": "Methodology",
+          "nav.api": "API & MCP",
+          "hero.ctaBriefs": "Live Regional Briefs →",
+          "hero.ctaApi": "API & MCP Docs",
+          "api.eyebrow": "02 · Procurement Data API & MCP",
+          "api.title": "Programmatic Canadian procurement intelligence.",
+          "api.subtitle": "Query permits, council pre-RFP signals, awarded contracts, active tenders, contractor risk audits, and tribunal rulings via REST or Model Context Protocol (MCP). Updated nightly and billed per call.",
+          "api.liveBadge": "LIVE · BASE MAINNET (eip155:8453)",
+          "api.cPermits": "Permits ($500K+)",
+          "api.cSignals": "Council Signals",
+          "api.cContracts": "Contracts",
+          "api.cTenders": "Active Tenders",
+          "api.cEntities": "Entities",
+          "api.cRisk": "RENA Risk",
+          "api.cRulings": "AMP & CITT Rulings",
+          "api.endpointsTitle": "REST Endpoints & Per-Call Pricing",
+          "api.colEndpoint": "Endpoint",
+          "api.colPrice": "USD",
+          "api.colDesc": "Coverage",
+          "api.epPermits": "Canadian $500K+ commercial & multi-unit permits",
+          "api.epSignals": "Municipal council pre-RFP signals & capital budgets",
+          "api.epContracts": "Municipal contract awards, suppliers & renewal leads",
+          "api.epTenders": "Active CanadaBuys & SEAO public tenders",
+          "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings",
+          "api.epEntity": "Contractor cross-reference across permits, awards & RENA risk",
+          "api.epRfp": "Async RFP PDF extraction into structured Go/No-Go JSON",
+          "api.authTitle": "Dual Payment Rails",
+          "api.x402Title": "x402 · USDC on Base Mainnet",
+          "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
+          "api.bearerTitle": "Prepaid Bearer API Keys",
+          "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
+          "api.requestKey": "Request a prepaid API key →",
+          "api.mcpTitle": "MCP Server · 6 Tools",
+          "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
+          "api.copyBtn": "Copy",
+          "toast.snippetCopied": "Copied to clipboard.",
           "nav.studio": "Bashō Studio",
           "nav.contact": "Contact",
           "hero.eyebrow": "Public Tender Intelligence & Modular Venture Studio",
@@ -728,11 +975,11 @@
           "spec.i5Desc": "Liquidated damages, schedule constraints, and ambiguities requiring formal contracting enquiries.",
           "spec.i6Title": "Direct Source Traceability",
           "spec.i6Desc": "Exact filename and page references so estimators verify any clause in seconds without rereading.",
-          "studio.eyebrow": "02 · Bashō Studio",
+          "studio.eyebrow": "03 · Bashō Studio",
           "studio.title": "A modular platform built to evolve.",
           "studio.subtitle": "Public Tender Intelligence is our flagship operating line. Bashō is architected to incubate, advise, and launch focused applied AI verticals as opportunities mature.",
           "studio.details": "View details →",
-          "contact.eyebrow": "03 · Contact",
+          "contact.eyebrow": "04 · Contact",
           "contact.title": "Direct principal access.",
           "contact.subtitle": "Reach out regarding public tender coverage, a sample brief for your trade, or an applied AI engagement.",
           "contact.principalLabel": "Principal",
@@ -761,6 +1008,41 @@
         },
         fr: {
           "nav.methodology": "Méthodologie",
+          "nav.api": "API & MCP",
+          "hero.ctaBriefs": "Notes régionales en direct →",
+          "hero.ctaApi": "Documentation API & MCP",
+          "api.eyebrow": "02 · API Données publiques & MCP",
+          "api.title": "Intelligence des marchés publics canadiens par API.",
+          "api.subtitle": "Interrogez permis, signaux municipaux pré-appel d'offres, contrats octroyés, avis actifs, audits de risque RENA et décisions de tribunaux en REST ou via MCP. Mis à jour chaque nuit et facturé à l'appel.",
+          "api.liveBadge": "EN LIGNE · BASE MAINNET (eip155:8453)",
+          "api.cPermits": "Permis (500 k$+)",
+          "api.cSignals": "Signaux conseils",
+          "api.cContracts": "Contrats",
+          "api.cTenders": "Appels d'offres",
+          "api.cEntities": "Entités",
+          "api.cRisk": "Risque RENA",
+          "api.cRulings": "Décisions AMP/TCCE",
+          "api.endpointsTitle": "Points de terminaison REST et tarification",
+          "api.colEndpoint": "Endpoint",
+          "api.colPrice": "USD",
+          "api.colDesc": "Couverture",
+          "api.epPermits": "Permis commerciaux et multilogements de 500 k$+ au Canada",
+          "api.epSignals": "Signaux de conseils municipaux pré-appel d'offres et budgets",
+          "api.epContracts": "Contrats municipaux octroyés, fournisseurs et renouvellements",
+          "api.epTenders": "Appels d'offres publics actifs (AchatsCanada et SEAO)",
+          "api.epRulings": "Décisions bilingues de l'AMP (Québec) et du TCCE (fédéral)",
+          "api.epEntity": "Profil croisé d'entrepreneur : permis, contrats et risque RENA",
+          "api.epRfp": "Extraction PDF asynchrone en JSON Go/No-Go structuré",
+          "api.authTitle": "Double rail de paiement",
+          "api.x402Title": "x402 · USDC sur Base Mainnet",
+          "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
+          "api.bearerTitle": "Clés API Bearer prépayées",
+          "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
+          "api.requestKey": "Demander une clé API prépayée →",
+          "api.mcpTitle": "Serveur MCP · 6 outils",
+          "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
+          "api.copyBtn": "Copier",
+          "toast.snippetCopied": "Copié dans le presse-papiers.",
           "nav.studio": "Bashō Studio",
           "nav.contact": "Contact",
           "hero.eyebrow": "Intelligence d'appels d'offres publics & Studio de projets modulaire",
@@ -801,11 +1083,11 @@
           "spec.i5Desc": "Pénalités, contraintes d'échéancier et ambiguïtés nécessitant une demande de clarification.",
           "spec.i6Title": "Traçabilité directe aux sources",
           "spec.i6Desc": "Nom de fichier et page exacte permettant aux estimateurs de vérifier toute clause en quelques secondes.",
-          "studio.eyebrow": "02 · Bashō Studio",
+          "studio.eyebrow": "03 · Bashō Studio",
           "studio.title": "Une plateforme modulaire conçue pour évoluer.",
           "studio.subtitle": "La veille d'appels d'offres publics est notre verticale phare. Bashō est structuré pour incuber, conseiller et lancer de nouvelles lignes en IA appliquée.",
           "studio.details": "Voir les détails →",
-          "contact.eyebrow": "03 · Contact",
+          "contact.eyebrow": "04 · Contact",
           "contact.title": "Accès direct au fondateur.",
           "contact.subtitle": "Écrivez-nous pour une veille d'appels d'offres publics, une note échantillon ou un mandat en IA appliquée.",
           "contact.principalLabel": "Principal",
@@ -873,6 +1155,35 @@
       showToast(SITE_CONFIG.i18n[lang]["toast.emailCopied"]);
     }
 
+    function copySnippet(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      copyText(el.textContent.trim());
+      showToast(SITE_CONFIG.i18n[lang]["toast.snippetCopied"]);
+    }
+
+    async function loadApiStats() {
+      try {
+        const res = await fetch("https://basho-api.basho-ca.workers.dev/", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const dc = data.dataset_counts || {};
+        const map = {
+          "stat-permits": dc.permits,
+          "stat-signals": dc.council_signals,
+          "stat-contracts": dc.contracts,
+          "stat-tenders": dc.tenders,
+          "stat-entities": dc.entities,
+          "stat-risk": dc.contractor_risk,
+          "stat-rulings": dc.rulings
+        };
+        Object.entries(map).forEach(([id, val]) => {
+          const node = document.getElementById(id);
+          if (node && typeof val === "number") node.textContent = val.toLocaleString("en-US");
+        });
+      } catch (e) {}
+    }
+
     function copyFormattedNote() {
       if (!lastFormattedNote) return;
       copyText(lastFormattedNote);
@@ -887,6 +1198,7 @@
       try { localStorage.setItem("basho-lang", lang); } catch (e) {}
       document.documentElement.lang = lang;
       renderAll();
+      loadApiStats();
     }
 
     function toggleTheme() {
