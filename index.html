@@ -413,7 +413,7 @@
         </div>
 
         <!-- Live Dataset Telemetry Strip (populated from GET /) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8 reveal">
+        <div class="grid grid-cols-3 lg:grid-cols-9 gap-3 mb-8 reveal">
           <div class="surface-card rounded-xl p-4">
             <div id="stat-permits" class="font-mono text-xl font-bold tracking-tight">130</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cPermits">Permits ($500K+)</div>
@@ -438,9 +438,17 @@
             <div id="stat-risk" class="font-mono text-xl font-bold tracking-tight">1,783</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRisk">RENA Risk</div>
           </div>
-          <div class="surface-card rounded-xl p-4 col-span-2 sm:col-span-1">
+          <div class="surface-card rounded-xl p-4">
             <div id="stat-rulings" class="font-mono text-xl font-bold tracking-tight">24</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRulings">AMP &amp; CITT Rulings</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-rbq" class="font-mono text-xl font-bold tracking-tight">54,741</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRbq">RBQ Licences</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-lobbying" class="font-mono text-xl font-bold tracking-tight">84,922</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cLobbying">Lobbying</div>
           </div>
         </div>
 
@@ -465,12 +473,12 @@
                   <tbody class="divide-y divide-hairline">
                     <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/permits</td>
-                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epPermits">Canadian $500K+ commercial &amp; multi-unit permits</td>
                     </tr>
                     <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/signals</td>
-                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epSignals">Municipal council pre-RFP signals &amp; capital budgets</td>
                     </tr>
                     <tr>
@@ -485,7 +493,7 @@
                     </tr>
                     <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/rulings</td>
-                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.15</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epRulings">Bilingual Quebec AMP &amp; federal CITT procurement rulings</td>
                     </tr>
                     <tr>
@@ -494,9 +502,24 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epEntity">Contractor cross-reference across permits, awards &amp; RENA risk</td>
                     </tr>
                     <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/lobbying</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epLobbying">Quebec Carrefour Lobby &amp; Federal OCL disclosures</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/compliance/check</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">Federal OSIC, Quebec RENA, RBQ licence &amp; rulings audit</td>
+                    </tr>
+                    <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/rfp/extract</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.50</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epRfp">Async RFP PDF extraction into structured Go/No-Go JSON</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/rfp/diff</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$2.50</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRfpDiff">Async RFP vs. addenda diff &amp; clause risk analysis</td>
                     </tr>
                   </tbody>
                 </table>
@@ -542,7 +565,7 @@
             <div class="surface-card rounded-2xl p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 6 Tools</h3>
+                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 8 Tools</h3>
                   <span class="font-mono text-[11px] px-2 py-0.5 rounded-md badge-active">POST /mcp</span>
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.mcpDesc">Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.</p>
@@ -553,6 +576,8 @@
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_tenders</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">lookup_entity</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_rulings</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_lobbying</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">check_compliance</span>
                 </div>
               </div>
               <div>
@@ -817,9 +842,9 @@
             statusLabel: "Active",
             title: "Procurement Data & MCP API",
             tagline: "Pay-per-call Canadian permits, contracts, risk & rulings API",
-            summary: "Edge-hosted REST and MCP server serving ~9,500+ nightly-updated Canadian procurement records, contractor RENA risk cross-references, and bilingual tribunal rulings via Base Mainnet x402 USDC or prepaid API keys.",
+            summary: "Edge-hosted REST and MCP server serving ~149,000+ nightly-updated Canadian procurement, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
             deliverables: [
-              "7 REST endpoints + 6-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "10 REST endpoints + 8-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Contractor entity resolution & Quebec RENA risk checks",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
@@ -829,9 +854,9 @@
             statusLabel: "Actif",
             title: "API Données publiques & serveur MCP",
             tagline: "API à l'usage : permis, contrats, risque RENA et décisions",
-            summary: "Serveur REST et MCP distribué en périphérie donnant accès à ~9 500+ dossiers publics canadiens mis à jour chaque nuit, audits de risque RENA et décisions AMP/TCCE via x402 USDC (Base Mainnet) ou clés API prépayées.",
+            summary: "Serveur REST et MCP distribué en périphérie donnant accès à ~149 000+ dossiers publics canadiens (marchés publics, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
             deliverables: [
-              "7 points de terminaison REST + serveur MCP à 6 outils (/mcp)",
+              "10 points de terminaison REST + serveur MCP à 8 outils (/mcp)",
               "Résolution d'entités et vérification du risque RENA au Québec",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
@@ -914,6 +939,8 @@
           "api.cEntities": "Entities",
           "api.cRisk": "RENA Risk",
           "api.cRulings": "AMP & CITT Rulings",
+          "api.cRbq": "RBQ Licences",
+          "api.cLobbying": "Lobbying",
           "api.endpointsTitle": "REST Endpoints & Per-Call Pricing",
           "api.colEndpoint": "Endpoint",
           "api.colPrice": "USD",
@@ -924,14 +951,17 @@
           "api.epTenders": "Active CanadaBuys & SEAO public tenders",
           "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings",
           "api.epEntity": "Contractor cross-reference across permits, awards & RENA risk",
+          "api.epLobbying": "Quebec Carrefour Lobby & Federal OCL disclosures",
+          "api.epCompliance": "Federal OSIC, Quebec RENA, RBQ licence & rulings audit",
           "api.epRfp": "Async RFP PDF extraction into structured Go/No-Go JSON",
+          "api.epRfpDiff": "Async RFP vs. addenda diff & clause risk analysis",
           "api.authTitle": "Dual Payment Rails",
           "api.x402Title": "x402 · USDC on Base Mainnet",
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
           "api.bearerTitle": "Prepaid Bearer API Keys",
           "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
           "api.requestKey": "Request a prepaid API key →",
-          "api.mcpTitle": "MCP Server · 6 Tools",
+          "api.mcpTitle": "MCP Server · 8 Tools",
           "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
           "api.copyBtn": "Copy",
           "toast.snippetCopied": "Copied to clipboard.",
@@ -1022,6 +1052,8 @@
           "api.cEntities": "Entités",
           "api.cRisk": "Risque RENA",
           "api.cRulings": "Décisions AMP/TCCE",
+          "api.cRbq": "Licences RBQ",
+          "api.cLobbying": "Lobbyisme",
           "api.endpointsTitle": "Points de terminaison REST et tarification",
           "api.colEndpoint": "Endpoint",
           "api.colPrice": "USD",
@@ -1032,14 +1064,17 @@
           "api.epTenders": "Appels d'offres publics actifs (AchatsCanada et SEAO)",
           "api.epRulings": "Décisions bilingues de l'AMP (Québec) et du TCCE (fédéral)",
           "api.epEntity": "Profil croisé d'entrepreneur : permis, contrats et risque RENA",
+          "api.epLobbying": "Divulgations Carrefour Lobby QC et Commissariat fédéral (OCL)",
+          "api.epCompliance": "Audit de conformité OSIC fédéral, RENA Québec, RBQ et décisions",
           "api.epRfp": "Extraction PDF asynchrone en JSON Go/No-Go structuré",
+          "api.epRfpDiff": "Comparaison asynchrone appel d'offres vs addendas et risques",
           "api.authTitle": "Double rail de paiement",
           "api.x402Title": "x402 · USDC sur Base Mainnet",
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
           "api.requestKey": "Demander une clé API prépayée →",
-          "api.mcpTitle": "Serveur MCP · 6 outils",
+          "api.mcpTitle": "Serveur MCP · 8 outils",
           "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
           "api.copyBtn": "Copier",
           "toast.snippetCopied": "Copié dans le presse-papiers.",
@@ -1175,7 +1210,9 @@
           "stat-tenders": dc.tenders,
           "stat-entities": dc.entities,
           "stat-risk": dc.contractor_risk,
-          "stat-rulings": dc.rulings
+          "stat-rulings": dc.rulings,
+          "stat-rbq": dc.rbq_licences,
+          "stat-lobbying": dc.lobbying
         };
         Object.entries(map).forEach(([id, val]) => {
           const node = document.getElementById(id);
