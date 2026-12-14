@@ -451,7 +451,7 @@
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline">
                 <h3 class="text-base font-bold tracking-tight" data-i18n="api.endpointsTitle">REST Endpoints &amp; Per-Call Pricing</h3>
-                <a href="https://basho-api.basho-ca.workers.dev/" target="_blank" rel="noopener" class="font-mono text-xs accent-text hover:underline">basho-api.basho-ca.workers.dev ↗</a>
+                <a href="https://api.basho.ca/" target="_blank" rel="noopener" class="font-mono text-xs accent-text hover:underline">api.basho.ca ↗</a>
               </div>
               <div class="overflow-x-auto mt-4">
                 <table class="w-full text-left text-xs">
@@ -510,7 +510,7 @@
                 <button type="button" onclick="copySnippet('snippet-curl')" class="px-2.5 py-1 rounded-md bg-subtle border border-hairline text-[11px] font-mono text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="api.copyBtn">Copy</button>
               </div>
               <pre id="snippet-curl" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed">curl -H "Authorization: Bearer $BASHO_KEY" \
-  "https://basho-api.basho-ca.workers.dev/v1/entity?name=Pomerleau"</pre>
+  "https://api.basho.ca/v1/entity?name=Pomerleau"</pre>
             </div>
           </div>
 
@@ -560,7 +560,7 @@
                   <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">MCP Endpoint</span>
                   <button type="button" onclick="copySnippet('snippet-mcp')" class="px-2.5 py-1 rounded-md bg-subtle border border-hairline text-[11px] font-mono text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="api.copyBtn">Copy</button>
                 </div>
-                <pre id="snippet-mcp" class="p-3 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto">https://basho-api.basho-ca.workers.dev/mcp</pre>
+                <pre id="snippet-mcp" class="p-3 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto">https://api.basho.ca/mcp</pre>
               </div>
             </div>
           </div>
@@ -1164,7 +1164,7 @@
 
     async function loadApiStats() {
       try {
-        const res = await fetch("https://basho-api.basho-ca.workers.dev/", { cache: "no-store" });
+        const res = await fetch("https://api.basho.ca/", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
         const dc = data.dataset_counts || {};
