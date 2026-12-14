@@ -507,6 +507,11 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epLobbying">Quebec Carrefour Lobby &amp; Federal OCL disclosures</td>
                     </tr>
                     <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/radar</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRadar">Pre-tender radar joining lobbying, council signals &amp; tenders</td>
+                    </tr>
+                    <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/compliance/check</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">Federal OSIC, Quebec RENA, RBQ licence &amp; rulings audit</td>
@@ -565,7 +570,7 @@
             <div class="surface-card rounded-2xl p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 8 Tools</h3>
+                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 9 Tools</h3>
                   <span class="font-mono text-[11px] px-2 py-0.5 rounded-md badge-active">POST /mcp</span>
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.mcpDesc">Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.</p>
@@ -577,6 +582,7 @@
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">lookup_entity</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_rulings</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_lobbying</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">pre_tender_radar</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">check_compliance</span>
                 </div>
               </div>
@@ -844,7 +850,7 @@
             tagline: "Pay-per-call Canadian permits, contracts, risk & rulings API",
             summary: "Edge-hosted REST and MCP server serving ~149,000+ nightly-updated Canadian procurement, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
             deliverables: [
-              "10 REST endpoints + 8-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "11 REST endpoints + 9-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Contractor entity resolution & Quebec RENA risk checks",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
@@ -856,7 +862,7 @@
             tagline: "API à l'usage : permis, contrats, risque RENA et décisions",
             summary: "Serveur REST et MCP distribué en périphérie donnant accès à ~149 000+ dossiers publics canadiens (marchés publics, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
             deliverables: [
-              "10 points de terminaison REST + serveur MCP à 8 outils (/mcp)",
+              "11 points de terminaison REST + serveur MCP à 9 outils (/mcp)",
               "Résolution d'entités et vérification du risque RENA au Québec",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
@@ -952,6 +958,7 @@
           "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings",
           "api.epEntity": "Contractor cross-reference across permits, awards & RENA risk",
           "api.epLobbying": "Quebec Carrefour Lobby & Federal OCL disclosures",
+          "api.epRadar": "Pre-tender radar joining lobbying, council signals & tenders",
           "api.epCompliance": "Federal OSIC, Quebec RENA, RBQ licence & rulings audit",
           "api.epRfp": "Async RFP PDF extraction into structured Go/No-Go JSON",
           "api.epRfpDiff": "Async RFP vs. addenda diff & clause risk analysis",
@@ -961,7 +968,7 @@
           "api.bearerTitle": "Prepaid Bearer API Keys",
           "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
           "api.requestKey": "Request a prepaid API key →",
-          "api.mcpTitle": "MCP Server · 8 Tools",
+          "api.mcpTitle": "MCP Server · 9 Tools",
           "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
           "api.copyBtn": "Copy",
           "toast.snippetCopied": "Copied to clipboard.",
@@ -1065,6 +1072,7 @@
           "api.epRulings": "Décisions bilingues de l'AMP (Québec) et du TCCE (fédéral)",
           "api.epEntity": "Profil croisé d'entrepreneur : permis, contrats et risque RENA",
           "api.epLobbying": "Divulgations Carrefour Lobby QC et Commissariat fédéral (OCL)",
+          "api.epRadar": "Radar pré-appel d'offres croisant lobbyisme, signaux et avis",
           "api.epCompliance": "Audit de conformité OSIC fédéral, RENA Québec, RBQ et décisions",
           "api.epRfp": "Extraction PDF asynchrone en JSON Go/No-Go structuré",
           "api.epRfpDiff": "Comparaison asynchrone appel d'offres vs addendas et risques",
@@ -1074,7 +1082,7 @@
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
           "api.requestKey": "Demander une clé API prépayée →",
-          "api.mcpTitle": "Serveur MCP · 8 outils",
+          "api.mcpTitle": "Serveur MCP · 9 outils",
           "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
           "api.copyBtn": "Copier",
           "toast.snippetCopied": "Copié dans le presse-papiers.",
