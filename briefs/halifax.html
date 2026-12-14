@@ -5,7 +5,7 @@
 <script>
 (function(){
   const t=localStorage.getItem('basho-theme')||localStorage.getItem('theme');
-  if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');
+  if(t==='dark')document.documentElement.classList.add('dark');
   const l=localStorage.getItem('basho-lang')||localStorage.getItem('lang')||'en';
   document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
 })();
