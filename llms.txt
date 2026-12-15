@@ -3,21 +3,28 @@
 > Machine-payable (x402 USDC on Base eip155:8453) and Bearer-key API + Remote MCP server for Canadian commercial construction permits, municipal council & major infrastructure pipeline signals (SQI >$20M, Infrastructure Canada), federal/SEAO/municipal contract awards (500K+ total records), active public tenders (CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders & Toronto), 6-registry contractor compliance dossiers, and CITT/AMP procurement rulings.
 
 - Base URL: https://api.basho.ca
-- OpenAPI 3.1 Spec: https://api.basho.ca/openapi.json
+- Live Coverage Catalog (Free): https://api.basho.ca/v1/catalog
+- Live Sample Payloads (Free): https://api.basho.ca/v1/sample/{resource}
+- OpenAPI 3.1 Spec (Free): https://api.basho.ca/openapi.json
 - Remote MCP Endpoint (Streamable HTTP): https://api.basho.ca/mcp
 - Website & API Key Portal: https://basho.ca
 - Payment Rails: x402 exact (USDC on Base eip155:8453) or Authorization: Bearer <api_key>
 
-## Endpoints & Pricing (USD)
-- GET /v1/permits ($0.10): Canadian $500K+ commercial & multi-unit building permits (max 15 rows; params: city, min_score, min_cost, trade, q, limit, offset)
-- GET /v1/signals ($0.10): Municipal council pre-RFP signals, capital budgets & major infrastructure pipelines (SQI >$20M, Infrastructure Canada) (max 15 rows; params: municipality, min_score, signal_type, trade, q, limit, offset)
-- GET /v1/contracts ($0.05): Federal (>$25K), Quebec SEAO & municipal contract awards and suppliers (params: city, supplier, min_amount, q, limit, offset)
-- GET /v1/tenders ($0.05): Active Canadian federal, provincial & municipal tenders from CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders & Toronto (max 15 rows; params: source, category, q, limit, offset)
-- GET /v1/entity ($0.25): Cross-referenced contractor dossier across permits, awards & risk (required: name; optional: neq)
+## Free Discovery & Polling Endpoints
+- GET /v1/catalog (Free): Live row counts, cities, portals, date ranges, and exact column schemas per endpoint
+- GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, rulings, lobbying, entity, radar, compliance, rfp_extract, or rfp_diff
+- GET /v1/rfp/jobs/{id} (Free): Poll async RFP extract/diff job status and retrieve completed JSON
+
+## Paid Endpoints & Pricing (USD)
+- GET /v1/permits ($0.10): Commercial & multi-unit building permits across Québec City, Montréal, Toronto, Calgary & Vancouver (max 15 rows; score 1–10; params: city, min_score, min_cost, trade, q, limit, offset)
+- GET /v1/signals ($0.10): Municipal council pre-RFP signals, capital budgets, SQI Grands Projets (>$20M) & Infrastructure Canada pipelines (>=$1M) (max 15 rows; score 1–10; params: municipality, min_score, signal_type, trade, q, limit, offset)
+- GET /v1/contracts ($0.05): Federal Proactive Disclosure (>$25K), Quebec SEAO (>$10K) & municipal contract awards and suppliers (max 15 rows; params: city, supplier, min_amount, q, limit, offset)
+- GET /v1/tenders ($0.05): Active Canadian public tenders from CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders & Toronto (max 15 rows; params: source, category, q, limit, offset)
+- GET /v1/entity ($0.25): Cross-referenced contractor dossier across entities, awards, permits, council signals, 6 risk registries & lobbying (required: name; optional: neq)
 - GET /v1/rulings ($0.15): Bilingual CITT & Quebec AMP procurement/construction rulings (max 10 rows; params: jurisdiction, tribunal, topic, q, limit, offset)
 - GET /v1/lobbying ($0.10): Quebec Carrefour Lobby mandates & Federal OCL registrations/communications (max 15 rows; params: source, jurisdiction, record_type, client, neq, lobbyist, institution, active_only, q, limit, offset)
 - GET /v1/radar ($0.25): Cross-dataset pre-tender radar joining active lobbying, municipal council signals & open tenders (params: q, region, institution, days, limit)
-- POST /v1/rfp/extract ($1.50): Async Canadian RFP PDF extraction (multipart/form-data file or raw application/pdf, max 25 MB; returns poll_url)
-- POST /v1/rfp/diff ($2.50): Async RFP base vs. 1–5 addenda diff & clause risk extraction (multipart/form-data fields: base, addenda; max 35 MB total; returns poll_url)
 - POST /v1/compliance/check ($1.00): Contractor eligibility & compliance audit across 6 registries (Federal OSIC, Quebec AMP RENA, RBQ active licences, Quebec REQ status/bankruptcy, Federal OSB CCAA insolvencies, Quebec CNESST convictions) + CITT/AMP rulings (JSON body: name, neq, rbq_licence, jurisdiction, required_subcategories)
+- POST /v1/rfp/extract ($1.50): Async Canadian RFP PDF extraction into structured Go/No-Go JSON (multipart/form-data file or raw application/pdf, max 25 MB; poll via GET /v1/rfp/jobs/{id})
+- POST /v1/rfp/diff ($2.50): Async RFP base vs. 1–5 addenda diff & clause risk extraction (multipart/form-data fields: base, addenda; max 35 MB total; poll via GET /v1/rfp/jobs/{id})
 - POST /mcp ($0.05–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing search_permits, search_council_signals, search_contracts, search_tenders, lookup_entity, search_rulings, search_lobbying, pre_tender_radar, check_compliance

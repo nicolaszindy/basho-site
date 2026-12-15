@@ -460,9 +460,16 @@
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline">
                 <h3 class="text-base font-bold tracking-tight" data-i18n="api.endpointsTitle">REST Endpoints &amp; Per-Call Pricing</h3>
-                <a href="https://api.basho.ca/" target="_blank" rel="noopener" class="font-mono text-xs accent-text hover:underline">api.basho.ca ↗</a>
+                <div class="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                  <a href="https://api.basho.ca/v1/catalog" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-md badge-active hover:underline">GET /v1/catalog (Free) ↗</a>
+                  <a href="https://api.basho.ca/openapi.json" target="_blank" rel="noopener" class="accent-text hover:underline">OpenAPI 3.1 ↗</a>
+                  <a href="https://api.basho.ca/llms.txt" target="_blank" rel="noopener" class="text-secondary hover:underline">llms.txt ↗</a>
+                </div>
               </div>
-              <div class="overflow-x-auto mt-4">
+              <div class="mt-3 mb-2 flex items-center justify-between text-[11px] text-tertiary">
+                <span data-i18n="api.expandHint">Click any endpoint to inspect parameters, live coverage &amp; sample JSON.</span>
+              </div>
+              <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
                   <thead>
                     <tr class="border-b border-hairline font-mono text-[11px] uppercase text-tertiary">
@@ -472,61 +479,82 @@
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-hairline">
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/permits</td>
+                    <tr onclick="toggleEndpoint('permits')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-permits" class="inline-block w-3 text-tertiary">▸</span>GET /v1/permits</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epPermits">Canadian $500K+ commercial &amp; multi-unit permits</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epPermits">Commercial &amp; multi-unit permits (QC, MTL, Toronto, Calgary, Vancouver)</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/signals</td>
+                    <tr id="ep-row-permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-permits"></td></tr>
+
+                    <tr onclick="toggleEndpoint('signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-signals" class="inline-block w-3 text-tertiary">▸</span>GET /v1/signals</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epSignals">Municipal council pre-RFP signals &amp; capital budgets</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epSignals">Council pre-RFP signals, SQI &gt;$20M &amp; Infrastructure Canada pipelines</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/contracts</td>
+                    <tr id="ep-row-signals" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-signals"></td></tr>
+
+                    <tr onclick="toggleEndpoint('contracts')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-contracts" class="inline-block w-3 text-tertiary">▸</span>GET /v1/contracts</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epContracts">Municipal contract awards, suppliers &amp; renewal leads</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epContracts">Federal (&gt;$25K), Quebec SEAO (&gt;$10K) &amp; municipal contract awards</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/tenders</td>
+                    <tr id="ep-row-contracts" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-contracts"></td></tr>
+
+                    <tr onclick="toggleEndpoint('tenders')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-tenders" class="inline-block w-3 text-tertiary">▸</span>GET /v1/tenders</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epTenders">Active tenders across CanadaBuys, SEAO, MERX, AB, SK &amp; Toronto</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/rulings</td>
+                    <tr id="ep-row-tenders" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-tenders"></td></tr>
+
+                    <tr onclick="toggleEndpoint('rulings')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-rulings" class="inline-block w-3 text-tertiary">▸</span>GET /v1/rulings</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.15</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epRulings">Bilingual Quebec AMP &amp; federal CITT procurement rulings</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/entity</td>
+                    <tr id="ep-row-rulings" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rulings"></td></tr>
+
+                    <tr onclick="toggleEndpoint('entity')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-entity" class="inline-block w-3 text-tertiary">▸</span>GET /v1/entity</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">Contractor cross-reference across permits, awards &amp; RENA risk</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">Contractor dossier across awards, permits, signals, 6 risk registries &amp; lobbying</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/lobbying</td>
+                    <tr id="ep-row-entity" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-entity"></td></tr>
+
+                    <tr onclick="toggleEndpoint('lobbying')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-lobbying" class="inline-block w-3 text-tertiary">▸</span>GET /v1/lobbying</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epLobbying">Quebec Carrefour Lobby &amp; Federal OCL disclosures</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/radar</td>
+                    <tr id="ep-row-lobbying" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-lobbying"></td></tr>
+
+                    <tr onclick="toggleEndpoint('radar')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-radar" class="inline-block w-3 text-tertiary">▸</span>GET /v1/radar</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epRadar">Pre-tender radar joining lobbying, council signals &amp; tenders</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/compliance/check</td>
+                    <tr id="ep-row-radar" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-radar"></td></tr>
+
+                    <tr onclick="toggleEndpoint('compliance')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-compliance" class="inline-block w-3 text-tertiary">▸</span>POST /v1/compliance/check</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">6-registry audit (OSIC, RENA, RBQ, REQ, OSB CCAA, CNESST) &amp; rulings</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/rfp/extract</td>
+                    <tr id="ep-row-compliance" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-compliance"></td></tr>
+
+                    <tr onclick="toggleEndpoint('rfp_extract')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-rfp_extract" class="inline-block w-3 text-tertiary">▸</span>POST /v1/rfp/extract</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.50</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epRfp">Async RFP PDF extraction into structured Go/No-Go JSON</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRfp">Async RFP PDF extraction into Go/No-Go JSON (+ free /v1/rfp/jobs/:id poll)</td>
                     </tr>
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/rfp/diff</td>
+                    <tr id="ep-row-rfp_extract" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rfp_extract"></td></tr>
+
+                    <tr onclick="toggleEndpoint('rfp_diff')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-rfp_diff" class="inline-block w-3 text-tertiary">▸</span>POST /v1/rfp/diff</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$2.50</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epRfpDiff">Async RFP vs. addenda diff &amp; clause risk analysis</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRfpDiff">Async RFP vs. addenda diff &amp; clause risk (+ free /v1/rfp/jobs/:id poll)</td>
                     </tr>
+                    <tr id="ep-row-rfp_diff" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rfp_diff"></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -928,17 +956,18 @@
           "api.colEndpoint": "Endpoint",
           "api.colPrice": "USD",
           "api.colDesc": "Coverage",
-          "api.epPermits": "Canadian $500K+ commercial & multi-unit permits",
-          "api.epSignals": "Municipal council pre-RFP signals & capital budgets",
-          "api.epContracts": "Municipal contract awards, suppliers & renewal leads",
+          "api.expandHint": "Click any endpoint to inspect parameters, live coverage & sample JSON.",
+          "api.epPermits": "Commercial & multi-unit permits (QC, MTL, Toronto, Calgary, Vancouver)",
+          "api.epSignals": "Council pre-RFP signals, SQI >$20M & Infrastructure Canada pipelines",
+          "api.epContracts": "Federal (>$25K), Quebec SEAO (>$10K) & municipal contract awards",
           "api.epTenders": "Active tenders across CanadaBuys, SEAO, MERX, AB, SK & Toronto",
           "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings",
-          "api.epEntity": "Contractor cross-reference across permits, awards & RENA risk",
+          "api.epEntity": "Contractor dossier across awards, permits, signals, 6 risk registries & lobbying",
           "api.epLobbying": "Quebec Carrefour Lobby & Federal OCL disclosures",
           "api.epRadar": "Pre-tender radar joining lobbying, council signals & tenders",
           "api.epCompliance": "6-registry audit (OSIC, RENA, RBQ, REQ, OSB CCAA, CNESST) & rulings",
-          "api.epRfp": "Async RFP PDF extraction into structured Go/No-Go JSON",
-          "api.epRfpDiff": "Async RFP vs. addenda diff & clause risk analysis",
+          "api.epRfp": "Async RFP PDF extraction into Go/No-Go JSON (+ free /v1/rfp/jobs/:id poll)",
+          "api.epRfpDiff": "Async RFP vs. addenda diff & clause risk (+ free /v1/rfp/jobs/:id poll)",
           "api.authTitle": "Dual Payment Rails",
           "api.x402Title": "x402 · USDC on Base Mainnet",
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
@@ -1042,17 +1071,18 @@
           "api.colEndpoint": "Endpoint",
           "api.colPrice": "USD",
           "api.colDesc": "Couverture",
-          "api.epPermits": "Permis commerciaux et multilogements de 500 k$+ au Canada",
-          "api.epSignals": "Signaux de conseils municipaux pré-appel d'offres et budgets",
-          "api.epContracts": "Contrats municipaux octroyés, fournisseurs et renouvellements",
+          "api.expandHint": "Cliquez sur un endpoint pour voir paramètres, couverture en direct et exemple JSON.",
+          "api.epPermits": "Permis commerciaux et multilogements (QC, MTL, Toronto, Calgary, Vancouver)",
+          "api.epSignals": "Signaux municipaux, Grands Projets SQI (>20 M$) et Infrastructure Canada",
+          "api.epContracts": "Contrats fédéraux (>25 k$), SEAO Québec (>10 k$) et municipaux",
           "api.epTenders": "Appels d'offres actifs (AchatsCanada, SEAO, MERX, AB, SK, Toronto)",
           "api.epRulings": "Décisions bilingues de l'AMP (Québec) et du TCCE (fédéral)",
-          "api.epEntity": "Profil croisé d'entrepreneur : permis, contrats et risque RENA",
+          "api.epEntity": "Dossier croisé : contrats, permis, signaux, 6 registres de risque et lobbyisme",
           "api.epLobbying": "Divulgations Carrefour Lobby QC et Commissariat fédéral (OCL)",
           "api.epRadar": "Radar pré-appel d'offres croisant lobbyisme, signaux et avis",
           "api.epCompliance": "Audit 6 registres (OSIC, RENA, RBQ, REQ, LACC, CNESST) et décisions",
-          "api.epRfp": "Extraction PDF asynchrone en JSON Go/No-Go structuré",
-          "api.epRfpDiff": "Comparaison asynchrone appel d'offres vs addendas et risques",
+          "api.epRfp": "Extraction PDF asynchrone en JSON Go/No-Go (+ suivi gratuit /v1/rfp/jobs/:id)",
+          "api.epRfpDiff": "Comparaison appel d'offres vs addendas (+ suivi gratuit /v1/rfp/jobs/:id)",
           "api.authTitle": "Double rail de paiement",
           "api.x402Title": "x402 · USDC sur Base Mainnet",
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
@@ -1207,6 +1237,78 @@
       } catch (e) {}
     }
 
+    let catalogCache = null;
+    const sampleCache = {};
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    async function loadCatalog() {
+      if (catalogCache) return catalogCache;
+      try {
+        const res = await fetch("https://api.basho.ca/v1/catalog");
+        if (res.ok) catalogCache = await res.json();
+      } catch (e) {}
+      return catalogCache;
+    }
+
+    function formatCoverageLine(key, meta) {
+      if (!meta) return "";
+      if (meta.coverage_by_city) return meta.coverage_by_city.map((r) => `${r.city}: ${Number(r.count).toLocaleString("en-US")}`).join(" · ");
+      if (meta.coverage_by_source) return meta.coverage_by_source.map((r) => `${r.source}: ${Number(r.count).toLocaleString("en-US")}`).join(" · ");
+      if (meta.coverage_by_type) return meta.coverage_by_type.slice(0, 5).map((r) => `${r.signal_type}: ${Number(r.count).toLocaleString("en-US")}`).join(" · ");
+      if (meta.coverage_by_tribunal) return meta.coverage_by_tribunal.map((r) => `${r.tribunal}: ${Number(r.count).toLocaleString("en-US")}`).join(" · ");
+      if (meta.risk_registries) {
+        const regStr = meta.risk_registries.map((r) => `${r.source}: ${Number(r.count).toLocaleString("en-US")}`).join(" · ");
+        return `RBQ Licences: ${Number(meta.rbq_licences?.count || 0).toLocaleString("en-US")} · ${regStr}`;
+      }
+      if (meta.joins) return `Joins: ${meta.joins.join(", ")}`;
+      if (meta.poll_path) return `Poll: ${meta.poll_path}`;
+      return "";
+    }
+
+    async function toggleEndpoint(key) {
+      const row = document.getElementById(`ep-row-${key}`);
+      const box = document.getElementById(`ep-box-${key}`);
+      const chev = document.getElementById(`ep-chev-${key}`);
+      if (!row || !box) return;
+      const opening = row.classList.contains("hidden");
+      row.classList.toggle("hidden", !opening);
+      if (chev) chev.textContent = opening ? "▾" : "▸";
+      if (!opening) return;
+
+      if (!sampleCache[key]) {
+        box.innerHTML = `<div class="font-mono text-[11px] text-tertiary">Loading live schema &amp; sample from api.basho.ca/v1/sample/${key}...</div>`;
+        const [cat, samp] = await Promise.all([
+          loadCatalog(),
+          fetch(`https://api.basho.ca/v1/sample/${key}`).then((r) => r.ok ? r.json() : null).catch(() => null),
+        ]);
+        sampleCache[key] = { meta: cat?.endpoints?.[key] || null, samp };
+      }
+
+      const { meta, samp } = sampleCache[key];
+      const params = meta?.params || meta?.body_fields || [];
+      const cov = formatCoverageLine(key, meta);
+      const jsonStr = samp ? JSON.stringify(samp.example, null, 2) : '{"error":"Unable to load live sample"}';
+      const badge = samp?.live_db_row ? "LIVE DB ROW" : "SCHEMA EXAMPLE";
+
+      box.innerHTML = `
+        <div class="space-y-2.5">
+          ${params.length ? `<div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-[10px] uppercase text-tertiary mr-1">Params:</span>${params.map((p) => `<span class="px-1.5 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">${escHtml(p)}</span>`).join("")}</div>` : ""}
+          ${cov ? `<div class="font-mono text-[10px] text-secondary leading-relaxed"><span class="uppercase text-tertiary mr-1">Coverage:</span>${escHtml(cov)}</div>` : ""}
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded font-mono text-[10px] badge-active">${badge}</span>
+              <a href="https://api.basho.ca/v1/sample/${key}" target="_blank" rel="noopener" class="font-mono text-[10px] accent-text hover:underline">/v1/sample/${key} ↗</a>
+            </div>
+            <button type="button" onclick="event.stopPropagation(); copySnippet('ep-json-${key}')" class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary hover:text-ink dark:hover:text-white">Copy JSON</button>
+          </div>
+          <pre id="ep-json-${key}" class="p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline font-mono text-[10px] leading-relaxed overflow-x-auto max-h-64">${escHtml(jsonStr)}</pre>
+        </div>
+      `;
+    }
+
     function copyFormattedNote() {
       if (!lastFormattedNote) return;
       copyText(lastFormattedNote);
@@ -1222,6 +1324,7 @@
       document.documentElement.lang = lang;
       renderAll();
       loadApiStats();
+      loadCatalog();
     }
 
     function toggleTheme() {
