@@ -482,79 +482,80 @@
                     <tr onclick="toggleEndpoint('permits')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-permits" class="inline-block w-3 text-tertiary">▸</span>GET /v1/permits</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epPermits">Commercial &amp; multi-unit permits (QC, MTL, Toronto, Calgary, Vancouver)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epPermits">$250K–$500K+ commercial, institutional &amp; multi-unit permits + trade tags (QC, MTL, TOR, CGY, VAN)</td>
                     </tr>
                     <tr id="ep-row-permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-permits"></td></tr>
 
                     <tr onclick="toggleEndpoint('signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-signals" class="inline-block w-3 text-tertiary">▸</span>GET /v1/signals</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epSignals">Council pre-RFP signals, SQI &gt;$20M &amp; Infrastructure Canada pipelines</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epSignals">Council agendas/bylaws, SQI Grands Projets (&gt;$20M) &amp; Infrastructure Canada (&ge;$1M)</td>
                     </tr>
                     <tr id="ep-row-signals" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-signals"></td></tr>
 
                     <tr onclick="toggleEndpoint('contracts')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-contracts" class="inline-block w-3 text-tertiary">▸</span>GET /v1/contracts</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epContracts">Federal (&gt;$25K), Quebec SEAO (&gt;$10K) &amp; municipal contract awards</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epContracts">351K+ Federal (&gt;$25K), Quebec SEAO (&gt;$10K) &amp; municipal awards + renewal leads</td>
                     </tr>
                     <tr id="ep-row-contracts" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-contracts"></td></tr>
 
                     <tr onclick="toggleEndpoint('tenders')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-tenders" class="inline-block w-3 text-tertiary">▸</span>GET /v1/tenders</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epTenders">Active tenders across CanadaBuys, SEAO, MERX, AB, SK &amp; Toronto</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epTenders">Active tenders across CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders &amp; Toronto (UNSPSC)</td>
                     </tr>
                     <tr id="ep-row-tenders" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-tenders"></td></tr>
 
                     <tr onclick="toggleEndpoint('rulings')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-rulings" class="inline-block w-3 text-tertiary">▸</span>GET /v1/rulings</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.15</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epRulings">Bilingual Quebec AMP &amp; federal CITT procurement rulings</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRulings">Bilingual Quebec AMP &amp; federal CITT procurement rulings + bidder takeaways</td>
                     </tr>
                     <tr id="ep-row-rulings" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rulings"></td></tr>
 
                     <tr onclick="toggleEndpoint('entity')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-entity" class="inline-block w-3 text-tertiary">▸</span>GET /v1/entity</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">Contractor dossier across awards, permits, signals, 6 risk registries &amp; lobbying</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">60K+ entity dossiers: NEQ, CAD award totals, permits, signals, 6 risk registries &amp; lobbying</td>
                     </tr>
                     <tr id="ep-row-entity" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-entity"></td></tr>
 
                     <tr onclick="toggleEndpoint('lobbying')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-lobbying" class="inline-block w-3 text-tertiary">▸</span>GET /v1/lobbying</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epLobbying">Quebec Carrefour Lobby &amp; Federal OCL disclosures</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epLobbying">Quebec Carrefour Lobby (NEQ-linked) + Federal OCL registrations &amp; DPOH communication logs</td>
                     </tr>
                     <tr id="ep-row-lobbying" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-lobbying"></td></tr>
 
                     <tr onclick="toggleEndpoint('radar')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-radar" class="inline-block w-3 text-tertiary">▸</span>GET /v1/radar</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epRadar">Pre-tender radar joining lobbying, council signals &amp; tenders</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRadar">Cross-dataset radar scoring buyer/entity convergence across lobbying, signals &amp; tenders</td>
                     </tr>
                     <tr id="ep-row-radar" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-radar"></td></tr>
 
                     <tr onclick="toggleEndpoint('compliance')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-compliance" class="inline-block w-3 text-tertiary">▸</span>POST /v1/compliance/check</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">6-registry audit (OSIC, RENA, RBQ, REQ, OSB CCAA, CNESST) &amp; rulings</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">6-registry audit (54.7K RBQ licences/subcategories, OSIC, RENA, REQ, OSB CCAA, CNESST) &amp; rulings</td>
                     </tr>
                     <tr id="ep-row-compliance" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-compliance"></td></tr>
 
                     <tr onclick="toggleEndpoint('rfp_extract')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-rfp_extract" class="inline-block w-3 text-tertiary">▸</span>POST /v1/rfp/extract</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.50</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epRfp">Async RFP PDF extraction into Go/No-Go JSON (+ free /v1/rfp/jobs/:id poll)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRfp">Async EN/FR RFP PDF extraction with page citations &amp; bonding/risks (up to 25 MB, free poll)</td>
                     </tr>
                     <tr id="ep-row-rfp_extract" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rfp_extract"></td></tr>
 
                     <tr onclick="toggleEndpoint('rfp_diff')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-rfp_diff" class="inline-block w-3 text-tertiary">▸</span>POST /v1/rfp/diff</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$2.50</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epRfpDiff">Async RFP vs. addenda diff &amp; clause risk (+ free /v1/rfp/jobs/:id poll)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRfpDiff">Async EN/FR base RFP vs. 1–5 addenda diff, penalty traps &amp; cost impact (up to 35 MB, free poll)</td>
                     </tr>
                     <tr id="ep-row-rfp_diff" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rfp_diff"></td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>POST /mcp</td><td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td><td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 9 tools for Claude, Cursor &amp; AI agents</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -957,17 +958,18 @@
           "api.colPrice": "USD",
           "api.colDesc": "Coverage",
           "api.expandHint": "Click any endpoint to inspect parameters, live coverage & sample JSON.",
-          "api.epPermits": "Commercial & multi-unit permits (QC, MTL, Toronto, Calgary, Vancouver)",
-          "api.epSignals": "Council pre-RFP signals, SQI >$20M & Infrastructure Canada pipelines",
-          "api.epContracts": "Federal (>$25K), Quebec SEAO (>$10K) & municipal contract awards",
-          "api.epTenders": "Active tenders across CanadaBuys, SEAO, MERX, AB, SK & Toronto",
-          "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings",
-          "api.epEntity": "Contractor dossier across awards, permits, signals, 6 risk registries & lobbying",
-          "api.epLobbying": "Quebec Carrefour Lobby & Federal OCL disclosures",
-          "api.epRadar": "Pre-tender radar joining lobbying, council signals & tenders",
-          "api.epCompliance": "6-registry audit (OSIC, RENA, RBQ, REQ, OSB CCAA, CNESST) & rulings",
-          "api.epRfp": "Async RFP PDF extraction into Go/No-Go JSON (+ free /v1/rfp/jobs/:id poll)",
-          "api.epRfpDiff": "Async RFP vs. addenda diff & clause risk (+ free /v1/rfp/jobs/:id poll)",
+          "api.epPermits": "$250K–$500K+ commercial, institutional & multi-unit permits + trade tags (QC, MTL, TOR, CGY, VAN)",
+          "api.epSignals": "Council agendas/bylaws, SQI Grands Projets (>$20M) & Infrastructure Canada (>=$1M)",
+          "api.epContracts": "351K+ Federal (>$25K), Quebec SEAO (>$10K) & municipal awards + renewal leads",
+          "api.epTenders": "Active tenders across CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders & Toronto (UNSPSC)",
+          "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings + bidder takeaways",
+          "api.epEntity": "60K+ entity dossiers: NEQ, CAD award totals, permits, signals, 6 risk registries & lobbying",
+          "api.epLobbying": "Quebec Carrefour Lobby (NEQ-linked) + Federal OCL registrations & DPOH communication logs",
+          "api.epRadar": "Cross-dataset radar scoring buyer/entity convergence across lobbying, signals & tenders",
+          "api.epCompliance": "6-registry audit (54.7K RBQ licences/subcategories, OSIC, RENA, REQ, OSB CCAA, CNESST) & rulings",
+          "api.epRfp": "Async EN/FR RFP PDF extraction with page citations & bonding/risks (up to 25 MB, free poll)",
+          "api.epRfpDiff": "Async EN/FR base RFP vs. 1–5 addenda diff, penalty traps & cost impact (up to 35 MB, free poll)",
+          "api.epMcp": "Streamable HTTP MCP server exposing 9 tools for Claude, Cursor & AI agents",
           "api.authTitle": "Dual Payment Rails",
           "api.x402Title": "x402 · USDC on Base Mainnet",
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
@@ -1072,17 +1074,18 @@
           "api.colPrice": "USD",
           "api.colDesc": "Couverture",
           "api.expandHint": "Cliquez sur un endpoint pour voir paramètres, couverture en direct et exemple JSON.",
-          "api.epPermits": "Permis commerciaux et multilogements (QC, MTL, Toronto, Calgary, Vancouver)",
-          "api.epSignals": "Signaux municipaux, Grands Projets SQI (>20 M$) et Infrastructure Canada",
-          "api.epContracts": "Contrats fédéraux (>25 k$), SEAO Québec (>10 k$) et municipaux",
-          "api.epTenders": "Appels d'offres actifs (AchatsCanada, SEAO, MERX, AB, SK, Toronto)",
-          "api.epRulings": "Décisions bilingues de l'AMP (Québec) et du TCCE (fédéral)",
-          "api.epEntity": "Dossier croisé : contrats, permis, signaux, 6 registres de risque et lobbyisme",
-          "api.epLobbying": "Divulgations Carrefour Lobby QC et Commissariat fédéral (OCL)",
-          "api.epRadar": "Radar pré-appel d'offres croisant lobbyisme, signaux et avis",
-          "api.epCompliance": "Audit 6 registres (OSIC, RENA, RBQ, REQ, LACC, CNESST) et décisions",
-          "api.epRfp": "Extraction PDF asynchrone en JSON Go/No-Go (+ suivi gratuit /v1/rfp/jobs/:id)",
-          "api.epRfpDiff": "Comparaison appel d'offres vs addendas (+ suivi gratuit /v1/rfp/jobs/:id)",
+          "api.epPermits": "Permis commerciaux, institutionnels et multilogements (250 k$–500 k$+) + métiers (QC, MTL, TOR, CGY, VAN)",
+          "api.epSignals": "Ordres du jour municipaux, Grands Projets SQI (>20 M$) et Infrastructure Canada (≥1 M$)",
+          "api.epContracts": "351 k+ contrats fédéraux (>25 k$), SEAO Québec (>10 k$) et municipaux + renouvellements",
+          "api.epTenders": "Appels d'offres actifs (AchatsCanada, SEAO, MERX, Alberta APC, SaskTenders, Toronto — UNSPSC)",
+          "api.epRulings": "Décisions bilingues AMP Québec et TCCE fédéral + règles clés pour soumissionnaires",
+          "api.epEntity": "60 k+ dossiers d'entités : NEQ, total des contrats, permis, signaux, 6 registres et lobbyisme",
+          "api.epLobbying": "Carrefour Lobby Québec (lié au NEQ) + enregistrements et communications OCL fédéral",
+          "api.epRadar": "Radar croisé mesurant la convergence acheteurs/entités (lobbyisme, signaux, appels d'offres)",
+          "api.epCompliance": "Audit 6 registres (54,7 k licences/sous-catégories RBQ, OSIC, RENA, REQ, LACC, CNESST) et décisions",
+          "api.epRfp": "Extraction PDF FR/EN avec citations de pages, cautionnements et risques (25 Mo max, suivi gratuit)",
+          "api.epRfpDiff": "Comparaison appel d'offres vs 1–5 addendas, pénalités et impacts coûts (35 Mo max, suivi gratuit)",
+          "api.epMcp": "Serveur MCP HTTP exposant 9 outils pour Claude, Cursor et agents IA",
           "api.authTitle": "Double rail de paiement",
           "api.x402Title": "x402 · USDC sur Base Mainnet",
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
