@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bashō — Applied AI & Public Tender Intelligence</title>
+  <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
   <meta name="description" content="Bashō distills complex public tender documents into page-cited 4-page Go/No-Go briefs and builds modular AI ventures from Québec City." />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -489,7 +490,7 @@
                     <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/tenders</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epTenders">Active CanadaBuys &amp; SEAO public tenders</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epTenders">Active tenders across CanadaBuys, SEAO, MERX, AB, SK &amp; Toronto</td>
                     </tr>
                     <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/rulings</td>
@@ -514,7 +515,7 @@
                     <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/compliance/check</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">Federal OSIC, Quebec RENA, RBQ licence &amp; rulings audit</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">6-registry audit (OSIC, RENA, RBQ, REQ, OSB CCAA, CNESST) &amp; rulings</td>
                     </tr>
                     <tr>
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/rfp/extract</td>
@@ -824,7 +825,7 @@
             statusLabel: "Active",
             title: "Procurement Data & MCP API",
             tagline: "Pay-per-call Canadian permits, contracts, risk & rulings API",
-            summary: "Edge-hosted REST and MCP server serving ~149,000+ nightly-updated Canadian procurement, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
+            summary: "Edge-hosted REST and MCP server serving 500,000+ nightly-updated Canadian procurement, contract, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
             deliverables: [
               "11 REST endpoints + 9-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Contractor entity resolution & Quebec RENA risk checks",
@@ -836,7 +837,7 @@
             statusLabel: "Actif",
             title: "API Données publiques & serveur MCP",
             tagline: "API à l'usage : permis, contrats, risque RENA et décisions",
-            summary: "Serveur REST et MCP distribué en périphérie donnant accès à ~149 000+ dossiers publics canadiens (marchés publics, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
+            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 500 000+ dossiers publics canadiens (marchés publics, contrats, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
             deliverables: [
               "11 points de terminaison REST + serveur MCP à 9 outils (/mcp)",
               "Résolution d'entités et vérification du risque RENA au Québec",
@@ -930,12 +931,12 @@
           "api.epPermits": "Canadian $500K+ commercial & multi-unit permits",
           "api.epSignals": "Municipal council pre-RFP signals & capital budgets",
           "api.epContracts": "Municipal contract awards, suppliers & renewal leads",
-          "api.epTenders": "Active CanadaBuys & SEAO public tenders",
+          "api.epTenders": "Active tenders across CanadaBuys, SEAO, MERX, AB, SK & Toronto",
           "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings",
           "api.epEntity": "Contractor cross-reference across permits, awards & RENA risk",
           "api.epLobbying": "Quebec Carrefour Lobby & Federal OCL disclosures",
           "api.epRadar": "Pre-tender radar joining lobbying, council signals & tenders",
-          "api.epCompliance": "Federal OSIC, Quebec RENA, RBQ licence & rulings audit",
+          "api.epCompliance": "6-registry audit (OSIC, RENA, RBQ, REQ, OSB CCAA, CNESST) & rulings",
           "api.epRfp": "Async RFP PDF extraction into structured Go/No-Go JSON",
           "api.epRfpDiff": "Async RFP vs. addenda diff & clause risk analysis",
           "api.authTitle": "Dual Payment Rails",
@@ -1044,12 +1045,12 @@
           "api.epPermits": "Permis commerciaux et multilogements de 500 k$+ au Canada",
           "api.epSignals": "Signaux de conseils municipaux pré-appel d'offres et budgets",
           "api.epContracts": "Contrats municipaux octroyés, fournisseurs et renouvellements",
-          "api.epTenders": "Appels d'offres publics actifs (AchatsCanada et SEAO)",
+          "api.epTenders": "Appels d'offres actifs (AchatsCanada, SEAO, MERX, AB, SK, Toronto)",
           "api.epRulings": "Décisions bilingues de l'AMP (Québec) et du TCCE (fédéral)",
           "api.epEntity": "Profil croisé d'entrepreneur : permis, contrats et risque RENA",
           "api.epLobbying": "Divulgations Carrefour Lobby QC et Commissariat fédéral (OCL)",
           "api.epRadar": "Radar pré-appel d'offres croisant lobbyisme, signaux et avis",
-          "api.epCompliance": "Audit de conformité OSIC fédéral, RENA Québec, RBQ et décisions",
+          "api.epCompliance": "Audit 6 registres (OSIC, RENA, RBQ, REQ, LACC, CNESST) et décisions",
           "api.epRfp": "Extraction PDF asynchrone en JSON Go/No-Go structuré",
           "api.epRfpDiff": "Comparaison asynchrone appel d'offres vs addendas et risques",
           "api.authTitle": "Double rail de paiement",
@@ -1146,6 +1147,7 @@
     // CLIPBOARD & TOASTS
     // =========================================================================
     function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(() => {}); return; }
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
@@ -1325,6 +1327,7 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVentureModal(); });
 
     // =========================================================================
     // CONTACT FORM HANDLING
