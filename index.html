@@ -416,39 +416,39 @@
         <!-- Live Dataset Telemetry Strip (populated from GET /) -->
         <div class="grid grid-cols-3 lg:grid-cols-9 gap-3 mb-8 reveal">
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-permits" class="font-mono text-xl font-bold tracking-tight">130</div>
+            <div id="stat-permits" class="font-mono text-xl font-bold tracking-tight">790</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cPermits">Permits ($500K+)</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-signals" class="font-mono text-xl font-bold tracking-tight">440</div>
+            <div id="stat-signals" class="font-mono text-xl font-bold tracking-tight">3,183</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cSignals">Council Signals</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-contracts" class="font-mono text-xl font-bold tracking-tight">3,529</div>
+            <div id="stat-contracts" class="font-mono text-xl font-bold tracking-tight">1,038,533</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cContracts">Contracts</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-tenders" class="font-mono text-xl font-bold tracking-tight">195</div>
+            <div id="stat-tenders" class="font-mono text-xl font-bold tracking-tight">2,952</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cTenders">Active Tenders</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-entities" class="font-mono text-xl font-bold tracking-tight">3,464</div>
+            <div id="stat-entities" class="font-mono text-xl font-bold tracking-tight">222,812</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cEntities">Entities</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-risk" class="font-mono text-xl font-bold tracking-tight">1,783</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRisk">RENA Risk</div>
+            <div id="stat-risk" class="font-mono text-xl font-bold tracking-tight">19,011</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRisk">Risk Records</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-rulings" class="font-mono text-xl font-bold tracking-tight">24</div>
+            <div id="stat-rulings" class="font-mono text-xl font-bold tracking-tight">171</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRulings">AMP &amp; CITT Rulings</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-rbq" class="font-mono text-xl font-bold tracking-tight">54,741</div>
+            <div id="stat-rbq" class="font-mono text-xl font-bold tracking-tight">54,774</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRbq">RBQ Licences</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-lobbying" class="font-mono text-xl font-bold tracking-tight">84,922</div>
+            <div id="stat-lobbying" class="font-mono text-xl font-bold tracking-tight">84,923</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cLobbying">Lobbying</div>
           </div>
         </div>
@@ -555,7 +555,12 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epRfpDiff">Async EN/FR base RFP vs. 1–5 addenda diff, penalty traps &amp; cost impact (up to 35 MB, free poll)</td>
                     </tr>
                     <tr id="ep-row-rfp_diff" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rfp_diff"></td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>POST /mcp</td><td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td><td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 9 tools for Claude, Cursor &amp; AI agents</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/tenders/{ref}/brief</td><td class="py-2.5 pr-3 font-mono brass-text">$0.50</td><td class="py-2.5 text-secondary" data-i18n="api.epBrief">Pre-computed EN/FR Go/No-Go brief with mandatory criteria, disqualifiers &amp; PDF citations</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/pricing/spread</td><td class="py-2.5 pr-3 font-mono brass-text">$0.25</td><td class="py-2.5 text-secondary" data-i18n="api.epSpread">130K+ historical SEAO bid spreads, losing-bid margins &amp; UNSPSC pricing benchmarks</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/incumbents</td><td class="py-2.5 pr-3 font-mono brass-text">$0.15</td><td class="py-2.5 text-secondary" data-i18n="api.epIncumbents">30K+ CanadaBuys incumbent expiry radar &amp; 7.1K active PSPC SOSA standing offers</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ai-register</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAiReg">Federal Government of Canada AI Register (departments, system status &amp; deployment scope)</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ati</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAti">Completed federal Access to Information (ATI) request summaries by org &amp; year</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>POST /mcp</td><td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td><td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 14 tools for Claude, Cursor &amp; AI agents</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -600,7 +605,7 @@
             <div class="surface-card rounded-2xl p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 9 Tools</h3>
+                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 14 Tools</h3>
                   <span class="font-mono text-[11px] px-2 py-0.5 rounded-md badge-active">POST /mcp</span>
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.mcpDesc">Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.</p>
@@ -613,7 +618,12 @@
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_rulings</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_lobbying</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">pre_tender_radar</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">get_tender_brief</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">analyze_bid_spreads</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">lookup_incumbents</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">check_compliance</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_ai_register</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_ati_requests</span>
                 </div>
               </div>
               <div>
@@ -854,10 +864,10 @@
             statusLabel: "Active",
             title: "Procurement Data & MCP API",
             tagline: "Pay-per-call Canadian permits, contracts, risk & rulings API",
-            summary: "Edge-hosted REST and MCP server serving 500,000+ nightly-updated Canadian procurement, contract, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
+            summary: "Edge-hosted REST and MCP server serving 1,000,000+ nightly-updated Canadian procurement, contract, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
             deliverables: [
-              "11 REST endpoints + 9-tool JSON-RPC 2.0 MCP server (/mcp)",
-              "Contractor entity resolution & Quebec RENA risk checks",
+              "16 REST endpoints + 14-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "Multi-registry KYB & compliance audits (RBQ, RENA/REA, OSIC, REQ, BC, ON OHS)",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
             idealFor: "AI agent builders, construction tech platforms, bond underwriters, and estimating teams."
@@ -866,10 +876,10 @@
             statusLabel: "Actif",
             title: "API Données publiques & serveur MCP",
             tagline: "API à l'usage : permis, contrats, risque RENA et décisions",
-            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 500 000+ dossiers publics canadiens (marchés publics, contrats, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
+            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 1 000 000+ dossiers publics canadiens (marchés publics, contrats, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
             deliverables: [
-              "11 points de terminaison REST + serveur MCP à 9 outils (/mcp)",
-              "Résolution d'entités et vérification du risque RENA au Québec",
+              "16 points de terminaison REST + serveur MCP à 14 outils (/mcp)",
+              "Audit multi-registres (RBQ, RENA/REA, OSIC, REQ, BC, SST Ontario)",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
             idealFor: "Développeurs d'agents IA, plateformes construction-tech, courtiers en cautionnement et estimateurs."
@@ -949,7 +959,7 @@
           "api.cContracts": "Contracts",
           "api.cTenders": "Active Tenders",
           "api.cEntities": "Entities",
-          "api.cRisk": "RENA Risk",
+          "api.cRisk": "Risk Records",
           "api.cRulings": "AMP & CITT Rulings",
           "api.cRbq": "RBQ Licences",
           "api.cLobbying": "Lobbying",
@@ -958,25 +968,30 @@
           "api.colPrice": "USD",
           "api.colDesc": "Coverage",
           "api.expandHint": "Click any endpoint to inspect parameters, live coverage & sample JSON.",
-          "api.epPermits": "$250K–$500K+ commercial, institutional & multi-unit permits + trade tags (QC, MTL, TOR, CGY, VAN)",
+          "api.epPermits": "$250K–$500K+ commercial, institutional & multi-unit permits + trade tags (QC, MTL, OTT, TOR, CGY, VAN)",
           "api.epSignals": "Council agendas/bylaws, SQI Grands Projets (>$20M) & Infrastructure Canada (>=$1M)",
-          "api.epContracts": "351K+ Federal (>$25K), Quebec SEAO (>$10K) & municipal awards + renewal leads",
+          "api.epContracts": "1M+ Federal (>$25K), Quebec SEAO (>$10K) & municipal awards + renewal leads",
           "api.epTenders": "Active tenders across CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders & Toronto (UNSPSC)",
           "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings + bidder takeaways",
-          "api.epEntity": "60K+ entity dossiers: NEQ, CAD award totals, permits, signals, 6 risk registries & lobbying",
+          "api.epEntity": "222K+ entity dossiers: NEQ, CAD award totals, permits, signals, 9+ risk registries & lobbying",
           "api.epLobbying": "Quebec Carrefour Lobby (NEQ-linked) + Federal OCL registrations & DPOH communication logs",
           "api.epRadar": "Cross-dataset radar scoring buyer/entity convergence across lobbying, signals & tenders",
-          "api.epCompliance": "6-registry audit (54.7K RBQ licences/subcategories, OSIC, RENA, REQ, OSB CCAA, CNESST) & rulings",
+          "api.epCompliance": "Multi-registry audit (RBQ, AMP RENA/REA, OSIC, REQ, ISED, OSB CCAA, CNESST, OrgBook BC, ON OHS) & rulings",
           "api.epRfp": "Async EN/FR RFP PDF extraction with page citations & bonding/risks (up to 25 MB, free poll)",
           "api.epRfpDiff": "Async EN/FR base RFP vs. 1–5 addenda diff, penalty traps & cost impact (up to 35 MB, free poll)",
-          "api.epMcp": "Streamable HTTP MCP server exposing 9 tools for Claude, Cursor & AI agents",
+          "api.epBrief": "Pre-computed EN/FR Go/No-Go brief with mandatory criteria, disqualifiers & PDF citations",
+          "api.epSpread": "130K+ historical SEAO bid spreads, losing-bid margins & UNSPSC pricing benchmarks",
+          "api.epIncumbents": "30K+ CanadaBuys incumbent expiry radar & 7.1K active PSPC SOSA standing offers",
+          "api.epAiReg": "Federal Government of Canada AI Register (departments, system status & deployment scope)",
+          "api.epAti": "Completed federal Access to Information (ATI) request summaries by org & year",
+          "api.epMcp": "Streamable HTTP MCP server exposing 14 tools for Claude, Cursor & AI agents",
           "api.authTitle": "Dual Payment Rails",
           "api.x402Title": "x402 · USDC on Base Mainnet",
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
           "api.bearerTitle": "Prepaid Bearer API Keys",
           "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
           "api.requestKey": "Request a prepaid API key →",
-          "api.mcpTitle": "MCP Server · 9 Tools",
+          "api.mcpTitle": "MCP Server · 14 Tools",
           "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
           "api.copyBtn": "Copy",
           "toast.snippetCopied": "Copied to clipboard.",
@@ -1065,7 +1080,7 @@
           "api.cContracts": "Contrats",
           "api.cTenders": "Appels d'offres",
           "api.cEntities": "Entités",
-          "api.cRisk": "Risque RENA",
+          "api.cRisk": "Dossiers risque",
           "api.cRulings": "Décisions AMP/TCCE",
           "api.cRbq": "Licences RBQ",
           "api.cLobbying": "Lobbyisme",
@@ -1074,25 +1089,30 @@
           "api.colPrice": "USD",
           "api.colDesc": "Couverture",
           "api.expandHint": "Cliquez sur un endpoint pour voir paramètres, couverture en direct et exemple JSON.",
-          "api.epPermits": "Permis commerciaux, institutionnels et multilogements (250 k$–500 k$+) + métiers (QC, MTL, TOR, CGY, VAN)",
+          "api.epPermits": "Permis commerciaux, institutionnels et multilogements (250 k$–500 k$+) + métiers (QC, MTL, OTT, TOR, CGY, VAN)",
           "api.epSignals": "Ordres du jour municipaux, Grands Projets SQI (>20 M$) et Infrastructure Canada (≥1 M$)",
-          "api.epContracts": "351 k+ contrats fédéraux (>25 k$), SEAO Québec (>10 k$) et municipaux + renouvellements",
+          "api.epContracts": "1 M+ contrats fédéraux (>25 k$), SEAO Québec (>10 k$) et municipaux + renouvellements",
           "api.epTenders": "Appels d'offres actifs (AchatsCanada, SEAO, MERX, Alberta APC, SaskTenders, Toronto — UNSPSC)",
           "api.epRulings": "Décisions bilingues AMP Québec et TCCE fédéral + règles clés pour soumissionnaires",
-          "api.epEntity": "60 k+ dossiers d'entités : NEQ, total des contrats, permis, signaux, 6 registres et lobbyisme",
+          "api.epEntity": "222 k+ dossiers d'entités : NEQ, total des contrats, permis, signaux, 9+ registres et lobbyisme",
           "api.epLobbying": "Carrefour Lobby Québec (lié au NEQ) + enregistrements et communications OCL fédéral",
           "api.epRadar": "Radar croisé mesurant la convergence acheteurs/entités (lobbyisme, signaux, appels d'offres)",
-          "api.epCompliance": "Audit 6 registres (54,7 k licences/sous-catégories RBQ, OSIC, RENA, REQ, LACC, CNESST) et décisions",
+          "api.epCompliance": "Audit multi-registres (RBQ, AMP RENA/REA, OSIC, REQ, ISDE, LACC, CNESST, OrgBook BC, SST ON) et décisions",
           "api.epRfp": "Extraction PDF FR/EN avec citations de pages, cautionnements et risques (25 Mo max, suivi gratuit)",
           "api.epRfpDiff": "Comparaison appel d'offres vs 1–5 addendas, pénalités et impacts coûts (35 Mo max, suivi gratuit)",
-          "api.epMcp": "Serveur MCP HTTP exposant 9 outils pour Claude, Cursor et agents IA",
+          "api.epBrief": "Note Go/No-Go FR/EN pré-calculée : critères obligatoires, disqualifications et citations PDF",
+          "api.epSpread": "130 k+ écarts de soumissions SEAO historiques, marges des perdants et repères UNSPSC",
+          "api.epIncumbents": "30 k+ titulaires fédéraux arrivant à échéance et 7,1 k offres à commandes SPAC (SOSA)",
+          "api.epAiReg": "Registre fédéral de l'IA du gouvernement du Canada (ministères, statut et portée)",
+          "api.epAti": "Résumés des demandes d'accès à l'information (AIPRP) fédérales complétées par année",
+          "api.epMcp": "Serveur MCP HTTP exposant 14 outils pour Claude, Cursor et agents IA",
           "api.authTitle": "Double rail de paiement",
           "api.x402Title": "x402 · USDC sur Base Mainnet",
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
           "api.requestKey": "Demander une clé API prépayée →",
-          "api.mcpTitle": "Serveur MCP · 9 outils",
+          "api.mcpTitle": "Serveur MCP · 14 outils",
           "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
           "api.copyBtn": "Copier",
           "toast.snippetCopied": "Copié dans le presse-papiers.",
