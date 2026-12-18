@@ -620,7 +620,17 @@
                   <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">MCP Endpoint</span>
                   <button type="button" onclick="copySnippet('snippet-mcp')" class="px-2.5 py-1 rounded-md bg-[#2E8B57] hover:bg-[#257347] text-white text-[11px] font-mono font-medium transition-colors" data-i18n="api.copyBtn">Copy</button>
                 </div>
-                <pre id="snippet-mcp" class="p-3 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto">https://api.basho.ca/mcp</pre>
+                <pre id="snippet-mcp" class="p-3 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed">{
+  "mcpServers": {
+    "basho": {
+      "url": "https://api.basho.ca/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_BASHO_API_KEY"
+      }
+    }
+  }
+}</pre>
+                <div class="mt-2 font-mono text-[10px] text-secondary">Claude Desktop · Cursor · Gemini CLI · Drop into your MCP config</div>
               </div>
             </div>
           </div>
