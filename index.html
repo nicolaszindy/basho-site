@@ -1666,6 +1666,21 @@
     position: relative;
     z-index: 1;
   }
+
+  /* Tighter spacing before Methodology, API/MCP, and Contact */
+  section {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+  .basho-tight-before {
+    margin-top: 0 !important;
+    padding-top: 1.5rem !important;
+  }
+  .basho-tight-after {
+    margin-bottom: 0 !important;
+    padding-bottom: 1.25rem !important;
+  }
+
   .basho-text-boost {
     text-shadow: 0 0 10px rgba(250, 250, 247, 0.85);
   }
@@ -1909,6 +1924,24 @@
   window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
 
   cleanOverlays();
+
+  // Tighten spacing directly above Methodology, API/MCP, and Contact sections
+  function tightenSections() {
+    const targets = ['Methodology', 'Public & Procurement Data API', 'Contact'];
+    const sections = Array.from(document.querySelectorAll('section, main > div'));
+    for (const el of sections) {
+      const heading = el.querySelector('h1, h2, h3, h4');
+      const txt = heading ? heading.textContent.trim() : '';
+      if (targets.some(t => txt.includes(t))) {
+        el.classList.add('basho-tight-before');
+        if (el.previousElementSibling) {
+          el.previousElementSibling.classList.add('basho-tight-after');
+        }
+      }
+    }
+  }
+  tightenSections();
+
   buildGrid();
   requestAnimationFrame(frame);
 })();
