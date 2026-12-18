@@ -115,4 +115,69 @@ footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--border);f
 function setLang(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;localStorage.setItem('lang',l);localStorage.setItem('basho-lang',l);document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');}
 function toggleTheme(){const d=document.documentElement.classList.toggle('dark');const v=d?'dark':'light';localStorage.setItem('theme',v);localStorage.setItem('basho-theme',v);}
 setLang(document.documentElement.getAttribute('data-lang')||'en');
-</script></body></html>
+</script><!-- basho-briefs-nav-split -->
+<style>
+  header,
+  header > div {
+    height: auto !important;
+  }
+  header nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    flex: 1 1 auto !important;
+  }
+  .basho-nav-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+  .basho-nav-top {
+    gap: 36px !important;
+  }
+  .basho-nav-sub {
+    gap: 24px !important;
+    padding-top: 2px !important;
+  }
+  .basho-nav-sub a {
+    font-size: 0.95rem !important;
+    opacity: 0.92;
+  }
+  /* Keep logo level with the two-row nav block */
+  header > a:first-of-type,
+  header > div > a:first-of-type {
+    transform: translateY(0) !important;
+  }
+</style>
+<script>
+(() => {
+  const nav = document.querySelector('header nav');
+  if (!nav || nav.querySelector('.basho-nav-row')) return;
+
+  const links = Array.from(nav.querySelectorAll('a'));
+  if (links.length < 3) return;
+
+  const topRow = document.createElement('div');
+  topRow.className = 'basho-nav-row basho-nav-top';
+
+  const subRow = document.createElement('div');
+  subRow.className = 'basho-nav-row basho-nav-sub';
+
+  links.forEach(a => {
+    const txt = (a.textContent || '').trim().toLowerCase();
+    if (txt === 'home' || txt === 'all briefs' || txt === 'accueil' || txt === 'tous les briefs') {
+      topRow.appendChild(a);
+    } else {
+      subRow.appendChild(a);
+    }
+  });
+
+  nav.innerHTML = '';
+  nav.appendChild(topRow);
+  nav.appendChild(subRow);
+})();
+</script>
+</body></html>
