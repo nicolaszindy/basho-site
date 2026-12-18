@@ -161,6 +161,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- basho-header-scale -->
+<style>
+  header,
+  header > div,
+  header nav {
+    align-items: center !important;
+  }
+  header {
+    min-height: 76px !important;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+  /* Only the brand/logo link, never nav links */
+  header > a:first-of-type,
+  header > div > a:first-of-type,
+  header .brand,
+  header .logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+    transform: translateY(9px) !important;
+  }
+  header > a:first-of-type svg,
+  header > a:first-of-type img,
+  header > div > a:first-of-type svg,
+  header > div > a:first-of-type img,
+  header .brand svg,
+  header .brand img,
+  header .logo svg,
+  header .logo img {
+    height: 40px !important;
+    width: auto !important;
+    max-height: none !important;
+    display: block !important;
+  }
+  /* Keep day/night toggle button and its icon normal size */
+  header button svg {
+    height: 18px !important;
+    width: 18px !important;
+  }
+  /* Uniform sizing for all nav links */
+  header nav {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 56px !important;
+  }
+  header nav a {
+    font-size: 1.08rem !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E8B57]/15 selection:text-[#2E8B57] dark:selection:bg-[#2E8B57]/20 dark:selection:text-[#2E8B57]">
 
@@ -233,7 +288,7 @@
     <!-- 2. EXECUTIVE ARCHITECTURAL HERO                                     -->
     <!-- =================================================================== -->
     <section class="border-b border-hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div class="max-w-3xl space-y-6 reveal is-visible">
           <!-- Eyebrow -->
           <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
@@ -1674,11 +1729,17 @@
   }
   .basho-tight-before {
     margin-top: 0 !important;
-    padding-top: 1.5rem !important;
+    padding-top: 0.5rem !important;
+  }
+  .basho-tight-before > h1:first-child,
+  .basho-tight-before > h2:first-child,
+  .basho-tight-before > h3:first-child {
+    margin-top: 0 !important;
   }
   .basho-tight-after {
     margin-bottom: 0 !important;
-    padding-bottom: 1.25rem !important;
+    padding-bottom: 0.5rem !important;
+    min-height: 0 !important;
   }
 
   .basho-text-boost {
@@ -1941,6 +2002,40 @@
     }
   }
   tightenSections();
+
+  // Directly tighten the gap between the 4-item feature row and METHODOLOGY
+  function tightenMethodologyGap() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node, methEl = null;
+    while ((node = walker.nextNode())) {
+      const t = (node.textContent || '').trim().toUpperCase();
+      if (t === 'METHODOLOGY') {
+        methEl = node.parentElement;
+        break;
+      }
+    }
+    if (!methEl) return;
+
+    const methSec = methEl.closest('section') || methEl.parentElement;
+    if (methSec) {
+      methSec.style.setProperty('padding-top', '1.5rem', 'important');
+      methSec.style.setProperty('margin-top', '0', 'important');
+      const prev = methSec.previousElementSibling;
+      if (prev) {
+        prev.style.setProperty('padding-bottom', '1rem', 'important');
+        prev.style.setProperty('margin-bottom', '0', 'important');
+        prev.style.setProperty('min-height', '0', 'important');
+      }
+    }
+
+    const boost = document.querySelector('.basho-text-boost');
+    if (boost) {
+      boost.style.setProperty('margin-bottom', '0', 'important');
+      boost.style.setProperty('padding-bottom', '0', 'important');
+    }
+  }
+  tightenMethodologyGap();
+
 
   buildGrid();
   requestAnimationFrame(frame);
