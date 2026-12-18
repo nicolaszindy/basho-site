@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bashō — Applied AI & Public Tender Intelligence</title>
+  <title>Bashō — Canadian Public Intelligence API, MCP &amp; Tender Briefs</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō distills complex public tender documents into page-cited 4-page Go/No-Go briefs and builds modular AI ventures from Québec City." />
+  <meta name="description" content="Bashō operates a 21-endpoint REST &amp; 19-tool MCP API serving 1.47M+ Canadian procurement, municipal permit, regulatory, and compliance records alongside page-cited 4-page Go/No-Go tender briefs." />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -238,7 +238,7 @@
           <!-- Eyebrow -->
           <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
             <span class="w-1.5 h-1.5 rounded-full bg-[#2E8B57] dark:bg-[#2E8B57]"></span>
-            <span data-i18n="hero.eyebrow">Public Tender Intelligence & Modular Venture Studio</span>
+            <span data-i18n="hero.eyebrow">Canadian Public Intelligence API, MCP &amp; Tender Briefs</span>
           </div>
 
           <!-- Headline -->
@@ -388,7 +388,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
           <div class="max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="api.eyebrow">Procurement Data API &amp; MCP</div>
+            <div class="font-mono text-xs uppercase tracking-wider accent-text mb-2.5" data-i18n="api.eyebrow">Public &amp; Procurement Data API · MCP</div>
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="api.title">
               Programmatic Canadian procurement intelligence.
             </h2>
@@ -403,42 +403,62 @@
         </div>
 
         <!-- Live Dataset Telemetry Strip (populated from GET /) -->
-        <div class="grid grid-cols-3 lg:grid-cols-9 gap-3 mb-8 reveal">
-          <div class="surface-card rounded-xl p-4">
-            <div id="stat-permits" class="font-mono text-xl font-bold tracking-tight">790</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cPermits">Permits ($500K+)</div>
-          </div>
-          <div class="surface-card rounded-xl p-4">
-            <div id="stat-signals" class="font-mono text-xl font-bold tracking-tight">3,183</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cSignals">Council Signals</div>
-          </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8 reveal">
           <div class="surface-card rounded-xl p-4">
             <div id="stat-contracts" class="font-mono text-xl font-bold tracking-tight">1,038,533</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cContracts">Contracts</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-tenders" class="font-mono text-xl font-bold tracking-tight">2,952</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cTenders">Active Tenders</div>
-          </div>
-          <div class="surface-card rounded-xl p-4">
-            <div id="stat-entities" class="font-mono text-xl font-bold tracking-tight">222,812</div>
+            <div id="stat-entities" class="font-mono text-xl font-bold tracking-tight">242,728</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cEntities">Entities</div>
-          </div>
-          <div class="surface-card rounded-xl p-4">
-            <div id="stat-risk" class="font-mono text-xl font-bold tracking-tight">19,011</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRisk">Risk Records</div>
-          </div>
-          <div class="surface-card rounded-xl p-4">
-            <div id="stat-rulings" class="font-mono text-xl font-bold tracking-tight">171</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRulings">AMP &amp; CITT Rulings</div>
-          </div>
-          <div class="surface-card rounded-xl p-4">
-            <div id="stat-rbq" class="font-mono text-xl font-bold tracking-tight">54,774</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRbq">RBQ Licences</div>
           </div>
           <div class="surface-card rounded-xl p-4">
             <div id="stat-lobbying" class="font-mono text-xl font-bold tracking-tight">84,923</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cLobbying">Lobbying</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-rbq" class="font-mono text-xl font-bold tracking-tight">54,798</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRbq">RBQ Licences</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-risk" class="font-mono text-xl font-bold tracking-tight">19,021</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRisk">Risk Records</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-city-permits" class="font-mono text-xl font-bold tracking-tight">10,000</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCityPermits">City Permits</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-iaac" class="font-mono text-xl font-bold tracking-tight">6,600</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cIaac">IAAC Projects</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-grants" class="font-mono text-xl font-bold tracking-tight">5,000</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cGrants">Fed Grants ($100K+)</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-signals" class="font-mono text-xl font-bold tracking-tight">3,265</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cSignals">Council Signals</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-tenders" class="font-mono text-xl font-bold tracking-tight">2,911</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cTenders">Active Tenders</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-cer" class="font-mono text-xl font-bold tracking-tight">2,043</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCer">CER Incidents</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-permits" class="font-mono text-xl font-bold tracking-tight">833</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cPermits">Scored Permits</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-cfia" class="font-mono text-xl font-bold tracking-tight">288</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCfia">CFIA AMPs</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-rulings" class="font-mono text-xl font-bold tracking-tight">209</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRulings">AMP &amp; CITT Rulings</div>
           </div>
         </div>
 
@@ -471,7 +491,7 @@
                     <tr onclick="toggleEndpoint('permits')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-permits" class="inline-block w-3 text-tertiary">▸</span>GET /v1/permits</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epPermits">$250K–$500K+ commercial, institutional &amp; multi-unit permits + trade tags (QC, MTL, TOR, CGY, VAN)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epPermits">$250K–$500K+ commercial, institutional &amp; multi-unit permits + trade tags (QC, MTL, OTT, TOR, CGY, VAN)</td>
                     </tr>
                     <tr id="ep-row-permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-permits"></td></tr>
 
@@ -485,7 +505,7 @@
                     <tr onclick="toggleEndpoint('contracts')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-contracts" class="inline-block w-3 text-tertiary">▸</span>GET /v1/contracts</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epContracts">351K+ Federal (&gt;$25K), Quebec SEAO (&gt;$10K) &amp; municipal awards + renewal leads</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epContracts">1M+ Federal (&gt;$25K), Quebec SEAO (&gt;$10K) &amp; municipal awards + renewal leads</td>
                     </tr>
                     <tr id="ep-row-contracts" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-contracts"></td></tr>
 
@@ -506,7 +526,7 @@
                     <tr onclick="toggleEndpoint('entity')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-entity" class="inline-block w-3 text-tertiary">▸</span>GET /v1/entity</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">60K+ entity dossiers: NEQ, CAD award totals, permits, signals, 6 risk registries &amp; lobbying</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">242K+ entity dossiers: NEQ, CAD award totals, permits, signals, 9+ risk registries &amp; lobbying</td>
                     </tr>
                     <tr id="ep-row-entity" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-entity"></td></tr>
 
@@ -527,7 +547,7 @@
                     <tr onclick="toggleEndpoint('compliance')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-compliance" class="inline-block w-3 text-tertiary">▸</span>POST /v1/compliance/check</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">6-registry audit (54.7K RBQ licences/subcategories, OSIC, RENA, REQ, OSB CCAA, CNESST) &amp; rulings</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCompliance">Multi-registry audit (RBQ, AMP RENA/REA, OSIC, REQ, ISED, OSB CCAA, CNESST, OrgBook BC, ON OHS) &amp; rulings</td>
                     </tr>
                     <tr id="ep-row-compliance" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-compliance"></td></tr>
 
@@ -549,11 +569,36 @@
                     <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/incumbents</td><td class="py-2.5 pr-3 font-mono brass-text">$0.15</td><td class="py-2.5 text-secondary" data-i18n="api.epIncumbents">30K+ CanadaBuys incumbent expiry radar &amp; 7.1K active PSPC SOSA standing offers</td></tr>
                     <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ai-register</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAiReg">Federal Government of Canada AI Register (departments, system status &amp; deployment scope)</td></tr>
                     <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ati</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAti">Completed federal Access to Information (ATI) request summaries by org &amp; year</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/iaac</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epIaac">Federal IAAC impact assessment projects by proponent, province, status &amp; sector</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/grants</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epGrants">Federal grants &amp; contributions (&gt;= $100K CAD) by recipient, BN, province &amp; department</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/cfia-amps</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epCfia">CFIA Administrative Monetary Penalties (AMPs) enforcement notices</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/cer-incidents</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epCer">Canada Energy Regulator (CER) pipeline incidents by operator, province &amp; substance</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/city-permits</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">Recent raw municipal building permits (Montréal, Toronto, Calgary &amp; Vancouver)</td></tr>
+                    <tr onclick="toggleEndpoint('iaac')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-iaac" class="inline-block w-3 text-tertiary">▸</span>GET /v1/iaac</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epIaac">Federal IAAC impact assessment projects by proponent, province, status &amp; sector</td>
+                    </tr>
+                    <tr id="ep-row-iaac" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-iaac"></td></tr>
+                    <tr onclick="toggleEndpoint('grants')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-grants" class="inline-block w-3 text-tertiary">▸</span>GET /v1/grants</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epGrants">Federal grants &amp; contributions (&gt;= $100K CAD) by recipient, BN, province &amp; department</td>
+                    </tr>
+                    <tr id="ep-row-grants" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-grants"></td></tr>
+                    <tr onclick="toggleEndpoint('cfia_amps')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-cfia_amps" class="inline-block w-3 text-tertiary">▸</span>GET /v1/cfia-amps</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCfia">CFIA Administrative Monetary Penalties (AMPs) enforcement notices</td>
+                    </tr>
+                    <tr id="ep-row-cfia_amps" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-cfia_amps"></td></tr>
+                    <tr onclick="toggleEndpoint('cer_incidents')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-cer_incidents" class="inline-block w-3 text-tertiary">▸</span>GET /v1/cer-incidents</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCer">Canada Energy Regulator (CER) pipeline incidents by operator, province &amp; substance</td>
+                    </tr>
+                    <tr id="ep-row-cer_incidents" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-cer_incidents"></td></tr>
+                    <tr onclick="toggleEndpoint('city_permits')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-city_permits" class="inline-block w-3 text-tertiary">▸</span>GET /v1/city-permits</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">Recent raw municipal building permits (Montréal, Toronto, Calgary &amp; Vancouver)</td>
+                    </tr>
+                    <tr id="ep-row-city_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-city_permits"></td></tr>
                     <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>POST /mcp</td><td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td><td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 19 tools for Claude, Cursor &amp; AI agents</td></tr>
                   </tbody>
                 </table>
@@ -578,7 +623,7 @@
               <h3 class="text-base font-bold tracking-tight" data-i18n="api.authTitle">Dual Payment Rails</h3>
               <div class="p-3.5 rounded-xl bg-subtle border border-hairline space-y-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-semibold" data-i18n="api.x402Title">x4USDC on Base Mainnet</span>
+                  <span class="font-mono text-xs font-semibold" data-i18n="api.x402Title">x402 USDC on Base Mainnet</span>
                   <span class="font-mono text-[10px] text-tertiary">eip155:8453</span>
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.x402Desc">Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.</p>
@@ -599,7 +644,7 @@
             <div class="surface-card rounded-2xl p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 14 Tools</h3>
+                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 19 Tools</h3>
                   <span class="font-mono text-[11px] px-2 py-0.5 rounded-md badge-active">POST /mcp</span>
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.mcpDesc">Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.</p>
@@ -825,6 +870,19 @@
           status: "ACTIVE",
           visible: true,
           en: {
+          "api.mcpTitle": "MCP Server · 19 Tools",
+          "api.epEntity": "242K+ entity dossiers: NEQ, CAD award totals, permits, signals, 9+ risk registries & lobbying",
+          "api.cCfia": "CFIA AMPs",
+          "api.cCer": "CER Incidents",
+          "api.cGrants": "Fed Grants ($100K+)",
+          "api.cIaac": "IAAC Projects",
+          "api.cCityPermits": "City Permits",
+          "api.cPermits": "Scored Permits",
+          "api.subtitle": "Query 1.47M+ live edge records across contracts, active tenders, scored & raw municipal permits, council signals, federal IAAC projects, grants ($100K+), AI Register, ATI summaries, CFIA penalties, CER pipeline incidents, lobbying, and multi-registry compliance via REST or MCP. Updated daily and billed per call.",
+          "api.title": "Programmatic Canadian public & procurement intelligence.",
+          "api.eyebrow": "Public & Procurement Data API · MCP",
+          "hero.subtitle": "Bashō pairs a 1.47M+ record Canadian public-data API & 19-tool MCP server (procurement, permits, grants, IAAC, CER, CFIA & compliance) with page-cited 4-page Go/No-Go tender briefs — built and operated from Québec City.",
+          "hero.eyebrow": "Canadian Public Intelligence API, MCP & Tender Briefs",
             statusLabel: "Active",
             title: "Public Tender Intelligence",
             tagline: "Page-cited 4-page Go/No-Go briefs for public procurements",
@@ -837,6 +895,11 @@
             idealFor: "General, civil, electrical, mechanical, and engineering contractors pursuing public tenders."
           },
           fr: {
+          "api.cCfia": "SAP ACIA",
+          "api.cCer": "Incidents REC",
+          "api.cGrants": "Subventions (100 k$+)",
+          "api.cIaac": "Projets AEIC",
+          "api.cCityPermits": "Permis bruts",
             statusLabel: "Actif",
             title: "Veille d'appels d'offres publics",
             tagline: "Notes Go/No-Go de 4 pages citées par page pour marchés publics",
@@ -855,27 +918,27 @@
           visible: true,
           en: {
             statusLabel: "Active",
-            title: "Procurement Data & MCP API",
-            tagline: "Pay-per-call Canadian permits, contracts, risk & rulings API",
-            summary: "Edge-hosted REST and MCP server serving 1,000,000+ nightly-updated Canadian procurement, contract, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
+            title: "Public & Procurement Data API · MCP",
+            tagline: "1.47M+ live Canadian procurement, permit, regulatory & energy records",
+            summary: "Edge-hosted REST and MCP server serving 1.47M+ daily-updated Canadian public records—contracts, tenders, scored & raw municipal permits, federal IAAC projects, grants ($100K+), AI Register, ATI disclosures, CFIA AMPs, CER pipeline incidents, lobbying, and multi-registry compliance—via Base Mainnet x402 USDC or prepaid Bearer keys.",
             deliverables: [
               "21 REST endpoints + 19-tool JSON-RPC 2.0 MCP server (/mcp)",
-              "Multi-registry KYB & compliance audits (RBQ, RENA/REA, OSIC, REQ, BC, ON OHS)",
+              "Federal, provincial & municipal coverage: procurement, permits (MTL/TO/CG/VAN), IAAC, grants, CFIA, CER & compliance",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
-            idealFor: "AI agent builders, construction tech platforms, bond underwriters, and estimating teams."
+            idealFor: "AI agent builders, construction tech platforms, infrastructure analysts, bond underwriters, and estimating teams."
           },
           fr: {
             statusLabel: "Actif",
             title: "API Données publiques & serveur MCP",
-            tagline: "API à l'usage : permis, contrats, risque RENA et décisions",
-            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 1 000 000+ dossiers publics canadiens (marchés publics, contrats, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
+            tagline: "1,47 M+ dossiers publics canadiens : marchés, permis, réglementation et énergie",
+            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 1,47 M+ dossiers publics canadiens mis à jour quotidiennement — contrats, appels d'offres, permis municipaux scorés et bruts, projets AEIC, subventions fédérales (100 k$+), Registre IA, AIPRP, sanctions ACIA, incidents REC, lobbyisme et conformité multi-registres — via x402 USDC (Base Mainnet) ou clés Bearer prépayées.",
             deliverables: [
               "21 points de terminaison REST + serveur MCP à 19 outils (/mcp)",
-              "Audit multi-registres (RBQ, RENA/REA, OSIC, REQ, BC, SST Ontario)",
+              "Couverture fédérale, provinciale et municipale : marchés, permis (MTL/TO/CG/VAN), AEIC, subventions, ACIA, REC et conformité",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
-            idealFor: "Développeurs d'agents IA, plateformes construction-tech, courtiers en cautionnement et estimateurs."
+            idealFor: "Développeurs d'agents IA, plateformes construction-tech, analystes infrastructures, courtiers en cautionnement et estimateurs."
           }
         },
         {
@@ -943,11 +1006,11 @@
           "nav.api": "API & MCP",
           "hero.ctaBriefs": "Live Regional Briefs →",
           "hero.ctaApi": "API & MCP Docs",
-          "api.eyebrow": "Procurement Data API & MCP",
-          "api.title": "Programmatic Canadian procurement intelligence.",
-          "api.subtitle": "Query permits, council pre-RFP signals, awarded contracts, active tenders, contractor risk audits, and tribunal rulings via REST or Model Context Protocol (MCP). Updated nightly and billed per call.",
+          "api.eyebrow": "API Données publiques & Marchés · MCP",
+          "api.title": "Intelligence publique et marchés publics canadiens par API.",
+          "api.subtitle": "Interrogez 1,47 M+ dossiers en périphérie : contrats, appels d'offres actifs, permis municipaux scorés et bruts, signaux municipaux, projets AEIC, subventions fédérales (100 k$+), Registre IA, AIPRP, sanctions ACIA, incidents REC, lobbyisme et conformité multi-registres via REST ou MCP. Mis à jour quotidiennement et facturé à l'appel.",
           "api.liveBadge": "LIVE · BASE MAINNET (eip155:8453)",
-          "api.cPermits": "Permits ($500K+)",
+          "api.cPermits": "Permis scorés",
           "api.cSignals": "Council Signals",
           "api.cContracts": "Contracts",
           "api.cTenders": "Active Tenders",
@@ -966,7 +1029,7 @@
           "api.epContracts": "1M+ Federal (>$25K), Quebec SEAO (>$10K) & municipal awards + renewal leads",
           "api.epTenders": "Active tenders across CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders & Toronto (UNSPSC)",
           "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings + bidder takeaways",
-          "api.epEntity": "222K+ entity dossiers: NEQ, CAD award totals, permits, signals, 9+ risk registries & lobbying",
+          "api.epEntity": "242 k+ dossiers d'entités : NEQ, contrats CAD, permis, signaux, 9+ registres de risque et lobbyisme",
           "api.epLobbying": "Quebec Carrefour Lobby (NEQ-linked) + Federal OCL registrations & DPOH communication logs",
           "api.epRadar": "Cross-dataset radar scoring buyer/entity convergence across lobbying, signals & tenders",
           "api.epCompliance": "Multi-registry audit (RBQ, AMP RENA/REA, OSIC, REQ, ISED, OSB CCAA, CNESST, OrgBook BC, ON OHS) & rulings",
@@ -984,20 +1047,20 @@
           "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
           "api.epMcp": "Streamable HTTP MCP server exposing 19 tools for Claude, Cursor & AI agents",
           "api.authTitle": "Dual Payment Rails",
-          "api.x402Title": "x4USDC on Base Mainnet",
+          "api.x402Title": "x402 USDC on Base Mainnet",
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
           "api.bearerTitle": "Prepaid Bearer API Keys",
           "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
           "api.requestKey": "Request a prepaid API key →",
-          "api.mcpTitle": "MCP Server · 14 Tools",
+          "api.mcpTitle": "Serveur MCP · 19 outils",
           "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
           "api.copyBtn": "Copy",
           "toast.snippetCopied": "Copied to clipboard.",
           "nav.studio": "Bashō Studio",
           "nav.contact": "Contact",
-          "hero.eyebrow": "Public Tender Intelligence & Modular Venture Studio",
+          "hero.eyebrow": "API d'intelligence publique canadienne, MCP & Notes d'appels d'offres",
           "hero.h1": "Executive clarity for public tenders.",
-          "hero.subtitle": "Bashō distills complex municipal, provincial, federal, and institutional tender packages into page-cited 4-page Go/No-Go briefs—and serves as a modular studio for applied AI and industrial automation ventures.",
+          "hero.subtitle": "Bashō combine une API de données publiques canadiennes de 1,47 M+ dossiers et un serveur MCP à 19 outils (marchés publics, permis, subventions, AEIC, REC, ACIA et conformité) avec des notes Go/No-Go de 4 pages citées par page — opérés depuis Québec.",
           "hero.ctaSecondary": "Our methodology",
           "cap.c1Title": "4-Page Go/No-Go Briefs",
           "cap.c1Sub": "Concise executive dossiers built for estimating desks.",
@@ -1110,7 +1173,7 @@
           "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
           "api.epMcp": "Serveur MCP HTTP exposant 19 outils pour Claude, Cursor et agents IA",
           "api.authTitle": "Double rail de paiement",
-          "api.x402Title": "x4USDC sur Base Mainnet",
+          "api.x402Title": "x402 USDC sur Base Mainnet",
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
@@ -1254,7 +1317,12 @@
           "stat-risk": dc.contractor_risk,
           "stat-rulings": dc.rulings,
           "stat-rbq": dc.rbq_licences,
-          "stat-lobbying": dc.lobbying
+          "stat-lobbying": dc.lobbying,
+          "stat-iaac": dc.fed_iaac_projects,
+          "stat-grants": dc.fed_grants,
+          "stat-cfia": dc.fed_cfia_amps,
+          "stat-cer": dc.cer_pipeline_incidents,
+          "stat-city-permits": dc.city_permits
         };
         Object.entries(map).forEach(([id, val]) => {
           const node = document.getElementById(id);
@@ -1314,7 +1382,7 @@
       }
 
       const { meta, samp } = sampleCache[key];
-      const params = meta?.params || meta?.body_fields || [];
+      const params = meta?.params || meta?.query_params || meta?.body_fields || [];
       const cov = formatCoverageLine(key, meta);
       const jsonStr = samp ? JSON.stringify(samp.example, null, 2) : '{"error":"Unable to load live sample"}';
       const badge = samp?.live_db_row ? "LIVE DB ROW" : "SCHEMA EXAMPLE";
