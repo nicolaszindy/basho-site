@@ -564,11 +564,36 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epRfpDiff">Async EN/FR base RFP vs. 1–5 addenda diff, penalty traps &amp; cost impact (up to 35 MB, free poll)</td>
                     </tr>
                     <tr id="ep-row-rfp_diff" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-rfp_diff"></td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/tenders/{ref}/brief</td><td class="py-2.5 pr-3 font-mono brass-text">$0.50</td><td class="py-2.5 text-secondary" data-i18n="api.epBrief">Pre-computed EN/FR Go/No-Go brief with mandatory criteria, disqualifiers &amp; PDF citations</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/pricing/spread</td><td class="py-2.5 pr-3 font-mono brass-text">$0.25</td><td class="py-2.5 text-secondary" data-i18n="api.epSpread">130K+ historical SEAO bid spreads, losing-bid margins &amp; UNSPSC pricing benchmarks</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/incumbents</td><td class="py-2.5 pr-3 font-mono brass-text">$0.15</td><td class="py-2.5 text-secondary" data-i18n="api.epIncumbents">30K+ CanadaBuys incumbent expiry radar &amp; 7.1K active PSPC SOSA standing offers</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ai-register</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAiReg">Federal Government of Canada AI Register (departments, system status &amp; deployment scope)</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ati</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAti">Completed federal Access to Information (ATI) request summaries by org &amp; year</td></tr>
+                    <tr onclick="toggleEndpoint('tender_brief')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-tender_brief" class="inline-block w-3 text-tertiary">▸</span>GET /v1/tenders/{ref}/brief</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.50</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epBrief">Pre-computed EN/FR Go/No-Go brief with mandatory criteria, disqualifiers &amp; PDF citations</td>
+                    </tr>
+                    <tr id="ep-row-tender_brief" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-tender_brief"></td></tr>
+                    <tr onclick="toggleEndpoint('pricing_spread')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-pricing_spread" class="inline-block w-3 text-tertiary">▸</span>GET /v1/pricing/spread</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epSpread">130K+ historical SEAO bid spreads, losing-bid margins &amp; UNSPSC pricing benchmarks</td>
+                    </tr>
+                    <tr id="ep-row-pricing_spread" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-pricing_spread"></td></tr>
+                    <tr onclick="toggleEndpoint('incumbents')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-incumbents" class="inline-block w-3 text-tertiary">▸</span>GET /v1/incumbents</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.15</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epIncumbents">30K+ CanadaBuys incumbent expiry radar &amp; 7.1K active PSPC SOSA standing offers</td>
+                    </tr>
+                    <tr id="ep-row-incumbents" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-incumbents"></td></tr>
+                    <tr onclick="toggleEndpoint('ai_register')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-ai_register" class="inline-block w-3 text-tertiary">▸</span>GET /v1/ai-register</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epAiReg">Federal Government of Canada AI Register (departments, system status &amp; deployment scope)</td>
+                    </tr>
+                    <tr id="ep-row-ai_register" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-ai_register"></td></tr>
+                    <tr onclick="toggleEndpoint('ati')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-ati" class="inline-block w-3 text-tertiary">▸</span>GET /v1/ati</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epAti">Completed federal Access to Information (ATI) request summaries by org &amp; year</td>
+                    </tr>
+                    <tr id="ep-row-ati" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-ati"></td></tr>
                     <tr onclick="toggleEndpoint('iaac')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-iaac" class="inline-block w-3 text-tertiary">▸</span>GET /v1/iaac</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
@@ -599,7 +624,12 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">Recent raw municipal building permits (Montréal, Toronto, Calgary &amp; Vancouver)</td>
                     </tr>
                     <tr id="ep-row-city_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-city_permits"></td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>POST /mcp</td><td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td><td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 19 tools for Claude, Cursor &amp; AI agents</td></tr>
+                    <tr onclick="toggleEndpoint('mcp')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-mcp" class="inline-block w-3 text-tertiary">▸</span>POST /mcp</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 19 tools for Claude, Cursor &amp; AI agents</td>
+                    </tr>
+                    <tr id="ep-row-mcp" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-mcp"></td></tr>
                   </tbody>
                 </table>
               </div>
