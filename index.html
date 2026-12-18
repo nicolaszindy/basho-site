@@ -549,7 +549,12 @@
                     <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/incumbents</td><td class="py-2.5 pr-3 font-mono brass-text">$0.15</td><td class="py-2.5 text-secondary" data-i18n="api.epIncumbents">30K+ CanadaBuys incumbent expiry radar &amp; 7.1K active PSPC SOSA standing offers</td></tr>
                     <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ai-register</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAiReg">Federal Government of Canada AI Register (departments, system status &amp; deployment scope)</td></tr>
                     <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/ati</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epAti">Completed federal Access to Information (ATI) request summaries by org &amp; year</td></tr>
-                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>POST /mcp</td><td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td><td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 14 tools for Claude, Cursor &amp; AI agents</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/iaac</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epIaac">Federal IAAC impact assessment projects by proponent, province, status &amp; sector</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/grants</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epGrants">Federal grants &amp; contributions (&gt;= $100K CAD) by recipient, BN, province &amp; department</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/cfia-amps</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epCfia">CFIA Administrative Monetary Penalties (AMPs) enforcement notices</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/cer-incidents</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epCer">Canada Energy Regulator (CER) pipeline incidents by operator, province &amp; substance</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>GET /v1/city-permits</td><td class="py-2.5 pr-3 font-mono brass-text">$0.10</td><td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">Recent raw municipal building permits (Montréal, Toronto, Calgary &amp; Vancouver)</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span class="inline-block w-3 text-tertiary">·</span>POST /mcp</td><td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td><td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 19 tools for Claude, Cursor &amp; AI agents</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -613,6 +618,11 @@
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">check_compliance</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_ai_register</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_ati_requests</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_iaac_projects</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_fed_grants</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_cfia_amps</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_cer_incidents</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_city_permits</span>
                 </div>
               </div>
               <div>
@@ -849,7 +859,7 @@
             tagline: "Pay-per-call Canadian permits, contracts, risk & rulings API",
             summary: "Edge-hosted REST and MCP server serving 1,000,000+ nightly-updated Canadian procurement, contract, RBQ licence, and federal/Quebec lobbying records via Base Mainnet x402 USDC or prepaid API keys.",
             deliverables: [
-              "16 REST endpoints + 14-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "21 REST endpoints + 19-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Multi-registry KYB & compliance audits (RBQ, RENA/REA, OSIC, REQ, BC, ON OHS)",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
@@ -861,7 +871,7 @@
             tagline: "API à l'usage : permis, contrats, risque RENA et décisions",
             summary: "Serveur REST et MCP distribué en périphérie donnant accès à 1 000 000+ dossiers publics canadiens (marchés publics, contrats, licences RBQ, lobbyisme fédéral/QC) mis à jour chaque nuit via x402 USDC (Base Mainnet) ou clés API prépayées.",
             deliverables: [
-              "16 points de terminaison REST + serveur MCP à 14 outils (/mcp)",
+              "21 points de terminaison REST + serveur MCP à 19 outils (/mcp)",
               "Audit multi-registres (RBQ, RENA/REA, OSIC, REQ, BC, SST Ontario)",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
@@ -967,7 +977,12 @@
           "api.epIncumbents": "30K+ CanadaBuys incumbent expiry radar & 7.1K active PSPC SOSA standing offers",
           "api.epAiReg": "Federal Government of Canada AI Register (departments, system status & deployment scope)",
           "api.epAti": "Completed federal Access to Information (ATI) request summaries by org & year",
-          "api.epMcp": "Streamable HTTP MCP server exposing 14 tools for Claude, Cursor & AI agents",
+          "api.epIaac": "Federal IAAC impact assessment projects by proponent, province, status & sector",
+          "api.epGrants": "Federal grants & contributions (>= $100K CAD) by recipient, BN, province & department",
+          "api.epCfia": "CFIA Administrative Monetary Penalties (AMPs) enforcement notices",
+          "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
+          "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
+          "api.epMcp": "Streamable HTTP MCP server exposing 19 tools for Claude, Cursor & AI agents",
           "api.authTitle": "Dual Payment Rails",
           "api.x402Title": "x4USDC on Base Mainnet",
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
@@ -1088,14 +1103,19 @@
           "api.epIncumbents": "30 k+ titulaires fédéraux arrivant à échéance et 7,1 k offres à commandes SPAC (SOSA)",
           "api.epAiReg": "Registre fédéral de l'IA du gouvernement du Canada (ministères, statut et portée)",
           "api.epAti": "Résumés des demandes d'accès à l'information (AIPRP) fédérales complétées par année",
-          "api.epMcp": "Serveur MCP HTTP exposant 14 outils pour Claude, Cursor et agents IA",
+          "api.epIaac": "Projets d'évaluation d'impact fédéraux (AEIC) par promoteur, province, statut et secteur",
+          "api.epGrants": "Subventions et contributions fédérales (>= 100 k$ CAD) par bénéficiaire, NE et ministère",
+          "api.epCfia": "Sanctions administratives pécuniaires (SAP) de l'ACIA",
+          "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
+          "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
+          "api.epMcp": "Serveur MCP HTTP exposant 19 outils pour Claude, Cursor et agents IA",
           "api.authTitle": "Double rail de paiement",
           "api.x402Title": "x4USDC sur Base Mainnet",
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
           "api.requestKey": "Demander une clé API prépayée →",
-          "api.mcpTitle": "Serveur MCP · 14 outils",
+          "api.mcpTitle": "Serveur MCP · 19 outils",
           "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
           "api.copyBtn": "Copier",
           "toast.snippetCopied": "Copié dans le presse-papiers.",
