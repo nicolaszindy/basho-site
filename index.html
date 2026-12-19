@@ -251,8 +251,31 @@
       display: none !important;
     }
     header > div > div {
-      flex-shrink: 0;
+      display: grid !important;
+      grid-template-columns: auto auto;
+      grid-template-areas:
+        "theme menu"
+        "lang  lang";
+      align-items: center;
+      justify-items: end;
       gap: 0.3rem !important;
+      flex-shrink: 0;
+    }
+    header > div > div > *:has(#btn-lang-en) {
+      grid-area: lang;
+      justify-self: stretch;
+      display: flex !important;
+      justify-content: center;
+    }
+    #btn-lang-en, #btn-lang-fr {
+      flex: 1;
+      text-align: center;
+    }
+    #theme-btn {
+      grid-area: theme;
+    }
+    #mobile-menu-btn {
+      grid-area: menu;
     }
     #btn-lang-en, #btn-lang-fr {
       padding: 0.25rem 0.45rem !important;
