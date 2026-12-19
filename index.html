@@ -225,22 +225,46 @@
     }
     header > div {
       height: auto !important;
-      min-height: 60px;
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
+      min-height: 56px;
+      padding: 0.5rem 0.75rem !important;
       flex-wrap: nowrap !important;
       justify-content: space-between !important;
-      gap: 0.5rem !important;
+      gap: 0.375rem !important;
+    }
+    header a[href="#top"] {
+      min-width: 0;
+      gap: 0.375rem !important;
+      flex-shrink: 1;
+    }
+    header a[href="#top"] svg:first-child {
+      width: 24px !important;
+      height: 24px !important;
+    }
+    header a[href="#top"] svg:last-child {
+      height: 15px !important;
+      width: auto !important;
+      max-width: 90px;
     }
     header nav {
       display: none !important;
+    }
+    header > div > div {
+      flex-shrink: 0;
+      gap: 0.3rem !important;
+    }
+    #btn-lang-en, #btn-lang-fr {
+      padding: 0.25rem 0.45rem !important;
+      font-size: 11px !important;
+    }
+    #theme-btn, #mobile-menu-btn {
+      padding: 0.4rem !important;
+      min-width: 34px !important;
+      min-height: 34px !important;
     }
     #mobile-menu-btn {
       display: inline-flex !important;
       align-items: center;
       justify-content: center;
-      min-width: 40px;
-      min-height: 40px;
     }
     #mobile-drawer a {
       display: block !important;
