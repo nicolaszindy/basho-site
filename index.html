@@ -223,15 +223,33 @@
       max-width: 100%;
       overflow-x: hidden;
     }
-    /* Prevent iOS auto-zoom on form focus */
+    header > div {
+      height: auto !important;
+      min-height: 60px;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      flex-wrap: nowrap !important;
+      justify-content: space-between !important;
+      gap: 0.5rem !important;
+    }
+    header nav {
+      display: none !important;
+    }
+    #mobile-menu-btn {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      min-height: 40px;
+    }
+    #mobile-drawer a {
+      display: block !important;
+      min-height: 44px;
+      line-height: 1.5;
+    }
     input, textarea, select {
       font-size: 16px !important;
     }
-    /* Comfortably tappable controls */
-    header a, header button, #mobile-drawer a {
-      min-height: 40px;
-    }
-    /* Smooth horizontal scroll for wide tables & code blocks */
     .overflow-x-auto {
       -webkit-overflow-scrolling: touch;
       max-width: 100%;
@@ -240,7 +258,6 @@
       padding-top: 0.75rem !important;
       padding-bottom: 0.75rem !important;
     }
-    /* Let long endpoint paths wrap on very narrow screens */
     td.whitespace-nowrap {
       white-space: normal !important;
       word-break: break-word;
@@ -248,11 +265,6 @@
     pre {
       font-size: 12px !important;
       max-width: 100%;
-    }
-    /* Tighter section spacing on phones */
-    main section > div {
-      padding-top: 2.25rem !important;
-      padding-bottom: 2.25rem !important;
     }
   }
 </style>
