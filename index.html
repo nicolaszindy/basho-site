@@ -286,6 +286,20 @@
       white-space: normal !important;
       word-break: break-word;
     }
+    /* Tighten gap between header and hero text on mobile */
+    header > div {
+      padding-bottom: 0.25rem !important;
+      min-height: 52px !important;
+    }
+    main > section:first-of-type,
+    section#top {
+      padding-top: 1.25rem !important;
+    }
+    main > section:first-of-type > div,
+    section#top > div {
+      padding-top: 0.5rem !important;
+      margin-top: 0 !important;
+    }
     pre {
       font-size: 12px !important;
       max-width: 100%;
