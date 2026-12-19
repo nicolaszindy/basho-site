@@ -180,4 +180,56 @@ setLang(document.documentElement.getAttribute('data-lang')||'en');
   nav.appendChild(subRow);
 })();
 </script>
+<!-- basho-briefs-mobile-css -->
+<style>
+  @media (max-width: 768px) {
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    /* Unstick tall stacked header so it doesn't cover half the phone screen */
+    header {
+      position: relative !important;
+      height: auto !important;
+      padding: 0.75rem 1rem !important;
+    }
+    header > div {
+      flex-wrap: wrap !important;
+      gap: 0.65rem !important;
+      height: auto !important;
+      justify-content: space-between !important;
+    }
+    /* Put nav on its own full-width row underneath logo + toggles */
+    header nav {
+      order: 3 !important;
+      width: 100% !important;
+      flex: 1 1 100% !important;
+      gap: 0.45rem !important;
+      padding-top: 0.5rem !important;
+      border-top: 1px solid rgba(128, 128, 128, 0.2);
+    }
+    .basho-nav-top {
+      gap: 1.25rem !important;
+    }
+    .basho-nav-sub {
+      gap: 0.5rem 0.9rem !important;
+      justify-content: center !important;
+    }
+    .basho-nav-row a {
+      font-size: 0.875rem !important;
+      padding: 0.25rem 0.35rem !important;
+    }
+    /* Prevent tables/cards from causing sideways page scroll */
+    main, section {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+  }
+</style>
 </body></html>
