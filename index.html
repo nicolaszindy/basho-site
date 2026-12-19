@@ -256,19 +256,99 @@
     header > div > div {
       order: 2;
       display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 0.4rem !important;
+      flex-direction: column-reverse !important;
+      align-items: flex-end !important;
+      gap: 0.3rem !important;
       flex-shrink: 0;
     }
-    #btn-lang-en, #btn-lang-fr {
-      padding: 0.25rem 0.5rem !important;
-      font-size: 12px !important;
+    header > div > div > *:has(#btn-lang-en) {
+      display: inline-flex !important;
+      align-items: center !important;
     }
     #theme-btn {
-      padding: 0.4rem !important;
+      order: 1;
+    }
+    header > div > div > *:has(#btn-lang-en) {
+      order: 0;
+    }
+    /* Square 34x34 EN/FR cube: EN top-left, FR bottom-right, bold, active green */
+    #theme-btn {
+      width: 34px !important;
+      height: 34px !important;
       min-width: 34px !important;
       min-height: 34px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    header > div > div > *:has(#btn-lang-en) {
+      width: 34px !important;
+      height: 34px !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      display: block !important;
+      position: relative !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    header > div > div > *:has(#btn-lang-en)::after {
+      content: "/";
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1;
+      color: #111214;
+      opacity: 0.45;
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(15deg);
+    }
+    .dark header > div > div > *:has(#btn-lang-en)::after,
+    [data-theme="dark"] header > div > div > *:has(#btn-lang-en)::after {
+      color: #FAF9F6;
+    }
+    #btn-lang-en, #btn-lang-fr {
+      position: absolute !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      font-size: 9px !important;
+      font-weight: 400 !important;
+      line-height: 1 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #000000 !important;
+      z-index: 1;
+    }
+    .dark #btn-lang-en,
+    .dark #btn-lang-fr,
+    [data-theme="dark"] #btn-lang-en,
+    [data-theme="dark"] #btn-lang-fr {
+      color: #FFFFFF !important;
+    }
+    #btn-lang-en {
+      top: 5px !important;
+      left: 4px !important;
+    }
+    #btn-lang-fr {
+      bottom: 5px !important;
+      right: 4px !important;
+    }
+    #btn-lang-en.bg-ink,
+    #btn-lang-fr.bg-ink,
+    .dark #btn-lang-en.bg-ink,
+    .dark #btn-lang-fr.bg-ink,
+    [data-theme="dark"] #btn-lang-en.bg-ink,
+    [data-theme="dark"] #btn-lang-fr.bg-ink {
+      color: #2E8B57 !important;
+      font-weight: 700 !important;
     }
     #mobile-menu-btn,
     #mobile-drawer {
@@ -2156,5 +2236,21 @@
 })();
 </script>
 
+<!-- basho-lang-cube-toggle -->
+<script>
+  (function () {
+    var box = document.querySelector('header [aria-label="Language switcher"]');
+    if (!box) return;
+    box.style.cursor = 'pointer';
+    box.addEventListener('click', function (e) {
+      if (!window.matchMedia('(max-width: 768px)').matches) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var en = document.getElementById('btn-lang-en');
+      var isEn = en ? en.classList.contains('bg-ink') : true;
+      if (typeof setLang === 'function') setLang(isEn ? 'fr' : 'en');
+    }, true);
+  })();
+</script>
 </body>
 </html>
