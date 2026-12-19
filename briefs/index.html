@@ -168,7 +168,7 @@ setLang(document.documentElement.getAttribute('data-lang')||'en');
 
   links.forEach(a => {
     const txt = (a.textContent || '').trim().toLowerCase();
-    if (txt === 'home' || txt === 'all briefs' || txt === 'accueil' || txt === 'tous les briefs') {
+    if (txt === 'home' || txt === 'all briefs' || txt === 'accueil' || txt === 'tous les briefs' || txt === 'tous les bulletins') {
       topRow.appendChild(a);
     } else {
       subRow.appendChild(a);
