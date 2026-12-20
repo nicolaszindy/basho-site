@@ -883,6 +883,16 @@
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
                       <td class="py-2.5 text-secondary" data-i18n="api.epDocsVerify">Async bilingual compliance document &amp; Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)</td>
                     </tr>
+                    <tr class="hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/grid/hq</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epGridHq">Hydro-Québec demand, generation mix &amp; imports/exports time series (hourly sync, REST-only)</td>
+                    </tr>
+                    <tr class="hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">GET /v1/grid/ieso</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epGridIeso">IESO Ontario demand &amp; generator output by fuel type (hourly sync, REST-only)</td>
+                    </tr>
                     <tr onclick="toggleEndpoint('mcp')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-mcp" class="inline-block w-3 text-tertiary">▸</span>POST /mcp</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10–$1.00</td>
@@ -1316,6 +1326,8 @@
           "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
           "api.epKyb": "KYB & beneficial ownership discrepancy check (CBCA ISC, sanctions, FINTRAC, phoenix links) with SHA-256 audit artifact",
           "api.epDocsVerify": "Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)",
+        "api.epGridHq": "Hydro-Québec demand, generation mix & imports/exports time series (hourly sync, REST-only)",
+        "api.epGridIeso": "IESO Ontario demand & generator output by fuel type (hourly sync, REST-only)",
           "api.epMcp": "Streamable HTTP MCP server exposing 12 tools for Claude, Cursor & AI agents",
           "api.authTitle": "Dual Payment Rails",
           "api.x402Title": "x402 USDC on Base Mainnet",
@@ -1449,6 +1461,8 @@
           "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
           "api.epKyb": "Vérification KYB et divergences de bénéficiaires ultimes (LCSA, sanctions, CANAFE, liens phénix) avec preuve SHA-256",
           "api.epDocsVerify": "Vérification asynchrone bilingue de conformité documentaire et Loi 96 (RBQ/CNESST, assurances, statuts)",
+        "api.epGridHq": "Séries chronologiques Hydro-Québec : demande, production par filière et échanges (synchro horaire, REST uniquement)",
+        "api.epGridIeso": "Séries chronologiques IESO Ontario : demande et production par combustible (synchro horaire, REST uniquement)",
           "api.epMcp": "Serveur MCP HTTP exposant 12 outils pour Claude, Cursor et agents IA",
           "api.authTitle": "Double rail de paiement",
           "api.x402Title": "x402 USDC sur Base Mainnet",

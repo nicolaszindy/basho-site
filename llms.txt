@@ -41,3 +41,6 @@
 - POST /v1/kyb/discrepancy-check ($1.00): Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB, phoenix-risk links) with SHA-256 audit artifact
 - POST /v1/docs/verify ($1.00): Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST attestations, insurance certs, corporate articles)
 - POST /mcp ($0.10–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing 12 public tools: audit_canadian_entity, kyb_discrepancy_check, map_entity_network, score_tender_opportunity, get_tender_brief, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, lookup_entity, detect_anomalies, search_federal_signals, search_procurement (legacy tool names remain callable in tools/call)
+
+- GET /v1/grid/hq ($0.05) — Hydro-Québec demand, generation mix & imports/exports time series (REST-only)
+- GET /v1/grid/ieso ($0.05) — IESO Ontario demand & generator output by fuel type (REST-only)
