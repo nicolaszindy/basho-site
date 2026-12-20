@@ -873,10 +873,20 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">Recent raw municipal building permits (Montréal, Toronto, Calgary &amp; Vancouver)</td>
                     </tr>
                     <tr id="ep-row-city_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-city_permits"></td></tr>
+                    <tr class="hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/kyb/discrepancy-check</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epKyb">KYB &amp; beneficial ownership discrepancy check (CBCA ISC, sanctions, FINTRAC, phoenix links) with SHA-256 audit artifact</td>
+                    </tr>
+                    <tr class="hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/docs/verify</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epDocsVerify">Async bilingual compliance document &amp; Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)</td>
+                    </tr>
                     <tr onclick="toggleEndpoint('mcp')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-mcp" class="inline-block w-3 text-tertiary">▸</span>POST /mcp</td>
-                      <td class="py-2.5 pr-3 font-mono brass-text">$0.05–$1.00</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 19 tools for Claude, Cursor &amp; AI agents</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10–$1.00</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epMcp">Streamable HTTP MCP server exposing 12 tools for Claude, Cursor &amp; AI agents</td>
                     </tr>
                     <tr id="ep-row-mcp" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-mcp"></td></tr>
                   </tbody>
@@ -923,30 +933,23 @@
             <div class="surface-card rounded-2xl p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 19 Tools</h3>
+                  <h3 class="text-base font-bold tracking-tight" data-i18n="api.mcpTitle">MCP Server · 12 Tools</h3>
                   <span class="font-mono text-[11px] px-2 py-0.5 rounded-md badge-active">POST /mcp</span>
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.mcpDesc">Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.</p>
                 <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_permits</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_council_signals</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_contracts</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_tenders</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">lookup_entity</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_rulings</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_lobbying</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">pre_tender_radar</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">audit_canadian_entity</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">kyb_discrepancy_check</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">map_entity_network</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">score_tender_opportunity</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">get_tender_brief</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">pre_tender_radar</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">analyze_bid_spreads</span>
                   <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">lookup_incumbents</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">check_compliance</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_ai_register</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_ati_requests</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_iaac_projects</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_fed_grants</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_cfia_amps</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_cer_incidents</span>
-                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_city_permits</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">lookup_entity</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">detect_anomalies</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_federal_signals</span>
+                  <span class="px-2 py-1 rounded-md bg-subtle border border-hairline">search_procurement</span>
                 </div>
               </div>
               <div>
@@ -1311,14 +1314,16 @@
           "api.epCfia": "CFIA Administrative Monetary Penalties (AMPs) enforcement notices",
           "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
           "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
-          "api.epMcp": "Streamable HTTP MCP server exposing 19 tools for Claude, Cursor & AI agents",
+          "api.epKyb": "KYB & beneficial ownership discrepancy check (CBCA ISC, sanctions, FINTRAC, phoenix links) with SHA-256 audit artifact",
+          "api.epDocsVerify": "Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)",
+          "api.epMcp": "Streamable HTTP MCP server exposing 12 tools for Claude, Cursor & AI agents",
           "api.authTitle": "Dual Payment Rails",
           "api.x402Title": "x402 USDC on Base Mainnet",
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
           "api.bearerTitle": "Prepaid Bearer API Keys",
           "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
           "api.requestKey": "Request a prepaid API key →",
-          "api.mcpTitle": "MCP Server · 19 Tools",
+          "api.mcpTitle": "MCP Server · 12 Tools",
           "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
           "api.copyBtn": "Copy",
           "toast.snippetCopied": "Copied to clipboard.",
@@ -1442,14 +1447,16 @@
           "api.epCfia": "Sanctions administratives pécuniaires (SAP) de l'ACIA",
           "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
           "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
-          "api.epMcp": "Serveur MCP HTTP exposant 19 outils pour Claude, Cursor et agents IA",
+          "api.epKyb": "Vérification KYB et divergences de bénéficiaires ultimes (LCSA, sanctions, CANAFE, liens phénix) avec preuve SHA-256",
+          "api.epDocsVerify": "Vérification asynchrone bilingue de conformité documentaire et Loi 96 (RBQ/CNESST, assurances, statuts)",
+          "api.epMcp": "Serveur MCP HTTP exposant 12 outils pour Claude, Cursor et agents IA",
           "api.authTitle": "Double rail de paiement",
           "api.x402Title": "x402 USDC sur Base Mainnet",
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
           "api.requestKey": "Demander une clé API prépayée →",
-          "api.mcpTitle": "Serveur MCP · 19 outils",
+          "api.mcpTitle": "Serveur MCP · 12 outils",
           "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
           "api.copyBtn": "Copier",
           "toast.snippetCopied": "Copié dans le presse-papiers.",

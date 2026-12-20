@@ -38,4 +38,6 @@
 - POST /v1/compliance/check ($1.00): Contractor eligibility & compliance audit across OSIC, AMP RENA/REA, RBQ, REQ, OSB CCAA, CNESST, OrgBook BC API v4 & Ontario MLITSD OHS convictions + CITT/AMP rulings
 - POST /v1/rfp/extract ($1.50): Async Canadian RFP PDF extraction into structured Go/No-Go JSON
 - POST /v1/rfp/diff ($2.50): Async RFP base vs. 1–5 addenda diff & clause risk extraction
-- POST /mcp ($0.05–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing search_permits, search_council_signals, search_contracts, search_tenders, get_tender_brief, lookup_entity, search_rulings, search_lobbying, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, check_compliance, search_ai_register, search_ati_requests, search_iaac_projects, search_fed_grants, search_cfia_amps, search_cer_incidents, search_city_permits
+- POST /v1/kyb/discrepancy-check ($1.00): Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB, phoenix-risk links) with SHA-256 audit artifact
+- POST /v1/docs/verify ($1.00): Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST attestations, insurance certs, corporate articles)
+- POST /mcp ($0.10–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing 12 public tools: audit_canadian_entity, kyb_discrepancy_check, map_entity_network, score_tender_opportunity, get_tender_brief, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, lookup_entity, detect_anomalies, search_federal_signals, search_procurement (legacy tool names remain callable in tools/call)
