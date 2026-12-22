@@ -1,6 +1,6 @@
 ---
 name: basho-canada-public-intel
-description: Query 3.0M+ Canadian public, procurement, corporate ownership, compliance (15 registries), energy/CER, DFO, ESG/emissions, ON large buildings/OHS/spills, S-211, NRCan/AB/BC major projects, health-product/recall, macro, permit, and grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or Bearer keys using 12 MCP tools or 41 REST endpoints.
+description: Query 3.2M+ Canadian public, procurement, corporate ownership, compliance (16 registries), workforce (TFWP), provincial grants, logistics/vessels, mining (NRCan 900A), energy/CER, DFO (snapshot through Jun 2023), ESG/emissions, ON large buildings/OHS/spills, S-211, NRCan/AB/BC major projects, health-product/cannabis/recall, macro, permit, and grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or Bearer keys using 12 MCP tools or 45 REST endpoints.
 homepage: https://basho.ca
 api_base: https://api.basho.ca
 mcp_endpoint: https://api.basho.ca/mcp
@@ -25,7 +25,7 @@ Before spending USDC or credits, inspect live row counts, schemas, and sample pa
 |---|---|
 | `GET https://api.basho.ca/.well-known/x402` | Machine-readable x402 v2 route manifest, Base USDC asset, facilitator & MCP metadata |
 | `GET https://api.basho.ca/v1/catalog` | Live row counts, cities, portals, date ranges & query parameter lists |
-| `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `osfi_entities`, `eccc_ghgrp`, `eccc_npri`, `macro_construction`, `hc_products`, `hc_recalls`, `tc_recalls`, `mergers`, `charity_financials`, `spectrum`, `cipo_patents`, `s211`, `major_projects`, `ontario_spills`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
+| `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `osfi_entities`, `eccc_ghgrp`, `eccc_npri`, `macro_construction`, `hc_products`, `hc_cannabis`, `hc_recalls`, `tc_recalls`, `mergers`, `charity_financials`, `spectrum`, `cipo_patents`, `s211`, `major_projects`, `ontario_spills`, `cer_energy`, `dfo`, `ontario_buildings`, `ontario_ohs`, `tfwp_lmias`, `provincial_grants`, `tc_logistics`, `nrcan_mines`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
 | `GET https://api.basho.ca/mcp/manifest.json` | Live MCP tool names, exact prices, and schemas |
 | `GET https://api.basho.ca/openapi.json` | Full OpenAPI 3.1 specification |
 | `GET https://api.basho.ca/v1/rfp/jobs/{id}` | Free polling for async PDF jobs (`/v1/rfp/extract`, `/v1/rfp/diff`, `/v1/docs/verify`) |
@@ -71,7 +71,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 
 | Tool | Price (USD) | Use When |
 |---|---:|---|
-| `audit_canadian_entity` | \$1.00 | Full Canadian vendor due diligence: entity brief, RBQ/AMP/OSIC/REQ/CCAA/CNESST/OrgBook BC/ON OHS, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities, CBCA directors & ISCs, sanctions, ECCC GHGRP & full NPRI emissions, Health Canada marketed DPD/active MDALL licences, safety recalls & TC vehicle recalls, phoenix links, anomalies, shared-address hubs, lobbying, grants & incumbents |
+| `audit_canadian_entity` | \$1.00 | Full Canadian vendor due diligence: entity brief, 16 registries (incl. RBQ/AMP/OSIC/REQ/CCAA/CNESST/QC MELCCFP/MAPAQ/CER/ON PCC/ESDC TFWP/OrgBook BC/ON OHS), FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities, CBCA directors & ISCs, sanctions, TFWP LMIAs, AB provincial grants, TC logistics, HC cannabis, NRCan 900A mines, ECCC GHGRP & full NPRI emissions, HC DPD/MDALL & recalls, TC recalls, phoenix links, anomalies, lobbying, grants & incumbents |
 | `kyb_discrepancy_check` | \$1.00 | Diff declared owners & directors against federal CBCA ISCs/directors, sanctions, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities & phoenix-risk links with a SHA-256 timestamped audit artifact |
 | `score_tender_opportunity` | \$0.75 | Compute a 0–100 Bid/No-Bid score joining pre-computed tender brief, incumbent share, bid-spread benchmarks, buyer cost overruns & lobby-to-award signals |
 | `get_tender_brief` | \$0.50 | Fetch pre-computed EN/FR Go/No-Go tender brief by `reference_number` (check `has_brief=1` first via `search_procurement(kind="tenders")`) |
@@ -81,12 +81,12 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `pre_tender_radar` | \$0.25 | Correlate active lobbying (Federal, QC, BC & Toronto), municipal council signals, AI-extracted federal ATI/IAAC signals, expiring PSPC SOSA & Ontario VOR standing offers & open tenders |
 | `analyze_bid_spreads` | \$0.25 | Query 130K+ historical Quebec SEAO OCDS bid spreads, bidder counts & UNSPSC pricing benchmarks enriched with StatCan BCPI inflation & CMHC housing starts |
 | `lookup_incumbents` | \$0.15 | Look up 30K+ federal CanadaBuys incumbents (with expiry dates) & 9,043 active standing offers (PSPC SOSA + 1,841 Ontario Enterprise VOR) |
-| `search_federal_signals` | \$0.10 | Search 25 sources: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `cer_energy` \| `dfo` \| `extracted_signals` \| `ghgrp` \| `npri` \| `ontario_ecr` \| `ontario_buildings` \| `ontario_ohs` \| `macro_construction` \| `hc_products` \| `hc_recalls` \| `tc_recalls` \| `mergers` \| `charity_financials` \| `spectrum` \| `cipo_patents` \| `s211` \| `major_projects` \| `ontario_spills` |
+| `search_federal_signals` | \$0.10 | Search 30 sources: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `cer_energy` \| `dfo` (snapshot through Jun 2023) \| `extracted_signals` \| `ghgrp` \| `npri` \| `ontario_ecr` \| `ontario_buildings` \| `ontario_ohs` \| `macro_construction` \| `hc_products` \| `hc_recalls` \| `tc_recalls` \| `mergers` \| `charity_financials` \| `spectrum` \| `cipo_patents` \| `s211` \| `major_projects` \| `ontario_spills` \| `tfwp_lmias` \| `provincial_grants` \| `tc_logistics` \| `hc_cannabis` \| `nrcan_mines` |
 | `search_procurement` | \$0.10 | Search `kind` enum: `tenders` \| `contracts` \| `permits` \| `city_permits` \| `council_signals` \| `rulings` \| `lobbying` |
 
 ---
 
-## 4. Paid REST Endpoints (41 Routes)
+## 4. Paid REST Endpoints (45 Routes)
 
 | Method & Path | Price | Notes |
 |---|---:|---|
@@ -107,7 +107,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/extracted-signals` | \$0.10 | 3.8K+ AI-extracted bilingual pre-RFP signals (`source_type=ati\|iaac\|council`, `min_score`, `since`, `lang`) |
 | `GET /v1/emissions` | \$0.10 | ECCC GHGRP (9,168 GHG filings w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, `>=2023`) & Ontario ECR 2025 exceedances (`dataset=ghgrp\|npri\|ontario_ecr`) |
 | `GET /v1/recalls` | \$0.10 | 45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts (`hc`) + 10.7K+ Transport Canada VRDB (`tc`, `>=2020`) |
-| `GET /v1/health-products` | \$0.10 | 47.8K+ Health Canada marketed DPD drugs (13.4K+) & active MDALL medical device licences (34.4K+) |
+| `GET /v1/health-products` | \$0.10 | 48.7K+ Health Canada marketed DPD drugs (13.4K+), active MDALL medical device licences (34.4K+) & licensed cannabis producers (913; `registry=dpd\|mdall\|cannabis`) |
 | `GET /v1/ip` | \$0.10 | 30,590 CIPO corporate patent portfolios (through Oct 2024 + 51 weekly grants through Nov 18, 2025; CSVs frozen upstream) |
 | `GET /v1/spectrum` | \$0.10 | 47,534 ISED SMS TAFL aggregated RF licence profiles (899K+ raw stations) |
 | `GET /v1/mergers` | \$0.10 | 2,565 Competition Bureau Merger Register M&A reviews (`2015–2026`) |
@@ -116,17 +116,21 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/major-projects` | \$0.10 | 1,880 active capital projects (318 NRCan MPI + 936 AB `>=\$5M` + 626 BC `OGL-BC`) |
 | `GET /v1/ontario-spills` | \$0.10 | 21,223 Ontario MECP environmental occurrences & spills (`2023–2025`) |
 | `GET /v1/energy-intel` | \$0.10 | 9,481 CER pipeline O&M activities, financials & abandonment funding assurance |
-| `GET /v1/dfo` | \$0.10 | 992 DFO Fisheries Act Registry authorizations (snapshot thru `2023-06-21`) |
+| `GET /v1/dfo` | \$0.10 | 992 DFO Fisheries Act Registry authorizations (snapshot through Jun 2023) |
 | `GET /v1/large-buildings` | \$0.10 | 8,482 Ontario large buildings (`>50K sq ft`) 2025 energy/water/GHG benchmarks |
 | `GET /v1/ohs-workplaces` | \$0.10 | 33,051 Ontario 2025 named workplace OHS profiles (`100,481` orders) |
-| `GET /v1/federal-signals` | \$0.10 | Unified REST wrapper across all 25 federal/provincial signal datasets (mirrors `search_federal_signals`) |
+| `GET /v1/lmia` | \$0.10 | 157K+ ESDC TFWP Positive LMIA employers (`2024Q1–2026Q2`, aggregated) |
+| `GET /v1/provincial-grants` | \$0.10 | 31,244 Alberta grant payments `>=\$25K CAD` (`current`, `2025-2026`, `2024-2025`) |
+| `GET /v1/logistics` | \$0.10 | 38,715 Transport Canada Air Cargo Security members (`12,428`) & commercial Large Vessels (`26,292`) |
+| `GET /v1/mines` | \$0.10 | 641 NRCan 900A producing mines, smelters, refineries & Top 100 exploration |
+| `GET /v1/federal-signals` | \$0.10 | Unified REST wrapper across all 30 federal/provincial signal datasets (mirrors `search_federal_signals`) |
 | `GET /v1/rulings` | \$0.15 | Bilingual CITT & Quebec AMP procurement rulings (`jurisdiction`, `tribunal`, `topic`, `q`, `lang`) |
 | `GET /v1/incumbents` | \$0.15 | Federal incumbent awards plus 9,043 PSPC SOSA & Ontario Enterprise VOR standing offers (`q`, `supplier`, `buyer`, `region`, `expiring_within_days`) |
 | `GET /v1/entity` | \$0.25 | Cross-referenced contractor dossier (`name` required, optional `neq`) |
 | `GET /v1/radar` | \$0.25 | Cross-dataset pre-tender radar (`q`, `region`, `institution`, `days`, `limit`) |
 | `GET /v1/pricing/spread` | \$0.25 | 130K+ Quebec SEAO bid-spread benchmarks enriched with StatCan BCPI inflation & CMHC housing starts (`unspsc`, `buyer`, `city`, `min_bidders`, `q`) |
 | `GET /v1/tenders/{ref}/brief` | \$0.50 | Pre-computed EN/FR Go/No-Go tender brief (`lang=en\|fr`; returns 404 without charging if uncached) |
-| `POST /v1/compliance/check` | \$1.00 | Multi-registry Canadian contractor compliance audit (15 registries incl. ON MLITSD, FINTRAC AMPs, QC MELCCFP SAP/convictions, QC MAPAQ, CER non-compliances, ON Career College, OrgBook BC v4 + rulings) |
+| `POST /v1/compliance/check` | \$1.00 | Multi-registry Canadian contractor compliance audit (16 registries incl. ON MLITSD, FINTRAC AMPs, QC MELCCFP SAP/convictions, QC MAPAQ, CER non-compliances, ON Career College, ESDC TFWP non-compliant, OrgBook BC v4 + rulings); hard FAIL reserved for debarment/ineligibility/bankruptcy/bans, inspection findings return REVIEW |
 | `POST /v1/kyb/discrepancy-check` | \$1.00 | KYB & beneficial ownership discrepancy check (CBCA, sanctions, FINTRAC MSB & 93 AMPs, 1,357 OSFI entities, phoenix links) with SHA-256 audit artifact |
 | `POST /v1/docs/verify` | \$1.00 | Async bilingual compliance document & Quebec Bill 96 PDF verification (`multipart/form-data`) |
 | `POST /v1/rfp/extract` | \$1.50 | Async Canadian RFP PDF extraction into structured Go/No-Go JSON (up to 25 MB, free polling) |
