@@ -81,12 +81,12 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `pre_tender_radar` | \$0.25 | Correlate active lobbying (Federal, QC, BC & Toronto), municipal council signals, AI-extracted federal ATI/IAAC signals, expiring PSPC SOSA & Ontario VOR standing offers & open tenders |
 | `analyze_bid_spreads` | \$0.25 | Query 130K+ historical Quebec SEAO OCDS bid spreads, bidder counts & UNSPSC pricing benchmarks enriched with StatCan BCPI inflation & CMHC housing starts |
 | `lookup_incumbents` | \$0.15 | Look up 30K+ federal CanadaBuys incumbents (with expiry dates) & 9,043 active standing offers (PSPC SOSA + 1,841 Ontario Enterprise VOR) |
-| `search_federal_signals` | \$0.10 | Search 39 sources: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `cer_energy` \| `dfo` (snapshot through Jun 2023) \| `extracted_signals` \| `ghgrp` \| `npri` \| `ontario_ecr` \| `ontario_buildings` \| `ontario_ohs` \| `macro_construction` \| `hc_products` \| `hc_recalls` \| `tc_recalls` \| `mergers` \| `charity_financials` \| `spectrum` \| `cipo_patents` \| `s211` \| `major_projects` \| `ontario_spills` \| `tfwp_lmias` \| `provincial_grants` \| `tc_logistics` \| `hc_cannabis` \| `nrcan_mines` \| `contaminated_sites` \| `federal_property` \| `nserc_rd` (Tri-Agency 54,065) \| `oqlf` (15,550) \| `financial_regulators` (OSFI+487 QC AMF) \| `consumer_protection` (9,434 lic.+26,264 trends) \| `water_licences` (8,695) \| `clinical_trials` (9,885) \| `alcohol_permits` (20,448) |
+| `search_federal_signals` | \$0.10 | Search 40 sources: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `cer_energy` \| `dfo` (snapshot through Jun 2023) \| `extracted_signals` \| `ghgrp` \| `npri` \| `ontario_ecr` \| `ontario_buildings` \| `ontario_ohs` \| `macro_construction` \| `hc_products` \| `hc_recalls` \| `tc_recalls` \| `mergers` \| `charity_financials` \| `spectrum` \| `cipo_patents` \| `s211` \| `major_projects` \| `ontario_spills` \| `tfwp_lmias` \| `provincial_grants` \| `tc_logistics` \| `hc_cannabis` \| `nrcan_mines` \| `contaminated_sites` \| `federal_property` \| `nserc_rd` (Tri-Agency 54,065) \| `oqlf` (15,550) \| `financial_regulators` (OSFI+487 QC AMF) \| `consumer_protection` (9,434 QC+346 ON lic.+26,264 trends) \| `water_licences` (8,695) \| `clinical_trials` (9,885) \| `alcohol_permits` (20,448) \| `labor_agreements` (8,484) |
 | `search_procurement` | \$0.10 | Search `kind` enum: `tenders` \| `contracts` \| `permits` \| `city_permits` \| `council_signals` \| `rulings` \| `lobbying` |
 
 ---
 
-## 4. Paid REST Endpoints (54 Routes)
+## 4. Paid REST Endpoints (55 Routes)
 
 | Method & Path | Price | Notes |
 |---|---:|---|

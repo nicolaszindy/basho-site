@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bashō — Canadian Public Data on x402 Rails · API, MCP & Tender Briefs</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō serves 3.4M+ Canadian public, procurement, corporate ownership (CBCA directors and ISCs), compliance (18 registries incl. OQLF Bill 96 hard FAIL &amp; HC Cannabis insp.), OSFI &amp; QC AMF regulated financials, QC OPC licences, QC RACJ alcohol permits, AB Water Act licences, HC Clinical Trials, workforce (TFWP LMIAs), AB/QC provincial grants, TC logistics &amp; vessels, HC cannabis, NRCan 900A mines, FCSI contaminated sites, DFRP federal real property &amp; PSPC surplus, Tri-Agency NSERC/SSHRC/CIHR R&amp;D (54,065), NRCan/AB/BC major projects, CER energy intel, DFO (snapshot through Jun 2023), ON large buildings/OHS/spills, M&amp;A, T3010, ISED spectrum, CIPO patents (thru Nov 2025), ECCC GHGRP/NPRI, Health Canada DPD/MDALL &amp; Recalls, StatCan BCPI/CMHC, 4-jurisdiction lobbying, permits, and grid records on Base Mainnet x402 USDC rails (54 paid REST endpoints · 12 public MCP tools)." />
+  <meta name="description" content="Bashō serves 3.4M+ Canadian public, procurement, corporate ownership (CBCA directors and ISCs), compliance (19 registries incl. OQLF Bill 96 hard FAIL, AB Env orders &amp; HC Cannabis insp.), OSFI &amp; QC AMF regulated financials, QC OPC &amp; ON Select licences, QC RACJ alcohol permits, QC collective agreements, AB Water Act licences, HC Clinical Trials, workforce (TFWP LMIAs), AB/QC provincial grants, TC logistics &amp; vessels, HC cannabis, NRCan 900A mines, FCSI contaminated sites, DFRP federal real property &amp; PSPC surplus, Tri-Agency NSERC/SSHRC/CIHR R&amp;D (54,065), NRCan/AB/BC major projects, CER energy intel, DFO (snapshot through Jun 2023), ON large buildings/OHS/spills, M&amp;A, T3010, ISED spectrum, CIPO patents (thru Nov 2025), ECCC GHGRP/NPRI, Health Canada DPD/MDALL &amp; Recalls, StatCan BCPI/CMHC, 4-jurisdiction lobbying, permits, and grid records on Base Mainnet x402 USDC rails (55 paid REST endpoints · 12 public MCP tools)." />
   <link rel="canonical" href="https://basho.ca/" />
   <link rel="alternate" type="text/markdown" title="Bashō Agent Skill Guide" href="https://basho.ca/SKILL.md" />
   <link rel="alternate" type="application/json" title="x402 Discovery Manifest" href="https://api.basho.ca/.well-known/x402" />
@@ -1179,10 +1179,16 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epRacj">20,448 Quebec RACJ active alcohol retailer permits (NEQ-linked, capacity, VLT count)</td>
                     </tr>
                     <tr id="ep-row-alcohol_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-alcohol_permits"></td></tr>
+                    <tr onclick="toggleEndpoint('labor_agreements')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-labor_agreements" class="inline-block w-3 text-tertiary">▸</span>GET /v1/labor-agreements</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCba">8,484 Quebec active collective bargaining agreements (union, employees, expiry, NAICS)</td>
+                    </tr>
+                    <tr id="ep-row-labor_agreements" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-labor_agreements"></td></tr>
                     <tr onclick="toggleEndpoint('federal_signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-federal_signals" class="inline-block w-3 text-tertiary">▸</span>GET /v1/federal-signals</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epFedSignals">Unified REST wrapper across 39 federal/provincial signal datasets (mirrors search_federal_signals)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epFedSignals">Unified REST wrapper across 40 federal/provincial signal datasets (mirrors search_federal_signals)</td>
                     </tr>
                     <tr id="ep-row-federal_signals" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-federal_signals"></td></tr>
                     <tr onclick="toggleEndpoint('kyb_discrepancy')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1260,6 +1266,7 @@
                 <a href="https://api.basho.ca/v1/sample/water_licences" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">water_licences ↗</a>
                 <a href="https://api.basho.ca/v1/sample/clinical_trials" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">clinical_trials ↗</a>
                 <a href="https://api.basho.ca/v1/sample/alcohol_permits" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">alcohol_permits ↗</a>
+                <a href="https://api.basho.ca/v1/sample/labor_agreements" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">labor_agreements ↗</a>
                 <a href="https://api.basho.ca/v1/sample/osfi_entities" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">osfi_entities ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_ghgrp" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_ghgrp ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_npri" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_npri ↗</a>
@@ -1578,7 +1585,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             tagline: "3.3M+ live Canadian procurement, compliance, workforce, logistics, mining, FCSI, DFRP, R&D & energy records",
             summary: "Edge-hosted REST and MCP server serving 3.3M+ daily-updated Canadian public records—contracts (1M+), entities (236K+), tenders (3.5K+), TFWP LMIAs (157K+), AB & QC FECC grants (36K), TC Air Cargo Security (linked) & Large Vessels (specs only), HC cannabis (913), NRCan 900A mines (641), FCSI contaminated sites (24.4K), DFRP real property & PSPC surplus (20K), NSERC R&D partners (2021–2025), pre-computed briefs, spectrum (47.5K), CIPO patents (thru Nov 2025), S-211 (13.2K), major projects (1,880), CER suite & non-compliances (19.1K), DFO (snapshot through Jun 2023), ON buildings/OHS/spills, CRA T3010 (85.5K), M&A, BCPI/CMHC, HC DPD/MDALL & recalls (45K+), GHGRP/NPRI (124K), 109K+ lobbying (CA/QC/BC/ON), 9K+ standing offers, 16 compliance registries, 1,341 OSFI entities, directors/ISCs, anomalies, and 2,000+ entity briefs.",
             deliverables: [
-              "54 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "55 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Federal, provincial & municipal coverage: procurement, macro BCPI/CMHC, Health Canada DPD/MDALL/Recalls, lobbying (4 juris.), OSFI/FINTRAC, ECCC GHGRP/NPRI & grid",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
@@ -1704,7 +1711,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "hero.ctaSkill": "Agent SKILL.md ↗",
           "api.eyebrow": "API & MCP",
           "api.title": "Programmatic Canadian public & procurement intelligence.",
-          "api.subtitle": "Query 3.4M+ live edge records across contracts, active tenders, TFWP LMIAs (157K+), AB & QC FECC grants (36,009 >=$25K), TC Air Cargo Security (linked) & Large Vessels (specs only), HC cannabis (913 + 50 flagged insp.), HC Clinical Trials (9,885), NRCan 900A mines (641), FCSI contaminated sites (24,433), DFRP federal real property & PSPC surplus (20,028), Tri-Agency NSERC/SSHRC/CIHR R&D (54,065), QC OQLF Bill 96 (15,550 cert. + 24 NC hard FAIL), OSFI + 487 QC AMF, QC OPC (9,434 lic. + 26,264 trends), QC RACJ alcohol permits (20,448), AB Water Act (8,695), tender briefs, spectrum (47.5K), CIPO patents (thru Nov 2025), S-211 (13.2K), major projects (1,880), CER energy (9.4K+) & non-compliances (19.1K), DFO (snapshot through Jun 2023), ON buildings/OHS/spills, CRA T3010 (85.5K), M&A, StatCan BCPI/CMHC, HC DPD/MDALL & recalls (45K+), standing offers (9K+), ECCC GHGRP/NPRI (124K), 109K+ lobbying (CA/QC/BC/ON), 18 compliance registries, directors & ISCs, anomalies, and 2,000+ entity briefs via 54 paid REST endpoints or 12 public MCP tools.",
+          "api.subtitle": "Query 3.4M+ live edge records across contracts, active tenders, TFWP LMIAs (157K+), AB & QC FECC grants (36,009 >=$25K), TC Air Cargo Security (linked) & Large Vessels (specs only), HC cannabis (913 + 50 flagged insp.), HC Clinical Trials (9,885), NRCan 900A mines (641), FCSI contaminated sites (24,433), DFRP federal real property & PSPC surplus (20,028), Tri-Agency NSERC/SSHRC/CIHR R&D (54,065), QC OQLF Bill 96 (15,550 cert. + 24 NC hard FAIL), OSFI + 487 QC AMF, QC OPC (9,434 lic. + 26,264 trends) & ON Select licences (346), QC RACJ alcohol permits (20,448), QC collective agreements (8,484), AB Water Act (8,695), tender briefs, spectrum (47.5K), CIPO patents (thru Nov 2025), S-211 (13.2K), major projects (1,880), CER energy (9.4K+) & non-compliances (19.1K), DFO (snapshot through Jun 2023), ON buildings/OHS/spills, CRA T3010 (85.5K), M&A, StatCan BCPI/CMHC, HC DPD/MDALL & recalls (45K+), standing offers (9K+), ECCC GHGRP/NPRI (124K), 109K+ lobbying (CA/QC/BC/ON), 19 compliance registries, directors & ISCs, anomalies, and 2,000+ entity briefs via 55 paid REST endpoints or 12 public MCP tools.",
           "api.liveBadge": "LIVE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Scored Permits",
           "api.cSignals": "Council Signals",
@@ -1765,11 +1772,12 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epNserc": "54,065 Tri-Agency R&D partners & awards (NSERC 23,448 + SSHRC 21,043 + CIHR 9,574)",
           "api.epOqlf": "15,550 Quebec Bill 96 / OQLF francisation certified (24 non-compliant hard FAIL)",
           "api.epFinReg": "Unified Federal OSFI + 487 Quebec AMF regulated institutions & annual financials",
-          "api.epOpc": "9,434 Quebec OPC active merchant licences (NEQ-linked) + 26,264 unverified sector trends",
+          "api.epOpc": "9,434 QC OPC & 346 ON Select licensed businesses + 26,264 unverified QC sector trends",
           "api.epAbWater": "8,695 Alberta Water Act active corporate/institutional allocations by basin & purpose",
           "api.epCtd": "9,885 Health Canada Clinical Trials Database (CTD) protocols, sponsors & drugs",
           "api.epRacj": "20,448 Quebec RACJ active alcohol retailer permits (NEQ-linked, capacity, VLT count)",
-          "api.epFedSignals": "Unified REST wrapper across 39 federal/provincial signal datasets (mirrors search_federal_signals)",
+          "api.epCba": "8,484 Quebec active collective bargaining agreements (union, employees, expiry, NAICS)",
+          "api.epFedSignals": "Unified REST wrapper across 40 federal/provincial signal datasets (mirrors search_federal_signals)",
           "api.epKyb": "KYB discrepancy check (CBCA ISC, sanctions, FINTRAC MSB & 93 AMPs, 1,357 OSFI entities, phoenix links) + SHA-256 audit",
           "api.epDocsVerify": "Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)",
           "api.epGridHq": "Hydro-Québec demand, generation mix & imports/exports time series (hourly sync, REST-only)",
@@ -1964,11 +1972,12 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epNserc": "54 065 partenaires et subventions des trois organismes (CRSNG, CRSH et IRSC)",
           "api.epOqlf": "15 550 entreprises certifiées francisation Loi 96 / OQLF (24 non conformes = FAIL)",
           "api.epFinReg": "Institutions financières réglementées BSIF + 487 AMF Québec et états financiers",
-          "api.epOpc": "9 434 permis actifs OPC Québec (liés NEQ) + 26 264 tendances sectorielles (non vérifiées)",
+          "api.epOpc": "9 434 permis actifs OPC QC et 346 licences ON + 26 264 tendances QC (non vérifiées)",
           "api.epAbWater": "8 695 droits d'eau actifs Alberta Water Act (entreprises/institutions, par bassin)",
           "api.epCtd": "9 885 essais cliniques Santé Canada (CTD : protocoles, promoteurs et médicaments)",
           "api.epRacj": "20 448 permis actifs d'alcool RACJ Québec (liés NEQ, capacité, appareils VL)",
-          "api.epFedSignals": "Passerelle REST unifiée vers 39 jeux de données fédéraux/provinciaux (miroir de search_federal_signals)",
+          "api.epCba": "8 484 conventions collectives actives au Québec (syndicat, salariés, échéance, SCIAN)",
+          "api.epFedSignals": "Passerelle REST unifiée vers 40 jeux de données fédéraux/provinciaux (miroir de search_federal_signals)",
           "api.epKyb": "Vérification KYB (LCSA, sanctions, CANAFE ESM et 93 SAP, 1 357 entités BSIF, liens phénix) avec preuve SHA-256",
           "api.epDocsVerify": "Vérification asynchrone bilingue de conformité documentaire et Loi 96 (RBQ/CNESST, assurances, statuts)",
           "api.epGridHq": "Séries chronologiques Hydro-Québec : demande, production par filière et échanges (synchro horaire, REST uniquement)",
