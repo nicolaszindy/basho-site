@@ -1,6 +1,6 @@
 # Bashō Canadian Public & Procurement Intelligence API
 
-> Machine-payable (x402 USDC on Base eip155:8453) and Bearer-key API (25 paid REST endpoints) + Remote MCP server (12 public tools) serving 2.4M+ edge records across Canadian commercial construction permits (6 cities), municipal council & major infrastructure pipeline signals, federal/SEAO/municipal contract awards (1M+ records), active public tenders (7 portals) & pre-computed Go/No-Go briefs, bid-spread pricing & incumbent expiry radar, Federal AI Register & ATI summaries, multi-registry contractor compliance & KYB dossiers (incl. CBCA directors/ISCs, sanctions, FINTRAC MSB, OrgBook BC & ON MLITSD OHS), provincial electricity grids (Hydro-Québec & IESO, REST-only), and CITT/AMP procurement rulings.
+> Machine-payable (x402 USDC on Base eip155:8453) and Bearer-key API (26 paid REST endpoints) + Remote MCP server (12 public tools) serving 2.4M+ edge records across Canadian commercial construction permits (6 cities), municipal council & major infrastructure pipeline signals, AI-extracted ATI/IAAC/council procurement signals, federal/SEAO/municipal contract awards (1M+ records), active public tenders (7 portals) & pre-computed Go/No-Go briefs, bid-spread pricing & incumbent expiry radar, Federal AI Register & ATI summaries, multi-registry contractor compliance & KYB dossiers (incl. CBCA directors/ISCs, sanctions, FINTRAC MSB, OrgBook BC & ON MLITSD OHS), provincial electricity grids (Hydro-Québec & IESO, REST-only), and CITT/AMP procurement rulings.
 
 - Base URL: https://api.basho.ca
 - Live Coverage Catalog (Free): https://api.basho.ca/v1/catalog
@@ -27,7 +27,7 @@
 - GET /v1/entity ($0.25): Cross-referenced contractor dossier across 232K+ entities, awards, permits, council signals, risk registries & lobbying
 - GET /v1/rulings ($0.15): Bilingual CITT & Quebec AMP procurement/construction rulings
 - GET /v1/lobbying ($0.10): Quebec Carrefour Lobby mandates & Federal OCL registrations/communications
-- GET /v1/radar ($0.25): Cross-dataset pre-tender radar joining active lobbying, municipal council signals & open tenders
+- GET /v1/radar ($0.25): Cross-dataset pre-tender radar joining active lobbying, municipal council signals, AI-extracted federal ATI/IAAC signals & open tenders
 - GET /v1/ai-register ($0.10): Federal Government of Canada AI Register (params: org, status, q, limit, offset)
 - GET /v1/ati ($0.10): Completed federal Access to Information (ATI) request summaries (params: org, year, q, limit, offset)
 - GET /v1/iaac ($0.10): Federal IAAC impact assessment projects (params: proponent, province, status, q, limit, offset)
@@ -35,6 +35,7 @@
 - GET /v1/cfia-amps ($0.10): CFIA Administrative Monetary Penalties enforcement notices (params: source_file, q, limit, offset)
 - GET /v1/cer-incidents ($0.10): Canada Energy Regulator pipeline incidents (params: company, province, substance, year, q, limit, offset)
 - GET /v1/city-permits ($0.10): Raw municipal building permits across Montreal, Toronto, Calgary & Vancouver (params: city, permit_type, status, min_cost, since, q, limit, offset)
+- GET /v1/extracted-signals ($0.10): AI-extracted bilingual pre-RFP procurement signals from federal ATI, IAAC & council filings (params: source_type, signal_type, department, province, min_score, since, q, lang, limit, offset)
 - GET /v1/grid/hq ($0.05): Hydro-Québec demand, generation mix & imports/exports time series (hourly sync, REST-only)
 - GET /v1/grid/ieso ($0.05): IESO Ontario demand & generator output by fuel type (hourly sync, REST-only)
 - POST /v1/compliance/check ($1.00): Contractor eligibility & compliance audit across OSIC, AMP RENA/REA, RBQ, REQ, OSB CCAA, CNESST, OrgBook BC API v4 & Ontario MLITSD OHS convictions + CITT/AMP rulings

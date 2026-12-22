@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bashō — Canadian Public Intelligence API, MCP &amp; Tender Briefs</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō operates a 25-endpoint REST &amp; 12-tool MCP API serving 2.4M+ Canadian procurement, permit, regulatory, ownership (federal directors &amp; ISCs), SEAO cost overrun, anomaly, and pre-computed tender brief records alongside page-cited Go/No-Go briefs." />
+  <meta name="description" content="Bashō operates a 26-endpoint REST &amp; 12-tool MCP API serving 2.4M+ Canadian procurement, permit, regulatory, ownership (federal directors &amp; ISCs), SEAO cost overrun, anomaly, AI-extracted signal, and pre-computed tender brief records alongside page-cited Go/No-Go briefs." />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -873,6 +873,12 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">Recent raw municipal building permits (Montréal, Toronto, Calgary &amp; Vancouver)</td>
                     </tr>
                     <tr id="ep-row-city_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-city_permits"></td></tr>
+                    <tr onclick="toggleEndpoint('extracted_signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-extracted_signals" class="inline-block w-3 text-tertiary">▸</span>GET /v1/extracted-signals</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epExtractedSignals">AI-extracted bilingual pre-RFP signals from federal ATI, IAAC &amp; municipal council filings</td>
+                    </tr>
+                    <tr id="ep-row-extracted_signals" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-extracted_signals"></td></tr>
                     <tr class="hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap">POST /v1/kyb/discrepancy-check</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
@@ -1196,7 +1202,7 @@
             tagline: "2.4M+ live Canadian procurement, permit, regulatory & energy records",
             summary: "Edge-hosted REST and MCP server serving 2.4M+ daily-updated Canadian public records—contracts (1M+), entities (232K+), active tenders (3.6K+), pre-computed tender briefs (1,660 EN/FR rows), scored & raw municipal permits, federal IAAC projects, grants ($100K+), AI Register, ATI disclosures, CFIA AMPs, CER pipeline incidents, lobbying, multi-registry compliance, federal directors (24.6K+) & ISCs (7.9K+), SEAO cost overruns, procurement anomalies (contract splitting, tight spreads, lobby-to-award), and 2,000+ entity briefs—via Base Mainnet x402 USDC or prepaid Bearer keys.",
             deliverables: [
-              "25 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "26 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Federal, provincial & municipal coverage: procurement, permits (MTL/TO/CG/VAN), IAAC, grants, CFIA, CER, grid & compliance",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
@@ -1208,7 +1214,7 @@
             tagline: "2,4 M+ dossiers publics canadiens : marchés, permis, réglementation et énergie",
             summary: "Serveur REST et MCP distribué en périphérie donnant accès à 2,4 M+ dossiers publics canadiens mis à jour quotidiennement — contrats (1 M+), entités (232 k+), appels d'offres actifs (3,6 k+), notes d'appels d'offres pré-calculées (1 660 lignes FR/EN), permis municipaux scorés et bruts, projets AEIC, subventions fédérales (100 k$+), Registre IA, AIPRP, sanctions ACIA, incidents REC, lobbyisme, administrateurs (24,6 k+) et PSC (7,9 k+) fédéraux, anomalies de marchés et 2 000+ fiches d'entités — via x402 USDC (Base Mainnet) ou clés Bearer prépayées.",
             deliverables: [
-              "25 points de terminaison REST payants + serveur MCP à 12 outils (/mcp)",
+              "26 points de terminaison REST payants + serveur MCP à 12 outils (/mcp)",
               "Couverture fédérale, provinciale et municipale : marchés, permis (MTL/TO/CG/VAN), AEIC, subventions, ACIA, REC, réseau électrique et conformité",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
@@ -1287,7 +1293,7 @@
           "hero.ctaApi": "API & MCP Docs",
           "api.eyebrow": "API & MCP",
           "api.title": "Programmatic Canadian public & procurement intelligence.",
-          "api.subtitle": "Query 2.4M+ live edge records across contracts, active tenders, pre-computed tender briefs, scored & raw municipal permits, council signals, federal IAAC projects, grants ($100K+), AI Register, ATI summaries, CFIA penalties, CER pipeline incidents, lobbying, multi-registry compliance, federal directors & ISCs, SEAO cost overruns, procurement anomalies, and 2,000+ entity briefs via 25 paid REST endpoints or 12 public MCP tools. Updated daily and billed per call.",
+          "api.subtitle": "Query 2.4M+ live edge records across contracts, active tenders, pre-computed tender briefs, scored & raw municipal permits, council signals, AI-extracted ATI/IAAC signals, federal IAAC projects, grants ($100K+), AI Register, ATI summaries, CFIA penalties, CER pipeline incidents, lobbying, multi-registry compliance, federal directors & ISCs, SEAO cost overruns, procurement anomalies, and 2,000+ entity briefs via 26 paid REST endpoints or 12 public MCP tools. Updated daily and billed per call.",
           "api.liveBadge": "LIVE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Scored Permits",
           "api.cSignals": "Council Signals",
@@ -1324,6 +1330,7 @@
           "api.epCfia": "CFIA Administrative Monetary Penalties (AMPs) enforcement notices",
           "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
           "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
+          "api.epExtractedSignals": "AI-extracted bilingual pre-RFP signals from federal ATI, IAAC & municipal council filings",
           "api.epKyb": "KYB & beneficial ownership discrepancy check (CBCA ISC, sanctions, FINTRAC, phoenix links) with SHA-256 audit artifact",
           "api.epDocsVerify": "Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)",
           "api.epGridHq": "Hydro-Québec demand, generation mix & imports/exports time series (hourly sync, REST-only)",
@@ -1343,7 +1350,7 @@
           "nav.contact": "Contact",
           "hero.eyebrow": "Canadian Public Intelligence API, MCP & Tender Briefs",
           "hero.h1": "Executive clarity for public tenders.",
-          "hero.subtitle": "Bashō pairs a 2.4M+ record Canadian public-data API (25 paid REST endpoints) & 12-tool MCP server (procurement, pre-computed tender briefs, permits, grants, IAAC, CER, CFIA, federal directors & ISCs, cost overruns & anomalies) with page-cited Go/No-Go tender briefs — built and operated from Québec City.",
+          "hero.subtitle": "Bashō pairs a 2.4M+ record Canadian public-data API (26 paid REST endpoints) & 12-tool MCP server (procurement, pre-computed tender briefs, permits, grants, IAAC, CER, CFIA, federal directors & ISCs, cost overruns & anomalies) with page-cited Go/No-Go tender briefs — built and operated from Québec City.",
           "hero.ctaSecondary": "Our methodology",
           "cap.c1Title": "4-Page Go/No-Go Briefs",
           "cap.c1Sub": "Concise executive dossiers built for estimating desks.",
@@ -1422,7 +1429,7 @@
           "hero.ctaApi": "Documentation API & MCP",
           "api.eyebrow": "API & MCP",
           "api.title": "Intelligence publique et marchés publics canadiens par API.",
-          "api.subtitle": "Interrogez 2,4 M+ dossiers en périphérie : contrats, appels d'offres actifs, notes d'appels d'offres pré-calculées, permis municipaux scorés et bruts, signaux municipaux, projets AEIC, subventions fédérales (100 k$+), Registre IA, AIPRP, sanctions ACIA, incidents REC, lobbyisme, conformité multi-registres, administrateurs et PSC fédéraux, dépassements SEAO, anomalies et 2 000+ fiches d'entités via 25 points de terminaison REST ou 12 outils MCP. Mis à jour quotidiennement et facturé à l'appel.",
+          "api.subtitle": "Interrogez 2,4 M+ dossiers en périphérie : contrats, appels d'offres actifs, notes d'appels d'offres pré-calculées, permis municipaux scorés et bruts, signaux municipaux et signaux extraits par IA (AIPRP/AEIC), projets AEIC, subventions fédérales (100 k$+), Registre IA, AIPRP, sanctions ACIA, incidents REC, lobbyisme, conformité multi-registres, administrateurs et PSC fédéraux, dépassements SEAO, anomalies et 2 000+ fiches d'entités via 26 points de terminaison REST ou 12 outils MCP. Mis à jour quotidiennement et facturé à l'appel.",
           "api.liveBadge": "EN LIGNE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Permis scorés",
           "api.cSignals": "Signaux conseils",
@@ -1459,6 +1466,7 @@
           "api.epCfia": "Sanctions administratives pécuniaires (SAP) de l'ACIA",
           "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
           "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
+          "api.epExtractedSignals": "Signaux pré-appels d'offres bilingues extraits par IA (AIPRP, AEIC et conseils municipaux)",
           "api.epKyb": "Vérification KYB et divergences de bénéficiaires ultimes (LCSA, sanctions, CANAFE, liens phénix) avec preuve SHA-256",
           "api.epDocsVerify": "Vérification asynchrone bilingue de conformité documentaire et Loi 96 (RBQ/CNESST, assurances, statuts)",
           "api.epGridHq": "Séries chronologiques Hydro-Québec : demande, production par filière et échanges (synchro horaire, REST uniquement)",
@@ -1478,7 +1486,7 @@
           "nav.contact": "Contact",
           "hero.eyebrow": "API d'intelligence publique canadienne, MCP & Notes d'appels d'offres",
           "hero.h1": "Clarté exécutive pour les appels d'offres publics.",
-          "hero.subtitle": "Bashō combine une API de données publiques canadiennes de 2,4 M+ dossiers (25 points de terminaison REST) et un serveur MCP à 12 outils (marchés publics, notes pré-calculées, permis, subventions, AEIC, REC, ACIA, administrateurs/PSC, anomalies et conformité) avec des notes Go/No-Go de 4 pages citées par page — opérés depuis Québec.",
+          "hero.subtitle": "Bashō combine une API de données publiques canadiennes de 2,4 M+ dossiers (26 points de terminaison REST) et un serveur MCP à 12 outils (marchés publics, notes pré-calculées, permis, subventions, AEIC, REC, ACIA, administrateurs/PSC, anomalies et conformité) avec des notes Go/No-Go de 4 pages citées par page — opérés depuis Québec.",
           "hero.ctaSecondary": "Notre méthodologie",
           "cap.c1Title": "Notes Go/No-Go de 4 pages",
           "cap.c1Sub": "Dossiers exécutifs concis conçus pour les estimateurs.",
