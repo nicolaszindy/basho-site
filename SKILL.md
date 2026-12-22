@@ -12,7 +12,7 @@ x402_discovery: https://api.basho.ca/.well-known/x402
 Use Bashō whenever a user or autonomous workflow needs **verified, structured Canadian public-sector data** across federal, provincial, and municipal registries:
 
 - **Public procurement, pricing & macro intelligence:** Active tenders (7 portals), 1M+ awarded contracts, 130K+ Quebec SEAO bid spreads & cost overruns enriched with 39,638 StatCan BCPI construction inflation & CMHC housing starts rows, 30K+ federal incumbents, 9,043 active standing offers (PSPC SOSA + 1,841 Ontario Enterprise VOR), pre-computed bilingual Go/No-Go tender briefs, council capital signals, and AI-extracted ATI/IAAC procurement signals.
-- **Canadian vendor due diligence, KYB & compliance:** 232K+ resolved Canadian entities (`NEQ` / `BN9` / `corp_number`), CBCA directors & Individuals with Significant Control (ISCs), SEMA/OFAC/UN sanctions, FINTRAC MSB registry & 93 FINTRAC AML monetary penalties (AMPs), 1,341 OSFI federally regulated financial institutions & pension plans, 38,180 Health Canada active DPD drugs & MDALL medical device licences + 34,571 Canada Recalls/Safety Alerts, RBQ licences, Quebec AMP RENA/REA, Federal OSIC debarment, Quebec REQ status, OSB CCAA insolvencies, CNESST & Ontario MLITSD OHS convictions, OrgBook BC, phoenix-risk links, and procurement anomalies.
+- **Canadian vendor due diligence, KYB & compliance:** 232K+ resolved Canadian entities (`NEQ` / `BN9` / `corp_number`), CBCA directors & Individuals with Significant Control (ISCs), SEMA/OFAC/UN sanctions, FINTRAC MSB registry & 93 FINTRAC AML monetary penalties (AMPs), 1,341 OSFI federally regulated financial institutions & pension plans, 47,823 Health Canada marketed DPD drugs (13,421) & active MDALL medical device licences (34,402), 34,571 Canada Recalls/Safety Alerts, 10,740 Transport Canada VRDB vehicle/equipment recalls (>=2020), RBQ licences, Quebec AMP RENA/REA, Federal OSIC debarment, Quebec REQ status, OSB CCAA insolvencies, CNESST & Ontario MLITSD OHS convictions, OrgBook BC, phoenix-risk links, and procurement anomalies.
 - **Regulatory, ESG/emissions, infrastructure & energy feeds:** Federal AI Register, Access to Information (ATI) summaries, IAAC environmental assessments, ECCC GHGRP facility greenhouse gas emissions (9,168 rows, 99.8% CRA BN9) & full ECCC NPRI facility pollutant releases (124,065 rows across all 8,840 Canadian facilities >=2023), federal grants (>=\$100K CAD), CFIA AMPs, CER pipeline incidents, commercial & raw municipal building permits (6 cities), 109,358 lobbying disclosures (Federal OCL, Quebec CLQ, BC ORL & City of Toronto), and hourly Hydro-Québec / IESO Ontario grid telemetry.
 
 ---
@@ -25,7 +25,7 @@ Before spending USDC or credits, inspect live row counts, schemas, and sample pa
 |---|---|
 | `GET https://api.basho.ca/.well-known/x402` | Machine-readable x402 v2 route manifest, Base USDC asset, facilitator & MCP metadata |
 | `GET https://api.basho.ca/v1/catalog` | Live row counts, cities, portals, date ranges & query parameter lists |
-| `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `osfi_entities`, `eccc_ghgrp`, `eccc_npri`, `macro_construction`, `hc_products`, `hc_recalls`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
+| `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `osfi_entities`, `eccc_ghgrp`, `eccc_npri`, `macro_construction`, `hc_products`, `hc_recalls`, `tc_recalls`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
 | `GET https://api.basho.ca/mcp/manifest.json` | Live MCP tool names, exact prices, and schemas |
 | `GET https://api.basho.ca/openapi.json` | Full OpenAPI 3.1 specification |
 | `GET https://api.basho.ca/v1/rfp/jobs/{id}` | Free polling for async PDF jobs (`/v1/rfp/extract`, `/v1/rfp/diff`, `/v1/docs/verify`) |
@@ -71,7 +71,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 
 | Tool | Price (USD) | Use When |
 |---|---:|---|
-| `audit_canadian_entity` | \$1.00 | Full Canadian vendor due diligence: entity brief, RBQ/AMP/OSIC/REQ/CCAA/CNESST/OrgBook BC/ON OHS, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities, CBCA directors & ISCs, sanctions, ECCC GHGRP & full NPRI emissions, Health Canada DPD/MDALL active licences & safety recalls, phoenix links, anomalies, shared-address hubs, lobbying, grants & incumbents |
+| `audit_canadian_entity` | \$1.00 | Full Canadian vendor due diligence: entity brief, RBQ/AMP/OSIC/REQ/CCAA/CNESST/OrgBook BC/ON OHS, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities, CBCA directors & ISCs, sanctions, ECCC GHGRP & full NPRI emissions, Health Canada marketed DPD/active MDALL licences, safety recalls & TC vehicle recalls, phoenix links, anomalies, shared-address hubs, lobbying, grants & incumbents |
 | `kyb_discrepancy_check` | \$1.00 | Diff declared owners & directors against federal CBCA ISCs/directors, sanctions, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities & phoenix-risk links with a SHA-256 timestamped audit artifact |
 | `score_tender_opportunity` | \$0.75 | Compute a 0–100 Bid/No-Bid score joining pre-computed tender brief, incumbent share, bid-spread benchmarks, buyer cost overruns & lobby-to-award signals |
 | `get_tender_brief` | \$0.50 | Fetch pre-computed EN/FR Go/No-Go tender brief by `reference_number` (check `has_brief=1` first via `search_procurement(kind="tenders")`) |
@@ -81,7 +81,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `pre_tender_radar` | \$0.25 | Correlate active lobbying (Federal, QC, BC & Toronto), municipal council signals, AI-extracted federal ATI/IAAC signals, expiring PSPC SOSA & Ontario VOR standing offers & open tenders |
 | `analyze_bid_spreads` | \$0.25 | Query 130K+ historical Quebec SEAO OCDS bid spreads, bidder counts & UNSPSC pricing benchmarks enriched with StatCan BCPI inflation & CMHC housing starts |
 | `lookup_incumbents` | \$0.15 | Look up 30K+ federal CanadaBuys incumbents (with expiry dates) & 9,043 active standing offers (PSPC SOSA + 1,841 Ontario Enterprise VOR) |
-| `search_federal_signals` | \$0.10 | Search `source` enum: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `extracted_signals` \| `ghgrp` \| `npri` \| `macro_construction` \| `hc_products` \| `hc_recalls` |
+| `search_federal_signals` | \$0.10 | Search `source` enum: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `extracted_signals` \| `ghgrp` \| `npri` \| `macro_construction` \| `hc_products` \| `hc_recalls` \| `tc_recalls` |
 | `search_procurement` | \$0.10 | Search `kind` enum: `tenders` \| `contracts` \| `permits` \| `city_permits` \| `council_signals` \| `rulings` \| `lobbying` |
 
 ---
