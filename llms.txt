@@ -6,14 +6,17 @@
 - Live Coverage Catalog (Free): https://api.basho.ca/v1/catalog
 - Live Sample Payloads (Free): https://api.basho.ca/v1/sample/{resource}
 - OpenAPI 3.1 Spec (Free): https://api.basho.ca/openapi.json
+- x402 Discovery Manifest (Free): https://api.basho.ca/.well-known/x402
 - MCP Pricing Manifest (Free): https://api.basho.ca/mcp/manifest.json
+- Agent Skill Guide (Free): https://basho.ca/SKILL.md
 - Remote MCP Endpoint (Streamable HTTP): https://api.basho.ca/mcp
 - Website & API Key Portal: https://basho.ca
 - Payment Rails: x402 exact (USDC on Base eip155:8453) or Authorization: Bearer <api_key>
 
 ## Free Discovery & Polling Endpoints
+- GET /.well-known/x402 (Free): Machine-readable x402 v2 discovery manifest (all 26 paid routes, prices, network, facilitator & MCP endpoint)
 - GET /v1/catalog (Free): Live row counts, cities, portals, date ranges, and exact column schemas per endpoint
-- GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, rulings, lobbying, entity, radar, compliance, rfp_extract, or rfp_diff
+- GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, tender_brief, rulings, lobbying, entity, radar, compliance, kyb_discrepancy, docs_verify, pricing_spread, incumbents, ai_register, ati, iaac, grants, cfia_amps, cer_incidents, city_permits, extracted_signals, grid_hq, grid_ieso, rfp_extract, rfp_diff, or mcp
 - GET /v1/rfp/jobs/{id} (Free): Poll async RFP extract/diff & doc_verify job status and retrieve completed JSON
 
 ## Paid Endpoints & Pricing (USD)
