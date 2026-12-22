@@ -1,6 +1,6 @@
 ---
 name: basho-canada-public-intel
-description: Query 2.9M+ Canadian public, procurement, corporate ownership, compliance, ESG/emissions, Ontario spills, S-211 forced-labour, NRCan major projects, health-product/recall, construction macro, permit, regulatory, and electricity-grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or prepaid Bearer API keys using 12 Remote MCP tools or 36 REST endpoints.
+description: Query 2.9M+ Canadian public, procurement, corporate ownership, compliance, ESG/emissions, Ontario spills, S-211 forced-labour, NRCan major projects, health-product/recall, construction macro, permit, regulatory, and electricity-grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or prepaid Bearer API keys using 12 Remote MCP tools or 37 REST endpoints.
 homepage: https://basho.ca
 api_base: https://api.basho.ca
 mcp_endpoint: https://api.basho.ca/mcp
@@ -86,7 +86,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 
 ---
 
-## 4. Paid REST Endpoints (36 Routes)
+## 4. Paid REST Endpoints (37 Routes)
 
 | Method & Path | Price | Notes |
 |---|---:|---|
@@ -105,8 +105,9 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/cer-incidents` | \$0.10 | 2K+ Canada Energy Regulator pipeline incidents (`company`, `province`, `substance`, `year`) |
 | `GET /v1/city-permits` | \$0.10 | 11.1K+ raw municipal building permits (Montreal, Toronto, Calgary, Vancouver) |
 | `GET /v1/extracted-signals` | \$0.10 | 3.8K+ AI-extracted bilingual pre-RFP signals (`source_type=ati\|iaac\|council`, `min_score`, `since`, `lang`) |
-| `GET /v1/emissions` | \$0.10 | ECCC GHGRP (9,168 GHG filings w/ BN9), full NPRI (124,065 rows `>=2023`) & Ontario ECR 2025 exceedances (`dataset=ghgrp\|npri\|ontario_ecr`) |
-| `GET /v1/recalls` | \$0.10 | Canada Recalls & Safety Alerts (`hc`) + Transport Canada VRDB (`tc`, `>=2020`; `registry=hc\|tc`) |
+| `GET /v1/emissions` | \$0.10 | ECCC GHGRP (9,168 GHG filings w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, `>=2023`) & Ontario ECR 2025 exceedances (`dataset=ghgrp\|npri\|ontario_ecr`) |
+| `GET /v1/recalls` | \$0.10 | 45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts (`hc`) + 10.7K+ Transport Canada VRDB (`tc`, `>=2020`) |
+| `GET /v1/health-products` | \$0.10 | 47.8K+ Health Canada marketed DPD drugs (13.4K+) & active MDALL medical device licences (34.4K+) |
 | `GET /v1/ip` | \$0.10 | 30,590 CIPO corporate patent portfolios (through Oct 2024 + 51 weekly grants through Nov 18, 2025; CSVs frozen upstream) |
 | `GET /v1/spectrum` | \$0.10 | 47,534 ISED SMS TAFL aggregated RF licence profiles (899K+ raw stations) |
 | `GET /v1/mergers` | \$0.10 | 2,565 Competition Bureau Merger Register M&A reviews (`2015–2026`) |

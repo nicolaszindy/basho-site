@@ -47,6 +47,7 @@
     "https://api.basho.ca/v1/extracted-signals",
     "https://api.basho.ca/v1/emissions",
     "https://api.basho.ca/v1/recalls",
+    "https://api.basho.ca/v1/health-products",
     "https://api.basho.ca/v1/ip",
     "https://api.basho.ca/v1/spectrum",
     "https://api.basho.ca/v1/mergers",
@@ -223,7 +224,7 @@
       "url": "https://api.basho.ca/v1/emissions",
       "price_usd": "$0.10",
       "network": "eip155:8453",
-      "description": "ECCC GHGRP (9.1K+ GHG filings w/ BN9), full NPRI (>=2023) & Ontario ECR 2025 named-facility exceedances"
+      "description": "ECCC GHGRP (9.1K+ GHG w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, >=2023) & Ontario ECR 2025 exceedances"
     },
     {
       "method": "GET",
@@ -231,7 +232,15 @@
       "url": "https://api.basho.ca/v1/recalls",
       "price_usd": "$0.10",
       "network": "eip155:8453",
-      "description": "Health Canada/CFIA/TC Recalls & Safety Alerts + Transport Canada VRDB vehicle recalls (>=2020)"
+      "description": "45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts + 10.7K+ Transport Canada VRDB vehicle recalls (>=2020)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/health-products",
+      "url": "https://api.basho.ca/v1/health-products",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "47.8K+ Health Canada marketed DPD drugs (13.4K+) & active MDALL medical device licences (34.4K+)"
     },
     {
       "method": "GET",
@@ -271,7 +280,7 @@
       "url": "https://api.basho.ca/v1/s211",
       "price_usd": "$0.10",
       "network": "eip155:8453",
-      "description": "13.7K+ Public Safety Canada S-211 Forced Labour Act filings (2024\u20132026)"
+      "description": "13.2K+ Public Safety Canada S-211 Forced Labour Act filings (2024\u20132026)"
     },
     {
       "method": "GET",
