@@ -1,6 +1,6 @@
 ---
 name: basho-canada-public-intel
-description: Query 2.4M+ Canadian public, procurement, corporate ownership, compliance, permit, regulatory, and electricity-grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or prepaid Bearer API keys using 12 Remote MCP tools or 26 REST endpoints.
+description: Query 2.5M+ Canadian public, procurement, corporate ownership, compliance, ESG/emissions, permit, regulatory, and electricity-grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or prepaid Bearer API keys using 12 Remote MCP tools or 26 REST endpoints.
 homepage: https://basho.ca
 api_base: https://api.basho.ca
 mcp_endpoint: https://api.basho.ca/mcp
@@ -11,9 +11,9 @@ x402_discovery: https://api.basho.ca/.well-known/x402
 
 Use Bashō whenever a user or autonomous workflow needs **verified, structured Canadian public-sector data** across federal, provincial, and municipal registries:
 
-- **Public procurement & pre-RFP intelligence:** Active tenders (7 portals), 1M+ awarded contracts, 130K+ Quebec SEAO bid spreads & cost overruns, 30K+ federal incumbents, 7.2K+ PSPC standing offers, pre-computed bilingual Go/No-Go tender briefs, council capital signals, and AI-extracted ATI/IAAC procurement signals.
-- **Canadian vendor due diligence, KYB & compliance:** 232K+ resolved Canadian entities (`NEQ` / `BN9` / `corp_number`), CBCA directors & Individuals with Significant Control (ISCs), SEMA/OFAC/UN sanctions, FINTRAC MSB registry, RBQ licences, Quebec AMP RENA/REA, Federal OSIC debarment, Quebec REQ status, OSB CCAA insolvencies, CNESST & Ontario MLITSD OHS convictions, OrgBook BC, phoenix-risk links, and procurement anomalies.
-- **Regulatory, infrastructure & energy feeds:** Federal AI Register, Access to Information (ATI) summaries, IAAC environmental assessments, federal grants (>=\$100K CAD), CFIA AMPs, CER pipeline incidents, commercial & raw municipal building permits (6 cities), lobbying disclosures (Quebec CLQ + Federal OCL), and hourly Hydro-Québec / IESO Ontario grid telemetry.
+- **Public procurement & pre-RFP intelligence:** Active tenders (7 portals), 1M+ awarded contracts, 130K+ Quebec SEAO bid spreads & cost overruns, 30K+ federal incumbents, 9,043 active standing offers (PSPC SOSA + 1,841 Ontario Enterprise VOR), pre-computed bilingual Go/No-Go tender briefs, council capital signals, and AI-extracted ATI/IAAC procurement signals.
+- **Canadian vendor due diligence, KYB & compliance:** 232K+ resolved Canadian entities (`NEQ` / `BN9` / `corp_number`), CBCA directors & Individuals with Significant Control (ISCs), SEMA/OFAC/UN sanctions, FINTRAC MSB registry & 93 FINTRAC AML monetary penalties (AMPs), 1,357 OSFI federally regulated financial institutions & pension plans, RBQ licences, Quebec AMP RENA/REA, Federal OSIC debarment, Quebec REQ status, OSB CCAA insolvencies, CNESST & Ontario MLITSD OHS convictions, OrgBook BC, phoenix-risk links, and procurement anomalies.
+- **Regulatory, ESG/emissions, infrastructure & energy feeds:** Federal AI Register, Access to Information (ATI) summaries, IAAC environmental assessments, ECCC GHGRP facility greenhouse gas emissions (9,168 rows, 99.8% CRA BN9) & ECCC NPRI facility pollutant releases (43,513 rows >=2023, 99.95% CRA BN9 bridged), federal grants (>=\$100K CAD), CFIA AMPs, CER pipeline incidents, commercial & raw municipal building permits (6 cities), 109,358 lobbying disclosures (Federal OCL, Quebec CLQ, BC ORL & City of Toronto), and hourly Hydro-Québec / IESO Ontario grid telemetry.
 
 ---
 
@@ -25,7 +25,7 @@ Before spending USDC or credits, inspect live row counts, schemas, and sample pa
 |---|---|
 | `GET https://api.basho.ca/.well-known/x402` | Machine-readable x402 v2 route manifest, Base USDC asset, facilitator & MCP metadata |
 | `GET https://api.basho.ca/v1/catalog` | Live row counts, cities, portals, date ranges & query parameter lists |
-| `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
+| `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `osfi_entities`, `eccc_ghgrp`, `eccc_npri`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
 | `GET https://api.basho.ca/mcp/manifest.json` | Live MCP tool names, exact prices, and schemas |
 | `GET https://api.basho.ca/openapi.json` | Full OpenAPI 3.1 specification |
 | `GET https://api.basho.ca/v1/rfp/jobs/{id}` | Free polling for async PDF jobs (`/v1/rfp/extract`, `/v1/rfp/diff`, `/v1/docs/verify`) |
@@ -71,17 +71,17 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 
 | Tool | Price (USD) | Use When |
 |---|---:|---|
-| `audit_canadian_entity` | \$1.00 | Full Canadian vendor due diligence: entity brief, RBQ/AMP/OSIC/REQ/CCAA/CNESST/OrgBook BC/ON OHS, CBCA directors & ISCs, sanctions, FINTRAC MSB, phoenix links, anomalies, shared-address hubs, lobbying, grants & incumbents |
-| `kyb_discrepancy_check` | \$1.00 | Diff declared owners & directors against federal CBCA ISCs/directors, sanctions, FINTRAC MSB & phoenix-risk links with a SHA-256 timestamped audit artifact |
+| `audit_canadian_entity` | \$1.00 | Full Canadian vendor due diligence: entity brief, RBQ/AMP/OSIC/REQ/CCAA/CNESST/OrgBook BC/ON OHS, FINTRAC MSB & 93 AML AMPs, 1,357 OSFI regulated entities, CBCA directors & ISCs, sanctions, ECCC GHGRP & NPRI emissions (by CRA BN9), phoenix links, anomalies, shared-address hubs, lobbying, grants & incumbents |
+| `kyb_discrepancy_check` | \$1.00 | Diff declared owners & directors against federal CBCA ISCs/directors, sanctions, FINTRAC MSB & 93 AML AMPs, 1,357 OSFI regulated entities & phoenix-risk links with a SHA-256 timestamped audit artifact |
 | `score_tender_opportunity` | \$0.75 | Compute a 0–100 Bid/No-Bid score joining pre-computed tender brief, incumbent share, bid-spread benchmarks, buyer cost overruns & lobby-to-award signals |
 | `get_tender_brief` | \$0.50 | Fetch pre-computed EN/FR Go/No-Go tender brief by `reference_number` (check `has_brief=1` first via `search_procurement(kind="tenders")`) |
 | `map_entity_network` | \$0.50 | Traverse corporate ownership graph: CBCA directors, ISCs, phoenix-risk links, shared-address clusters & contract-splitting clusters |
 | `detect_anomalies` | \$0.50 | Detect contract splitting, repeat tight-spread winners, lobby-to-award latency, shared-address risk & Quebec SEAO cost overruns |
-| `lookup_entity` | \$0.25 | Fast Canadian company dossier across 232K+ entities, contract awards, permits, council signals, risk registries & lobbying |
-| `pre_tender_radar` | \$0.25 | Correlate active lobbying, municipal council signals, AI-extracted federal ATI/IAAC signals & open tenders by sector/region/institution |
+| `lookup_entity` | \$0.25 | Fast Canadian company dossier across 232K+ entities, contract awards, permits, council signals, risk registries & 109K+ lobbying disclosures |
+| `pre_tender_radar` | \$0.25 | Correlate active lobbying (Federal, QC, BC & Toronto), municipal council signals, AI-extracted federal ATI/IAAC signals, expiring PSPC SOSA & Ontario VOR standing offers & open tenders |
 | `analyze_bid_spreads` | \$0.25 | Query 130K+ historical Quebec SEAO OCDS bid spreads, bidder counts & UNSPSC pricing benchmarks |
-| `lookup_incumbents` | \$0.15 | Look up 30K+ federal CanadaBuys incumbents (with expiry dates) & 7.2K+ active PSPC SOSA standing offers |
-| `search_federal_signals` | \$0.10 | Search `source` enum: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `extracted_signals` |
+| `lookup_incumbents` | \$0.15 | Look up 30K+ federal CanadaBuys incumbents (with expiry dates) & 9,043 active standing offers (PSPC SOSA + 1,841 Ontario Enterprise VOR) |
+| `search_federal_signals` | \$0.10 | Search `source` enum: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `extracted_signals` \| `ghgrp` \| `npri` |
 | `search_procurement` | \$0.10 | Search `kind` enum: `tenders` \| `contracts` \| `permits` \| `city_permits` \| `council_signals` \| `rulings` \| `lobbying` |
 
 ---
@@ -96,7 +96,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/grid/ieso` | \$0.05 | **REST-only** — IESO Ontario hourly demand & generator output by fuel type (`from`, `fuel`, `limit`) |
 | `GET /v1/permits` | \$0.10 | Scored commercial & multi-unit permits across 6 cities (`city`, `min_score`, `min_cost`, `trade`, `q`) |
 | `GET /v1/signals` | \$0.10 | Council agendas, SQI Grands Projets (>\$20M) & Infrastructure Canada pipelines (>=\$1M) |
-| `GET /v1/lobbying` | \$0.10 | Quebec Carrefour Lobby (NEQ-linked) & Federal OCL registrations/communications |
+| `GET /v1/lobbying` | \$0.10 | 109,358 Federal OCL, Quebec CLQ (NEQ-linked), BC ORL & City of Toronto lobbying records |
 | `GET /v1/ai-register` | \$0.10 | Federal Government of Canada AI Register (`org`, `status`, `q`) |
 | `GET /v1/ati` | \$0.10 | Completed Federal Access to Information summaries (`org`, `year`, `q`, `lang`) |
 | `GET /v1/iaac` | \$0.10 | 6.6K+ Federal IAAC impact assessment projects (`proponent`, `province`, `status`, `q`) |
@@ -106,13 +106,13 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/city-permits` | \$0.10 | 10K+ raw municipal building permits (Montreal, Toronto, Calgary, Vancouver) |
 | `GET /v1/extracted-signals` | \$0.10 | 3.8K+ AI-extracted bilingual pre-RFP signals (`source_type=ati\|iaac\|council`, `min_score`, `since`, `lang`) |
 | `GET /v1/rulings` | \$0.15 | Bilingual CITT & Quebec AMP procurement rulings (`jurisdiction`, `tribunal`, `topic`, `q`, `lang`) |
-| `GET /v1/incumbents` | \$0.15 | Federal incumbent awards & PSPC SOSA standing offers (`q`, `supplier`, `org`, `expiring_within_days`) |
+| `GET /v1/incumbents` | \$0.15 | Federal incumbent awards plus 9,043 PSPC SOSA & Ontario Enterprise VOR standing offers (`q`, `supplier`, `buyer`, `region`, `expiring_within_days`) |
 | `GET /v1/entity` | \$0.25 | Cross-referenced contractor dossier (`name` required, optional `neq`) |
 | `GET /v1/radar` | \$0.25 | Cross-dataset pre-tender radar (`q`, `region`, `institution`, `days`, `limit`) |
 | `GET /v1/pricing/spread` | \$0.25 | 130K+ Quebec SEAO bid-spread pricing benchmarks (`unspsc`, `buyer`, `city`, `min_bidders`, `q`) |
 | `GET /v1/tenders/{ref}/brief` | \$0.50 | Pre-computed EN/FR Go/No-Go tender brief (`lang=en\|fr`; returns 404 without charging if uncached) |
 | `POST /v1/compliance/check` | \$1.00 | Multi-registry Canadian contractor compliance audit (9+ registries + rulings) |
-| `POST /v1/kyb/discrepancy-check` | \$1.00 | KYB & beneficial ownership discrepancy check with SHA-256 audit artifact |
+| `POST /v1/kyb/discrepancy-check` | \$1.00 | KYB & beneficial ownership discrepancy check (CBCA, sanctions, FINTRAC MSB & 93 AMPs, 1,357 OSFI entities, phoenix links) with SHA-256 audit artifact |
 | `POST /v1/docs/verify` | \$1.00 | Async bilingual compliance document & Quebec Bill 96 PDF verification (`multipart/form-data`) |
 | `POST /v1/rfp/extract` | \$1.50 | Async Canadian RFP PDF extraction into structured Go/No-Go JSON (up to 25 MB, free polling) |
 | `POST /v1/rfp/diff` | \$2.50 | Async RFP base vs. 1–5 addenda diff & clause risk extraction (up to 35 MB, free polling) |
