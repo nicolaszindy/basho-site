@@ -1,6 +1,6 @@
 # Bashō Canadian Public & Procurement Intelligence API
 
-> Machine-payable (x402 USDC on Base eip155:8453) and Bearer-key API (26 paid REST endpoints) + Remote MCP server (12 public tools) serving 2.5M+ edge records across Canadian commercial construction permits (6 cities), municipal council & major infrastructure pipeline signals, AI-extracted ATI/IAAC/council procurement signals, federal/SEAO/municipal contract awards (1M+ records), active public tenders (7 portals) & pre-computed Go/No-Go briefs, bid-spread pricing & incumbent expiry radar (PSPC SOSA + 1,841 Ontario Enterprise VOR), Federal AI Register, ATI summaries & ECCC GHGRP (9,168) / NPRI (43,513) facility emissions bridged to CRA BN9, 4-jurisdiction lobbying disclosures (109,358 rows: Federal OCL, Quebec CLQ, BC ORL & City of Toronto), multi-registry contractor compliance & KYB dossiers (incl. CBCA directors/ISCs, sanctions, FINTRAC MSB & 93 AML AMPs, 1,357 OSFI regulated entities, OrgBook BC & ON MLITSD OHS), provincial electricity grids (Hydro-Québec & IESO, REST-only), and CITT/AMP procurement rulings.
+> Machine-payable (x402 USDC on Base eip155:8453) and Bearer-key API (26 paid REST endpoints) + Remote MCP server (12 public tools) serving 2.7M+ edge records across Canadian commercial construction permits (6 cities), municipal council & major infrastructure pipeline signals, AI-extracted ATI/IAAC/council procurement signals, federal/SEAO/municipal contract awards (1M+ records), active public tenders (7 portals) & pre-computed Go/No-Go briefs, bid-spread pricing enriched with StatCan BCPI construction inflation & CMHC housing starts (39,638 rows), incumbent expiry radar (PSPC SOSA + 1,841 Ontario Enterprise VOR), Federal AI Register, ATI summaries, ECCC GHGRP (9,168) & full NPRI (124,065 rows across all 8,840 Canadian facilities >=2023), Health Canada active DPD drugs & MDALL medical device licences (38,180) plus Canada Recalls & Safety Alerts (34,571), 4-jurisdiction lobbying disclosures (109,358 rows: Federal OCL, Quebec CLQ, BC ORL & City of Toronto), multi-registry contractor compliance & KYB dossiers (incl. CBCA directors/ISCs, sanctions, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities, OrgBook BC & ON MLITSD OHS), provincial electricity grids (Hydro-Québec & IESO, REST-only), and CITT/AMP procurement rulings.
 
 - Base URL: https://api.basho.ca
 - Live Coverage Catalog (Free): https://api.basho.ca/v1/catalog
@@ -16,7 +16,7 @@
 ## Free Discovery & Polling Endpoints
 - GET /.well-known/x402 (Free): Machine-readable x402 v2 discovery manifest (all 26 paid routes, prices, network, facilitator & MCP endpoint)
 - GET /v1/catalog (Free): Live row counts, cities, portals, date ranges, and exact column schemas per endpoint
-- GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, tender_brief, rulings, lobbying, entity, radar, compliance, kyb_discrepancy, docs_verify, pricing_spread, incumbents, ai_register, ati, iaac, grants, cfia_amps, cer_incidents, city_permits, extracted_signals, grid_hq, grid_ieso, osfi_entities, eccc_ghgrp, eccc_npri, rfp_extract, rfp_diff, or mcp
+- GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, tender_brief, rulings, lobbying, entity, radar, compliance, kyb_discrepancy, docs_verify, pricing_spread, incumbents, ai_register, ati, iaac, grants, cfia_amps, cer_incidents, city_permits, extracted_signals, grid_hq, grid_ieso, osfi_entities, eccc_ghgrp, eccc_npri, macro_construction, hc_products, hc_recalls, rfp_extract, rfp_diff, or mcp
 - GET /v1/rfp/jobs/{id} (Free): Poll async RFP extract/diff & doc_verify job status and retrieve completed JSON
 
 ## Paid Endpoints & Pricing (USD)
@@ -25,7 +25,7 @@
 - GET /v1/contracts ($0.05): Federal Proactive Disclosure, Quebec SEAO & municipal contract awards and suppliers (1M+ records)
 - GET /v1/tenders ($0.05): Active Canadian public tenders from CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders, Toronto & bids&tenders (includes has_brief flag)
 - GET /v1/tenders/{ref}/brief ($0.50): Pre-computed structured Go/No-Go RFP brief (params: lang=en|fr)
-- GET /v1/pricing/spread ($0.25): Historical SEAO bid-spread benchmarks & losing-bid margins (130K+ records)
+- GET /v1/pricing/spread ($0.25): Historical SEAO bid-spread benchmarks & losing-bid margins (130K+ records) enriched with StatCan BCPI construction inflation & CMHC housing starts
 - GET /v1/incumbents ($0.15): CanadaBuys contract awards plus 9,043 PSPC SOSA & Ontario Enterprise VOR standing offers for incumbent expiry and teaming lookup
 - GET /v1/entity ($0.25): Cross-referenced contractor dossier across 232K+ entities, awards, permits, council signals, risk registries & lobbying
 - GET /v1/rulings ($0.15): Bilingual CITT & Quebec AMP procurement/construction rulings
@@ -44,6 +44,6 @@
 - POST /v1/compliance/check ($1.00): Contractor eligibility & compliance audit across OSIC, AMP RENA/REA, RBQ, REQ, OSB CCAA, CNESST, OrgBook BC API v4 & Ontario MLITSD OHS convictions + CITT/AMP rulings
 - POST /v1/rfp/extract ($1.50): Async Canadian RFP PDF extraction into structured Go/No-Go JSON
 - POST /v1/rfp/diff ($2.50): Async RFP base vs. 1–5 addenda diff & clause risk extraction
-- POST /v1/kyb/discrepancy-check ($1.00): Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB & 93 AML AMPs, 1,357 OSFI regulated entities, phoenix-risk links) with SHA-256 audit artifact
+- POST /v1/kyb/discrepancy-check ($1.00): Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities, phoenix-risk links) with SHA-256 audit artifact
 - POST /v1/docs/verify ($1.00): Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST attestations, insurance certs, corporate articles)
-- POST /mcp ($0.10–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing 12 public tools: audit_canadian_entity, kyb_discrepancy_check, map_entity_network, score_tender_opportunity, get_tender_brief, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, lookup_entity, detect_anomalies, search_federal_signals (incl. ghgrp & npri), search_procurement (legacy tool names remain callable in tools/call)
+- POST /mcp ($0.10–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing 12 public tools: audit_canadian_entity, kyb_discrepancy_check, map_entity_network, score_tender_opportunity, get_tender_brief, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, lookup_entity, detect_anomalies, search_federal_signals (incl. ghgrp, npri, macro_construction, hc_products & hc_recalls), search_procurement (legacy tool names remain callable in tools/call)

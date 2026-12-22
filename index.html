@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bashō — Canadian Public Data on x402 Rails · API, MCP & Tender Briefs</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō serves 2.5M+ Canadian public, procurement, corporate ownership (CBCA directors and ISCs), compliance (RBQ, FINTRAC AMPs, OSFI), ESG emissions (ECCC GHGRP & NPRI), lobbying (Federal, QC, BC, Toronto), permit, and electricity-grid records on Base Mainnet x402 USDC rails (26 paid REST endpoints · 12 public MCP tools) alongside page-cited Go/No-Go tender briefs." />
+  <meta name="description" content="Bashō serves 2.7M+ Canadian public, procurement, corporate ownership (CBCA directors and ISCs), compliance (RBQ, FINTRAC AMPs, OSFI), ESG emissions (ECCC GHGRP & full NPRI), Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC macro, lobbying (Federal, QC, BC, Toronto), permit, and electricity-grid records on Base Mainnet x402 USDC rails (26 paid REST endpoints · 12 public MCP tools) alongside page-cited Go/No-Go tender briefs." />
   <link rel="canonical" href="https://basho.ca/" />
   <link rel="alternate" type="text/markdown" title="Bashō Agent Skill Guide" href="https://basho.ca/SKILL.md" />
   <link rel="alternate" type="application/json" title="x402 Discovery Manifest" href="https://api.basho.ca/.well-known/x402" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Bashō" />
   <meta property="og:url" content="https://basho.ca/" />
   <meta property="og:title" content="Bashō — Canadian Public Data on x402 Rails" />
-  <meta property="og:description" content="2.5M+ structured Canadian procurement, KYB/compliance, ESG emissions, 4-jurisdiction lobbying, permit, and grid records payable per call via x402 USDC on Base Mainnet (26 REST routes · 12 MCP tools) or prepaid Bearer keys." />
+  <meta property="og:description" content="2.7M+ structured Canadian procurement, KYB/compliance, ESG emissions, Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC, 4-jurisdiction lobbying, permit, and grid records payable per call via x402 USDC on Base Mainnet (26 REST routes · 12 MCP tools) or prepaid Bearer keys." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Bashō — Canadian Public Data on x402 Rails" />
-  <meta name="twitter:description" content="2.5M+ Canadian public and procurement records via Base Mainnet x402 USDC, Remote MCP (12 tools), and 26 REST endpoints." />
+  <meta name="twitter:description" content="2.7M+ Canadian public and procurement records via Base Mainnet x402 USDC, Remote MCP (12 tools), and 26 REST endpoints." />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -508,7 +508,7 @@
 
           <!-- Subtitle -->
           <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="hero.subtitle">
-            2.5M+ structured Canadian procurement, corporate ownership, compliance (FINTRAC AMPs &amp; OSFI), ESG emissions (ECCC GHGRP &amp; NPRI), lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by AI agents via Base Mainnet x402 USDC (26 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.
+            2.7M+ structured Canadian procurement, corporate ownership, compliance (FINTRAC AMPs &amp; OSFI), ESG emissions (ECCC GHGRP &amp; full NPRI), Health Canada DPD/MDALL &amp; Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by AI agents via Base Mainnet x402 USDC (26 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.
           </p>
 
           <!-- CTA -->
@@ -533,7 +533,7 @@
           </div>
           <div class="space-y-1.5">
             <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c2Title">12-Tool Remote MCP Server</div>
-            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c2Sub">Streamable HTTP JSON-RPC 2.0 across 2.5M+ resolved Canadian records.</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c2Sub">Streamable HTTP JSON-RPC 2.0 across 2.7M+ resolved Canadian records.</div>
           </div>
           <div class="space-y-1.5">
             <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c3Title">Bilingual EN / FR</div>
@@ -663,7 +663,7 @@
         </div>
 
         <!-- Live Dataset Telemetry Strip (populated from GET /) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 mb-8 reveal">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mb-8 reveal">
           <div class="surface-card rounded-xl p-4">
             <div id="stat-contracts" class="font-mono text-lg font-bold tracking-tight">1,033,712</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cContracts">Contracts</div>
@@ -677,6 +677,10 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cBidSpreads">Bid Spreads</div>
           </div>
           <div class="surface-card rounded-xl p-4">
+            <div id="stat-npri" class="font-mono text-lg font-bold tracking-tight">124,065</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cNpri">ECCC NPRI (All)</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
             <div id="stat-lobbying" class="font-mono text-lg font-bold tracking-tight">109,358</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cLobbying">Lobbying (4 Juris.)</div>
           </div>
@@ -685,8 +689,16 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cRbq">RBQ Licences</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-npri" class="font-mono text-lg font-bold tracking-tight">43,513</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cNpri">ECCC NPRI Releases</div>
+            <div id="stat-macro" class="font-mono text-lg font-bold tracking-tight">39,638</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cMacro">StatCan BCPI / CMHC</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-hc-products" class="font-mono text-lg font-bold tracking-tight">38,180</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cHcProducts">Health Can. DPD/MDALL</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-hc-recalls" class="font-mono text-lg font-bold tracking-tight">34,571</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cHcRecalls">Safety Recalls</div>
           </div>
           <div class="surface-card rounded-xl p-4">
             <div id="stat-risk" class="font-mono text-lg font-bold tracking-tight">30,973</div>
@@ -733,6 +745,10 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cSignals">Council Signals</div>
           </div>
           <div class="surface-card rounded-xl p-4">
+            <div id="stat-cer" class="font-mono text-lg font-bold tracking-tight">2,068</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCer">CER Incidents</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
             <div id="stat-entity-briefs" class="font-mono text-lg font-bold tracking-tight">2,008</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cEntityBriefs">Entity Briefs</div>
           </div>
@@ -741,7 +757,7 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cTenderBriefs">Tender Briefs</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-osfi" class="font-mono text-lg font-bold tracking-tight">1,357</div>
+            <div id="stat-osfi" class="font-mono text-lg font-bold tracking-tight">1,341</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cOsfi">OSFI Regulated</div>
           </div>
         </div>
@@ -860,7 +876,7 @@
                     <tr onclick="toggleEndpoint('pricing_spread')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-pricing_spread" class="inline-block w-3 text-tertiary">▸</span>GET /v1/pricing/spread</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epSpread">130K+ historical SEAO bid spreads, losing-bid margins &amp; UNSPSC pricing benchmarks</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epSpread">130K+ SEAO bid spreads &amp; UNSPSC benchmarks enriched with StatCan BCPI inflation &amp; CMHC housing starts</td>
                     </tr>
                     <tr id="ep-row-pricing_spread" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-pricing_spread"></td></tr>
                     <tr onclick="toggleEndpoint('incumbents')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -962,6 +978,9 @@
                 <a href="https://api.basho.ca/v1/sample/tenders" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">tenders ↗</a>
                 <a href="https://api.basho.ca/v1/sample/tender_brief" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">tender_brief ↗</a>
                 <a href="https://api.basho.ca/v1/sample/extracted_signals" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">extracted_signals ↗</a>
+                <a href="https://api.basho.ca/v1/sample/macro_construction" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">macro_construction ↗</a>
+                <a href="https://api.basho.ca/v1/sample/hc_products" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">hc_products ↗</a>
+                <a href="https://api.basho.ca/v1/sample/hc_recalls" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">hc_recalls ↗</a>
                 <a href="https://api.basho.ca/v1/sample/osfi_entities" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">osfi_entities ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_ghgrp" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_ghgrp ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_npri" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_npri ↗</a>
@@ -1277,26 +1296,26 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           en: {
             statusLabel: "Active",
             title: "Public & Procurement Data API · MCP",
-            tagline: "2.5M+ live Canadian procurement, compliance, ESG, lobbying & energy records",
-            summary: "Edge-hosted REST and MCP server serving 2.5M+ daily-updated Canadian public records—contracts (1M+), entities (232K+), active tenders (3.5K+), pre-computed tender briefs, scored & raw municipal permits, federal IAAC projects, grants ($100K+), AI Register, ATI disclosures, CFIA AMPs, CER incidents, 109K+ lobbying records (Federal, QC, BC & Toronto), 9K+ standing offers (PSPC SOSA + Ontario Enterprise VOR), 93 FINTRAC AML AMPs, 1,357 OSFI regulated entities, ECCC GHGRP (9,168) & NPRI (43,513) facility emissions by CRA BN9, federal directors & ISCs, SEAO cost overruns, procurement anomalies, and 2,000+ entity briefs—via Base Mainnet x402 USDC or prepaid Bearer keys.",
+            tagline: "2.7M+ live Canadian procurement, compliance, ESG, health, macro & energy records",
+            summary: "Edge-hosted REST and MCP server serving 2.7M+ daily-updated Canadian public records—contracts (1M+), entities (232K+), active tenders (3.5K+), pre-computed tender briefs, StatCan BCPI & CMHC housing starts (39.6K), Health Canada DPD/MDALL active licences (38.2K) & safety recalls (34.6K), ECCC GHGRP (9.2K) & full NPRI pollutant releases across all 8,840 facilities (124K), 109K+ lobbying records (Federal, QC, BC & Toronto), 9K+ standing offers (PSPC SOSA + Ontario VOR), 93 FINTRAC AML AMPs, 1,341 OSFI regulated entities, federal directors & ISCs, SEAO cost overruns, anomalies, and 2,000+ entity briefs—via Base Mainnet x402 USDC or prepaid Bearer keys.",
             deliverables: [
               "26 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
-              "Federal, provincial & municipal coverage: procurement, standing offers, lobbying (4 juris.), OSFI/FINTRAC, ECCC GHGRP/NPRI, permits & grid",
+              "Federal, provincial & municipal coverage: procurement, macro BCPI/CMHC, Health Canada DPD/MDALL/Recalls, lobbying (4 juris.), OSFI/FINTRAC, ECCC GHGRP/NPRI & grid",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
-            idealFor: "AI agent builders, construction tech platforms, infrastructure analysts, bond underwriters, and estimating teams."
+            idealFor: "AI agent builders, construction tech platforms, healthcare procurement teams, infrastructure analysts, bond underwriters, and estimating teams."
           },
           fr: {
             statusLabel: "Actif",
             title: "API Données publiques & serveur MCP",
-            tagline: "2,5 M+ dossiers publics canadiens : marchés, conformité, ESG, lobbyisme et énergie",
-            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 2,5 M+ dossiers publics canadiens mis à jour quotidiennement — contrats (1 M+), entités (232 k+), appels d'offres actifs (3,5 k+), notes pré-calculées, permis municipaux, projets AEIC, subventions (100 k$+), Registre IA, AIPRP, sanctions ACIA, incidents REC, 109 k+ registres de lobbyisme (fédéral, QC, C.-B. et Toronto), 9 k+ offres à commandes (SPAC SOSA + Ontario VOR), 93 SAP CANAFE, 1 357 entités réglementées BSIF, émissions ECCC PDGES (9 168) et INRP (43 513) liées par NE9, administrateurs/PSC LCSA, anomalies et 2 000+ fiches d'entités — via x402 USDC (Base Mainnet) ou clés Bearer prépayées.",
+            tagline: "2,7 M+ dossiers publics canadiens : marchés, conformité, ESG, santé, macro et énergie",
+            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 2,7 M+ dossiers publics canadiens mis à jour quotidiennement — contrats (1 M+), entités (232 k+), appels d'offres actifs (3,5 k+), notes pré-calculées, StatCan IPCCB et mises en chantier SCHL (39,6 k), licences Santé Canada BDPP/MDALL (38,2 k) et rappels (34,6 k), émissions ECCC PDGES (9,2 k) et INRP complet sur 8 840 sites (124 k), 109 k+ lobbyisme (fédéral, QC, C.-B., Toronto), 9 k+ offres à commandes (SPAC SOSA + Ontario VOR), 93 SAP CANAFE, 1 341 entités BSIF, administrateurs/PSC LCSA, anomalies et 2 000+ fiches d'entités — via x402 USDC ou clés Bearer.",
             deliverables: [
               "26 points de terminaison REST payants + serveur MCP à 12 outils (/mcp)",
-              "Couverture fédérale, provinciale et municipale : marchés, offres à commandes, lobbyisme (4 jur.), BSIF/CANAFE, ECCC PDGES/INRP, permis et réseau",
+              "Couverture fédérale, provinciale et municipale : marchés, macro IPCCB/SCHL, Santé Canada BDPP/MDALL/Rappels, lobbyisme (4 jur.), BSIF/CANAFE, ECCC PDGES/INRP et réseau",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
-            idealFor: "Développeurs d'agents IA, plateformes construction-tech, analystes infrastructures, courtiers en cautionnement et estimateurs."
+            idealFor: "Développeurs d'agents IA, plateformes construction-tech, acheteurs santé, analystes infrastructures, courtiers en cautionnement et estimateurs."
           }
         },
         {
@@ -1373,7 +1392,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cTenderBriefs": "Tender Briefs",
           "api.cOsfi": "OSFI Regulated",
           "api.cGhgrp": "ECCC GHGRP (BN9)",
-          "api.cNpri": "ECCC NPRI Releases",
+          "api.cNpri": "ECCC NPRI (All)",
+          "api.cMacro": "StatCan BCPI / CMHC",
+          "api.cHcProducts": "Health Can. DPD/MDALL",
+          "api.cHcRecalls": "Safety Recalls",
           "api.freeSamplesTitle": "Free Live Sample Payloads (No Auth)",
           "nav.methodology": "Methodology",
           "nav.api": "API & MCP",
@@ -1382,7 +1404,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "hero.ctaSkill": "Agent SKILL.md ↗",
           "api.eyebrow": "API & MCP",
           "api.title": "Programmatic Canadian public & procurement intelligence.",
-          "api.subtitle": "Query 2.5M+ live edge records across contracts, active tenders, pre-computed tender briefs, PSPC SOSA & Ontario VOR standing offers, scored & raw municipal permits, council & AI-extracted ATI/IAAC signals, federal IAAC projects, grants ($100K+), AI Register, ATI summaries, ECCC GHGRP (9,168) & NPRI (43,513) facility emissions, CFIA penalties, CER pipeline incidents, 109K+ lobbying records (Federal, QC, BC & Toronto), 93 FINTRAC AML AMPs, 1,357 OSFI regulated entities, federal directors & ISCs, SEAO cost overruns, anomalies, and 2,000+ entity briefs via 26 paid REST endpoints or 12 public MCP tools.",
+          "api.subtitle": "Query 2.7M+ live edge records across contracts, active tenders, pre-computed tender briefs, StatCan BCPI & CMHC housing starts (39.6K), Health Canada active DPD/MDALL licences (38.2K) & safety recalls (34.6K), PSPC SOSA & Ontario VOR standing offers, scored & raw municipal permits, council & AI-extracted ATI/IAAC signals, federal IAAC projects, grants ($100K+), AI Register, ATI summaries, ECCC GHGRP (9.2K) & full NPRI across all 8,840 facilities (124K), CFIA penalties, CER incidents, 109K+ lobbying records (CA/QC/BC/ON), 93 FINTRAC AMPs, 1,341 OSFI entities, federal directors & ISCs, anomalies, and 2,000+ entity briefs via 26 paid REST endpoints or 12 public MCP tools.",
           "api.liveBadge": "LIVE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Scored Permits",
           "api.cSignals": "Council Signals",
@@ -1410,7 +1432,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epRfp": "Async EN/FR RFP PDF extraction with page citations & bonding/risks (up to 25 MB, free poll)",
           "api.epRfpDiff": "Async EN/FR base RFP vs. 1–5 addenda diff, penalty traps & cost impact (up to 35 MB, free poll)",
           "api.epBrief": "Pre-computed EN/FR Go/No-Go brief with mandatory criteria, disqualifiers & PDF citations",
-          "api.epSpread": "130K+ historical SEAO bid spreads, losing-bid margins & UNSPSC pricing benchmarks",
+          "api.epSpread": "130K+ SEAO bid spreads & UNSPSC benchmarks enriched with StatCan BCPI inflation & CMHC housing starts",
           "api.epIncumbents": "30K+ CanadaBuys incumbent expiry radar & 9K+ PSPC SOSA & Ontario Enterprise VOR standing offers",
           "api.epAiReg": "Federal Government of Canada AI Register (departments, system status & deployment scope)",
           "api.epAti": "Completed federal Access to Information (ATI) request summaries by org & year",
@@ -1439,12 +1461,12 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "nav.contact": "Contact",
           "hero.eyebrow": "Canadian Public Data on x402 Rails · REST API, MCP & Tender Briefs",
           "hero.h1": "Canadian public data on x402 rails.",
-          "hero.subtitle": "2.5M+ structured Canadian procurement, corporate ownership (CBCA directors & ISCs), compliance (FINTRAC AMPs & OSFI), ESG emissions (ECCC GHGRP & NPRI), lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by autonomous agents via Base Mainnet x402 USDC (26 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.",
+          "hero.subtitle": "2.7M+ structured Canadian procurement, corporate ownership (CBCA directors & ISCs), compliance (FINTRAC AMPs & OSFI), ESG emissions (ECCC GHGRP & full NPRI), Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by autonomous agents via Base Mainnet x402 USDC (26 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.",
           "hero.ctaSecondary": "Our methodology",
           "cap.c1Title": "x402 USDC on Base Mainnet",
           "cap.c1Sub": "Zero signup: autonomous agents settle $0.05–$1.00 per call via HTTP 402.",
           "cap.c2Title": "12-Tool Remote MCP Server",
-          "cap.c2Sub": "Streamable HTTP JSON-RPC 2.0 across 2.5M+ resolved Canadian records.",
+          "cap.c2Sub": "Streamable HTTP JSON-RPC 2.0 across 2.7M+ resolved Canadian records.",
           "cap.c3Title": "Bilingual EN / FR",
           "cap.c3Sub": "Native public procurement & regulatory coverage across Canada.",
           "cap.c4Title": "4-Page Go/No-Go Briefs",
@@ -1520,7 +1542,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cTenderBriefs": "Notes d'AO",
           "api.cOsfi": "Entités BSIF",
           "api.cGhgrp": "ECCC PDGES (NE9)",
-          "api.cNpri": "Rejets INRP",
+          "api.cNpri": "INRP (complet)",
+          "api.cMacro": "StatCan IPCCB / SCHL",
+          "api.cHcProducts": "Santé Can. BDPP/MDALL",
+          "api.cHcRecalls": "Rappels sécurité",
           "api.freeSamplesTitle": "Exemples JSON en direct (gratuits)",
           "nav.methodology": "Méthodologie",
           "nav.api": "API & MCP",
@@ -1529,7 +1554,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "hero.ctaSkill": "Guide agent SKILL.md ↗",
           "api.eyebrow": "API & MCP",
           "api.title": "Intelligence publique et marchés publics canadiens par API.",
-          "api.subtitle": "Interrogez 2,5 M+ dossiers en périphérie : contrats, appels d'offres actifs, notes pré-calculées, offres à commandes SPAC SOSA et Ontario VOR, permis municipaux, signaux municipaux et signaux IA (AIPRP/AEIC), projets AEIC, subventions (100 k$+), Registre IA, AIPRP, émissions ECCC PDGES (9 168) et INRP (43 513), sanctions ACIA, incidents REC, 109 k+ dossiers de lobbyisme (fédéral, QC, C.-B., Toronto), 93 SAP CANAFE, 1 357 entités BSIF, administrateurs/PSC LCSA, dépassements SEAO, anomalies et 2 000+ fiches d'entités via 26 routes REST ou 12 outils MCP.",
+          "api.subtitle": "Interrogez 2,7 M+ dossiers en périphérie : contrats, appels d'offres actifs, notes pré-calculées, StatCan IPCCB et SCHL (39,6 k), licences Santé Canada BDPP/MDALL (38,2 k) et rappels (34,6 k), offres SPAC SOSA et Ontario VOR, permis municipaux, signaux municipaux et IA (AIPRP/AEIC), projets AEIC, subventions (100 k$+), Registre IA, AIPRP, émissions ECCC PDGES (9,2 k) et INRP complet sur 8 840 sites (124 k), sanctions ACIA, incidents REC, 109 k+ lobbyisme (CA/QC/BC/ON), 93 SAP CANAFE, 1 341 entités BSIF, administrateurs/PSC LCSA, anomalies et 2 000+ fiches d'entités via 26 routes REST ou 12 outils MCP.",
           "api.liveBadge": "EN LIGNE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Permis scorés",
           "api.cSignals": "Signaux conseils",
@@ -1557,7 +1582,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epRfp": "Extraction PDF FR/EN avec citations de pages, cautionnements et risques (25 Mo max, suivi gratuit)",
           "api.epRfpDiff": "Comparaison appel d'offres vs 1–5 addendas, pénalités et impacts coûts (35 Mo max, suivi gratuit)",
           "api.epBrief": "Note Go/No-Go FR/EN pré-calculée : critères obligatoires, disqualifications et citations PDF",
-          "api.epSpread": "130 k+ écarts de soumissions SEAO historiques, marges des perdants et repères UNSPSC",
+          "api.epSpread": "130 k+ écarts SEAO et repères UNSPSC enrichis des indices StatCan IPCCB et mises en chantier SCHL",
           "api.epIncumbents": "30 k+ titulaires fédéraux arrivant à échéance et 9 k+ offres à commandes SPAC SOSA et Ontario VOR",
           "api.epAiReg": "Registre fédéral de l'IA du gouvernement du Canada (ministères, statut et portée)",
           "api.epAti": "Résumés des demandes d'accès à l'information (AIPRP) fédérales complétées par année",
@@ -1586,12 +1611,12 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "nav.contact": "Contact",
           "hero.eyebrow": "Données publiques canadiennes sur rails x402 · API REST, MCP & Notes",
           "hero.h1": "Les données publiques canadiennes sur rails x402.",
-          "hero.subtitle": "2,5 M+ dossiers structurés (marchés publics, bénéficiaires ultimes LCSA, conformité CANAFE/BSIF, émissions ECCC PDGES/INRP, lobbyisme CA/QC/BC/ON, permis et réseaux électriques) — payables à l'appel par agents IA en x402 USDC sur Base Mainnet (26 routes REST · 12 outils MCP) ou livrés en notes Go/No-Go de 4 pages.",
+          "hero.subtitle": "2,7 M+ dossiers structurés (marchés publics, bénéficiaires ultimes LCSA, conformité CANAFE/BSIF, émissions ECCC PDGES/INRP, Santé Canada BDPP/MDALL et rappels, StatCan IPCCB/SCHL, lobbyisme CA/QC/BC/ON, permis et réseaux électriques) — payables à l'appel par agents IA en x402 USDC sur Base Mainnet (26 routes REST · 12 outils MCP) ou livrés en notes Go/No-Go de 4 pages.",
           "hero.ctaSecondary": "Notre méthodologie",
           "cap.c1Title": "x402 USDC sur Base Mainnet",
           "cap.c1Sub": "Sans inscription : règlement autonome de 0,05 $ à 1,00 $ par appel via HTTP 402.",
           "cap.c2Title": "Serveur MCP à 12 outils",
-          "cap.c2Sub": "JSON-RPC 2.0 Streamable HTTP sur 2,5 M+ dossiers publics canadiens.",
+          "cap.c2Sub": "JSON-RPC 2.0 Streamable HTTP sur 2,7 M+ dossiers publics canadiens.",
           "cap.c3Title": "Bilingue FR / EN",
           "cap.c3Sub": "Couverture native des marchés publics et registres canadiens.",
           "cap.c4Title": "Notes Go/No-Go de 4 pages",
@@ -1731,7 +1756,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "stat-tender-briefs": dc.tender_briefs,
           "stat-osfi": dc.osfi_entities,
           "stat-ghgrp": dc.eccc_ghgrp,
-          "stat-npri": dc.eccc_npri
+          "stat-npri": dc.eccc_npri,
+          "stat-macro": dc.macro_construction,
+          "stat-hc-products": dc.hc_products,
+          "stat-hc-recalls": dc.hc_recalls
         };
         Object.entries(map).forEach(([id, val]) => {
           const node = document.getElementById(id);

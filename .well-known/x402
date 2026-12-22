@@ -101,7 +101,7 @@
             "url": "https://api.basho.ca/v1/pricing/spread",
             "price_usd": "$0.25",
             "network": "eip155:8453",
-            "description": "130K+ historical Quebec SEAO bid-spread benchmarks & UNSPSC pricing"
+            "description": "130K+ historical Quebec SEAO bid-spread benchmarks enriched with StatCan BCPI construction inflation & CMHC housing starts"
         },
         {
             "method": "GET",
