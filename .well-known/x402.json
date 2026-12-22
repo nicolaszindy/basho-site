@@ -1,275 +1,365 @@
 {
-    "version": 1,
-    "x402Version": 2,
-    "service": "Bash\u014d Canadian Public & Procurement Intelligence API",
-    "provider": "Bash\u014d (basho.ca)",
-    "network": "eip155:8453",
-    "scheme": "exact",
-    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "asset_symbol": "USDC",
-    "payTo": "0x00e11e5F6807A02155eF1071358Db43634B03F8B",
-    "facilitator": "https://facilitator.payai.network",
-    "instructions": "Discover live coverage and free sample payloads at GET https://api.basho.ca/v1/catalog and GET https://api.basho.ca/v1/sample/{resource}, or read https://basho.ca/SKILL.md for @x402/mcp and REST quickstarts. Standard endpoints and all 12 public MCP tools are priced <= $1.00 USD.",
-    "discovery": {
-        "catalog": "https://api.basho.ca/v1/catalog",
-        "samples": "https://api.basho.ca/v1/sample/{resource}",
-        "openapi": "https://api.basho.ca/openapi.json",
-        "llms_txt": "https://api.basho.ca/llms.txt",
-        "mcp_manifest": "https://api.basho.ca/mcp/manifest.json",
-        "skill_md": "https://basho.ca/SKILL.md"
+  "version": 1,
+  "x402Version": 2,
+  "service": "Bash\u014d Canadian Public & Procurement Intelligence API",
+  "provider": "Bash\u014d (basho.ca)",
+  "network": "eip155:8453",
+  "scheme": "exact",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "asset_symbol": "USDC",
+  "payTo": "0x00e11e5F6807A02155eF1071358Db43634B03F8B",
+  "facilitator": "https://facilitator.payai.network",
+  "instructions": "Discover live coverage and free sample payloads at GET https://api.basho.ca/v1/catalog and GET https://api.basho.ca/v1/sample/{resource}, or read https://basho.ca/SKILL.md for @x402/mcp and REST quickstarts. Standard endpoints and all 12 public MCP tools are priced <= $1.00 USD.",
+  "discovery": {
+    "catalog": "https://api.basho.ca/v1/catalog",
+    "samples": "https://api.basho.ca/v1/sample/{resource}",
+    "openapi": "https://api.basho.ca/openapi.json",
+    "llms_txt": "https://api.basho.ca/llms.txt",
+    "mcp_manifest": "https://api.basho.ca/mcp/manifest.json",
+    "skill_md": "https://basho.ca/SKILL.md"
+  },
+  "mcp": {
+    "endpoint": "https://api.basho.ca/mcp",
+    "transport": "streamable-http",
+    "protocolVersion": "2025-03-26",
+    "manifest": "https://api.basho.ca/mcp/manifest.json",
+    "public_tools_count": 12,
+    "price_range_usd": "$0.10-$1.00"
+  },
+  "resources": [
+    "https://api.basho.ca/v1/permits",
+    "https://api.basho.ca/v1/signals",
+    "https://api.basho.ca/v1/contracts",
+    "https://api.basho.ca/v1/tenders",
+    "https://api.basho.ca/v1/pricing/spread",
+    "https://api.basho.ca/v1/incumbents",
+    "https://api.basho.ca/v1/entity",
+    "https://api.basho.ca/v1/rulings",
+    "https://api.basho.ca/v1/lobbying",
+    "https://api.basho.ca/v1/radar",
+    "https://api.basho.ca/v1/ai-register",
+    "https://api.basho.ca/v1/ati",
+    "https://api.basho.ca/v1/iaac",
+    "https://api.basho.ca/v1/grants",
+    "https://api.basho.ca/v1/cfia-amps",
+    "https://api.basho.ca/v1/cer-incidents",
+    "https://api.basho.ca/v1/city-permits",
+    "https://api.basho.ca/v1/extracted-signals",
+    "https://api.basho.ca/v1/emissions",
+    "https://api.basho.ca/v1/recalls",
+    "https://api.basho.ca/v1/ip",
+    "https://api.basho.ca/v1/spectrum",
+    "https://api.basho.ca/v1/mergers",
+    "https://api.basho.ca/v1/charities",
+    "https://api.basho.ca/v1/s211",
+    "https://api.basho.ca/v1/major-projects",
+    "https://api.basho.ca/v1/ontario-spills",
+    "https://api.basho.ca/v1/federal-signals",
+    "https://api.basho.ca/v1/grid/hq",
+    "https://api.basho.ca/v1/grid/ieso",
+    "https://api.basho.ca/v1/compliance/check",
+    "https://api.basho.ca/v1/kyb/discrepancy-check",
+    "https://api.basho.ca/v1/docs/verify",
+    "https://api.basho.ca/v1/rfp/extract",
+    "https://api.basho.ca/v1/rfp/diff",
+    "https://api.basho.ca/mcp"
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/v1/permits",
+      "url": "https://api.basho.ca/v1/permits",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "Scored Canadian commercial & multi-unit building permits (6 cities)"
     },
-    "mcp": {
-        "endpoint": "https://api.basho.ca/mcp",
-        "transport": "streamable-http",
-        "protocolVersion": "2025-03-26",
-        "manifest": "https://api.basho.ca/mcp/manifest.json",
-        "public_tools_count": 12,
-        "price_range_usd": "$0.10-$1.00"
+    {
+      "method": "GET",
+      "path": "/v1/signals",
+      "url": "https://api.basho.ca/v1/signals",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "Municipal council pre-RFP signals, SQI Grands Projets & Infrastructure Canada pipelines"
     },
-    "resources": [
-        "https://api.basho.ca/v1/permits",
-        "https://api.basho.ca/v1/signals",
-        "https://api.basho.ca/v1/contracts",
-        "https://api.basho.ca/v1/tenders",
-        "https://api.basho.ca/v1/pricing/spread",
-        "https://api.basho.ca/v1/incumbents",
-        "https://api.basho.ca/v1/entity",
-        "https://api.basho.ca/v1/rulings",
-        "https://api.basho.ca/v1/lobbying",
-        "https://api.basho.ca/v1/radar",
-        "https://api.basho.ca/v1/ai-register",
-        "https://api.basho.ca/v1/ati",
-        "https://api.basho.ca/v1/iaac",
-        "https://api.basho.ca/v1/grants",
-        "https://api.basho.ca/v1/cfia-amps",
-        "https://api.basho.ca/v1/cer-incidents",
-        "https://api.basho.ca/v1/city-permits",
-        "https://api.basho.ca/v1/extracted-signals",
-        "https://api.basho.ca/v1/grid/hq",
-        "https://api.basho.ca/v1/grid/ieso",
-        "https://api.basho.ca/v1/compliance/check",
-        "https://api.basho.ca/v1/kyb/discrepancy-check",
-        "https://api.basho.ca/v1/docs/verify",
-        "https://api.basho.ca/v1/rfp/extract",
-        "https://api.basho.ca/v1/rfp/diff",
-        "https://api.basho.ca/mcp"
-    ],
-    "routes": [
-        {
-            "method": "GET",
-            "path": "/v1/permits",
-            "url": "https://api.basho.ca/v1/permits",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "Scored Canadian commercial & multi-unit building permits (6 cities)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/signals",
-            "url": "https://api.basho.ca/v1/signals",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "Municipal council pre-RFP signals, SQI Grands Projets & Infrastructure Canada pipelines"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/contracts",
-            "url": "https://api.basho.ca/v1/contracts",
-            "price_usd": "$0.05",
-            "network": "eip155:8453",
-            "description": "1M+ Federal, Quebec SEAO & municipal contract awards"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/tenders",
-            "url": "https://api.basho.ca/v1/tenders",
-            "price_usd": "$0.05",
-            "network": "eip155:8453",
-            "description": "Active Canadian public tenders across 7 portals (with has_brief flag)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/tenders/{ref}/brief",
-            "url": "https://api.basho.ca/v1/tenders/{ref}/brief",
-            "price_usd": "$0.50",
-            "network": "eip155:8453",
-            "description": "Pre-computed EN/FR Go/No-Go tender brief with page citations"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/pricing/spread",
-            "url": "https://api.basho.ca/v1/pricing/spread",
-            "price_usd": "$0.25",
-            "network": "eip155:8453",
-            "description": "130K+ historical Quebec SEAO bid-spread benchmarks enriched with StatCan BCPI construction inflation & CMHC housing starts"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/incumbents",
-            "url": "https://api.basho.ca/v1/incumbents",
-            "price_usd": "$0.15",
-            "network": "eip155:8453",
-            "description": "30K+ federal CanadaBuys incumbent awards plus 9K+ PSPC SOSA & Ontario Enterprise VOR standing offers"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/entity",
-            "url": "https://api.basho.ca/v1/entity",
-            "price_usd": "$0.25",
-            "network": "eip155:8453",
-            "description": "Cross-referenced Canadian company dossier (232K+ entities)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/rulings",
-            "url": "https://api.basho.ca/v1/rulings",
-            "price_usd": "$0.15",
-            "network": "eip155:8453",
-            "description": "Bilingual CITT & Quebec AMP procurement rulings"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/lobbying",
-            "url": "https://api.basho.ca/v1/lobbying",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "109K+ Federal OCL, Quebec CLQ, BC ORL & City of Toronto lobbying disclosures"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/radar",
-            "url": "https://api.basho.ca/v1/radar",
-            "price_usd": "$0.25",
-            "network": "eip155:8453",
-            "description": "Cross-dataset pre-tender radar (lobbying, council signals, AI-extracted ATI/IAAC, expiring standing offers & tenders)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/ai-register",
-            "url": "https://api.basho.ca/v1/ai-register",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "Federal Government of Canada AI Register"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/ati",
-            "url": "https://api.basho.ca/v1/ati",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "Completed Federal Access to Information (ATI) request summaries"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/iaac",
-            "url": "https://api.basho.ca/v1/iaac",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "6.6K+ Federal IAAC impact assessment projects"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/grants",
-            "url": "https://api.basho.ca/v1/grants",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "Federal grants & contributions >= $100K CAD"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/cfia-amps",
-            "url": "https://api.basho.ca/v1/cfia-amps",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "CFIA Administrative Monetary Penalties (AMPs)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/cer-incidents",
-            "url": "https://api.basho.ca/v1/cer-incidents",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "2K+ Canada Energy Regulator (CER) pipeline incidents"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/city-permits",
-            "url": "https://api.basho.ca/v1/city-permits",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "10K+ raw municipal building permits (Montreal, Toronto, Calgary, Vancouver)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/extracted-signals",
-            "url": "https://api.basho.ca/v1/extracted-signals",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "3.8K+ AI-extracted bilingual pre-RFP signals from ATI, IAAC & council filings"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/grid/hq",
-            "url": "https://api.basho.ca/v1/grid/hq",
-            "price_usd": "$0.05",
-            "network": "eip155:8453",
-            "description": "Hydro-Qu\u00e9bec hourly demand, generation mix & imports/exports (REST-only)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/grid/ieso",
-            "url": "https://api.basho.ca/v1/grid/ieso",
-            "price_usd": "$0.05",
-            "network": "eip155:8453",
-            "description": "IESO Ontario hourly demand & generator output by fuel type (REST-only)"
-        },
-        {
-            "method": "POST",
-            "path": "/v1/compliance/check",
-            "url": "https://api.basho.ca/v1/compliance/check",
-            "price_usd": "$1.00",
-            "network": "eip155:8453",
-            "description": "Multi-registry Canadian contractor compliance audit (9+ registries + rulings)"
-        },
-        {
-            "method": "POST",
-            "path": "/v1/kyb/discrepancy-check",
-            "url": "https://api.basho.ca/v1/kyb/discrepancy-check",
-            "price_usd": "$1.00",
-            "network": "eip155:8453",
-            "description": "Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB & AML AMPs, OSFI, phoenix links) with SHA-256 audit artifact"
-        },
-        {
-            "method": "POST",
-            "path": "/v1/docs/verify",
-            "url": "https://api.basho.ca/v1/docs/verify",
-            "price_usd": "$1.00",
-            "network": "eip155:8453",
-            "description": "Async bilingual compliance document & Quebec Bill 96 verification"
-        },
-        {
-            "method": "POST",
-            "path": "/v1/rfp/extract",
-            "url": "https://api.basho.ca/v1/rfp/extract",
-            "price_usd": "$1.50",
-            "network": "eip155:8453",
-            "description": "Async Canadian RFP PDF extraction into structured Go/No-Go JSON"
-        },
-        {
-            "method": "POST",
-            "path": "/v1/rfp/diff",
-            "url": "https://api.basho.ca/v1/rfp/diff",
-            "price_usd": "$2.50",
-            "network": "eip155:8453",
-            "description": "Async RFP base vs. 1-5 addenda diff & clause risk extraction"
-        },
-        {
-            "method": "POST",
-            "path": "/mcp",
-            "url": "https://api.basho.ca/mcp",
-            "price_usd": "$0.10-$1.00",
-            "network": "eip155:8453",
-            "description": "Remote Streamable HTTP MCP server exposing 12 public Canadian intelligence tools"
-        }
-    ]
+    {
+      "method": "GET",
+      "path": "/v1/contracts",
+      "url": "https://api.basho.ca/v1/contracts",
+      "price_usd": "$0.05",
+      "network": "eip155:8453",
+      "description": "1M+ Federal, Quebec SEAO & municipal contract awards"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/tenders",
+      "url": "https://api.basho.ca/v1/tenders",
+      "price_usd": "$0.05",
+      "network": "eip155:8453",
+      "description": "Active Canadian public tenders across 7 portals (with has_brief flag)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/tenders/{ref}/brief",
+      "url": "https://api.basho.ca/v1/tenders/{ref}/brief",
+      "price_usd": "$0.50",
+      "network": "eip155:8453",
+      "description": "Pre-computed EN/FR Go/No-Go tender brief with page citations"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/pricing/spread",
+      "url": "https://api.basho.ca/v1/pricing/spread",
+      "price_usd": "$0.25",
+      "network": "eip155:8453",
+      "description": "130K+ historical Quebec SEAO bid-spread benchmarks enriched with StatCan BCPI construction inflation & CMHC housing starts"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/incumbents",
+      "url": "https://api.basho.ca/v1/incumbents",
+      "price_usd": "$0.15",
+      "network": "eip155:8453",
+      "description": "30K+ federal CanadaBuys incumbent awards plus 9K+ PSPC SOSA & Ontario Enterprise VOR standing offers"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/entity",
+      "url": "https://api.basho.ca/v1/entity",
+      "price_usd": "$0.25",
+      "network": "eip155:8453",
+      "description": "Cross-referenced Canadian company dossier (236K+ entities)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/rulings",
+      "url": "https://api.basho.ca/v1/rulings",
+      "price_usd": "$0.15",
+      "network": "eip155:8453",
+      "description": "Bilingual CITT & Quebec AMP procurement rulings"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/lobbying",
+      "url": "https://api.basho.ca/v1/lobbying",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "109K+ Federal OCL, Quebec CLQ, BC ORL & City of Toronto lobbying disclosures"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/radar",
+      "url": "https://api.basho.ca/v1/radar",
+      "price_usd": "$0.25",
+      "network": "eip155:8453",
+      "description": "Cross-dataset pre-tender radar (lobbying, council signals, AI-extracted ATI/IAAC, expiring standing offers & tenders)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/ai-register",
+      "url": "https://api.basho.ca/v1/ai-register",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "Federal Government of Canada AI Register"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/ati",
+      "url": "https://api.basho.ca/v1/ati",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "Completed Federal Access to Information (ATI) request summaries"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/iaac",
+      "url": "https://api.basho.ca/v1/iaac",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "6.6K+ Federal IAAC impact assessment projects"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/grants",
+      "url": "https://api.basho.ca/v1/grants",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "Federal grants & contributions >= $100K CAD"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/cfia-amps",
+      "url": "https://api.basho.ca/v1/cfia-amps",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "CFIA Administrative Monetary Penalties (AMPs)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/cer-incidents",
+      "url": "https://api.basho.ca/v1/cer-incidents",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "2K+ Canada Energy Regulator (CER) pipeline incidents"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/city-permits",
+      "url": "https://api.basho.ca/v1/city-permits",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "11.1K+ raw municipal building permits (Montreal, Toronto, Calgary, Vancouver)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/extracted-signals",
+      "url": "https://api.basho.ca/v1/extracted-signals",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "3.8K+ AI-extracted bilingual pre-RFP signals from ATI, IAAC & council filings"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/emissions",
+      "url": "https://api.basho.ca/v1/emissions",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "ECCC GHGRP (9.1K+ GHG filings w/ BN9) & full NPRI pollutant releases (>=2023)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/recalls",
+      "url": "https://api.basho.ca/v1/recalls",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "Health Canada/CFIA/TC Recalls & Safety Alerts + Transport Canada VRDB vehicle recalls (>=2020)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/ip",
+      "url": "https://api.basho.ca/v1/ip",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "30.5K+ corporate Canadian patent portfolios via CIPO (through Nov 18, 2025; CSVs frozen upstream)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/spectrum",
+      "url": "https://api.basho.ca/v1/spectrum",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "47.5K+ ISED SMS TAFL aggregated spectrum/RF licence profiles (899K+ raw stations)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/mergers",
+      "url": "https://api.basho.ca/v1/mergers",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "2.5K+ Competition Bureau Merger Register concluded M&A reviews (2015\u20132026)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/charities",
+      "url": "https://api.basho.ca/v1/charities",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "85.5K+ CRA T3010 charity financial summaries (BN9/BN15)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/s211",
+      "url": "https://api.basho.ca/v1/s211",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "13.7K+ Public Safety Canada S-211 Forced Labour Act filings (2024\u20132026)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/major-projects",
+      "url": "https://api.basho.ca/v1/major-projects",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "318+ NRCan Major Projects Inventory active capital projects (point + pipeline/transmission lines)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/ontario-spills",
+      "url": "https://api.basho.ca/v1/ontario-spills",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "21.2K+ Ontario MECP environmental occurrences & spills (2023\u20132025)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/federal-signals",
+      "url": "https://api.basho.ca/v1/federal-signals",
+      "price_usd": "$0.10",
+      "network": "eip155:8453",
+      "description": "Unified REST wrapper across 20 federal/provincial signal datasets (mirrors search_federal_signals)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/grid/hq",
+      "url": "https://api.basho.ca/v1/grid/hq",
+      "price_usd": "$0.05",
+      "network": "eip155:8453",
+      "description": "Hydro-Qu\u00e9bec hourly demand, generation mix & imports/exports (REST-only)"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/grid/ieso",
+      "url": "https://api.basho.ca/v1/grid/ieso",
+      "price_usd": "$0.05",
+      "network": "eip155:8453",
+      "description": "IESO Ontario hourly demand & generator output by fuel type (REST-only)"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/compliance/check",
+      "url": "https://api.basho.ca/v1/compliance/check",
+      "price_usd": "$1.00",
+      "network": "eip155:8453",
+      "description": "Multi-registry Canadian contractor compliance audit (10 registries incl. ON MLITSD, FINTRAC AMPs, OrgBook BC v4 + rulings)"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/kyb/discrepancy-check",
+      "url": "https://api.basho.ca/v1/kyb/discrepancy-check",
+      "price_usd": "$1.00",
+      "network": "eip155:8453",
+      "description": "Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB & AML AMPs, OSFI, phoenix links) with SHA-256 audit artifact"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/docs/verify",
+      "url": "https://api.basho.ca/v1/docs/verify",
+      "price_usd": "$1.00",
+      "network": "eip155:8453",
+      "description": "Async bilingual compliance document & Quebec Bill 96 verification"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/rfp/extract",
+      "url": "https://api.basho.ca/v1/rfp/extract",
+      "price_usd": "$1.50",
+      "network": "eip155:8453",
+      "description": "Async Canadian RFP PDF extraction into structured Go/No-Go JSON"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/rfp/diff",
+      "url": "https://api.basho.ca/v1/rfp/diff",
+      "price_usd": "$2.50",
+      "network": "eip155:8453",
+      "description": "Async RFP base vs. 1-5 addenda diff & clause risk extraction"
+    },
+    {
+      "method": "POST",
+      "path": "/mcp",
+      "url": "https://api.basho.ca/mcp",
+      "price_usd": "$0.10-$1.00",
+      "network": "eip155:8453",
+      "description": "Remote Streamable HTTP MCP server exposing 12 public Canadian intelligence tools"
+    }
+  ]
 }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bashō — Canadian Public Data on x402 Rails · API, MCP & Tender Briefs</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō serves 2.9M+ Canadian public, procurement, corporate ownership (CBCA directors and ISCs), compliance (RBQ, FINTRAC/CNSC AMPs, OSFI), Competition Bureau M&A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents, ESG emissions (ECCC GHGRP & full NPRI), Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC macro, lobbying (Federal, QC, BC, Toronto), permit, and electricity-grid records on Base Mainnet x402 USDC rails (26 paid REST endpoints · 12 public MCP tools)." />
+  <meta name="description" content="Bashō serves 2.9M+ Canadian public, procurement, corporate ownership (CBCA directors and ISCs), compliance (RBQ, FINTRAC/CNSC AMPs, OSFI), S-211 forced-labour reports, NRCan major projects, Competition Bureau M&A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents (through Nov 2025), ESG emissions (ECCC GHGRP & full NPRI), Ontario MECP spills, Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC macro, lobbying (Federal, QC, BC, Toronto), permit, and electricity-grid records on Base Mainnet x402 USDC rails (36 paid REST endpoints · 12 public MCP tools)." />
   <link rel="canonical" href="https://basho.ca/" />
   <link rel="alternate" type="text/markdown" title="Bashō Agent Skill Guide" href="https://basho.ca/SKILL.md" />
   <link rel="alternate" type="application/json" title="x402 Discovery Manifest" href="https://api.basho.ca/.well-known/x402" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Bashō" />
   <meta property="og:url" content="https://basho.ca/" />
   <meta property="og:title" content="Bashō — Canadian Public Data on x402 Rails" />
-  <meta property="og:description" content="2.9M+ structured Canadian procurement, KYB/compliance, M&A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents, ESG emissions, Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC, 4-jurisdiction lobbying, permit, and grid records payable per call via x402 USDC on Base Mainnet (26 REST routes · 12 MCP tools) or prepaid Bearer keys." />
+  <meta property="og:description" content="2.9M+ structured Canadian procurement, KYB/compliance, S-211, NRCan major projects, M&A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents (through Nov 2025), ESG emissions, Ontario spills, Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC, 4-jurisdiction lobbying, permit, and grid records payable per call via x402 USDC on Base Mainnet (36 REST routes · 12 MCP tools) or prepaid Bearer keys." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Bashō — Canadian Public Data on x402 Rails" />
-  <meta name="twitter:description" content="2.9M+ Canadian public and procurement records via Base Mainnet x402 USDC, Remote MCP (12 tools), and 26 REST endpoints." />
+  <meta name="twitter:description" content="2.9M+ Canadian public and procurement records via Base Mainnet x402 USDC, Remote MCP (12 tools), and 36 REST endpoints." />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -508,7 +508,7 @@
 
           <!-- Subtitle -->
           <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="hero.subtitle">
-            2.9M+ structured Canadian procurement, corporate ownership, compliance (FINTRAC/CNSC AMPs &amp; OSFI), Competition Bureau M&amp;A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents, ESG emissions (ECCC GHGRP &amp; full NPRI), Health Canada DPD/MDALL &amp; Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by AI agents via Base Mainnet x402 USDC (26 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.
+            2.9M+ structured Canadian procurement, corporate ownership, compliance (FINTRAC/CNSC AMPs &amp; OSFI), S-211 forced-labour filings, NRCan major projects, Competition Bureau M&amp;A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents (through Nov 2025), ESG emissions (ECCC GHGRP &amp; full NPRI), Ontario MECP spills, Health Canada DPD/MDALL &amp; Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by AI agents via Base Mainnet x402 USDC (36 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.
           </p>
 
           <!-- CTA -->
@@ -709,7 +709,7 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cIncumbents">Incumbents</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">10,983</div>
+            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">11,136</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCityPermits">City Permits</div>
           </div>
           <div class="surface-card rounded-xl p-4">
@@ -729,8 +729,20 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cSpectrum">ISED Spectrum TAFL</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-cipo" class="font-mono text-lg font-bold tracking-tight">30,584</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCipo">CIPO Patent Portfolios</div>
+            <div id="stat-cipo" class="font-mono text-lg font-bold tracking-tight">30,590</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCipo">CIPO Patents (thru Nov 2025)</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-ontario-spills" class="font-mono text-lg font-bold tracking-tight">21,223</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cOnSpills">ON MECP Spills (2023–25)</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-s211" class="font-mono text-lg font-bold tracking-tight">13,214</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cS211">S-211 Forced Labour Filings</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-mpi" class="font-mono text-lg font-bold tracking-tight">318</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cMpi">NRCan Major Projects</div>
           </div>
           <div class="surface-card rounded-xl p-4">
             <div id="stat-ghgrp" class="font-mono text-lg font-bold tracking-tight">9,168</div>
@@ -849,7 +861,7 @@
                     <tr onclick="toggleEndpoint('entity')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-entity" class="inline-block w-3 text-tertiary">▸</span>GET /v1/entity</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.25</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">232K+ entity dossiers: NEQ, CAD award totals, permits, signals, 9+ risk registries &amp; lobbying</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epEntity">236K+ entity dossiers: NEQ, CAD award totals, permits, signals, 10+ risk registries &amp; lobbying</td>
                     </tr>
                     <tr id="ep-row-entity" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-entity"></td></tr>
 
@@ -953,6 +965,66 @@
                       <td class="py-2.5 text-secondary" data-i18n="api.epExtractedSignals">AI-extracted bilingual pre-RFP signals from federal ATI, IAAC &amp; municipal council filings</td>
                     </tr>
                     <tr id="ep-row-extracted_signals" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-extracted_signals"></td></tr>
+                    <tr onclick="toggleEndpoint('emissions')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-emissions" class="inline-block w-3 text-tertiary">▸</span>GET /v1/emissions</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epEmissions">ECCC GHGRP (9.2K GHG filings w/ BN9) &amp; full NPRI pollutant releases (&ge;2023)</td>
+                    </tr>
+                    <tr id="ep-row-emissions" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-emissions"></td></tr>
+                    <tr onclick="toggleEndpoint('recalls')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-recalls" class="inline-block w-3 text-tertiary">▸</span>GET /v1/recalls</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epRecalls">Canada Recalls &amp; Safety Alerts (HC/CFIA/TC) &amp; TC VRDB vehicle recalls (&ge;2020)</td>
+                    </tr>
+                    <tr id="ep-row-recalls" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-recalls"></td></tr>
+                    <tr onclick="toggleEndpoint('ip')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-ip" class="inline-block w-3 text-tertiary">▸</span>GET /v1/ip</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epIp">30.6K CIPO corporate patent portfolios (thru Oct 2024 + 51 weekly grants thru Nov 18, 2025; CSVs frozen upstream)</td>
+                    </tr>
+                    <tr id="ep-row-ip" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-ip"></td></tr>
+                    <tr onclick="toggleEndpoint('spectrum')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-spectrum" class="inline-block w-3 text-tertiary">▸</span>GET /v1/spectrum</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epSpectrum">47.5K ISED SMS TAFL aggregated RF licence profiles (899K+ raw stations)</td>
+                    </tr>
+                    <tr id="ep-row-spectrum" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-spectrum"></td></tr>
+                    <tr onclick="toggleEndpoint('mergers')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-mergers" class="inline-block w-3 text-tertiary">▸</span>GET /v1/mergers</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epMergers">2.6K Competition Bureau Merger Register concluded M&amp;A reviews (2015–2026)</td>
+                    </tr>
+                    <tr id="ep-row-mergers" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-mergers"></td></tr>
+                    <tr onclick="toggleEndpoint('charities')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-charities" class="inline-block w-3 text-tertiary">▸</span>GET /v1/charities</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCharities">85.5K CRA T3010 registered charity financial summaries (BN9/BN15)</td>
+                    </tr>
+                    <tr id="ep-row-charities" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-charities"></td></tr>
+                    <tr onclick="toggleEndpoint('s211')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-s211" class="inline-block w-3 text-tertiary">▸</span>GET /v1/s211</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epS211">13.2K Public Safety Canada S-211 Forced Labour Act filings (2024–2026)</td>
+                    </tr>
+                    <tr id="ep-row-s211" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-s211"></td></tr>
+                    <tr onclick="toggleEndpoint('major_projects')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-major_projects" class="inline-block w-3 text-tertiary">▸</span>GET /v1/major-projects</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epMpi">318 NRCan Major Projects Inventory active capital projects (point + pipeline/transmission lines)</td>
+                    </tr>
+                    <tr id="ep-row-major_projects" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-major_projects"></td></tr>
+                    <tr onclick="toggleEndpoint('ontario_spills')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-ontario_spills" class="inline-block w-3 text-tertiary">▸</span>GET /v1/ontario-spills</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epOnSpills">21.2K Ontario MECP environmental occurrences &amp; spills (2023–2025)</td>
+                    </tr>
+                    <tr id="ep-row-ontario_spills" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-ontario_spills"></td></tr>
+                    <tr onclick="toggleEndpoint('federal_signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
+                      <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-federal_signals" class="inline-block w-3 text-tertiary">▸</span>GET /v1/federal-signals</td>
+                      <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epFedSignals">Unified REST wrapper across 20 federal/provincial signal datasets (mirrors search_federal_signals)</td>
+                    </tr>
+                    <tr id="ep-row-federal_signals" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-federal_signals"></td></tr>
                     <tr onclick="toggleEndpoint('kyb_discrepancy')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-kyb_discrepancy" class="inline-block w-3 text-tertiary">▸</span>POST /v1/kyb/discrepancy-check</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$1.00</td>
@@ -1006,6 +1078,9 @@
                 <a href="https://api.basho.ca/v1/sample/charity_financials" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">charity_financials ↗</a>
                 <a href="https://api.basho.ca/v1/sample/spectrum" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">spectrum ↗</a>
                 <a href="https://api.basho.ca/v1/sample/cipo_patents" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">cipo_patents ↗</a>
+                <a href="https://api.basho.ca/v1/sample/s211" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">s211 ↗</a>
+                <a href="https://api.basho.ca/v1/sample/major_projects" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">major_projects ↗</a>
+                <a href="https://api.basho.ca/v1/sample/ontario_spills" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">ontario_spills ↗</a>
                 <a href="https://api.basho.ca/v1/sample/osfi_entities" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">osfi_entities ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_ghgrp" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_ghgrp ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_npri" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_npri ↗</a>
@@ -1022,7 +1097,7 @@
                   <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">Quickstart · x402 Discovery (Zero Signup)</span>
                   <button type="button" onclick="copySnippet('snippet-x402')" class="px-2.5 py-1 rounded-md bg-[#2E8B57] hover:bg-[#257347] text-white text-[11px] font-mono font-medium transition-colors" data-i18n="api.copyBtn">Copy</button>
                 </div>
-                <pre id="snippet-x402" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed"># Inspect all 26 x402 routes + MCP manifest (free)
+                <pre id="snippet-x402" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed"># Inspect all 36 x402 routes + MCP manifest (free)
 curl -s https://api.basho.ca/.well-known/x402 | jq .
 
 # Decode a live x402 v2 payment challenge (Base USDC)
@@ -1322,9 +1397,9 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             statusLabel: "Active",
             title: "Public & Procurement Data API · MCP",
             tagline: "2.9M+ live Canadian procurement, compliance, M&A, spectrum, IP, ESG, health, macro & energy records",
-            summary: "Edge-hosted REST and MCP server serving 2.9M+ daily-updated Canadian public records—contracts (1M+), entities (232K+), active tenders (3.5K+), pre-computed tender briefs, ISED Spectrum TAFL licences (47.5K), CIPO corporate patent portfolios (30.6K), CRA T3010 charity financials (85.5K), Competition Bureau M&A reviews (2.6K), StatCan BCPI & CMHC housing starts (39.6K), Health Canada marketed DPD & active MDALL licences (47.8K), safety recalls (34.6K) & TC vehicle recalls (10.8K), ECCC GHGRP (9.2K) & full NPRI across all 8,840 facilities (124K), 109K+ lobbying records (CA/QC/BC/ON), 9K+ standing offers (PSPC SOSA + Ontario VOR), 93 FINTRAC & 10 CNSC AMPs, 1,341 OSFI entities, federal directors & ISCs, anomalies, and 2,000+ entity briefs—via Base Mainnet x402 USDC or prepaid Bearer keys.",
+            summary: "Edge-hosted REST and MCP server serving 2.9M+ daily-updated Canadian public records—contracts (1M+), entities (236K+), active tenders (3.5K+), pre-computed tender briefs, ISED Spectrum TAFL licences (47.5K), CIPO corporate patent portfolios (30.6K; through Oct 2024 + 51 weekly grants through Nov 18, 2025, CSVs frozen upstream), S-211 forced-labour filings (13.2K), NRCan major projects (318), Ontario MECP spills (21.2K), CRA T3010 charity financials (85.5K), Competition Bureau M&A reviews (2.6K), StatCan BCPI & CMHC housing starts (39.6K), Health Canada marketed DPD & active MDALL licences (47.8K), safety recalls (34.6K) & TC vehicle recalls (10.8K), ECCC GHGRP (9.2K) & full NPRI across all 8,840 facilities (124K), 109K+ lobbying records (CA/QC/BC/ON), 9K+ standing offers (PSPC SOSA + Ontario VOR), 93 FINTRAC & 10 CNSC AMPs, 1,341 OSFI entities, federal directors & ISCs, anomalies, and 2,000+ entity briefs—via Base Mainnet x402 USDC or prepaid Bearer keys.",
             deliverables: [
-              "26 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "36 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Federal, provincial & municipal coverage: procurement, macro BCPI/CMHC, Health Canada DPD/MDALL/Recalls, lobbying (4 juris.), OSFI/FINTRAC, ECCC GHGRP/NPRI & grid",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
@@ -1334,9 +1409,9 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             statusLabel: "Actif",
             title: "API Données publiques & serveur MCP",
             tagline: "2,9 M+ dossiers publics canadiens : marchés, conformité, F&A, spectre, PI, ESG, santé, macro et énergie",
-            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 2,9 M+ dossiers publics canadiens mis à jour quotidiennement — contrats (1 M+), entités (232 k+), appels d'offres actifs (3,5 k+), notes pré-calculées, spectre ISDE LTAF (47,5 k), portefeuilles de brevets OPIC (30,6 k), états financiers ARC T3010 (85,5 k), examens de fusions (2,6 k), StatCan IPCCB et SCHL (39,6 k), licences Santé Canada BDPP/MDALL (47,8 k), rappels sécurité (34,6 k) et rappels véhicules TC (10,8 k), émissions ECCC PDGES (9,2 k) et INRP complet sur 8 840 sites (124 k), 109 k+ lobbyisme (CA/QC/BC/ON), 9 k+ offres à commandes (SPAC SOSA + Ontario VOR), 93 SAP CANAFE et 10 CCSN, 1 341 entités BSIF, administrateurs/PSC LCSA, anomalies et 2 000+ fiches d'entités — via x402 USDC ou clés Bearer.",
+            summary: "Serveur REST et MCP distribué en périphérie donnant accès à 2,9 M+ dossiers publics canadiens mis à jour quotidiennement — contrats (1 M+), entités (236 k+), appels d'offres actifs (3,5 k+), notes pré-calculées, spectre ISDE LTAF (47,5 k), portefeuilles de brevets OPIC (30,6 k; oct. 2024 + 51 livraisons jusqu'au 18 nov. 2025, CSV gelés en amont), rapports S-211 (13,2 k), grands projets RNCan (318), déversements ON MECP (21,2 k), états financiers ARC T3010 (85,5 k), examens de fusions (2,6 k), StatCan IPCCB et SCHL (39,6 k), licences Santé Canada BDPP/MDALL (47,8 k), rappels sécurité (34,6 k) et rappels véhicules TC (10,8 k), émissions ECCC PDGES (9,2 k) et INRP complet sur 8 840 sites (124 k), 109 k+ lobbyisme (CA/QC/BC/ON), 9 k+ offres à commandes (SPAC SOSA + Ontario VOR), 93 SAP CANAFE et 10 CCSN, 1 341 entités BSIF, administrateurs/PSC LCSA, anomalies et 2 000+ fiches d'entités — via x402 USDC ou clés Bearer.",
             deliverables: [
-              "26 points de terminaison REST payants + serveur MCP à 12 outils (/mcp)",
+              "36 points de terminaison REST payants + serveur MCP à 12 outils (/mcp)",
               "Couverture fédérale, provinciale et municipale : marchés, macro IPCCB/SCHL, Santé Canada BDPP/MDALL/Rappels, lobbyisme (4 jur.), BSIF/CANAFE, ECCC PDGES/INRP et réseau",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
@@ -1425,7 +1500,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cCraFin": "CRA T3010 Financials",
           "api.cMergers": "M&A Merger Reviews",
           "api.cSpectrum": "ISED Spectrum TAFL",
-          "api.cCipo": "CIPO Patent Portfolios",
+          "api.cCipo": "CIPO Patents (thru Nov 2025)",
+          "api.cOnSpills": "ON MECP Spills (2023–25)",
+          "api.cS211": "S-211 Forced Labour Filings",
+          "api.cMpi": "NRCan Major Projects",
           "api.freeSamplesTitle": "Free Live Sample Payloads (No Auth)",
           "nav.methodology": "Methodology",
           "nav.api": "API & MCP",
@@ -1434,7 +1512,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "hero.ctaSkill": "Agent SKILL.md ↗",
           "api.eyebrow": "API & MCP",
           "api.title": "Programmatic Canadian public & procurement intelligence.",
-          "api.subtitle": "Query 2.9M+ live edge records across contracts, active tenders, pre-computed tender briefs, ISED Spectrum TAFL licences (47.5K), CIPO corporate patent portfolios (30.6K), CRA T3010 charity financials (85.5K), Competition Bureau M&A reviews (2.6K), StatCan BCPI & CMHC housing starts (39.6K), Health Canada marketed DPD/active MDALL licences (47.8K), safety recalls (34.6K) & TC vehicle recalls (10.8K), PSPC SOSA & Ontario VOR standing offers, scored & raw municipal permits, council & AI-extracted ATI/IAAC signals, IAAC projects, grants ($100K+), AI Register, ATI summaries, ECCC GHGRP (9.2K) & full NPRI (124K), CFIA penalties, CER incidents, 109K+ lobbying records (CA/QC/BC/ON), 93 FINTRAC & 10 CNSC AMPs, 1,341 OSFI entities, federal directors & ISCs, anomalies, and 2,000+ entity briefs via 26 paid REST endpoints or 12 public MCP tools.",
+          "api.subtitle": "Query 2.9M+ live edge records across contracts, active tenders, pre-computed tender briefs, ISED Spectrum TAFL licences (47.5K), CIPO corporate patent portfolios (30.6K; thru Oct 2024 + 51 weekly grants thru Nov 18, 2025, CSVs frozen upstream), S-211 forced-labour filings (13.2K), NRCan major projects (318), Ontario MECP spills (21.2K), CRA T3010 charity financials (85.5K), Competition Bureau M&A reviews (2.6K), StatCan BCPI & CMHC housing starts (39.6K), Health Canada marketed DPD/active MDALL licences (47.8K), safety recalls (34.6K) & TC vehicle recalls (10.8K), PSPC SOSA & Ontario VOR standing offers, scored & raw municipal permits, council & AI-extracted ATI/IAAC signals, IAAC projects, grants ($100K+), AI Register, ATI summaries, ECCC GHGRP (9.2K) & full NPRI (124K), CFIA penalties, CER incidents, 109K+ lobbying records (CA/QC/BC/ON), 93 FINTRAC & 10 CNSC AMPs, 1,341 OSFI entities, federal directors & ISCs, anomalies, and 2,000+ entity briefs via 36 paid REST endpoints or 12 public MCP tools.",
           "api.liveBadge": "LIVE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Scored Permits",
           "api.cSignals": "Council Signals",
@@ -1455,7 +1533,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epContracts": "1M+ Federal (>$25K), Quebec SEAO (>$10K) & municipal awards + renewal leads",
           "api.epTenders": "Active tenders across CanadaBuys, SEAO, MERX, Alberta APC, SaskTenders, Toronto & bids&tenders (UNSPSC, has_brief)",
           "api.epRulings": "Bilingual Quebec AMP & federal CITT procurement rulings + bidder takeaways",
-          "api.epEntity": "232K+ entity dossiers: NEQ, CAD award totals, permits, signals, 9+ risk registries & lobbying",
+          "api.epEntity": "236K+ entity dossiers: NEQ, CAD award totals, permits, signals, 10+ risk registries & lobbying",
           "api.epLobbying": "109K+ lobbying records across Federal OCL, Quebec CLQ (NEQ-linked), BC ORL & City of Toronto",
           "api.epRadar": "Cross-dataset radar scoring convergence across lobbying, council/AI signals, expiring standing offers & tenders",
           "api.epCompliance": "Multi-registry audit (RBQ, AMP RENA/REA, OSIC, REQ, ISED, OSB CCAA, CNESST, OrgBook BC, ON OHS) & rulings",
@@ -1472,6 +1550,16 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
           "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
           "api.epExtractedSignals": "AI-extracted bilingual pre-RFP signals from federal ATI, IAAC & municipal council filings",
+          "api.epEmissions": "ECCC GHGRP (9.2K GHG filings w/ BN9) & full NPRI pollutant releases (>=2023)",
+          "api.epRecalls": "Canada Recalls & Safety Alerts (HC/CFIA/TC) & TC VRDB vehicle recalls (>=2020)",
+          "api.epIp": "30.6K CIPO corporate patent portfolios (thru Oct 2024 + 51 weekly grants thru Nov 18, 2025; CSVs frozen upstream)",
+          "api.epSpectrum": "47.5K ISED SMS TAFL aggregated RF licence profiles (899K+ raw stations)",
+          "api.epMergers": "2.6K Competition Bureau Merger Register concluded M&A reviews (2015–2026)",
+          "api.epCharities": "85.5K CRA T3010 registered charity financial summaries (BN9/BN15)",
+          "api.epS211": "13.2K Public Safety Canada S-211 Forced Labour Act filings (2024–2026)",
+          "api.epMpi": "318 NRCan Major Projects Inventory active capital projects (point + pipeline/transmission lines)",
+          "api.epOnSpills": "21.2K Ontario MECP environmental occurrences & spills (2023–2025)",
+          "api.epFedSignals": "Unified REST wrapper across 20 federal/provincial signal datasets (mirrors search_federal_signals)",
           "api.epKyb": "KYB discrepancy check (CBCA ISC, sanctions, FINTRAC MSB & 93 AMPs, 1,357 OSFI entities, phoenix links) + SHA-256 audit",
           "api.epDocsVerify": "Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)",
           "api.epGridHq": "Hydro-Québec demand, generation mix & imports/exports time series (hourly sync, REST-only)",
@@ -1491,7 +1579,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "nav.contact": "Contact",
           "hero.eyebrow": "Canadian Public Data on x402 Rails · REST API, MCP & Tender Briefs",
           "hero.h1": "Canadian public data on x402 rails.",
-          "hero.subtitle": "2.9M+ structured Canadian procurement, corporate ownership (CBCA directors & ISCs), compliance (FINTRAC/CNSC AMPs & OSFI), Competition Bureau M&A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents, ESG emissions (ECCC GHGRP & full NPRI), Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by autonomous agents via Base Mainnet x402 USDC (26 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.",
+          "hero.subtitle": "2.9M+ structured Canadian procurement, corporate ownership (CBCA directors & ISCs), compliance (FINTRAC/CNSC AMPs & OSFI), S-211 forced-labour filings, NRCan major projects, Competition Bureau M&A, CRA T3010 financials, ISED Spectrum TAFL, CIPO patents (thru Nov 2025), ESG emissions (ECCC GHGRP & full NPRI), Ontario MECP spills, Health Canada DPD/MDALL & Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permit, and electricity-grid records — payable per call by autonomous agents via Base Mainnet x402 USDC (36 REST routes · 12 MCP tools) or delivered as page-cited 4-page Go/No-Go tender briefs.",
           "hero.ctaSecondary": "Our methodology",
           "cap.c1Title": "x402 USDC on Base Mainnet",
           "cap.c1Sub": "Zero signup: autonomous agents settle $0.05–$1.00 per call via HTTP 402.",
@@ -1580,7 +1668,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cCraFin": "États financiers T3010",
           "api.cMergers": "Examens F&A (BC)",
           "api.cSpectrum": "Spectre ISDE LTAF",
-          "api.cCipo": "Brevets OPIC",
+          "api.cCipo": "Brevets OPIC (jusqu'à nov. 2025)",
+          "api.cOnSpills": "Déversements ON MECP (2023–25)",
+          "api.cS211": "Rapports S-211 (travail forcé)",
+          "api.cMpi": "Grands projets RNCan",
           "api.freeSamplesTitle": "Exemples JSON en direct (gratuits)",
           "nav.methodology": "Méthodologie",
           "nav.api": "API & MCP",
@@ -1589,7 +1680,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "hero.ctaSkill": "Guide agent SKILL.md ↗",
           "api.eyebrow": "API & MCP",
           "api.title": "Intelligence publique et marchés publics canadiens par API.",
-          "api.subtitle": "Interrogez 2,9 M+ dossiers en périphérie : contrats, appels d'offres actifs, notes pré-calculées, spectre ISDE LTAF (47,5 k), portefeuilles de brevets OPIC (30,6 k), états financiers ARC T3010 (85,5 k), examens F&A (2,6 k), StatCan IPCCB et SCHL (39,6 k), licences Santé Canada BDPP/MDALL (47,8 k), rappels sécurité (34,6 k) et rappels véhicules TC (10,8 k), offres SPAC SOSA et Ontario VOR, permis municipaux, signaux municipaux et IA (AIPRP/AEIC), projets AEIC, subventions (100 k$+), Registre IA, AIPRP, émissions ECCC PDGES (9,2 k) et INRP complet (124 k), sanctions ACIA, incidents REC, 109 k+ lobbyisme (CA/QC/BC/ON), 93 SAP CANAFE et 10 CCSN, 1 341 entités BSIF, administrateurs/PSC LCSA, anomalies et 2 000+ fiches d'entités via 26 routes REST ou 12 outils MCP.",
+          "api.subtitle": "Interrogez 2,9 M+ dossiers en périphérie : contrats, appels d'offres actifs, notes pré-calculées, spectre ISDE LTAF (47,5 k), portefeuilles de brevets OPIC (30,6 k; oct. 2024 + 51 livraisons hebdomadaires jusqu'au 18 nov. 2025, CSV gelés en amont), rapports S-211 (13,2 k), grands projets RNCan (318), déversements ON MECP (21,2 k), états financiers ARC T3010 (85,5 k), examens F&A (2,6 k), StatCan IPCCB et SCHL (39,6 k), licences Santé Canada BDPP/MDALL (47,8 k), rappels sécurité (34,6 k) et rappels véhicules TC (10,8 k), offres SPAC SOSA et Ontario VOR, permis municipaux, signaux municipaux et IA (AIPRP/AEIC), projets AEIC, subventions (100 k$+), Registre IA, AIPRP, émissions ECCC PDGES (9,2 k) et INRP complet (124 k), sanctions ACIA, incidents REC, 109 k+ lobbyisme (CA/QC/BC/ON), 93 SAP CANAFE et 10 CCSN, 1 341 entités BSIF, administrateurs/PSC LCSA, anomalies et 2 000+ fiches d'entités via 36 routes REST ou 12 outils MCP.",
           "api.liveBadge": "EN LIGNE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Permis scorés",
           "api.cSignals": "Signaux conseils",
@@ -1610,7 +1701,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epContracts": "1 M+ contrats fédéraux (>25 k$), SEAO Québec (>10 k$) et municipaux + renouvellements",
           "api.epTenders": "Appels d'offres actifs (AchatsCanada, SEAO, MERX, Alberta APC, SaskTenders, Toronto et bids&tenders — UNSPSC, has_brief)",
           "api.epRulings": "Décisions bilingues AMP Québec et TCCE fédéral + règles clés pour soumissionnaires",
-          "api.epEntity": "232 k+ dossiers d'entités : NEQ, contrats CAD, permis, signaux, 9+ registres de risque et lobbyisme",
+          "api.epEntity": "236 k+ dossiers d'entités : NEQ, contrats CAD, permis, signaux, 10+ registres de risque et lobbyisme",
           "api.epLobbying": "109 k+ dossiers de lobbyisme : OCL fédéral, Carrefour Lobby Québec (NEQ), BC ORL et Ville de Toronto",
           "api.epRadar": "Radar croisé mesurant la convergence (lobbyisme, signaux municipaux/IA, offres à échéance et appels d'offres)",
           "api.epCompliance": "Audit multi-registres (RBQ, AMP RENA/REA, OSIC, REQ, ISDE, LACC, CNESST, OrgBook BC, SST ON) et décisions",
@@ -1627,6 +1718,16 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
           "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
           "api.epExtractedSignals": "Signaux pré-appels d'offres bilingues extraits par IA (AIPRP, AEIC et conseils municipaux)",
+          "api.epEmissions": "ECCC PDGES (9,2 k GES avec NE9) et rejets INRP complets (>=2023)",
+          "api.epRecalls": "Rappels et avis de sécurité Canada (SC/ACIA/TC) et rappels véhicules TC (>=2020)",
+          "api.epIp": "30,6 k portefeuilles de brevets OPIC (oct. 2024 + 51 livraisons jusqu'au 18 nov. 2025; CSV gelés en amont)",
+          "api.epSpectrum": "47,5 k profils de licences radio ISDE LTAF agrégés (899 k+ stations brutes)",
+          "api.epMergers": "2,6 k examens F&A conclus du Bureau de la concurrence (2015–2026)",
+          "api.epCharities": "85,5 k états financiers T3010 d'organismes de bienfaisance ARC (NE9/NE15)",
+          "api.epS211": "13,2 k rapports annuels Loi S-211 sur le travail forcé (2024–2026)",
+          "api.epMpi": "318 grands projets d'immobilisations actifs RNCan (points et pipelines/lignes)",
+          "api.epOnSpills": "21,2 k déversements et incidents environnementaux ON MECP (2023–2025)",
+          "api.epFedSignals": "Passerelle REST unifiée vers 20 jeux de données fédéraux/provinciaux (miroir de search_federal_signals)",
           "api.epKyb": "Vérification KYB (LCSA, sanctions, CANAFE ESM et 93 SAP, 1 357 entités BSIF, liens phénix) avec preuve SHA-256",
           "api.epDocsVerify": "Vérification asynchrone bilingue de conformité documentaire et Loi 96 (RBQ/CNESST, assurances, statuts)",
           "api.epGridHq": "Séries chronologiques Hydro-Québec : demande, production par filière et échanges (synchro horaire, REST uniquement)",
@@ -1646,7 +1747,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "nav.contact": "Contact",
           "hero.eyebrow": "Données publiques canadiennes sur rails x402 · API REST, MCP & Notes",
           "hero.h1": "Les données publiques canadiennes sur rails x402.",
-          "hero.subtitle": "2,9 M+ dossiers structurés (marchés publics, bénéficiaires ultimes LCSA, conformité CANAFE/CCSN/BSIF, F&A, états financiers T3010, spectre ISDE, brevets OPIC, émissions ECCC PDGES/INRP, Santé Canada BDPP/MDALL et rappels, StatCan IPCCB/SCHL, lobbyisme CA/QC/BC/ON, permis et réseaux électriques) — payables à l'appel par agents IA en x402 USDC sur Base Mainnet (26 routes REST · 12 outils MCP) ou livrés en notes Go/No-Go de 4 pages.",
+          "hero.subtitle": "2,9 M+ dossiers structurés (marchés publics, bénéficiaires ultimes LCSA, conformité CANAFE/CCSN/BSIF, S-211, grands projets RNCan, F&A, états financiers T3010, spectre ISDE, brevets OPIC jusqu'à nov. 2025, émissions ECCC PDGES/INRP, déversements ON MECP, Santé Canada BDPP/MDALL et rappels, StatCan IPCCB/SCHL, lobbyisme CA/QC/BC/ON, permis et réseaux électriques) — payables à l'appel par agents IA en x402 USDC sur Base Mainnet (36 routes REST · 12 outils MCP) ou livrés en notes Go/No-Go de 4 pages.",
           "hero.ctaSecondary": "Notre méthodologie",
           "cap.c1Title": "x402 USDC sur Base Mainnet",
           "cap.c1Sub": "Sans inscription : règlement autonome de 0,05 $ à 1,00 $ par appel via HTTP 402.",
@@ -1799,7 +1900,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "stat-cra-fin": dc.cra_charity_financials,
           "stat-mergers": dc.merger_reviews,
           "stat-spectrum": dc.spectrum_licences,
-          "stat-cipo": dc.cipo_patents
+          "stat-cipo": dc.cipo_patents,
+          "stat-ontario-spills": dc.ontario_spills,
+          "stat-s211": dc.s211_reports,
+          "stat-mpi": dc.major_projects
         };
         Object.entries(map).forEach(([id, val]) => {
           const node = document.getElementById(id);
@@ -1849,16 +1953,18 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       if (chev) chev.textContent = opening ? "▾" : "▸";
       if (!opening) return;
 
+      const SAMPLE_ALIAS = { emissions: "eccc_ghgrp", recalls: "tc_recalls", ip: "cipo_patents", charities: "charity_financials", federal_signals: "major_projects" };
+      const sampKey = SAMPLE_ALIAS[key] || key;
       if (!sampleCache[key]) {
-        box.innerHTML = `<div class="font-mono text-[11px] text-tertiary">Loading live schema &amp; sample from api.basho.ca/v1/sample/${key}...</div>`;
+        box.innerHTML = `<div class="font-mono text-[11px] text-tertiary">Loading live schema &amp; sample from api.basho.ca/v1/sample/${sampKey}...</div>`;
         const [cat, samp] = await Promise.all([
           loadCatalog(),
-          fetch(`https://api.basho.ca/v1/sample/${key}`).then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.basho.ca/v1/sample/${sampKey}`).then((r) => r.ok ? r.json() : null).catch(() => null),
         ]);
-        sampleCache[key] = { meta: cat?.endpoints?.[key] || null, samp };
+        sampleCache[key] = { meta: cat?.endpoints?.[key] || null, samp, sampKey };
       }
 
-      const { meta, samp } = sampleCache[key];
+      const { meta, samp, sampKey: resolvedSamp } = sampleCache[key];
       const params = meta?.params || meta?.query_params || meta?.body_fields || [];
       const cov = formatCoverageLine(key, meta);
       const jsonStr = samp ? JSON.stringify(samp.example, null, 2) : '{"error":"Unable to load live sample"}';
@@ -1871,7 +1977,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           <div class="flex items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded font-mono text-[10px] badge-active">${badge}</span>
-              <a href="https://api.basho.ca/v1/sample/${key}" target="_blank" rel="noopener" class="font-mono text-[10px] accent-text hover:underline">/v1/sample/${key} ↗</a>
+              <a href="https://api.basho.ca/v1/sample/${resolvedSamp}" target="_blank" rel="noopener" class="font-mono text-[10px] accent-text hover:underline">/v1/sample/${resolvedSamp} ↗</a>
             </div>
             <button type="button" onclick="event.stopPropagation(); copySnippet('ep-json-${key}')" class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary hover:text-ink dark:hover:text-white">Copy JSON</button>
           </div>
