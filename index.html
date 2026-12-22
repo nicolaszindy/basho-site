@@ -741,8 +741,12 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cS211">S-211 Forced Labour Filings</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-mpi" class="font-mono text-lg font-bold tracking-tight">318</div>
-            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cMpi">NRCan Major Projects</div>
+            <div id="stat-mpi" class="font-mono text-lg font-bold tracking-tight">1,254</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cMpi">NRCan &amp; AB Major Projects</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div id="stat-on-ecr" class="font-mono text-lg font-bold tracking-tight">1,683</div>
+            <div class="text-[11px] text-secondary mt-1" data-i18n="api.cOnEcr">ON ECR 2025 Exceedances</div>
           </div>
           <div class="surface-card rounded-xl p-4">
             <div id="stat-ghgrp" class="font-mono text-lg font-bold tracking-tight">9,168</div>
@@ -1081,6 +1085,7 @@
                 <a href="https://api.basho.ca/v1/sample/s211" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">s211 ↗</a>
                 <a href="https://api.basho.ca/v1/sample/major_projects" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">major_projects ↗</a>
                 <a href="https://api.basho.ca/v1/sample/ontario_spills" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">ontario_spills ↗</a>
+                <a href="https://api.basho.ca/v1/sample/ontario_ecr" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">ontario_ecr ↗</a>
                 <a href="https://api.basho.ca/v1/sample/osfi_entities" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">osfi_entities ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_ghgrp" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_ghgrp ↗</a>
                 <a href="https://api.basho.ca/v1/sample/eccc_npri" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-subtle border border-hairline hover:border-[#2E8B57] accent-text">eccc_npri ↗</a>
@@ -1503,7 +1508,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cCipo": "CIPO Patents (thru Nov 2025)",
           "api.cOnSpills": "ON MECP Spills (2023–25)",
           "api.cS211": "S-211 Forced Labour Filings",
-          "api.cMpi": "NRCan Major Projects",
+          "api.cMpi": "NRCan & AB Major Projects",
+          "api.cOnEcr": "ON ECR 2025 Exceedances",
           "api.freeSamplesTitle": "Free Live Sample Payloads (No Auth)",
           "nav.methodology": "Methodology",
           "nav.api": "API & MCP",
@@ -1550,16 +1556,16 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
           "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
           "api.epExtractedSignals": "AI-extracted bilingual pre-RFP signals from federal ATI, IAAC & municipal council filings",
-          "api.epEmissions": "ECCC GHGRP (9.2K GHG filings w/ BN9) & full NPRI pollutant releases (>=2023)",
+          "api.epEmissions": "ECCC GHGRP (9.2K GHG filings w/ BN9), full NPRI (>=2023) & ON ECR 2025 exceedances",
           "api.epRecalls": "Canada Recalls & Safety Alerts (HC/CFIA/TC) & TC VRDB vehicle recalls (>=2020)",
           "api.epIp": "30.6K CIPO corporate patent portfolios (thru Oct 2024 + 51 weekly grants thru Nov 18, 2025; CSVs frozen upstream)",
           "api.epSpectrum": "47.5K ISED SMS TAFL aggregated RF licence profiles (899K+ raw stations)",
           "api.epMergers": "2.6K Competition Bureau Merger Register concluded M&A reviews (2015–2026)",
           "api.epCharities": "85.5K CRA T3010 registered charity financial summaries (BN9/BN15)",
           "api.epS211": "13.2K Public Safety Canada S-211 Forced Labour Act filings (2024–2026)",
-          "api.epMpi": "318 NRCan Major Projects Inventory active capital projects (point + pipeline/transmission lines)",
+          "api.epMpi": "1,254 active capital projects (318 NRCan MPI + 936 AB Major Projects >=$5M)",
           "api.epOnSpills": "21.2K Ontario MECP environmental occurrences & spills (2023–2025)",
-          "api.epFedSignals": "Unified REST wrapper across 20 federal/provincial signal datasets (mirrors search_federal_signals)",
+          "api.epFedSignals": "Unified REST wrapper across 21 federal/provincial signal datasets (mirrors search_federal_signals)",
           "api.epKyb": "KYB discrepancy check (CBCA ISC, sanctions, FINTRAC MSB & 93 AMPs, 1,357 OSFI entities, phoenix links) + SHA-256 audit",
           "api.epDocsVerify": "Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST, insurance, corporate articles)",
           "api.epGridHq": "Hydro-Québec demand, generation mix & imports/exports time series (hourly sync, REST-only)",
@@ -1671,7 +1677,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cCipo": "Brevets OPIC (jusqu'à nov. 2025)",
           "api.cOnSpills": "Déversements ON MECP (2023–25)",
           "api.cS211": "Rapports S-211 (travail forcé)",
-          "api.cMpi": "Grands projets RNCan",
+          "api.cMpi": "Grands projets RNCan & AB",
+          "api.cOnEcr": "Dépassements ON ECR 2025",
           "api.freeSamplesTitle": "Exemples JSON en direct (gratuits)",
           "nav.methodology": "Méthodologie",
           "nav.api": "API & MCP",
@@ -1718,16 +1725,16 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
           "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
           "api.epExtractedSignals": "Signaux pré-appels d'offres bilingues extraits par IA (AIPRP, AEIC et conseils municipaux)",
-          "api.epEmissions": "ECCC PDGES (9,2 k GES avec NE9) et rejets INRP complets (>=2023)",
+          "api.epEmissions": "ECCC PDGES (9,2 k GES avec NE9), INRP complet (>=2023) et dépassements ON ECR 2025",
           "api.epRecalls": "Rappels et avis de sécurité Canada (SC/ACIA/TC) et rappels véhicules TC (>=2020)",
           "api.epIp": "30,6 k portefeuilles de brevets OPIC (oct. 2024 + 51 livraisons jusqu'au 18 nov. 2025; CSV gelés en amont)",
           "api.epSpectrum": "47,5 k profils de licences radio ISDE LTAF agrégés (899 k+ stations brutes)",
           "api.epMergers": "2,6 k examens F&A conclus du Bureau de la concurrence (2015–2026)",
           "api.epCharities": "85,5 k états financiers T3010 d'organismes de bienfaisance ARC (NE9/NE15)",
           "api.epS211": "13,2 k rapports annuels Loi S-211 sur le travail forcé (2024–2026)",
-          "api.epMpi": "318 grands projets d'immobilisations actifs RNCan (points et pipelines/lignes)",
+          "api.epMpi": "1 254 grands projets actifs (318 RNCan + 936 Alberta >=5 M$)",
           "api.epOnSpills": "21,2 k déversements et incidents environnementaux ON MECP (2023–2025)",
-          "api.epFedSignals": "Passerelle REST unifiée vers 20 jeux de données fédéraux/provinciaux (miroir de search_federal_signals)",
+          "api.epFedSignals": "Passerelle REST unifiée vers 21 jeux de données fédéraux/provinciaux (miroir de search_federal_signals)",
           "api.epKyb": "Vérification KYB (LCSA, sanctions, CANAFE ESM et 93 SAP, 1 357 entités BSIF, liens phénix) avec preuve SHA-256",
           "api.epDocsVerify": "Vérification asynchrone bilingue de conformité documentaire et Loi 96 (RBQ/CNESST, assurances, statuts)",
           "api.epGridHq": "Séries chronologiques Hydro-Québec : demande, production par filière et échanges (synchro horaire, REST uniquement)",
@@ -1903,7 +1910,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "stat-cipo": dc.cipo_patents,
           "stat-ontario-spills": dc.ontario_spills,
           "stat-s211": dc.s211_reports,
-          "stat-mpi": dc.major_projects
+          "stat-mpi": dc.major_projects,
+          "stat-on-ecr": dc.ontario_env_compliance
         };
         Object.entries(map).forEach(([id, val]) => {
           const node = document.getElementById(id);

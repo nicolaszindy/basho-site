@@ -16,7 +16,7 @@
 ## Free Discovery & Polling Endpoints
 - GET /.well-known/x402 (Free): Machine-readable x402 v2 discovery manifest (all 36 paid routes, prices, network, facilitator & MCP endpoint)
 - GET /v1/catalog (Free): Live row counts, cities, portals, date ranges, and exact column schemas per endpoint
-- GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, tender_brief, rulings, lobbying, entity, radar, compliance, kyb_discrepancy, docs_verify, pricing_spread, incumbents, ai_register, ati, iaac, grants, cfia_amps, cer_incidents, city_permits, extracted_signals, grid_hq, grid_ieso, osfi_entities, eccc_ghgrp, eccc_npri, macro_construction, hc_products, hc_recalls, tc_recalls, mergers, charity_financials, spectrum, cipo_patents, s211, major_projects, ontario_spills, rfp_extract, rfp_diff, or mcp
+- GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, tender_brief, rulings, lobbying, entity, radar, compliance, kyb_discrepancy, docs_verify, pricing_spread, incumbents, ai_register, ati, iaac, grants, cfia_amps, cer_incidents, city_permits, extracted_signals, grid_hq, grid_ieso, osfi_entities, eccc_ghgrp, eccc_npri, ontario_ecr, macro_construction, hc_products, hc_recalls, tc_recalls, mergers, charity_financials, spectrum, cipo_patents, s211, major_projects, ontario_spills, rfp_extract, rfp_diff, or mcp
 - GET /v1/rfp/jobs/{id} (Free): Poll async RFP extract/diff & doc_verify job status and retrieve completed JSON
 
 ## Paid Endpoints & Pricing (USD)
@@ -39,21 +39,21 @@
 - GET /v1/cer-incidents ($0.10): Canada Energy Regulator pipeline incidents (params: company, province, substance, year, q, limit, offset)
 - GET /v1/city-permits ($0.10): 11.1K+ raw municipal building permits across Montreal, Toronto, Calgary & Vancouver (params: city, permit_type, status, min_cost, since, q, limit, offset)
 - GET /v1/extracted-signals ($0.10): AI-extracted bilingual pre-RFP procurement signals from federal ATI, IAAC & council filings (params: source_type, signal_type, department, province, min_score, since, q, lang, limit, offset)
-- GET /v1/emissions ($0.10): ECCC GHGRP facility GHG emissions (BN9) & full NPRI pollutant releases >=2023 (params: dataset=ghgrp|npri, bn9, company, province, since, q, limit, offset)
+- GET /v1/emissions ($0.10): ECCC GHGRP facility GHG emissions (BN9), full NPRI pollutant releases >=2023 & Ontario ECR 2025 exceedances (params: dataset=ghgrp|npri|ontario_ecr, bn9, company, media_type, municipality, province, since, q, limit, offset)
 - GET /v1/recalls ($0.10): Health Canada/CFIA/TC Recalls & Safety Alerts + Transport Canada VRDB recalls >=2020 (params: registry=hc|tc, org, category, since, q, limit, offset)
 - GET /v1/ip ($0.10): Corporate Canadian patent portfolios via CIPO (through Oct 2024 + 51 weekly grants through Nov 18, 2025; CSVs frozen upstream) (params: province, department, since, q, limit, offset)
 - GET /v1/spectrum ($0.10): ISED SMS TAFL aggregated radio/spectrum licence profiles (47.5K+ from 899K+ raw stations) (params: province, service, since, q, limit, offset)
 - GET /v1/mergers ($0.10): Competition Bureau Merger Register concluded M&A reviews 2015–2026 (params: outcome, since, q, limit, offset)
 - GET /v1/charities ($0.10): CRA T3010 registered charity financial summaries by BN9/BN15 (params: province, department, since, q, limit, offset)
 - GET /v1/s211 ($0.10): Public Safety Canada S-211 Forced Labour Act filings 2024–2026 (params: year, govt_only, author, since, q, limit, offset)
-- GET /v1/major-projects ($0.10): NRCan Major Projects Inventory active capital projects (point + pipeline/transmission lines) (params: province, sector, status, min_cost, clean_tech, q, limit, offset)
+- GET /v1/major-projects ($0.10): 1,254 active capital projects across NRCan Major Projects Inventory & Alberta Major Projects (>=$5M) (params: source, province, sector, status, min_cost, clean_tech, q, limit, offset)
 - GET /v1/ontario-spills ($0.10): Ontario MECP environmental occurrences & spills 2023–2025 (params: municipality, material_type, waterbody, year, since, q, limit, offset)
-- GET /v1/federal-signals ($0.10): Unified REST wrapper across all 20 federal/provincial signal datasets (mirrors MCP search_federal_signals)
+- GET /v1/federal-signals ($0.10): Unified REST wrapper across all 21 federal/provincial signal datasets (mirrors MCP search_federal_signals)
 - GET /v1/grid/hq ($0.05): Hydro-Québec demand, generation mix & imports/exports time series (hourly sync, REST-only)
 - GET /v1/grid/ieso ($0.05): IESO Ontario demand & generator output by fuel type (hourly sync, REST-only)
-- POST /v1/compliance/check ($1.00): Contractor eligibility & compliance audit across OSIC, AMP RENA/REA, RBQ, REQ, OSB CCAA, CNESST, OrgBook BC API v4 & Ontario MLITSD OHS convictions + CITT/AMP rulings
+- POST /v1/compliance/check ($1.00): Contractor eligibility & compliance audit across 13 registries (OSIC, AMP RENA/REA, RBQ, REQ, OSB CCAA, CNESST, ON MLITSD OHS, FINTRAC AMPs, QC MELCCFP SAPs & convictions, QC MAPAQ convictions, OrgBook BC v4) + CITT/AMP rulings
 - POST /v1/rfp/extract ($1.50): Async Canadian RFP PDF extraction into structured Go/No-Go JSON
 - POST /v1/rfp/diff ($2.50): Async RFP base vs. 1–5 addenda diff & clause risk extraction
 - POST /v1/kyb/discrepancy-check ($1.00): Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI regulated entities, phoenix-risk links) with SHA-256 audit artifact
 - POST /v1/docs/verify ($1.00): Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST attestations, insurance certs, corporate articles)
-- POST /mcp ($0.10–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing 12 public tools: audit_canadian_entity, kyb_discrepancy_check, map_entity_network, score_tender_opportunity, get_tender_brief, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, lookup_entity, detect_anomalies, search_federal_signals (incl. ghgrp, npri, macro_construction, hc_products, hc_recalls, tc_recalls, mergers, charity_financials, spectrum, cipo_patents, s211, major_projects & ontario_spills), search_procurement (legacy tool names remain callable in tools/call)
+- POST /mcp ($0.10–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing 12 public tools: audit_canadian_entity, kyb_discrepancy_check, map_entity_network, score_tender_opportunity, get_tender_brief, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, lookup_entity, detect_anomalies, search_federal_signals (incl. ghgrp, npri, ontario_ecr, macro_construction, hc_products, hc_recalls, tc_recalls, mergers, charity_financials, spectrum, cipo_patents, s211, major_projects & ontario_spills), search_procurement (legacy tool names remain callable in tools/call)

@@ -223,7 +223,7 @@
       "url": "https://api.basho.ca/v1/emissions",
       "price_usd": "$0.10",
       "network": "eip155:8453",
-      "description": "ECCC GHGRP (9.1K+ GHG filings w/ BN9) & full NPRI pollutant releases (>=2023)"
+      "description": "ECCC GHGRP (9.1K+ GHG filings w/ BN9), full NPRI (>=2023) & Ontario ECR 2025 named-facility exceedances"
     },
     {
       "method": "GET",
@@ -279,7 +279,7 @@
       "url": "https://api.basho.ca/v1/major-projects",
       "price_usd": "$0.10",
       "network": "eip155:8453",
-      "description": "318+ NRCan Major Projects Inventory active capital projects (point + pipeline/transmission lines)"
+      "description": "1.2K+ active capital projects (NRCan MPI + Alberta Major Projects >=$5M)"
     },
     {
       "method": "GET",
@@ -295,7 +295,7 @@
       "url": "https://api.basho.ca/v1/federal-signals",
       "price_usd": "$0.10",
       "network": "eip155:8453",
-      "description": "Unified REST wrapper across 20 federal/provincial signal datasets (mirrors search_federal_signals)"
+      "description": "Unified REST wrapper across 21 federal/provincial signal datasets (mirrors search_federal_signals)"
     },
     {
       "method": "GET",
@@ -319,7 +319,7 @@
       "url": "https://api.basho.ca/v1/compliance/check",
       "price_usd": "$1.00",
       "network": "eip155:8453",
-      "description": "Multi-registry Canadian contractor compliance audit (10 registries incl. ON MLITSD, FINTRAC AMPs, OrgBook BC v4 + rulings)"
+      "description": "Multi-registry Canadian contractor compliance audit (13 registries incl. ON MLITSD, FINTRAC AMPs, QC MELCCFP SAP/convictions, QC MAPAQ, OrgBook BC v4 + rulings)"
     },
     {
       "method": "POST",
