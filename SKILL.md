@@ -1,6 +1,6 @@
 ---
 name: basho-canada-public-intel
-description: Query 3.2M+ Canadian public, procurement, corporate ownership, compliance (16 registries), workforce (TFWP), provincial grants, logistics/vessels, mining (NRCan 900A), energy/CER, DFO (snapshot through Jun 2023), ESG/emissions, ON large buildings/OHS/spills, S-211, NRCan/AB/BC major projects, health-product/cannabis/recall, macro, permit, and grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or Bearer keys using 12 MCP tools or 45 REST endpoints.
+description: Query 3.3M+ Canadian public, procurement, corporate ownership, compliance (16 registries), workforce (TFWP), AB/QC provincial grants, logistics/vessels, mining (NRCan 900A), FCSI contaminated sites, DFRP real property & PSPC surplus, NSERC R&D partners, energy/CER, DFO (snapshot through Jun 2023), ESG/emissions, ON large buildings/OHS/spills, S-211, NRCan/AB/BC major projects, health-product/cannabis/recall, macro, permit, and grid records from Bashō (api.basho.ca) via x402 USDC on Base Mainnet (eip155:8453) or Bearer keys using 12 MCP tools or 48 REST endpoints.
 homepage: https://basho.ca
 api_base: https://api.basho.ca
 mcp_endpoint: https://api.basho.ca/mcp
@@ -81,12 +81,12 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `pre_tender_radar` | \$0.25 | Correlate active lobbying (Federal, QC, BC & Toronto), municipal council signals, AI-extracted federal ATI/IAAC signals, expiring PSPC SOSA & Ontario VOR standing offers & open tenders |
 | `analyze_bid_spreads` | \$0.25 | Query 130K+ historical Quebec SEAO OCDS bid spreads, bidder counts & UNSPSC pricing benchmarks enriched with StatCan BCPI inflation & CMHC housing starts |
 | `lookup_incumbents` | \$0.15 | Look up 30K+ federal CanadaBuys incumbents (with expiry dates) & 9,043 active standing offers (PSPC SOSA + 1,841 Ontario Enterprise VOR) |
-| `search_federal_signals` | \$0.10 | Search 30 sources: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `cer_energy` \| `dfo` (snapshot through Jun 2023) \| `extracted_signals` \| `ghgrp` \| `npri` \| `ontario_ecr` \| `ontario_buildings` \| `ontario_ohs` \| `macro_construction` \| `hc_products` \| `hc_recalls` \| `tc_recalls` \| `mergers` \| `charity_financials` \| `spectrum` \| `cipo_patents` \| `s211` \| `major_projects` \| `ontario_spills` \| `tfwp_lmias` \| `provincial_grants` \| `tc_logistics` \| `hc_cannabis` \| `nrcan_mines` |
+| `search_federal_signals` | \$0.10 | Search 33 sources: `ai_register` \| `ati` \| `iaac` \| `grants` \| `cfia_amps` \| `cer_incidents` \| `cer_energy` \| `dfo` (snapshot through Jun 2023) \| `extracted_signals` \| `ghgrp` \| `npri` \| `ontario_ecr` \| `ontario_buildings` \| `ontario_ohs` \| `macro_construction` \| `hc_products` \| `hc_recalls` \| `tc_recalls` \| `mergers` \| `charity_financials` \| `spectrum` \| `cipo_patents` \| `s211` \| `major_projects` \| `ontario_spills` \| `tfwp_lmias` \| `provincial_grants` \| `tc_logistics` \| `hc_cannabis` \| `nrcan_mines` \| `contaminated_sites` \| `federal_property` \| `nserc_rd` |
 | `search_procurement` | \$0.10 | Search `kind` enum: `tenders` \| `contracts` \| `permits` \| `city_permits` \| `council_signals` \| `rulings` \| `lobbying` |
 
 ---
 
-## 4. Paid REST Endpoints (45 Routes)
+## 4. Paid REST Endpoints (48 Routes)
 
 | Method & Path | Price | Notes |
 |---|---:|---|
@@ -120,10 +120,13 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/large-buildings` | \$0.10 | 8,482 Ontario large buildings (`>50K sq ft`) 2025 energy/water/GHG benchmarks |
 | `GET /v1/ohs-workplaces` | \$0.10 | 33,051 Ontario 2025 named workplace OHS profiles (`100,481` orders) |
 | `GET /v1/lmia` | \$0.10 | 157K+ ESDC TFWP Positive LMIA employers (`2024Q1–2026Q2`, aggregated) |
-| `GET /v1/provincial-grants` | \$0.10 | 31,244 Alberta grant payments `>=\$25K CAD` (`current`, `2025-2026`, `2024-2025`) |
-| `GET /v1/logistics` | \$0.10 | 38,715 Transport Canada Air Cargo Security members (`12,428`) & commercial Large Vessels (`26,292`) |
+| `GET /v1/provincial-grants` | \$0.10 | 36,009 Alberta & Quebec FECC grant payments `>=\$25K CAD` (`jurisdiction=AB\|QC`) |
+| `GET /v1/logistics` | \$0.10 | 38,715 Transport Canada Air Cargo Security members (`12,428`, entity-linked) & commercial Large Vessels (`26,292`, specs only — no owner column) |
 | `GET /v1/mines` | \$0.10 | 641 NRCan 900A producing mines, smelters, refineries & Top 100 exploration |
-| `GET /v1/federal-signals` | \$0.10 | Unified REST wrapper across all 30 federal/provincial signal datasets (mirrors `search_federal_signals`) |
+| `GET /v1/contaminated-sites` | \$0.10 | 24,433 Federal Contaminated Sites Inventory (FCSI) sites (joins DFRP via `property_number`) |
+| `GET /v1/federal-property` | \$0.10 | 20,028 DFRP federal real property & PSPC surplus properties for sale |
+| `GET /v1/rd-grants` | \$0.10 | NSERC corporate R&D partners & research awards (`2021–2025`, entity-linked) |
+| `GET /v1/federal-signals` | \$0.10 | Unified REST wrapper across all 33 federal/provincial signal datasets (mirrors `search_federal_signals`) |
 | `GET /v1/rulings` | \$0.15 | Bilingual CITT & Quebec AMP procurement rulings (`jurisdiction`, `tribunal`, `topic`, `q`, `lang`) |
 | `GET /v1/incumbents` | \$0.15 | Federal incumbent awards plus 9,043 PSPC SOSA & Ontario Enterprise VOR standing offers (`q`, `supplier`, `buyer`, `region`, `expiring_within_days`) |
 | `GET /v1/entity` | \$0.25 | Cross-referenced contractor dossier (`name` required, optional `neq`) |
