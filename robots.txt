@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://basho.ca/sitemap.xml
+
+# AI Agent & LLM Discovery
+# https://basho.ca/llms.txt
+# https://basho.ca/SKILL.md
+# https://basho.ca/.well-known/x402.json
