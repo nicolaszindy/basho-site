@@ -709,7 +709,7 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cIncumbents">Incumbents</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">23,636</div>
+            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">33,467</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCityPermits">City Permits</div>
           </div>
           <div class="surface-card rounded-xl p-4">
@@ -765,7 +765,7 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cTfwp">TFWP Positive LMIAs</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-pgrants" class="font-mono text-lg font-bold tracking-tight">36,009</div>
+            <div id="stat-pgrants" class="font-mono text-lg font-bold tracking-tight">41,859</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cPGrants">AB &amp; QC Grants ($25K+)</div>
           </div>
           <div class="surface-card rounded-xl p-4">
@@ -1008,7 +1008,7 @@
                     <tr onclick="toggleEndpoint('city_permits')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-city_permits" class="inline-block w-3 text-tertiary">▸</span>GET /v1/city-permits</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">23.6K+ raw municipal building permits across 9 cities (Montréal, Laval, Québec, Ottawa, Toronto, Winnipeg, Calgary, Edmonton &amp; Vancouver)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">33.4K+ raw municipal building permits across 13 Canadian cities</td>
                     </tr>
                     <tr id="ep-row-city_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-city_permits"></td></tr>
                     <tr onclick="toggleEndpoint('extracted_signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1110,7 +1110,7 @@
                     <tr onclick="toggleEndpoint('provincial_grants')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-provincial_grants" class="inline-block w-3 text-tertiary">▸</span>GET /v1/provincial-grants</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epPGrants">36K AB &amp; QC FECC grant payments &gt;=$25K CAD (2024–26)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epPGrants">41.8K+ provincial grants across 5 provinces (AB, QC, BC, ON, NS)</td>
                     </tr>
                     <tr id="ep-row-provincial_grants" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-provincial_grants"></td></tr>
                     <tr onclick="toggleEndpoint('logistics')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1158,7 +1158,7 @@
                     <tr onclick="toggleEndpoint('consumer_protection')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-consumer_protection" class="inline-block w-3 text-tertiary">▸</span>GET /v1/consumer-protection</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epOpc">Quebec OPC active merchant licences (NEQ-linked) + aggregated sector complaint trends (unverified)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epOpc">9,434 QC OPC, 346 ON Select &amp; 26 NS Payday Lenders + 26,264 unverified QC trends</td>
                     </tr>
                     <tr id="ep-row-consumer_protection" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-consumer_protection"></td></tr>
                     <tr onclick="toggleEndpoint('water_licences')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1747,7 +1747,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epGrants": "Federal grants & contributions (>= $100K CAD) by recipient, BN, province & department",
           "api.epCfia": "CFIA Administrative Monetary Penalties (AMPs) enforcement notices",
           "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
-          "api.epCityPermits": "23.6K+ raw municipal building permits across 9 cities (Montréal, Laval, Québec, Ottawa, Toronto, Winnipeg, Calgary, Edmonton & Vancouver)",
+          "api.epCityPermits": "33.4K+ raw municipal building permits across 13 Canadian cities",
           "api.epExtractedSignals": "AI-extracted bilingual pre-RFP signals from federal ATI, IAAC & municipal council filings",
           "api.epEmissions": "ECCC GHGRP (9.2K GHG w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, >=2023) & ON ECR 2025 exceedances",
           "api.epRecalls": "45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts + 10.7K+ TC VRDB (>=2020)",
@@ -1764,7 +1764,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epLargeBuildings": "8.5K Ontario large buildings (>50K sq ft) 2025 energy, water & GHG EWRB reports",
           "api.epOhsWorkplaces": "33K+ Ontario OHS 2025 workplace profiles (135.8K visits, 100.5K orders)",
           "api.epLmia": "157K+ ESDC TFWP Positive LMIA employers (2024Q1–2026Q2, aggregated)",
-          "api.epPGrants": "36K AB & QC FECC grant payments >=$25K CAD (2024–26)",
+          "api.epPGrants": "41.8K+ provincial grants across 5 provinces (AB, QC, BC, ON, NS)",
           "api.epLogistics": "38.7K TC Air Cargo Security members (entity-linked) & Large Vessels (specs only, no owner col.)",
           "api.epMines": "641 NRCan 900A producing mines, smelters, refineries & Top 100 exploration",
           "api.epFcsi": "37,974 contaminated sites (FED FCSI 24,433 + QC GTC/VMTL 13,541; 166 VMTL NOM linked)",
@@ -1772,7 +1772,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epNserc": "54,065 Tri-Agency R&D partners & awards (NSERC 23,448 + SSHRC 21,043 + CIHR 9,574)",
           "api.epOqlf": "15,550 Quebec Bill 96 / OQLF francisation certified (24 non-compliant hard FAIL)",
           "api.epFinReg": "Unified Federal OSFI + 487 Quebec AMF regulated institutions & annual financials",
-          "api.epOpc": "9,434 QC OPC & 346 ON Select licensed businesses + 26,264 unverified QC sector trends",
+          "api.epOpc": "9,434 QC OPC, 346 ON Select & 26 NS Payday Lenders + 26,264 unverified QC trends",
           "api.epAbWater": "11,347 water allocations (AB Water Act 8,695 + ON PTTW 2,652)",
           "api.epCtd": "9,885 Health Canada Clinical Trials Database (CTD) protocols, sponsors & drugs",
           "api.epRacj": "31,003 active alcohol permits (QC RACJ 20,448 + BC LCRB 10,555)",
@@ -1947,7 +1947,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epGrants": "Subventions et contributions fédérales (>= 100 k$ CAD) par bénéficiaire, NE et ministère",
           "api.epCfia": "Sanctions administratives pécuniaires (SAP) de l'ACIA",
           "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
-          "api.epCityPermits": "23,6K+ permis de construction municipaux bruts dans 9 villes (Montréal, Laval, Québec, Ottawa, Toronto, Winnipeg, Calgary, Edmonton et Vancouver)",
+          "api.epCityPermits": "33,4K+ permis de construction municipaux bruts dans 13 villes canadiennes",
           "api.epExtractedSignals": "Signaux pré-appels d'offres bilingues extraits par IA (AIPRP, AEIC et conseils municipaux)",
           "api.epEmissions": "ECCC PDGES (9,2 k GES avec NE9), INRP complet (124 k+ lignes, 8,8 k+ sites, >=2023) et dépassements ON ECR 2025",
           "api.epRecalls": "45 k+ rappels : 34,5 k+ rappels Canada + 10,7 k+ rappels véhicules TC (>=2020)",
@@ -1964,7 +1964,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epLargeBuildings": "8,5 k grands bâtiments ON (>50 k pi²) — énergie, eau et GES 2025 (EWRB)",
           "api.epOhsWorkplaces": "33 k+ milieux de travail SST ON 2025 (135,8 k visites, 100,5 k ordres)",
           "api.epLmia": "157 k+ employeurs EIMT positifs PTET EDSC (2024Q1–2026Q2, agrégé)",
-          "api.epPGrants": "36 k subventions AB & QC FECC >=25 k$ CAD (2024–26)",
+          "api.epPGrants": "41,8K+ subventions provinciales dans 5 provinces (AB, QC, BC, ON, NS)",
           "api.epLogistics": "38,7 k fret aérien TC (lié) et navires commerciaux (specs uniquement, sans propriétaire)",
           "api.epMines": "641 mines productrices, fonderies, raffineries et top 100 exploration RNCan 900A",
           "api.epFcsi": "37 974 sites contaminés (FCSI féd. 24 433 + QC GTC/VMTL 13 541; 166 VMTL liés via NOM)",
@@ -1972,7 +1972,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epNserc": "54 065 partenaires et subventions des trois organismes (CRSNG, CRSH et IRSC)",
           "api.epOqlf": "15 550 entreprises certifiées francisation Loi 96 / OQLF (24 non conformes = FAIL)",
           "api.epFinReg": "Institutions financières réglementées BSIF + 487 AMF Québec et états financiers",
-          "api.epOpc": "9 434 permis actifs OPC QC et 346 licences ON + 26 264 tendances QC (non vérifiées)",
+          "api.epOpc": "9 434 permis OPC QC, 346 licences ON et 26 prêteurs NS + 26 264 tendances QC (non vérifiées)",
           "api.epAbWater": "11 347 droits d'eau (AB Water Act 8 695 + ON PTTW 2 652)",
           "api.epCtd": "9 885 essais cliniques Santé Canada (CTD : protocoles, promoteurs et médicaments)",
           "api.epRacj": "31 003 permis d'alcool actifs (QC RACJ 20 448 + BC LCRB 10 555)",
