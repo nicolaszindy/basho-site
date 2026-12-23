@@ -709,7 +709,7 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cIncumbents">Incumbents</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">16,136</div>
+            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">21,136</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCityPermits">City Permits</div>
           </div>
           <div class="surface-card rounded-xl p-4">
@@ -1008,7 +1008,7 @@
                     <tr onclick="toggleEndpoint('city_permits')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-city_permits" class="inline-block w-3 text-tertiary">▸</span>GET /v1/city-permits</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">16.1K+ raw municipal building permits (Montréal, Québec, Toronto, Calgary, Edmonton &amp; Vancouver)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">21.1K+ raw municipal building permits across 8 cities (Montréal, Québec, Ottawa, Toronto, Winnipeg, Calgary, Edmonton &amp; Vancouver)</td>
                     </tr>
                     <tr id="ep-row-city_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-city_permits"></td></tr>
                     <tr onclick="toggleEndpoint('extracted_signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1747,7 +1747,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epGrants": "Federal grants & contributions (>= $100K CAD) by recipient, BN, province & department",
           "api.epCfia": "CFIA Administrative Monetary Penalties (AMPs) enforcement notices",
           "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
-          "api.epCityPermits": "16.1K+ raw municipal building permits (Montréal, Québec, Toronto, Calgary, Edmonton & Vancouver)",
+          "api.epCityPermits": "21.1K+ raw municipal building permits across 8 cities (Montréal, Québec, Ottawa, Toronto, Winnipeg, Calgary, Edmonton & Vancouver)",
           "api.epExtractedSignals": "AI-extracted bilingual pre-RFP signals from federal ATI, IAAC & municipal council filings",
           "api.epEmissions": "ECCC GHGRP (9.2K GHG w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, >=2023) & ON ECR 2025 exceedances",
           "api.epRecalls": "45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts + 10.7K+ TC VRDB (>=2020)",
@@ -1947,7 +1947,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epGrants": "Subventions et contributions fédérales (>= 100 k$ CAD) par bénéficiaire, NE et ministère",
           "api.epCfia": "Sanctions administratives pécuniaires (SAP) de l'ACIA",
           "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
-          "api.epCityPermits": "16,1K+ permis de construction municipaux bruts (Montréal, Québec, Toronto, Calgary, Edmonton et Vancouver)",
+          "api.epCityPermits": "21,1K+ permis de construction municipaux bruts dans 8 villes (Montréal, Québec, Ottawa, Toronto, Winnipeg, Calgary, Edmonton et Vancouver)",
           "api.epExtractedSignals": "Signaux pré-appels d'offres bilingues extraits par IA (AIPRP, AEIC et conseils municipaux)",
           "api.epEmissions": "ECCC PDGES (9,2 k GES avec NE9), INRP complet (124 k+ lignes, 8,8 k+ sites, >=2023) et dépassements ON ECR 2025",
           "api.epRecalls": "45 k+ rappels : 34,5 k+ rappels Canada + 10,7 k+ rappels véhicules TC (>=2020)",

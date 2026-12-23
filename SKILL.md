@@ -103,7 +103,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/grants` | \$0.10 | Federal grants & contributions >=\$100K CAD (`recipient`, `bn`, `province`, `org`, `min_value`) |
 | `GET /v1/cfia-amps` | \$0.10 | CFIA Administrative Monetary Penalties enforcement notices |
 | `GET /v1/cer-incidents` | \$0.10 | 2K+ Canada Energy Regulator pipeline incidents (`company`, `province`, `substance`, `year`) |
-| `GET /v1/city-permits` | \$0.10 | 16,136 raw municipal building permits (Montreal, Quebec City, Toronto, Calgary, Edmonton, Vancouver) |
+| `GET /v1/city-permits` | \$0.10 | 21,136 raw municipal building permits (8 cities: MTL, QC, OTT, TO, WPG, CGY, EDM, VAN) |
 | `GET /v1/extracted-signals` | \$0.10 | 3.8K+ AI-extracted bilingual pre-RFP signals (`source_type=ati\|iaac\|council`, `min_score`, `since`, `lang`) |
 | `GET /v1/emissions` | \$0.10 | ECCC GHGRP (9,168 GHG filings w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, `>=2023`) & Ontario ECR 2025 exceedances (`dataset=ghgrp\|npri\|ontario_ecr`) |
 | `GET /v1/recalls` | \$0.10 | 45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts (`hc`) + 10.7K+ Transport Canada VRDB (`tc`, `>=2020`) |
