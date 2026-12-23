@@ -37,7 +37,7 @@
 - GET /v1/grants ($0.10): Federal grants & contributions >= $100k CAD (params: recipient, bn, province, org, min_value, q, limit, offset)
 - GET /v1/cfia-amps ($0.10): CFIA Administrative Monetary Penalties enforcement notices (params: source_file, q, limit, offset)
 - GET /v1/cer-incidents ($0.10): Canada Energy Regulator pipeline incidents (params: company, province, substance, year, q, limit, offset)
-- GET /v1/city-permits ($0.10): 23,636 raw municipal building permits across 9 cities: Montreal, Laval, Quebec City, Ottawa, Toronto, Winnipeg, Calgary, Edmonton & Vancouver (params: city, permit_type, status, min_cost, since, q, limit, offset)
+- GET /v1/city-permits ($0.10): 23,636 raw municipal building permits across 9 cities: Montreal, Laval (through Mar 2026), Quebec City, Ottawa, Toronto, Winnipeg, Calgary, Edmonton & Vancouver (params: city, permit_type, status, min_cost, since, q, limit, offset)
 - GET /v1/extracted-signals ($0.10): AI-extracted bilingual pre-RFP procurement signals from federal ATI, IAAC & council filings (params: source_type, signal_type, department, province, min_score, since, q, lang, limit, offset)
 - GET /v1/emissions ($0.10): ECCC GHGRP facility GHG emissions (BN9), full NPRI (124K+ rows across 8.8K+ facilities, >=2023) & Ontario ECR 2025 exceedances (params: dataset=ghgrp|npri|ontario_ecr, bn9, company, media_type, municipality, province, since, q, limit, offset)
 - GET /v1/recalls ($0.10): 45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts (HC/CFIA/TC) + 10.7K+ Transport Canada VRDB recalls >=2020 (params: registry=hc|tc, org, category, since, q, limit, offset)
