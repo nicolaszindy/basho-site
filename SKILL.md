@@ -186,6 +186,7 @@ curl -s -X POST https://api.basho.ca/mcp \
 2. **Use `lang="en"` or `lang="fr"`** on bilingual endpoints (`/v1/rulings`, `/v1/ati`, `/v1/extracted-signals`, `/v1/tenders/{ref}/brief`) to cut response tokens by ~45%.
 3. **Pass `neq`, `bn9`, or `corp_number` when known** on `audit_canadian_entity` and `kyb_discrepancy_check` for deterministic registry matching across Quebec REQ, CBCA, CRA, and sanctions lists.
 4. **Poll async PDF jobs for free:** `POST /v1/rfp/extract`, `POST /v1/rfp/diff`, and `POST /v1/docs/verify` return `202 Accepted` with `poll_url` (`GET /v1/rfp/jobs/{id}`, free) or accept an HTTPS `webhook_url`.
+5. **Handle transient `503` retries safely:** On temporary D1 overload (`7429`), the API returns `HTTP 503` with `Retry-After: 5` (zero x402 settlement, automatic Bearer credit refund). Sleep `Retry-After` seconds and retry with exponential backoff.
 
 ---
 
