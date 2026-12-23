@@ -31,13 +31,13 @@
 - GET /v1/rulings ($0.15): Bilingual CITT & Quebec AMP procurement/construction rulings
 - GET /v1/lobbying ($0.10): 109,358 lobbying records across Federal OCL, Quebec CLQ (NEQ-linked), BC ORL & City of Toronto
 - GET /v1/radar ($0.25): Cross-dataset pre-tender radar joining active lobbying, municipal council signals, AI-extracted federal ATI/IAAC signals, expiring standing offers & open tenders
-- GET /v1/ai-register ($0.10): Federal Government of Canada AI Register (params: org, status, q, limit, offset)
+- GET /v1/ai-register ($0.10): 1,153 public-sector AI systems (FED 412 + QC 738 + ON 3) (params: jurisdiction=FED|QC|ON, org, status, since, q, limit, offset)
 - GET /v1/ati ($0.10): Completed federal Access to Information (ATI) request summaries (params: org, year, q, limit, offset)
 - GET /v1/iaac ($0.10): Federal IAAC impact assessment projects (params: proponent, province, status, q, limit, offset)
 - GET /v1/grants ($0.10): Federal grants & contributions >= $100k CAD (params: recipient, bn, province, org, min_value, q, limit, offset)
 - GET /v1/cfia-amps ($0.10): CFIA Administrative Monetary Penalties enforcement notices (params: source_file, q, limit, offset)
 - GET /v1/cer-incidents ($0.10): Canada Energy Regulator pipeline incidents (params: company, province, substance, year, q, limit, offset)
-- GET /v1/city-permits ($0.10): 11.1K+ raw municipal building permits across Montreal, Toronto, Calgary & Vancouver (params: city, permit_type, status, min_cost, since, q, limit, offset)
+- GET /v1/city-permits ($0.10): 13,636 raw municipal building permits across Montreal, Quebec City, Toronto, Calgary & Vancouver (params: city, permit_type, status, min_cost, since, q, limit, offset)
 - GET /v1/extracted-signals ($0.10): AI-extracted bilingual pre-RFP procurement signals from federal ATI, IAAC & council filings (params: source_type, signal_type, department, province, min_score, since, q, lang, limit, offset)
 - GET /v1/emissions ($0.10): ECCC GHGRP facility GHG emissions (BN9), full NPRI (124K+ rows across 8.8K+ facilities, >=2023) & Ontario ECR 2025 exceedances (params: dataset=ghgrp|npri|ontario_ecr, bn9, company, media_type, municipality, province, since, q, limit, offset)
 - GET /v1/recalls ($0.10): 45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts (HC/CFIA/TC) + 10.7K+ Transport Canada VRDB recalls >=2020 (params: registry=hc|tc, org, category, since, q, limit, offset)

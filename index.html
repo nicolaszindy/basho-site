@@ -709,7 +709,7 @@
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cIncumbents">Incumbents</div>
           </div>
           <div class="surface-card rounded-xl p-4">
-            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">11,136</div>
+            <div id="stat-city-permits" class="font-mono text-lg font-bold tracking-tight">13,636</div>
             <div class="text-[11px] text-secondary mt-1" data-i18n="api.cCityPermits">City Permits</div>
           </div>
           <div class="surface-card rounded-xl p-4">
@@ -972,7 +972,7 @@
                     <tr onclick="toggleEndpoint('ai_register')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-ai_register" class="inline-block w-3 text-tertiary">▸</span>GET /v1/ai-register</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epAiReg">Federal Government of Canada AI Register (departments, system status &amp; deployment scope)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epAiReg">1,153 public-sector AI systems (FED 412 + QC 738 + ON 3)</td>
                     </tr>
                     <tr id="ep-row-ai_register" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-ai_register"></td></tr>
                     <tr onclick="toggleEndpoint('ati')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1008,7 +1008,7 @@
                     <tr onclick="toggleEndpoint('city_permits')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-city_permits" class="inline-block w-3 text-tertiary">▸</span>GET /v1/city-permits</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">Recent raw municipal building permits (Montréal, Toronto, Calgary &amp; Vancouver)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epCityPermits">13.6K+ raw municipal building permits (Montréal, Québec, Toronto, Calgary &amp; Vancouver)</td>
                     </tr>
                     <tr id="ep-row-city_permits" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-city_permits"></td></tr>
                     <tr onclick="toggleEndpoint('extracted_signals')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1128,7 +1128,7 @@
                     <tr onclick="toggleEndpoint('contaminated_sites')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
                       <td class="py-2.5 pr-3 font-mono font-medium whitespace-nowrap"><span id="ep-chev-contaminated_sites" class="inline-block w-3 text-tertiary">▸</span>GET /v1/contaminated-sites</td>
                       <td class="py-2.5 pr-3 font-mono brass-text">$0.10</td>
-                      <td class="py-2.5 text-secondary" data-i18n="api.epFcsi">24.4K Federal Contaminated Sites Inventory (FCSI; joins DFRP via property_number)</td>
+                      <td class="py-2.5 text-secondary" data-i18n="api.epFcsi">37,974 contaminated sites (FED FCSI 24,433 + QC GTC/VMTL 13,541; 166 VMTL NOM linked)</td>
                     </tr>
                     <tr id="ep-row-contaminated_sites" class="hidden bg-subtle/40"><td colspan="3" class="p-3.5" id="ep-box-contaminated_sites"></td></tr>
                     <tr onclick="toggleEndpoint('federal_property')" class="cursor-pointer hover:bg-subtle/60 transition-colors">
@@ -1741,13 +1741,13 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epBrief": "Pre-computed EN/FR Go/No-Go brief with mandatory criteria, disqualifiers & PDF citations",
           "api.epSpread": "130K+ SEAO bid spreads & UNSPSC benchmarks enriched with StatCan BCPI inflation & CMHC housing starts",
           "api.epIncumbents": "30K+ CanadaBuys incumbent expiry radar & 9K+ PSPC SOSA & Ontario Enterprise VOR standing offers",
-          "api.epAiReg": "Federal Government of Canada AI Register (departments, system status & deployment scope)",
+          "api.epAiReg": "1,153 public-sector AI systems (FED 412 + QC 738 + ON 3)",
           "api.epAti": "Completed federal Access to Information (ATI) request summaries by org & year",
           "api.epIaac": "Federal IAAC impact assessment projects by proponent, province, status & sector",
           "api.epGrants": "Federal grants & contributions (>= $100K CAD) by recipient, BN, province & department",
           "api.epCfia": "CFIA Administrative Monetary Penalties (AMPs) enforcement notices",
           "api.epCer": "Canada Energy Regulator (CER) pipeline incidents by operator, province & substance",
-          "api.epCityPermits": "Recent raw municipal building permits (Montréal, Toronto, Calgary & Vancouver)",
+          "api.epCityPermits": "13.6K+ raw municipal building permits (Montréal, Québec, Toronto, Calgary & Vancouver)",
           "api.epExtractedSignals": "AI-extracted bilingual pre-RFP signals from federal ATI, IAAC & municipal council filings",
           "api.epEmissions": "ECCC GHGRP (9.2K GHG w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, >=2023) & ON ECR 2025 exceedances",
           "api.epRecalls": "45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts + 10.7K+ TC VRDB (>=2020)",
@@ -1767,7 +1767,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epPGrants": "36K AB & QC FECC grant payments >=$25K CAD (2024–26)",
           "api.epLogistics": "38.7K TC Air Cargo Security members (entity-linked) & Large Vessels (specs only, no owner col.)",
           "api.epMines": "641 NRCan 900A producing mines, smelters, refineries & Top 100 exploration",
-          "api.epFcsi": "37,974 contaminated sites (FED FCSI 24,433 + QC GTC/VMTL 13,541)",
+          "api.epFcsi": "37,974 contaminated sites (FED FCSI 24,433 + QC GTC/VMTL 13,541; 166 VMTL NOM linked)",
           "api.epDfrp": "20K DFRP federal real property holdings & PSPC surplus properties for sale",
           "api.epNserc": "54,065 Tri-Agency R&D partners & awards (NSERC 23,448 + SSHRC 21,043 + CIHR 9,574)",
           "api.epOqlf": "15,550 Quebec Bill 96 / OQLF francisation certified (24 non-compliant hard FAIL)",
@@ -1941,13 +1941,13 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epBrief": "Note Go/No-Go FR/EN pré-calculée : critères obligatoires, disqualifications et citations PDF",
           "api.epSpread": "130 k+ écarts SEAO et repères UNSPSC enrichis des indices StatCan IPCCB et mises en chantier SCHL",
           "api.epIncumbents": "30 k+ titulaires fédéraux arrivant à échéance et 9 k+ offres à commandes SPAC SOSA et Ontario VOR",
-          "api.epAiReg": "Registre fédéral de l'IA du gouvernement du Canada (ministères, statut et portée)",
+          "api.epAiReg": "1 153 systèmes d'IA du secteur public (Féd. 412 + QC 738 + ON 3)",
           "api.epAti": "Résumés des demandes d'accès à l'information (AIPRP) fédérales complétées par année",
           "api.epIaac": "Projets d'évaluation d'impact fédéraux (AEIC) par promoteur, province, statut et secteur",
           "api.epGrants": "Subventions et contributions fédérales (>= 100 k$ CAD) par bénéficiaire, NE et ministère",
           "api.epCfia": "Sanctions administratives pécuniaires (SAP) de l'ACIA",
           "api.epCer": "Incidents de pipelines de la Régie de l'énergie du Canada (REC) par exploitant et substance",
-          "api.epCityPermits": "Permis de construction municipaux bruts récents (Montréal, Toronto, Calgary et Vancouver)",
+          "api.epCityPermits": "13,6K+ permis de construction municipaux bruts (Montréal, Québec, Toronto, Calgary et Vancouver)",
           "api.epExtractedSignals": "Signaux pré-appels d'offres bilingues extraits par IA (AIPRP, AEIC et conseils municipaux)",
           "api.epEmissions": "ECCC PDGES (9,2 k GES avec NE9), INRP complet (124 k+ lignes, 8,8 k+ sites, >=2023) et dépassements ON ECR 2025",
           "api.epRecalls": "45 k+ rappels : 34,5 k+ rappels Canada + 10,7 k+ rappels véhicules TC (>=2020)",
@@ -1967,7 +1967,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.epPGrants": "36 k subventions AB & QC FECC >=25 k$ CAD (2024–26)",
           "api.epLogistics": "38,7 k fret aérien TC (lié) et navires commerciaux (specs uniquement, sans propriétaire)",
           "api.epMines": "641 mines productrices, fonderies, raffineries et top 100 exploration RNCan 900A",
-          "api.epFcsi": "37 974 sites contaminés (FCSI féd. 24 433 + QC GTC/VMTL 13 541)",
+          "api.epFcsi": "37 974 sites contaminés (FCSI féd. 24 433 + QC GTC/VMTL 13 541; 166 VMTL liés via NOM)",
           "api.epDfrp": "20 k biens immobiliers fédéraux DFRP et surplus SPAC à vendre",
           "api.epNserc": "54 065 partenaires et subventions des trois organismes (CRSNG, CRSH et IRSC)",
           "api.epOqlf": "15 550 entreprises certifiées francisation Loi 96 / OQLF (24 non conformes = FAIL)",

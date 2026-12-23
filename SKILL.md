@@ -97,13 +97,13 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/permits` | \$0.10 | Scored commercial & multi-unit permits across 6 cities (`city`, `min_score`, `min_cost`, `trade`, `q`) |
 | `GET /v1/signals` | \$0.10 | Council agendas, SQI Grands Projets (>\$20M) & Infrastructure Canada pipelines (>=\$1M) |
 | `GET /v1/lobbying` | \$0.10 | 109,358 Federal OCL, Quebec CLQ (NEQ-linked), BC ORL & City of Toronto lobbying records |
-| `GET /v1/ai-register` | \$0.10 | Federal Government of Canada AI Register (`org`, `status`, `q`) |
+| `GET /v1/ai-register` | \$0.10 | 1,153 public-sector AI systems (FED 412 + QC 738 + ON 3; `jurisdiction`, `org`, `status`, `q`) |
 | `GET /v1/ati` | \$0.10 | Completed Federal Access to Information summaries (`org`, `year`, `q`, `lang`) |
 | `GET /v1/iaac` | \$0.10 | 6.6K+ Federal IAAC impact assessment projects (`proponent`, `province`, `status`, `q`) |
 | `GET /v1/grants` | \$0.10 | Federal grants & contributions >=\$100K CAD (`recipient`, `bn`, `province`, `org`, `min_value`) |
 | `GET /v1/cfia-amps` | \$0.10 | CFIA Administrative Monetary Penalties enforcement notices |
 | `GET /v1/cer-incidents` | \$0.10 | 2K+ Canada Energy Regulator pipeline incidents (`company`, `province`, `substance`, `year`) |
-| `GET /v1/city-permits` | \$0.10 | 11.1K+ raw municipal building permits (Montreal, Toronto, Calgary, Vancouver) |
+| `GET /v1/city-permits` | \$0.10 | 13,636 raw municipal building permits (Montreal, Quebec City, Toronto, Calgary, Vancouver) |
 | `GET /v1/extracted-signals` | \$0.10 | 3.8K+ AI-extracted bilingual pre-RFP signals (`source_type=ati\|iaac\|council`, `min_score`, `since`, `lang`) |
 | `GET /v1/emissions` | \$0.10 | ECCC GHGRP (9,168 GHG filings w/ BN9), full NPRI (124K+ rows across 8.8K+ facilities, `>=2023`) & Ontario ECR 2025 exceedances (`dataset=ghgrp\|npri\|ontario_ecr`) |
 | `GET /v1/recalls` | \$0.10 | 45K+ recalls: 34.5K+ Canada Recalls & Safety Alerts (`hc`) + 10.7K+ Transport Canada VRDB (`tc`, `>=2020`) |
