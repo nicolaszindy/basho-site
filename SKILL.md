@@ -193,3 +193,7 @@ curl -s -X POST https://api.basho.ca/mcp \
 ## 7. Open Data Attribution
 
 Contains information licensed under the Open Government Licence – Canada (`OGL-Canada`), Open Government Licence – Ontario (`OGL-ON-1.0`), Open Government Licence – British Columbia (`OGL-BC`), Open Government Licence – Alberta (`OGLA`), Open Government Licence – Nova Scotia (`OGL-NS`), Open Government Licence – New Brunswick (`OGL-NB`), Statistics Canada Open Licence, Creative Commons Attribution 4.0 International (`CC-BY 4.0`, Données Québec & participating Quebec municipalities), and municipal open government licences across Toronto, Calgary, Vancouver, Ottawa, Winnipeg, Edmonton, Mississauga, Surrey, Victoria, Regina, Montréal, Laval, and Québec City.
+
+
+<!-- Open Data Attribution -->
+Additional attributions: Données Québec (CC-BY 4.0 — MAPAQ), A2AJ Canadian Case Law (MIT) & Reproduction of Federal Law Order (SI/97-5, unofficial), and Overture Maps Foundation (CDLA-Permissive-2.0 / Apache-2.0).
