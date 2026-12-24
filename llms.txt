@@ -82,4 +82,4 @@ Contains information licensed under the Open Government Licence – Canada (OGL-
 
 
 <!-- Open Data Attribution -->
-Additional attributions: Données Québec (CC-BY 4.0 — MAPAQ), A2AJ Canadian Case Law (MIT) & Reproduction of Federal Law Order (SI/97-5, unofficial), and Overture Maps Foundation (CDLA-Permissive-2.0 / Apache-2.0).
+Additional attributions: Données Québec (CC-BY 4.0 — MAPAQ), A2AJ Canadian Case Law (MIT) & Reproduction of Federal Law Order (SI/97-5, unofficial), Overture Maps Foundation (CDLA-Permissive-2.0 / Apache-2.0), and OpenParliament.ca / House of Commons Speaker's Permission (LEGISinfo).
