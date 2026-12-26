@@ -41,8 +41,6 @@
         "https://api.basho.ca/v1/ati",
         "https://api.basho.ca/v1/iaac",
         "https://api.basho.ca/v1/grants",
-        "https://api.basho.ca/v1/cfia-amps",
-        "https://api.basho.ca/v1/cer-incidents",
         "https://api.basho.ca/v1/city-permits",
         "https://api.basho.ca/v1/extracted-signals",
         "https://api.basho.ca/v1/emissions",
@@ -56,7 +54,6 @@
         "https://api.basho.ca/v1/major-projects",
         "https://api.basho.ca/v1/ontario-spills",
         "https://api.basho.ca/v1/energy-intel",
-        "https://api.basho.ca/v1/dfo",
         "https://api.basho.ca/v1/large-buildings",
         "https://api.basho.ca/v1/ohs-workplaces",
         "https://api.basho.ca/v1/lmia",
@@ -229,22 +226,6 @@
         },
         {
             "method": "GET",
-            "path": "/v1/cfia-amps",
-            "url": "https://api.basho.ca/v1/cfia-amps",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "CFIA Administrative Monetary Penalties (AMPs)"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/cer-incidents",
-            "url": "https://api.basho.ca/v1/cer-incidents",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "2K+ Canada Energy Regulator (CER) pipeline incidents"
-        },
-        {
-            "method": "GET",
             "path": "/v1/city-permits",
             "url": "https://api.basho.ca/v1/city-permits",
             "price_usd": "$0.10",
@@ -346,14 +327,6 @@
             "price_usd": "$0.10",
             "network": "eip155:8453",
             "description": "9.4K+ CER pipeline O&M activities, financials & abandonment funding assurance"
-        },
-        {
-            "method": "GET",
-            "path": "/v1/dfo",
-            "url": "https://api.basho.ca/v1/dfo",
-            "price_usd": "$0.10",
-            "network": "eip155:8453",
-            "description": "992 DFO Fisheries Act Registry authorizations (snapshot through Jun 2023)"
         },
         {
             "method": "GET",
@@ -489,7 +462,7 @@
             "url": "https://api.basho.ca/v1/enforcement",
             "price_usd": "$0.05",
             "network": "eip155:8453",
-            "description": "D1 Shard #2 regulatory enforcement actions & convictions (2,782 QC MAPAQ food/animal welfare convictions)"
+            "description": "D1 Shard #2 regulatory enforcement actions & convictions (2,648 corporate QC MAPAQ food/animal welfare convictions)"
         },
         {
             "method": "GET",
@@ -705,7 +678,7 @@
             "url": "https://api.basho.ca/v1/compliance/check",
             "price_usd": "$1.00",
             "network": "eip155:8453",
-            "description": "35-check Canadian contractor compliance audit (DB1 30 checks + DB2 QC MAPAQ, HC Recalls, OSB CCAA, Competition Tribunal, CITT Procurement); inspection findings return REVIEW"
+            "description": "33-check Canadian contractor compliance audit (authoritative DB2 OSB CCAA & QC MAPAQ, OQLF s. 152.1 / s. 204.29, DB2 HC Recalls, Competition Tribunal & CITT); inspection findings return REVIEW"
         },
         {
             "method": "POST",
