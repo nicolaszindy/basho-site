@@ -93,6 +93,7 @@
         "https://api.basho.ca/v1/tribunal-insights",
         "https://api.basho.ca/v1/municipal-capex",
         "https://api.basho.ca/v1/regulatory-dockets",
+        "https://api.basho.ca/v1/major-infra",
         "https://api.basho.ca/v1/energy-regulatory",
         "https://api.basho.ca/v1/federal-signals",
         "https://api.basho.ca/v1/grid/hq",
@@ -647,7 +648,15 @@
             "url": "https://api.basho.ca/v1/regulatory-dockets",
             "price_usd": "$0.10",
             "network": "eip155:8453",
-            "description": "AI-extracted environmental & energy regulatory docket intelligence (BAPE Qu\u00e9bec 2020-2026; compact summaries only; Gouvernement du Qu\u00e9bec)"
+            "description": "AI-extracted BAPE Qu\u00e9bec 2020-2026 dockets (sector: AGRI|DEFENCE|ENERGY|MINING|OTHER|TRANSIT|WASTE|WATER; recommendation: CONDITIONAL|INFORMATION_ONLY|OTHER)"
+        },
+        {
+            "method": "GET",
+            "path": "/v1/major-infra",
+            "url": "https://api.basho.ca/v1/major-infra",
+            "price_usd": "$0.10",
+            "network": "eip155:8453",
+            "description": "Crown corp & major public infrastructure pipeline (QC PQI CC-BY 4.0, Infrastructure Ontario Nov 2026, BC Hydro 2026, Hydro-Qu\u00e9bec 13 grid zones)"
         },
         {
             "method": "GET",
