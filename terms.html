@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service &amp; Open Data Attribution — Bashō</title>
+  <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
+  <meta name="description" content="Bashō Terms of Service, Multi-Registry Public Record Verification Dossier disclaimers, liability limits, Québec governing law, and Open Data Attribution schedule." />
+  <link rel="canonical" href="https://basho.ca/terms.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            paper: '#F3F1EB',
+            ink: '#141413',
+            slateMuted: '#5A5853',
+            hairline: '#E4E0D8',
+            forest: '#2E8B57',
+            obsidian: '#0D0E10',
+            graphite: '#15171A',
+            darkBorder: '#26292E',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-alabaster dark:bg-obsidian text-ink dark:text-gray-100 font-sans antialiased min-h-screen flex flex-col">
+  <header class="border-b border-hairline dark:border-darkBorder bg-alabaster/90 dark:bg-obsidian/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 font-bold tracking-tight text-lg hover:opacity-80 transition-opacity">
+        <img src="/favicon-96x96.png" alt="Bashō" class="w-7 h-7 rounded" />
+        <span>Bashō</span>
+      </a>
+      <div class="flex items-center gap-3 text-xs font-mono">
+        <a href="/privacy.html" class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder hover:border-forest transition-colors" id="nav-privacy">Privacy Policy (Law 25)</a>
+        <button type="button" onclick="toggleLang()" id="lang-btn" class="px-3 py-1.5 rounded bg-ink text-white dark:bg-white dark:text-ink font-semibold">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-12 flex-1">
+    <!-- ENGLISH -->
+    <article id="doc-en" class="space-y-8 leading-relaxed text-sm sm:text-base">
+      <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-forest">API, MCP &amp; Web Terms of Service</p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Terms of Service &amp; Open Data Attribution</h1>
+        <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Effective Date &amp; Last Updated: December 26, 2026</p>
+      </div>
+
+      <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
+        <h2 class="text-base font-bold">1. Nature of Outputs — Multi-Registry Public Record Verification Dossiers</h2>
+        <p>All responses, scores, flags, AI-extracted summaries, watchlists, and JSON/PDF artifacts delivered by Bashō (<code>api.basho.ca</code> and <code>basho.ca</code>) constitute <strong>"Multi-Registry Public Record Verification Dossiers"</strong> compiled from third-party government open-data feeds and public registries as of their recorded ingestion timestamps.</p>
+        <p class="font-medium">Bashō is NOT a law firm, government authority, or consumer credit reporting agency. Our outputs do NOT constitute legal advice, financial advice, or an official government compliance certificate, attestation, or warranty of eligibility. Before disqualifying a bidder, awarding a contract, underwriting surety/credit, or making any statutory filing, users MUST verify critical records directly with the authoritative issuing government registries (e.g., REQ, RBQ, AMP/RENA, OQLF, OSB, PSPC, ISED, OSFI).</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">2. Acceptance &amp; Eligible B2B Use</h2>
+        <p>By accessing <code>basho.ca</code>, calling <code>api.basho.ca</code> (via Bearer API key or x402 payment header), or connecting an AI agent to <code>api.basho.ca/mcp</code>, you agree to these Terms on behalf of the business or organization you represent. You agree NOT to use Bashō outputs for individual consumer credit, residential tenant, or personal employment eligibility decisions, unlawful harassment/surveillance, or denial-of-service / abusive scraping attacks against our edge infrastructure.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">3. Entity Matching &amp; AI Extraction Caveats</h2>
+        <p>Cross-registry entity resolution relies on corporate identifiers (NEQ, BN9, CBCA corporation number) where published, and normalized corporate name heuristics elsewhere. Similarly, structured tender briefs, regulatory dockets, and tribunal insights use automated large-language-model extraction. Upstream government feeds may lag real-time statutory changes, contain typographical errors, or involve similarly named legal entities. All data is provided strictly <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of merchantability, completeness, or fitness for a particular purpose.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">4. Pricing, Prepaid Credits &amp; x402 USDC Finality</h2>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><strong>x402 Protocol Calls:</strong> Per-request USDC micro-payments settled on Base Mainnet (<code>eip155:8453</code>) are cryptographically final upon HTTP <code>2xx</code> response delivery. Invalid request payloads rejected pre-gate (<code>HTTP 400</code>) or transient database overloads (<code>HTTP 503</code>) are never settled.</li>
+          <li><strong>Prepaid Bearer Credits:</strong> API credits are deducted per successful call according to live prices published at <code>GET /</code> and <code>GET /v1/catalog</code>. If an asynchronous PDF extraction job (<code>/v1/rfp/*</code>, <code>/v1/docs/verify</code>) fails or database overload occurs, deducted Bearer credits are automatically refunded to your account balance. Unused prepaid credit packs are otherwise non-refundable except where required by law.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">5. Limitation of Liability</h2>
+        <p>To the maximum extent permitted by applicable law, neither Bashō nor its founder, officers, or suppliers shall be liable for any indirect, incidental, consequential, exemplary, or lost-profit/lost-bid damages arising out of or relating to the use or inability to use the service or any inaccuracy or latency in public-registry data. <strong>In all events, Bashō's aggregate cumulative liability for all claims shall not exceed the total fees actually paid by you to Bashō during the twelve (12) months immediately preceding the event giving rise to liability (or $100 CAD for free/unauthenticated usage).</strong></p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">6. Governing Law &amp; Venue</h2>
+        <p>These Terms are governed exclusively by the laws of the <strong>Province of Québec</strong> and the federal laws of <strong>Canada</strong> applicable therein, without regard to conflict-of-laws rules. Any dispute not resolved amicably shall be submitted to the exclusive jurisdiction of the courts of the <strong>judicial district of Québec (Québec City, QC, Canada)</strong>.</p>
+      </section>
+
+      <section id="attributions" class="space-y-3 border-t border-hairline dark:border-darkBorder pt-6">
+        <h2 class="text-lg font-bold">7. Mandatory Open Data Licences &amp; Attribution Schedule</h2>
+        <p>Bashō gratefully incorporates public information licensed under the following open-government and public-domain frameworks (none of the issuing governments endorse Bashō or our derived analytical outputs):</p>
+        <ul class="list-disc pl-6 space-y-1.5 text-xs sm:text-sm">
+          <li><strong>Government of Canada:</strong> Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" class="text-forest underline" target="_blank" rel="noopener">Open Government Licence – Canada (OGL-Canada)</a> and the <a href="https://www.statcan.gc.ca/en/reference/licence" class="text-forest underline" target="_blank" rel="noopener">Statistics Canada Open Licence</a>.</li>
+          <li><strong>Gouvernement du Québec &amp; Ville de Montréal:</strong> Contains public-sector data licensed under <a href="https://www.donneesquebec.ca/licence/" class="text-forest underline" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC-BY 4.0 — Données Québec)</a>.</li>
+          <li><strong>Provincial Open Government Licences:</strong> Contains information licensed under <a href="https://www.ontario.ca/page/open-government-licence-ontario" class="text-forest underline" target="_blank" rel="noopener">OGL – Ontario v1.0</a>, <a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc" class="text-forest underline" target="_blank" rel="noopener">OGL – British Columbia</a>, <a href="https://open.alberta.ca/licence" class="text-forest underline" target="_blank" rel="noopener">OGL – Alberta (OGLA)</a>, <a href="https://novascotia.ca/opendata/licence.asp" class="text-forest underline" target="_blank" rel="noopener">OGL – Nova Scotia</a>, and OGL – New Brunswick.</li>
+          <li><strong>Municipal Open Data:</strong> Contains information licensed under the Municipal Open Government Licences of Toronto, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Mississauga, Surrey, Victoria, Regina, Québec City, and Laval.</li>
+          <li><strong>Tribunals, Parliament, Geospatial &amp; U.S. Public Domain:</strong> Federal tribunal metadata/decisions reproduced unofficially pursuant to the <em>Reproduction of Federal Law Order</em> (SI/97-5) via the <a href="https://huggingface.co/datasets/a2aj/canadian-case-law" class="text-forest underline" target="_blank" rel="noopener">A2AJ Canadian Case Law dataset (MIT)</a>; parliamentary data via <a href="https://openparliament.ca/" class="text-forest underline" target="_blank" rel="noopener">OpenParliament.ca</a> / House of Commons Speaker's Permission (LEGISinfo); commercial place footprints via <a href="https://docs.overturemaps.org/" class="text-forest underline" target="_blank" rel="noopener">Overture Maps Foundation (CDLA-Permissive-2.0)</a>; U.S. federal awards and SEC EDGAR filings in the U.S. Public Domain (17 U.S.C. § 105).</li>
+        </ul>
+      </section>
+    </article>
+
+    <!-- FRANÇAIS -->
+    <article id="doc-fr" class="hidden space-y-8 leading-relaxed text-sm sm:text-base">
+      <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-forest">Conditions d'utilisation API, MCP et Web</p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Conditions d'utilisation et attributions</h1>
+        <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Entrée en vigueur et dernière mise à jour : 26 décembre 2026</p>
+      </div>
+
+      <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
+        <h2 class="text-base font-bold">1. Nature des résultats — Dossiers de vérification multi-registres issus de documents publics</h2>
+        <p>L'ensemble des réponses JSON, pointages, indicateurs de risque, synthèses extraites par IA et alertes fournis par Bashō (<code>api.basho.ca</code> et <code>basho.ca</code>) constituent des <strong>« Dossiers de vérification multi-registres issus de documents publics »</strong> compilés à partir de jeux de données ouvertes et de registres publics gouvernementaux à leur date d'ingestion indiquée.</p>
+        <p class="font-medium">Bashō N'EST PAS un cabinet d'avocats, un organisme gouvernemental ni une agence d'évaluation du crédit à la consommation. Nos résultats NE CONSTITUENT PAS un avis juridique, une attestation gouvernementale officielle ni une garantie de conformité ou d'admissibilité contractuelle. Avant d'écarter un soumissionnaire, d'octroyer un contrat, d'émettre un cautionnement ou de prendre toute décision juridique ou financière, l'utilisateur DOIT vérifier directement les informations auprès des registres officiels émetteurs (REQ, RBQ, AMP/RENA, OQLF, BSF, SPAC, ISDE, BSIF).</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">2. Acceptation et usage commercial B2B autorisé</h2>
+        <p>En consultant <code>basho.ca</code> ou en interrogeant <code>api.basho.ca</code> / <code>api.basho.ca/mcp</code>, vous acceptez les présentes conditions au nom de l'entreprise que vous représentez. Il est strictement interdit d'utiliser les services de Bashō à des fins d'évaluation du crédit personnel, de sélection de locataires résidentiels ou d'embauche individuelle, de harcèlement ou d'attaques par déni de service contre notre infrastructure.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">3. Appariement d'entités et limites de l'extraction automatisée</h2>
+        <p>Le rapprochement inter-registres repose sur des identifiants officiels (NEQ, NE/BN9, numéro LCSA) lorsqu'ils sont publiés, ou sur la normalisation algorithmique des dénominations sociales. De même, les synthèses d'appels d'offres et de décisions reposent sur une extraction automatisée par modèle de langue. Les sources gouvernementales en amont peuvent comporter des délais de mise à jour, des homonymes ou des erreurs de saisie. Les services sont fournis strictement <strong>« TELS QUELS »</strong> et <strong>« SELON LA DISPONIBILITÉ »</strong>, sans garantie expresse ou implicite d'exhaustivité ou d'exactitude.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">4. Tarification, crédits prépayés et finalité des paiements x402</h2>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><strong>Protocole x402 (USDC sur Base) :</strong> Les micro-paiements réglés sur Base Mainnet (<code>eip155:8453</code>) sont définitifs dès la livraison d'une réponse HTTP <code>2xx</code>. Les requêtes invalides rejetées avant traitement (<code>HTTP 400</code>) ou en surcharge temporaire (<code>HTTP 503</code>) ne sont jamais débitées.</li>
+          <li><strong>Crédits API prépayés :</strong> Les crédits sont débités selon la grille publiée sur <code>GET /</code> et <code>GET /v1/catalog</code>. En cas d'échec technique d'une tâche PDF asynchrone (<code>/v1/rfp/*</code>, <code>/v1/docs/verify</code>) ou d'erreur serveur <code>5xx</code>, les crédits débités sont recrédités automatiquement au solde du compte. Les crédits prépayés non utilisés ne sont autrement pas remboursables, sous réserve des lois applicables.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">5. Limitation de responsabilité</h2>
+        <p>Dans toute la mesure permise par la loi, Bashō et son dirigeant ne sauraient être tenus responsables de tout dommage indirect, accessoire, consécutif ou perte de profit/d'appel d'offres découlant de l'utilisation du service ou d'une latence/inexactitude d'un registre public. <strong>En toutes circonstances, la responsabilité totale et cumulative de Bashō est expressément plafonnée au montant total des frais effectivement payés par le client à Bashō au cours des douze (12) mois précédant le fait générateur (ou à 100 $ CA pour tout usage gratuit).</strong></p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">6. Droit applicable et élection de domicile</h2>
+        <p>Les présentes conditions sont régies exclusivement par les lois en vigueur dans la <strong>province de Québec</strong> et les lois fédérales du <strong>Canada</strong> qui s'y appliquent. Tout différend relève de la compétence exclusive des tribunaux du <strong>district judiciaire de Québec (Québec, QC, Canada)</strong>.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-hairline dark:border-darkBorder pt-6">
+        <h2 class="text-lg font-bold">7. Licences de données ouvertes et attributions obligatoires</h2>
+        <p>Les produits de Bashō intègrent des informations du secteur public diffusées sous les licences ouvertes suivantes (aucun organisme public émetteur ne cautionne Bashō ni nos analyses dérivées) :</p>
+        <ul class="list-disc pl-6 space-y-1.5 text-xs sm:text-sm">
+          <li><strong>Gouvernement du Canada :</strong> Contient des informations octroyées sous la <a href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" class="text-forest underline" target="_blank" rel="noopener">Licence du gouvernement ouvert – Canada (LGO-Canada)</a> et la <a href="https://www.statcan.gc.ca/fr/reference/licence" class="text-forest underline" target="_blank" rel="noopener">Licence ouverte de Statistique Canada</a>.</li>
+          <li><strong>Gouvernement du Québec et Ville de Montréal :</strong> Contient des données publiques diffusées sous licence <a href="https://www.donneesquebec.ca/licence/" class="text-forest underline" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC-BY 4.0 — Données Québec)</a>.</li>
+          <li><strong>Licences provinciales et municipales :</strong> Contient des données sous licences ouvertes de l'Ontario (OGL-ON-1.0), de la Colombie-Britannique (OGL-BC), de l'Alberta (OGLA), de la Nouvelle-Écosse (OGL-NS), du Nouveau-Brunswick (OGL-NB) ainsi que des villes de Toronto, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Mississauga, Surrey, Victoria, Regina, Québec et Laval.</li>
+          <li><strong>Tribunaux, Parlement, géospatial et domaine public américain :</strong> Décisions fédérales reproduites à titre non officiel conformément au <em>Décret sur la reproduction de la législation fédérale</em> (TR/97-5) via <a href="https://huggingface.co/datasets/a2aj/canadian-case-law" class="text-forest underline" target="_blank" rel="noopener">A2AJ (MIT)</a>; travaux parlementaires via <a href="https://openparliament.ca/" class="text-forest underline" target="_blank" rel="noopener">OpenParliament.ca</a> / Permission du Président de la Chambre des communes (LEGISinfo); empreintes commerciales via <a href="https://docs.overturemaps.org/" class="text-forest underline" target="_blank" rel="noopener">Overture Maps Foundation (CDLA-Permissive-2.0)</a>; contrats USASpending et dépôts SEC EDGAR relevant du domaine public des États-Unis (17 U.S.C. § 105).</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-hairline dark:border-darkBorder py-8 text-xs text-slateMuted dark:text-gray-400">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>© 2026–2027 Bashō · 124-524 rue Bourdages, Québec, QC, Canada</div>
+      <div class="flex gap-4 font-mono">
+        <a href="/" class="hover:text-forest">Home</a>
+        <a href="/privacy.html" class="hover:text-forest">Privacy (Law 25)</a>
+        <a href="/terms.html" class="text-forest font-semibold">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let lang = "en";
+    try {
+      const saved = localStorage.getItem("basho-lang");
+      if (saved === "fr" || (!saved && (navigator.language || "").toLowerCase().startsWith("fr"))) lang = "fr";
+    } catch (e) {}
+    function renderLang() {
+      document.documentElement.lang = lang;
+      document.getElementById("doc-en").classList.toggle("hidden", lang !== "en");
+      document.getElementById("doc-fr").classList.toggle("hidden", lang !== "fr");
+      document.getElementById("lang-btn").textContent = lang === "en" ? "FR" : "EN";
+      document.getElementById("nav-privacy").textContent = lang === "en" ? "Privacy Policy (Law 25)" : "Confidentialité (Loi 25)";
+    }
+    function toggleLang() {
+      lang = lang === "en" ? "fr" : "en";
+      try { localStorage.setItem("basho-lang", lang); } catch (e) {}
+      renderLang();
+    }
+    renderLang();
+  </script>
+</body>
+</html>
