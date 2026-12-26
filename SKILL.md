@@ -160,6 +160,8 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/parliament` | \$0.05 | 642 federal parliamentary proceedings (LEGISinfo bills, OpenParliament committees & speeches) |
 | `GET /v1/tribunal-insights` | \$0.10 | AI-extracted structured legal & bid-protest intelligence from full-text A2AJ CITT & Competition Tribunal rulings (`>=2020`, compact summaries only) |
 | `GET /v1/municipal-capex` | \$0.05 | Multi-year Canadian municipal capital plans & pre-RFP infrastructure pipeline (Montréal, Toronto, Vancouver, Edmonton) |
+| `GET /v1/regulatory-dockets` | \$0.10 | AI-extracted BAPE Québec (2020–2026) environmental & energy regulatory docket intelligence (compact summaries only) |
+| `GET /v1/energy-regulatory` | \$0.05 | Canada Energy Regulator (CER) pipeline incidents (>=2018), DPR contravention reports & major pipeline profiles (OGL-Canada) |
 | `POST /v1/compliance/check` | \$1.00 | 35-check Canadian contractor compliance audit (30 DB1 checks + DB2 MAPAQ, HC Recalls, OSB CCAA, Competition Tribunal & CITT); hard FAIL reserved for debarment/ineligibility/bankruptcy/bans/OQLF s. 152 |
 | `POST /v1/kyb/discrepancy-check` | \$1.00 | KYB & beneficial ownership discrepancy check (CBCA, sanctions, FINTRAC MSB & 93 AMPs, 1,341 OSFI & 487 QC AMF entities, phoenix links) with SHA-256 audit artifact |
 | `POST /v1/docs/verify` | \$1.00 | Async bilingual compliance document & Quebec Bill 96 PDF verification (`multipart/form-data`) |
