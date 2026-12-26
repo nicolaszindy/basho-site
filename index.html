@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bashō — Canadian Public Data on x402 Rails · API, MCP &amp; Tender Briefs</title>
+  <title>Bashō — Canadian Vendor Risk X-Ray · 33-Registry Verification, API &amp; MCP</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
   <meta name="description" content="Bashō serves 3.4M+ Canadian public, procurement, corporate ownership (CBCA directors and ISCs), compliance (33 unique checks incl. OQLF Bill 96 s. 152.1 / s. 204.29, CNSC AMPs, EOR, ON ECR &amp; CER), OSFI &amp; QC AMF regulated financials, QC OPC, ON Select &amp; NS licences, QC RACJ &amp; BC LCRB alcohol permits, QC collective agreements, AB &amp; ON water allocations, HC Clinical Trials, workforce (TFWP LMIAs), 5-province grants (AB/QC/BC/ON/NS), TC fleet/logistics, HC cannabis, NRCan mines &amp; critical minerals (896), contaminated sites (40,432 FED/QC/ON), DFRP federal real property &amp; PSPC surplus, Tri-Agency NSERC/SSHRC/CIHR R&amp;D (54,036), FED/AB/BC/ON/QC major projects (4,611), CER energy regulatory &amp; intel, ON large buildings/OHS/spills, M&amp;A, T3010, ISED spectrum, CIPO patents (thru Nov 2025), ECCC/ON GHGRP &amp; NPRI, Health Canada DPD/MDALL &amp; Recalls, StatCan BCPI/CMHC, 4-jurisdiction lobbying, 13-city permits, and grid records on Base Mainnet x402 USDC rails (76 paid REST endpoints · 12 public MCP tools)." />
   <link rel="canonical" href="https://basho.ca/" />
@@ -183,9 +183,14 @@
       transform: translateY(0);
     }
 
-    /* Clean print stylesheet */
+    /* Clean print stylesheet — isolates Verification Dossier when printing */
     @media print {
-      header, #mobile-drawer, #toast-container, #venture-modal, button, .no-print {
+      header, #mobile-drawer, #toast-container, #venture-modal, #key-reveal-modal, #basho-canada-hex, button, .no-print {
+        display: none !important;
+      }
+      body.printing-dossier main > section:not(#xray-workspace),
+      body.printing-dossier footer,
+      body.printing-dossier #xray-workspace .no-print-dossier {
         display: none !important;
       }
       body {
@@ -483,7 +488,8 @@
 
       <!-- Center Navigation -->
       <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-[#2E8B57]" aria-label="Primary">
-        <a href="#methodology" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.methodology">Methodology</a>
+        <a href="#xray-workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.xray">X-Ray</a>
+        <a href="#pricing" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.pricing">Pricing</a>
         <a href="#api" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.api">API &amp; MCP</a>
         <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.contact">Contact</a>
       </nav>
@@ -517,7 +523,8 @@
 
     <!-- Mobile Drawer -->
     <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline bg-[#FAF9F6] dark:bg-[#0D0E10] px-4 py-4 space-y-2">
-      <a href="#methodology" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.methodology">Methodology</a>
+      <a href="#xray-workspace" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.xray">X-Ray</a>
+      <a href="#pricing" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.pricing">Pricing</a>
       <a href="#api" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.api">API &amp; MCP</a>
       <a href="#contact" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-subtle" data-i18n="nav.contact">Contact</a>
     </div>
@@ -526,60 +533,369 @@
   <main id="top" class="flex-1">
 
     <!-- =================================================================== -->
-    <!-- 2. EXECUTIVE ARCHITECTURAL HERO                                     -->
+    <!-- 2. HERO — ZERO-SIGNUP LIVE VENDOR RISK X-RAY                        -->
     <!-- =================================================================== -->
     <section class="border-b border-hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
-        <div class="max-w-3xl space-y-6 reveal is-visible">
-          <!-- Eyebrow -->
-          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#2E8B57] dark:bg-[#2E8B57]"></span>
-            <span data-i18n="hero.eyebrow">Canadian Public Data on x402 Rails · REST API, MCP & Tender Briefs</span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal is-visible">
+          <!-- Left: Value Prop + Instant Zero-Signup Search -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2E8B57]"></span>
+              <span data-i18n="hero.eyebrow">Canadian Vendor Risk X-Ray · 33 Public Registries · API &amp; MCP v2.0.1</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]" data-i18n="hero.h1">
+              Screen any Canadian vendor across 33 public registries in seconds.
+            </h1>
+
+            <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="hero.subtitle">
+              Run a zero-signup public-record X-Ray on any Canadian supplier, subcontractor, or counterparty — covering Quebec RBQ &amp; OQLF Bill 96 (s. 152.1 / s. 204.29), federal debarments, OSB CCAA insolvencies, sanctions, CITT bid protests, safety recalls, and U.S. cross-border awards.
+            </p>
+
+            <!-- Instant X-Ray Search Form -->
+            <form id="hero-xray-form" class="surface-card rounded-2xl p-3 sm:p-4 space-y-3 shadow-sm" onsubmit="runHeroXrayPreview(event)">
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="hero-xray-input"
+                  type="text"
+                  minlength="2"
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="Try: Pomerleau, Suncor Energy, Hydro-Québec, or any 10-digit NEQ..."
+                  class="flex-1 rounded-xl px-4 py-3 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57] transition-colors"
+                  aria-label="Company name, NEQ, or Federal Business Number"
+                />
+                <button
+                  id="hero-xray-btn"
+                  type="submit"
+                  class="px-5 py-3 rounded-xl text-sm font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors whitespace-nowrap"
+                  data-i18n="hero.xrayBtn"
+                >
+                  Run Free X-Ray &rarr;
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-mono text-[11px] text-tertiary" data-i18n="hero.tryLabel">Instant examples:</span>
+                <button type="button" onclick="quickHeroPreview('Pomerleau')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] transition-colors">Pomerleau</button>
+                <button type="button" onclick="quickHeroPreview('Suncor Energy')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] transition-colors">Suncor Energy</button>
+                <button type="button" onclick="quickHeroPreview('Hydro-Québec')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] transition-colors">Hydro-Québec</button>
+                <span class="ml-auto font-mono text-[10px] text-tertiary hidden sm:inline">GET api.basho.ca/v1/xray/preview</span>
+              </div>
+            </form>
+
+            <!-- Secondary CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#pricing" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-ink text-white hover:bg-neutral-800 dark:bg-[#F2F0EB] dark:text-[#0D0E10] transition-colors" data-i18n="hero.ctaPricing">
+                Self-Serve Plans (from $49 CAD) &rarr;
+              </a>
+              <a href="#xray-workspace" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium surface-card surface-card-hover transition-colors" data-i18n="hero.ctaWorkspace">
+                100-Row CSV Batch Runner &rarr;
+              </a>
+              <a href="#api" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium surface-card surface-card-hover transition-colors font-mono" data-i18n="hero.ctaApi">
+                API, MCP &amp; x402 &rarr;
+              </a>
+              <a href="/briefs/" data-i18n="hero.ctaBriefs" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium surface-card surface-card-hover transition-colors">
+                Regional Briefs &rarr;
+              </a>
+            </div>
           </div>
 
-          <!-- Headline -->
-          <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.06]" data-i18n="hero.h1">
-            Canadian public data on x402 rails.
-          </h1>
-
-          <!-- Subtitle -->
-          <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="hero.subtitle">
-            3.4M+ structured Canadian procurement, corporate ownership, compliance (33 unique checks), workforce (TFWP LMIAs), provincial grants (5 prov.), TC fleet/logistics, HC cannabis, mines &amp; critical minerals (896), contaminated sites (40.4K, FED/QC/ON), DFRP federal real property &amp; PSPC surplus, Tri-Agency R&amp;D partners, S-211, FED/AB/BC/ON/QC major projects (4,611), CER energy regulatory, ON buildings/OHS/spills, M&amp;A, T3010, spectrum, CIPO patents (thru Nov 2025), ECCC/ON GHG (9,172) &amp; NPRI, Health Canada &amp; Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permits (13 cities), and grid records — payable per call via Base Mainnet x402 USDC (76 paid REST routes · 12 MCP tools) or delivered as 4-page Go/No-Go briefs.
-          </p>
-
-          <!-- CTA -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#api" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="hero.ctaApi">
-              Explore API &amp; x402 &rarr;
-            </a>
-            <a href="/SKILL.md" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium surface-card surface-card-hover transition-colors font-mono" data-i18n="hero.ctaSkill">
-              Agent SKILL.md ↗
-            </a>
-            <a href="/briefs/" data-i18n="hero.ctaBriefs" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium surface-card surface-card-hover transition-colors">
-              Live Regional Briefs &rarr;
-            </a>
+          <!-- Right: Live Redacted Preview Dossier Card -->
+          <div class="lg:col-span-5">
+            <div id="hero-xray-result" class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold" data-i18n="xray.previewEyebrow">Live Preview Dossier</span>
+                <span id="hero-xray-cache" class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline text-tertiary">33 REGISTRIES</span>
+              </div>
+              <div id="hero-xray-body" class="space-y-3 text-sm">
+                <p class="text-secondary leading-relaxed" data-i18n="xray.previewPlaceholder">
+                  Search any Canadian company name, 10-digit Quebec NEQ, or 9-digit Federal Business Number to inspect indexed registry matches and detected public-record signals before unlocking the full dossier.
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 pt-1 font-mono text-xs">
+                  <div class="p-3 rounded-xl bg-subtle border border-hairline">
+                    <div class="text-lg font-bold">33</div>
+                    <div class="text-[11px] text-secondary mt-0.5" data-i18n="xray.statRegs">Unique Registries</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-subtle border border-hairline">
+                    <div class="text-lg font-bold">3.4M+</div>
+                    <div class="text-[11px] text-secondary mt-0.5" data-i18n="xray.statRows">Public Records</div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline text-[11px] text-tertiary leading-relaxed">
+                <span data-i18n="xray.legalPreviewNote">Multi-Registry Public Record Verification Dossier preview — informational public-record data only, not legal advice.</span>
+                <a href="/terms.html" class="underline hover:text-ink dark:hover:text-white" data-i18n="footer.terms">Terms of Service</a> ·
+                <a href="/privacy.html" class="underline hover:text-ink dark:hover:text-white" data-i18n="footer.privacy">Privacy (Law 25)</a>.
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Static Architectural Capability Strip -->
-        <div class="mt-16 pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        <div class="mt-12 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
           <div class="space-y-1.5">
-            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c1Title">x402 USDC on Base Mainnet</div>
-            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c1Sub">Zero signup: autonomous agents settle $0.05–$1.00 per call via HTTP 402.</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c1Title">33-Registry Verification</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c1Sub">Deduplicated federal, provincial &amp; municipal registries including OQLF s. 152.1 / s. 204.29, RBQ &amp; CCAA.</div>
           </div>
           <div class="space-y-1.5">
-            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c2Title">12-Tool Remote MCP Server</div>
-            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c2Sub">Streamable HTTP JSON-RPC 2.0 across 3.4M+ resolved Canadian records (v2.0.1, DB2/DB3 wired).</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c2Title">100-Row CSV Batch &amp; Alerts</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c2Sub">Screen vendor lists in-browser, print PDF dossiers, and monitor changes via email or HMAC webhooks.</div>
           </div>
           <div class="space-y-1.5">
-            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c3Title">Bilingual EN / FR</div>
-            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c3Sub">Native public procurement &amp; regulatory coverage across Canada.</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c3Title">12-Tool MCP &amp; 76 REST Routes</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c3Sub">Streamable HTTP MCP v2.0.1 + Base Mainnet x402 USDC &amp; prepaid Bearer keys across 3.4M+ records.</div>
           </div>
           <div class="space-y-1.5">
-            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c4Title">4-Page Go/No-Go Briefs</div>
-            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c4Sub">Page-cited compliance gates built for estimating desks &amp; bid agents.</div>
+            <div class="text-sm font-semibold tracking-tight" data-i18n="cap.c4Title">Bilingual EN / FR · Law 25</div>
+            <div class="text-xs text-secondary leading-relaxed" data-i18n="cap.c4Sub">Native Quebec &amp; pan-Canadian coverage with per-source freshness dates and statutory source links.</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2B. INTERACTIVE X-RAY & 100-ROW CSV BATCH WORKSPACE                 -->
+    <!-- =================================================================== -->
+    <section id="xray-workspace" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 no-print-dossier">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold mb-1.5" data-i18n="ws.eyebrow">Interactive Verification Workspace</div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="ws.title">
+              Multi-Registry Public Record Verification Dossier &amp; 100-Row CSV Batch
+            </h2>
+            <p class="text-sm text-secondary mt-2 leading-relaxed" data-i18n="ws.subtitle">
+              Paste your prepaid Bashō API key (stored locally in your browser) to generate printable verification dossiers or screen up to 100 vendors from CSV.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="ws-key-badge" class="px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary">No API key saved</span>
+          </div>
+        </div>
+
+        <!-- API Key Bar -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 no-print-dossier">
+          <div class="flex flex-col md:flex-row md:items-center gap-3">
+            <label for="ws-api-key" class="font-mono text-xs uppercase tracking-wider text-secondary whitespace-nowrap" data-i18n="ws.keyLabel">API Key (bsh_...)</label>
+            <div class="flex-1 flex items-center gap-2">
+              <input
+                id="ws-api-key"
+                type="password"
+                autocomplete="off"
+                placeholder="bsh_..."
+                class="flex-1 rounded-lg px-3.5 py-2 text-xs font-mono bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]"
+              />
+              <button type="button" onclick="toggleKeyVisibility()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs font-mono text-secondary hover:text-ink dark:hover:text-white" data-i18n="ws.showBtn">Show</button>
+              <button type="button" onclick="saveApiKey()" class="px-3.5 py-2 rounded-lg bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold transition-colors" data-i18n="ws.saveKeyBtn">Save Key</button>
+              <button type="button" onclick="clearApiKey()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs text-secondary hover:text-red-600 transition-colors" data-i18n="ws.clearKeyBtn">Clear</button>
+            </div>
+            <a href="#pricing" class="font-mono text-xs accent-text hover:underline whitespace-nowrap" data-i18n="ws.needKey">Need a key? Buy $49 CAD pack &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="flex flex-wrap items-center gap-2 no-print-dossier" role="tablist">
+          <button id="tab-btn-single" type="button" role="tab" aria-selected="true" onclick="switchWorkspaceTab('single')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors" data-i18n="ws.tabSingle">Single Entity Dossier</button>
+          <button id="tab-btn-batch" type="button" role="tab" aria-selected="false" onclick="switchWorkspaceTab('batch')" class="px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="ws.tabBatch">CSV Batch Runner (up to 100 rows)</button>
+        </div>
+
+        <!-- TAB 1: SINGLE ENTITY DOSSIER -->
+        <div id="ws-panel-single" class="space-y-5">
+          <form id="ws-single-form" class="surface-card rounded-2xl p-5 space-y-4 no-print-dossier" onsubmit="runSingleDossier(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-5">
+                <label for="ws-entity-name" class="block font-mono text-[11px] uppercase tracking-wider text-secondary mb-1" data-i18n="ws.companyLabel">Company Name *</label>
+                <input id="ws-entity-name" type="text" required placeholder="e.g. Pomerleau Inc." class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="ws-entity-neq" class="block font-mono text-[11px] uppercase tracking-wider text-secondary mb-1" data-i18n="ws.neqLabel">NEQ (optional)</label>
+                <input id="ws-entity-neq" type="text" maxlength="14" placeholder="1142862997" class="w-full rounded-lg px-3.5 py-2.5 text-sm font-mono bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="ws-entity-jur" class="block font-mono text-[11px] uppercase tracking-wider text-secondary mb-1" data-i18n="ws.jurLabel">Jurisdiction</label>
+                <select id="ws-entity-jur" class="w-full rounded-lg px-3 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]">
+                  <option value="ALL">ALL (Canada)</option>
+                  <option value="QC">QC (Québec)</option>
+                  <option value="ON">ON (Ontario)</option>
+                  <option value="BC">BC</option>
+                  <option value="AB">AB</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2 flex items-end">
+                <button id="ws-single-run" type="submit" class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="ws.runDossierBtn">Generate Dossier</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-secondary">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="ws-include-kyb" type="checkbox" checked class="accent-[#2E8B57]" />
+                <span data-i18n="ws.includeKyb">Include KYB Discrepancy &amp; Cross-Border Check (+$1.00 USD alongside $1.00 33-check compliance)</span>
+              </label>
+              <span class="font-mono text-[10px] text-tertiary">POST /v1/compliance/check + /v1/kyb/discrepancy-check</span>
+            </div>
+            <div id="ws-single-err" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs font-medium"></div>
+          </form>
+
+          <!-- Printable Multi-Registry Public Record Verification Dossier Output -->
+          <div id="dossier-printable" class="hidden surface-card rounded-2xl p-6 sm:p-8 space-y-6"></div>
+        </div>
+
+        <!-- TAB 2: 100-ROW CSV BATCH RUNNER -->
+        <div id="ws-panel-batch" class="hidden space-y-5 no-print-dossier">
+          <div class="surface-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold tracking-tight" data-i18n="ws.batchTitle">Upload Vendor CSV (max 100 rows)</h3>
+                <p class="text-xs text-secondary mt-1" data-i18n="ws.batchDesc">Columns: <code class="font-mono">company_name</code> (required), optional <code class="font-mono">neq</code> and <code class="font-mono">province</code>. Runs throttled 33-check compliance calls ($1.00/row) directly from your browser.</p>
+              </div>
+              <button type="button" onclick="downloadSampleCsv()" class="px-3 py-2 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-xs transition-colors whitespace-nowrap" data-i18n="ws.sampleCsvBtn">Download Sample CSV</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <input id="ws-csv-file" type="file" accept=".csv,text/csv" onchange="handleCsvFileSelect(event)" class="flex-1 text-xs font-mono file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-hairline file:bg-subtle file:text-xs file:font-semibold hover:file:border-[#2E8B57]" />
+              <button id="ws-batch-start" type="button" onclick="runCsvBatch()" disabled class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] disabled:opacity-40 text-white transition-colors" data-i18n="ws.batchStartBtn">Run Batch Check</button>
+              <button id="ws-batch-stop" type="button" onclick="stopCsvBatch()" class="hidden px-4 py-2.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors" data-i18n="ws.batchStopBtn">Stop</button>
+              <button id="ws-batch-export" type="button" onclick="downloadBatchResultsCsv()" disabled class="px-4 py-2.5 rounded-lg text-xs font-semibold surface-card surface-card-hover disabled:opacity-40 transition-colors" data-i18n="ws.batchExportBtn">Download Results CSV</button>
+            </div>
+
+            <div id="ws-batch-meta" class="text-xs font-mono text-secondary"></div>
+            <div id="ws-batch-err" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs font-medium"></div>
+
+            <!-- Live Progress Bar -->
+            <div id="ws-batch-progress-wrap" class="hidden space-y-1.5">
+              <div class="flex items-center justify-between font-mono text-[11px] text-secondary">
+                <span id="ws-batch-progress-label">0 / 0</span>
+                <span id="ws-batch-counts">FAIL: 0 · WARN: 0 · PASS: 0</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-subtle overflow-hidden border border-hairline">
+                <div id="ws-batch-progress-bar" class="h-full bg-[#2E8B57] transition-all duration-200" style="width:0%"></div>
+              </div>
+            </div>
+
+            <!-- Filter Pills + Results Table -->
+            <div id="ws-batch-results-wrap" class="hidden space-y-3 pt-2">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <button type="button" onclick="setBatchFilter('ALL')" data-bfilter="ALL" class="bfilter-btn px-2.5 py-1 rounded-lg bg-[#2E8B57] text-white">ALL</button>
+                <button type="button" onclick="setBatchFilter('FAIL')" data-bfilter="FAIL" class="bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-red-600 dark:text-red-400">FAIL</button>
+                <button type="button" onclick="setBatchFilter('WARN')" data-bfilter="WARN" class="bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-amber-600 dark:text-amber-400">WARN</button>
+                <button type="button" onclick="setBatchFilter('PASS')" data-bfilter="PASS" class="bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-emerald-700 dark:text-emerald-400">PASS</button>
+                <span class="ml-auto text-[10px] text-tertiary">Multi-Registry Public Record Verification Dossier Batch</span>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-hairline">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+                    <tr>
+                      <th class="py-2.5 px-3">Company</th>
+                      <th class="py-2.5 px-3">NEQ</th>
+                      <th class="py-2.5 px-3">Prov</th>
+                      <th class="py-2.5 px-3">Verdict</th>
+                      <th class="py-2.5 px-3">Checks</th>
+                      <th class="py-2.5 px-3">Flagged Registries</th>
+                      <th class="py-2.5 px-3">As Of</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ws-batch-tbody" class="divide-y divide-hairline"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2C. SELF-SERVE PRICING (CAD)                                        -->
+    <!-- =================================================================== -->
+    <section id="pricing" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold mb-1.5" data-i18n="pricing.eyebrow">Self-Serve Plans · Instant API Key</div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="pricing.title">
+              Transparent CAD pricing. Start in 60 seconds.
+            </h2>
+            <p class="text-sm sm:text-base text-secondary mt-2 leading-relaxed" data-i18n="pricing.subtitle">
+              Checkout via Stripe in CAD and receive your live <code class="font-mono">bsh_...</code> API key immediately on return — usable across the web X-Ray, 100-row CSV batch runner, REST API, and 12-tool MCP server.
+            </p>
+          </div>
+          <div class="w-full lg:w-80">
+            <label for="checkout-email" class="block font-mono text-[10px] uppercase tracking-wider text-secondary mb-1" data-i18n="pricing.emailLabel">Work Email (optional — pre-fills Stripe)</label>
+            <input id="checkout-email" type="email" placeholder="procurement@company.ca" class="w-full rounded-xl px-3.5 py-2.5 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+          </div>
+        </div>
+
+        <div id="checkout-status" class="hidden p-4 rounded-xl bg-subtle border border-hairline text-xs leading-relaxed"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pack $49 CAD -->
+          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-secondary" data-i18n="pricing.p1Tag">One-Time Credit Pack</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline">No subscription</span>
+              </div>
+              <div>
+                <div class="text-3xl font-bold tracking-tight">$49 <span class="text-sm font-mono font-normal text-secondary">CAD</span></div>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p1Sub">$49 USD credit balance — ~49 full 33-registry compliance dossiers or 980 standard lookups.</p>
+              </div>
+              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p1F1">Instant auto-minted bsh_... API key</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p1F2">Printable Verification Dossiers + KYB checks</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p1F3">Full access to 76 REST routes &amp; 12 MCP tools</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p1F4">Credits never expire</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="startCheckout('pack_49', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57] transition-colors" data-i18n="pricing.p1Btn">Buy $49 CAD Credit Pack &rarr;</button>
+          </div>
+
+          <!-- Pro $199 CAD/mo -->
+          <div class="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-6 border-2 border-[#2E8B57] shadow-md">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="pricing.p2Tag">Pro · Vendor Risk</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded badge-active font-semibold" data-i18n="pricing.popular">MOST POPULAR</span>
+              </div>
+              <div>
+                <div class="text-3xl font-bold tracking-tight">$199 <span class="text-sm font-mono font-normal text-secondary">CAD/mo</span></div>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p2Sub">$250/mo credit allowance — built for procurement teams, estimating desks &amp; compliance officers.</p>
+              </div>
+              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F1">Everything in Credit Pack + $250/mo credits</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F2">100-Row CSV Batch screening &amp; CSV export</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F3">Email watchlists (alert_email) on RBQ/insolvency deltas</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F4">Cancel anytime · CAD invoicing</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="startCheckout('pro_199', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="pricing.p2Btn">Start Pro ($199 CAD/mo) &rarr;</button>
+          </div>
+
+          <!-- Business $599 CAD/mo -->
+          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-secondary" data-i18n="pricing.p3Tag">Business API</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline">ERP &amp; Agents</span>
+              </div>
+              <div>
+                <div class="text-3xl font-bold tracking-tight">$599 <span class="text-sm font-mono font-normal text-secondary">CAD/mo</span></div>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p3Sub">$1,000/mo credit allowance — high-volume ERP integrations, underwriting pipelines &amp; signed webhooks.</p>
+              </div>
+              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F1">$1,000/mo credit allowance (effective 40% bonus)</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F2">Signed HMAC-SHA256 webhooks + email watchlists</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F3">Async RFP PDF extraction &amp; addendum diffing</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F4">Direct engineering &amp; Law 25 compliance support</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="startCheckout('biz_599', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57] transition-colors" data-i18n="pricing.p3Btn">Start Business ($599 CAD/mo) &rarr;</button>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-tertiary text-center">
+          <span data-i18n="pricing.legalLine">All dossiers are Multi-Registry Public Record Verification Dossiers compiled from open Canadian &amp; U.S. government data. Autonomous AI agents can also settle per-call with zero signup via Base Mainnet x402 USDC below.</span>
+          · <a href="/terms.html" class="underline hover:text-ink dark:hover:text-white" data-i18n="footer.terms">Terms of Service</a>
+          · <a href="/privacy.html" class="underline hover:text-ink dark:hover:text-white" data-i18n="footer.privacy">Privacy (Law 25)</a>
+        </p>
       </div>
     </section>
 
@@ -684,9 +1000,9 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
           <div class="max-w-2xl">
-            <div class="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight accent-text mb-2.5" data-i18n="api.eyebrow">API &amp; MCP</div>
+            <div class="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight accent-text mb-2.5" data-i18n="api.eyebrow">For AI Agents &amp; Developers · API &amp; MCP</div>
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="api.title">
-              Programmatic Canadian public &amp; procurement intelligence.
+              Programmatic Canadian public &amp; procurement intelligence (v2.0.1).
             </h2>
             <p class="text-sm sm:text-base text-secondary mt-3 leading-relaxed" data-i18n="api.subtitle">
               Query 3.4M+ live edge records across deduplicated contracts (738K+), active tenders, TFWP LMIAs (157K+), provincial grants (59,602 &ge;$25K across AB/QC/BC/ON/NS), TC Air Cargo Security + fleet registries, HC cannabis (913 + 50 flagged insp.), HC Clinical Trials (9,885), mines &amp; critical minerals (896), contaminated sites (40,432 FED/QC/ON), DFRP federal real property &amp; PSPC surplus (20,028), Tri-Agency NSERC/SSHRC/CIHR R&amp;D (54,036), QC OQLF Bill 96 s. 152.1 / s. 204.29 (15,550 cert., 100.0% linked + 24 NC hard FAIL), OSFI + 487 QC AMF, QC OPC + ON Select + NS lenders, QC RACJ + BC LCRB alcohol permits (31,003), QC collective agreements (8,484), AB + ON Water (11,347), tender briefs, spectrum (47.5K), CIPO patents (thru Nov 2025), S-211 (13.2K), major projects (4,611: FED/AB/BC/ON/QC), CER energy regulatory &amp; intel, ON buildings/OHS/spills, CRA T3010 (85.5K), M&amp;A, StatCan BCPI/CMHC, HC DPD/MDALL &amp; recalls (45K+), standing offers (9K+), ECCC + ON GHG (9,172) &amp; NPRI (124K), 109K+ lobbying (CA/QC/BC/ON), 33 unique compliance checks, directors &amp; ISCs, anomalies, and 2,393 entity briefs via 76 paid REST endpoints or 12 public MCP tools.
@@ -1301,7 +1617,7 @@
                   <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">Quickstart · x402 Discovery (Zero Signup)</span>
                   <button type="button" onclick="copySnippet('snippet-x402')" class="px-2.5 py-1 rounded-md bg-[#2E8B57] hover:bg-[#257347] text-white text-[11px] font-mono font-medium transition-colors" data-i18n="api.copyBtn">Copy</button>
                 </div>
-                <pre id="snippet-x402" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed"># Inspect all 55 x402 REST routes + MCP manifest (free)
+                <pre id="snippet-x402" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed"># Inspect all 76 paid REST routes + 12-tool MCP manifest (free)
 curl -s https://api.basho.ca/.well-known/x402 | jq .
 
 # Decode a live x402 v2 payment challenge (Base USDC)
@@ -1338,7 +1654,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.bearerDesc">Prepaid USD credits for engineering teams, ERPs, and production pipelines.</p>
                 <div class="pt-1">
-                  <a href="#contact" onclick="document.getElementById('input-venture').value='procurement-api'" class="font-mono text-xs accent-text hover:underline" data-i18n="api.requestKey">Request a prepaid API key →</a>
+                  <a href="#pricing" class="font-mono text-xs accent-text hover:underline" data-i18n="api.requestKey">Buy a prepaid API key (from $49 CAD) →</a>
                 </div>
               </div>
             </div>
@@ -1542,6 +1858,30 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
   </div>
 
   <!-- ===================================================================== -->
+  <!-- POST-CHECKOUT ONE-TIME API KEY REVEAL MODAL                           -->
+  <!-- ===================================================================== -->
+  <div id="key-reveal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold badge-active" data-i18n="reveal.badge">PAYMENT CONFIRMED</span>
+          <h3 class="text-xl font-bold tracking-tight mt-2" data-i18n="reveal.title">Your Live Bashō API Key</h3>
+          <p id="reveal-meta" class="text-xs text-secondary mt-1"></p>
+        </div>
+        <button type="button" onclick="closeKeyRevealModal()" class="p-1.5 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="reveal-body" class="space-y-3 text-sm"></div>
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+        <button id="reveal-copy-btn" type="button" onclick="copyRevealedKey()" class="hidden px-4 py-2 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="reveal.copyBtn">Copy Key</button>
+        <button id="reveal-use-btn" type="button" onclick="applyRevealedKey()" class="hidden px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="reveal.useBtn">Save to Browser &amp; Open X-Ray</button>
+        <button type="button" onclick="closeKeyRevealModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-secondary hover:text-ink dark:hover:text-white" data-i18n="modal.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION CONTAINER                                          -->
   <!-- ===================================================================== -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
@@ -1606,7 +1946,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             tagline: "3.4M+ live Canadian procurement, compliance, workforce, logistics, mining, FCSI, DFRP, R&D & energy records",
             summary: "Edge-hosted REST and MCP server (v2.0.1) serving 3.4M+ daily-updated Canadian public records—deduplicated contracts (738K+), entities (263K+), tenders (4.1K+), TFWP LMIAs (157K+), provincial grants (59.6K, 5 prov.), TC fleet/logistics, HC cannabis (913), mines & critical minerals (896), contaminated sites (40.4K, FED/QC/ON), DFRP real property & PSPC surplus (20K), Tri-Agency R&D partners (54K), pre-computed briefs, spectrum (47.5K), CIPO patents (thru Nov 2025), S-211 (13.2K), major projects (4,611: FED/AB/BC/ON/QC), CER energy regulatory & intel, ON buildings/OHS/spills, CRA T3010 (85.5K), M&A, BCPI/CMHC, HC DPD/MDALL & recalls (45K+), GHGRP/ON GHG (9.17K) & NPRI (124K), 109K+ lobbying (CA/QC/BC/ON), 9K+ standing offers, 33 unique compliance checks, 1,341 OSFI entities, directors/ISCs, anomalies, and 2,393 entity briefs.",
             deliverables: [
-              "75 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
+              "76 paid REST endpoints + 12-tool JSON-RPC 2.0 MCP server (/mcp)",
               "Federal, provincial & municipal coverage: procurement, macro BCPI/CMHC, Health Canada DPD/MDALL/Recalls, lobbying (4 juris.), OSFI/FINTRAC, ECCC GHGRP/NPRI & grid",
               "Dual billing: x402 USDC (Base Mainnet) & prepaid Bearer keys"
             ],
@@ -1618,7 +1958,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             tagline: "3,4 M+ dossiers publics canadiens : marchés, conformité, main-d'œuvre, logistique, mines, R&D et immobilier fédéral",
             summary: "Serveur REST et MCP (v2.0.1) distribué en périphérie donnant accès à 3,4 M+ dossiers publics canadiens — contrats dédupliqués (738 k+), entités (263 k+), appels d'offres (4,1 k+), EIMT PTET (157 k+), subventions provinciales (59,6 k, 5 prov.), flottes et logistique TC, cannabis (913), mines et minéraux critiques (896), sites contaminés (40,4 k, FED/QC/ON), biens immobiliers fédéraux DFRP et surplus SPAC (20 k), partenaires R&D trois organismes (54 k), spectre (47,5 k), brevets OPIC (nov. 2025), S-211 (13,2 k), grands projets (4 611 : FED/AB/BC/ON/QC), données réglementaires REC, bâtiments ESG/SST/déversements ON, T3010 (85,5 k), F&A, IPCCB/SCHL, Santé Canada/rappels (45 k+), PDGES/GES ON (9,17 k) et INRP (124 k), 109 k+ lobbyisme, 33 contrôles de conformité, BSIF, LCSA et 2 393 fiches.",
             deliverables: [
-              "75 points de terminaison REST payants + serveur MCP à 12 outils (/mcp)",
+              "76 points de terminaison REST payants + serveur MCP à 12 outils (/mcp)",
               "Couverture fédérale, provinciale et municipale : marchés, macro IPCCB/SCHL, Santé Canada BDPP/MDALL/Rappels, lobbyisme (4 jur.), BSIF/CANAFE, ECCC PDGES/INRP et réseau",
               "Facturation double : x402 USDC (Base Mainnet) et clés prépayées"
             ],
@@ -1725,13 +2065,76 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cDfrp": "DFRP Real Property",
           "api.cNserc": "Tri-Agency R&D Partners",
           "api.freeSamplesTitle": "Free Live Sample Payloads (No Auth)",
+          "nav.xray": "X-Ray",
+          "nav.pricing": "Pricing",
           "nav.methodology": "Methodology",
           "nav.api": "API & MCP",
-          "hero.ctaBriefs": "Live Regional Briefs →",
-          "hero.ctaApi": "Explore API & x402 →",
+          "hero.ctaBriefs": "Regional Briefs →",
+          "hero.ctaApi": "API, MCP & x402 →",
+          "hero.ctaPricing": "Self-Serve Plans (from $49 CAD) →",
+          "hero.ctaWorkspace": "100-Row CSV Batch Runner →",
           "hero.ctaSkill": "Agent SKILL.md ↗",
-          "api.eyebrow": "API & MCP",
-          "api.title": "Programmatic Canadian public & procurement intelligence.",
+          "hero.xrayBtn": "Run Free X-Ray →",
+          "hero.tryLabel": "Instant examples:",
+          "xray.previewEyebrow": "Live Preview Dossier",
+          "xray.previewPlaceholder": "Search any Canadian company name, 10-digit Quebec NEQ, or 9-digit Federal Business Number to inspect indexed registry matches and detected public-record signals before unlocking the full dossier.",
+          "xray.statRegs": "Unique Registries",
+          "xray.statRows": "Public Records",
+          "xray.legalPreviewNote": "Multi-Registry Public Record Verification Dossier preview — informational public-record data only, not legal advice. See",
+          "ws.eyebrow": "Interactive Verification Workspace",
+          "ws.title": "Multi-Registry Public Record Verification Dossier & 100-Row CSV Batch",
+          "ws.subtitle": "Paste your prepaid Bashō API key (stored locally in your browser) to generate printable verification dossiers or screen up to 100 vendors from CSV.",
+          "ws.keyLabel": "API Key (bsh_...)",
+          "ws.showBtn": "Show",
+          "ws.saveKeyBtn": "Save Key",
+          "ws.clearKeyBtn": "Clear",
+          "ws.needKey": "Need a key? Buy $49 CAD pack →",
+          "ws.tabSingle": "Single Entity Dossier",
+          "ws.tabBatch": "CSV Batch Runner (up to 100 rows)",
+          "ws.companyLabel": "Company Name *",
+          "ws.neqLabel": "NEQ (optional)",
+          "ws.jurLabel": "Jurisdiction",
+          "ws.runDossierBtn": "Generate Dossier",
+          "ws.includeKyb": "Include KYB Discrepancy & Cross-Border Check (+$1.00 USD alongside $1.00 33-check compliance)",
+          "ws.batchTitle": "Upload Vendor CSV (max 100 rows)",
+          "ws.batchDesc": "Columns: company_name (required), optional neq and province. Runs throttled 33-check compliance calls ($1.00/row) directly from your browser.",
+          "ws.sampleCsvBtn": "Download Sample CSV",
+          "ws.batchStartBtn": "Run Batch Check",
+          "ws.batchStopBtn": "Stop",
+          "ws.batchExportBtn": "Download Results CSV",
+          "pricing.eyebrow": "Self-Serve Plans · Instant API Key",
+          "pricing.title": "Transparent CAD pricing. Start in 60 seconds.",
+          "pricing.subtitle": "Checkout via Stripe in CAD and receive your live bsh_... API key immediately on return — usable across the web X-Ray, 100-row CSV batch runner, REST API, and 12-tool MCP server.",
+          "pricing.emailLabel": "Work Email (optional — pre-fills Stripe)",
+          "pricing.p1Tag": "One-Time Credit Pack",
+          "pricing.p1Sub": "$49 USD credit balance — ~49 full 33-registry compliance dossiers or 980 standard lookups.",
+          "pricing.p1F1": "Instant auto-minted bsh_... API key",
+          "pricing.p1F2": "Printable Verification Dossiers + KYB checks",
+          "pricing.p1F3": "Full access to 76 REST routes & 12 MCP tools",
+          "pricing.p1F4": "Credits never expire",
+          "pricing.p1Btn": "Buy $49 CAD Credit Pack →",
+          "pricing.p2Tag": "Pro · Vendor Risk",
+          "pricing.popular": "MOST POPULAR",
+          "pricing.p2Sub": "$250/mo credit allowance — built for procurement teams, estimating desks & compliance officers.",
+          "pricing.p2F1": "Everything in Credit Pack + $250/mo credits",
+          "pricing.p2F2": "100-Row CSV Batch screening & CSV export",
+          "pricing.p2F3": "Email watchlists (alert_email) on RBQ/insolvency deltas",
+          "pricing.p2F4": "Cancel anytime · CAD invoicing",
+          "pricing.p2Btn": "Start Pro ($199 CAD/mo) →",
+          "pricing.p3Tag": "Business API",
+          "pricing.p3Sub": "$1,000/mo credit allowance — high-volume ERP integrations, underwriting pipelines & signed webhooks.",
+          "pricing.p3F1": "$1,000/mo credit allowance (effective 40% bonus)",
+          "pricing.p3F2": "Signed HMAC-SHA256 webhooks + email watchlists",
+          "pricing.p3F3": "Async RFP PDF extraction & addendum diffing",
+          "pricing.p3F4": "Direct engineering & Law 25 compliance support",
+          "pricing.p3Btn": "Start Business ($599 CAD/mo) →",
+          "pricing.legalLine": "All dossiers are Multi-Registry Public Record Verification Dossiers compiled from open Canadian & U.S. government data. Autonomous AI agents can also settle per-call with zero signup via Base Mainnet x402 USDC below.",
+          "reveal.badge": "PAYMENT CONFIRMED",
+          "reveal.title": "Your Live Bashō API Key",
+          "reveal.copyBtn": "Copy Key",
+          "reveal.useBtn": "Save to Browser & Open X-Ray",
+          "api.eyebrow": "For AI Agents & Developers · API & MCP",
+          "api.title": "Programmatic Canadian public & procurement intelligence (v2.0.1).",
           "api.subtitle": "Query 3.4M+ live edge records across deduplicated contracts (738K+), active tenders, TFWP LMIAs (157K+), provincial grants (59,602 >=$25K across AB/QC/BC/ON/NS), TC Air Cargo Security + fleet registries, HC cannabis (913 + 50 flagged insp.), HC Clinical Trials (9,885), mines & critical minerals (896), contaminated sites (40,432 FED/QC/ON), DFRP federal real property & PSPC surplus (20,028), Tri-Agency NSERC/SSHRC/CIHR R&D (54,036), QC OQLF Bill 96 s. 152.1 / s. 204.29 (15,550 cert., 100.0% linked + 24 NC hard FAIL), OSFI + 487 QC AMF, QC OPC + ON Select + NS lenders, QC RACJ + BC LCRB alcohol permits (31,003), QC collective agreements (8,484), AB + ON Water (11,347), tender briefs, spectrum (47.5K), CIPO patents (thru Nov 2025), S-211 (13.2K), major projects (4,611: FED/AB/BC/ON/QC), CER energy regulatory & intel, ON buildings/OHS/spills, CRA T3010 (85.5K), M&A, StatCan BCPI/CMHC, HC DPD/MDALL & recalls (45K+), standing offers (9K+), ECCC + ON GHG (9,172) & NPRI (124K), 109K+ lobbying (CA/QC/BC/ON), 33 unique compliance checks, directors & ISCs, anomalies, and 2,393 entity briefs via 76 paid REST endpoints or 12 public MCP tools.",
           "api.liveBadge": "LIVE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Scored Permits",
@@ -1809,25 +2212,25 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
           "api.bearerTitle": "Prepaid Bearer API Keys",
           "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
-          "api.requestKey": "Request a prepaid API key →",
+          "api.requestKey": "Buy a prepaid API key (from $49 CAD) →",
           "api.mcpTitle": "MCP Server · 12 Tools",
           "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
           "api.copyBtn": "Copy",
           "toast.snippetCopied": "Copied to clipboard.",
           "nav.studio": "Bashō Studio",
           "nav.contact": "Contact",
-          "hero.eyebrow": "Canadian Public Data on x402 Rails · REST API, MCP & Tender Briefs",
-          "hero.h1": "Canadian public data on x402 rails.",
-          "hero.subtitle": "3.4M+ structured Canadian procurement, corporate ownership, compliance (33 unique checks), workforce (TFWP LMIAs), provincial grants (5 prov.), TC fleet/logistics, HC cannabis, mines & critical minerals (896), contaminated sites (40.4K, FED/QC/ON), DFRP federal real property & PSPC surplus, Tri-Agency R&D partners, S-211, FED/AB/BC/ON/QC major projects (4,611), CER energy regulatory, ON buildings/OHS/spills, M&A, T3010, spectrum, CIPO patents (thru Nov 2025), ECCC/ON GHG (9,172) & NPRI, Health Canada & Recalls, StatCan BCPI/CMHC, lobbying (CA/QC/BC/ON), permits (13 cities), and grid records — payable per call via Base Mainnet x402 USDC (76 paid REST routes · 12 MCP tools) or delivered as 4-page Go/No-Go briefs.",
+          "hero.eyebrow": "Canadian Vendor Risk X-Ray · 33 Public Registries · API & MCP v2.0.1",
+          "hero.h1": "Screen any Canadian vendor across 33 public registries in seconds.",
+          "hero.subtitle": "Run a zero-signup public-record X-Ray on any Canadian supplier, subcontractor, or counterparty — covering Quebec RBQ & OQLF Bill 96 (s. 152.1 / s. 204.29), federal debarments, OSB CCAA insolvencies, sanctions, CITT bid protests, safety recalls, and U.S. cross-border awards.",
           "hero.ctaSecondary": "Our methodology",
-          "cap.c1Title": "x402 USDC on Base Mainnet",
-          "cap.c1Sub": "Zero signup: autonomous agents settle $0.05–$1.00 per call via HTTP 402.",
-          "cap.c2Title": "12-Tool Remote MCP Server",
-          "cap.c2Sub": "Streamable HTTP JSON-RPC 2.0 across 3.4M+ resolved Canadian records (v2.0.1, DB2/DB3 wired).",
-          "cap.c3Title": "Bilingual EN / FR",
-          "cap.c3Sub": "Native public procurement & regulatory coverage across Canada.",
-          "cap.c4Title": "4-Page Go/No-Go Briefs",
-          "cap.c4Sub": "Page-cited compliance gates built for estimating desks & bid agents.",
+          "cap.c1Title": "33-Registry Verification",
+          "cap.c1Sub": "Deduplicated federal, provincial & municipal registries including OQLF s. 152.1 / s. 204.29, RBQ & CCAA.",
+          "cap.c2Title": "100-Row CSV Batch & Alerts",
+          "cap.c2Sub": "Screen vendor lists in-browser, print PDF dossiers, and monitor changes via email or HMAC webhooks.",
+          "cap.c3Title": "12-Tool MCP & 76 REST Routes",
+          "cap.c3Sub": "Streamable HTTP MCP v2.0.1 + Base Mainnet x402 USDC & prepaid Bearer keys across 3.4M+ records.",
+          "cap.c4Title": "Bilingual EN / FR · Law 25",
+          "cap.c4Sub": "Native Quebec & pan-Canadian coverage with per-source freshness dates and statutory source links.",
           "method.eyebrow": "Methodology",
           "method.title": "From dense public tender packages to decision-ready briefs.",
           "method.subtitle": "A disciplined four-stage process built to surface disqualifiers, hidden schedule traps, and commercial risks before your team commits estimating hours.",
@@ -1928,13 +2331,76 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.cDfrp": "Biens fédéraux DFRP",
           "api.cNserc": "R&D trois organismes",
           "api.freeSamplesTitle": "Exemples JSON en direct (gratuits)",
+          "nav.xray": "Rayon-X",
+          "nav.pricing": "Tarifs",
           "nav.methodology": "Méthodologie",
           "nav.api": "API & MCP",
-          "hero.ctaBriefs": "Notes régionales en direct →",
-          "hero.ctaApi": "Explorer API & x402 →",
+          "hero.ctaBriefs": "Notes régionales →",
+          "hero.ctaApi": "API, MCP & x402 →",
+          "hero.ctaPricing": "Forfaits autonomes (dès 49 $ CAD) →",
+          "hero.ctaWorkspace": "Lot CSV 100 fournisseurs →",
           "hero.ctaSkill": "Guide agent SKILL.md ↗",
-          "api.eyebrow": "API & MCP",
-          "api.title": "Intelligence publique et marchés publics canadiens par API.",
+          "hero.xrayBtn": "Aperçu gratuit →",
+          "hero.tryLabel": "Exemples instantanés :",
+          "xray.previewEyebrow": "Aperçu en direct",
+          "xray.previewPlaceholder": "Recherchez un nom d'entreprise canadienne, un NEQ québécois (10 chiffres) ou un NE fédéral (9 chiffres) pour voir les correspondances indexées et les signaux publics détectés avant de débloquer le dossier complet.",
+          "xray.statRegs": "Registres uniques",
+          "xray.statRows": "Dossiers publics",
+          "xray.legalPreviewNote": "Aperçu du dossier multi-registres de vérification publique — données informatives uniquement, ne constitue pas un avis juridique. Voir",
+          "ws.eyebrow": "Espace de vérification interactif",
+          "ws.title": "Dossier multi-registres de vérification publique et lot CSV (100 lignes)",
+          "ws.subtitle": "Collez votre clé API Bashō prépayée (enregistrée localement dans votre navigateur) pour produire des dossiers imprimables ou vérifier jusqu'à 100 fournisseurs par CSV.",
+          "ws.keyLabel": "Clé API (bsh_...)",
+          "ws.showBtn": "Afficher",
+          "ws.saveKeyBtn": "Enregistrer",
+          "ws.clearKeyBtn": "Effacer",
+          "ws.needKey": "Pas de clé ? Forfait 49 $ CAD →",
+          "ws.tabSingle": "Dossier entité unique",
+          "ws.tabBatch": "Lot CSV (jusqu'à 100 lignes)",
+          "ws.companyLabel": "Nom de l'entreprise *",
+          "ws.neqLabel": "NEQ (facultatif)",
+          "ws.jurLabel": "Juridiction",
+          "ws.runDossierBtn": "Produire le dossier",
+          "ws.includeKyb": "Inclure vérification KYB et transfrontalière (+1,00 $ USD en plus du contrôle 33 registres à 1,00 $)",
+          "ws.batchTitle": "Téléverser un CSV fournisseurs (100 lignes max.)",
+          "ws.batchDesc": "Colonnes : company_name (requis), neq et province (facultatifs). Exécute des contrôles 33 registres cadencés (1,00 $/ligne) depuis votre navigateur.",
+          "ws.sampleCsvBtn": "Télécharger CSV exemple",
+          "ws.batchStartBtn": "Lancer le lot",
+          "ws.batchStopBtn": "Arrêter",
+          "ws.batchExportBtn": "Télécharger résultats CSV",
+          "pricing.eyebrow": "Forfaits autonomes · Clé API instantanée",
+          "pricing.title": "Tarification transparente en CAD. Prêt en 60 secondes.",
+          "pricing.subtitle": "Réglez par Stripe en CAD et obtenez votre clé API bsh_... immédiatement au retour — utilisable dans le Rayon-X web, le lot CSV 100 lignes, l'API REST et le serveur MCP à 12 outils.",
+          "pricing.emailLabel": "Courriel professionnel (facultatif — pré-remplit Stripe)",
+          "pricing.p1Tag": "Crédit prépayé unique",
+          "pricing.p1Sub": "Solde de 49 $ USD — environ 49 dossiers complets (33 registres) ou 980 requêtes standard.",
+          "pricing.p1F1": "Clé API bsh_... générée instantanément",
+          "pricing.p1F2": "Dossiers de vérification imprimables + contrôles KYB",
+          "pricing.p1F3": "Accès complet aux 76 routes REST et 12 outils MCP",
+          "pricing.p1F4": "Crédits sans expiration",
+          "pricing.p1Btn": "Acheter le forfait 49 $ CAD →",
+          "pricing.p2Tag": "Pro · Risque fournisseurs",
+          "pricing.popular": "PLUS POPULAIRE",
+          "pricing.p2Sub": "Allocation de 250 $/mois en crédits — conçu pour équipes d'approvisionnement, estimateurs et conformité.",
+          "pricing.p2F1": "Tout le forfait Crédit + 250 $/mois de crédits",
+          "pricing.p2F2": "Filtrage par lot CSV (100 lignes) et export CSV",
+          "pricing.p2F3": "Alertes par courriel (alert_email) sur changements RBQ/LACC",
+          "pricing.p2F4": "Annulation en tout temps · Facturation CAD",
+          "pricing.p2Btn": "Démarrer Pro (199 $ CAD/mois) →",
+          "pricing.p3Tag": "Business API",
+          "pricing.p3Sub": "Allocation de 1 000 $/mois — intégrations ERP à grand volume, cautionnement et webhooks signés.",
+          "pricing.p3F1": "1 000 $/mois en crédits API (boni effectif de 40 %)",
+          "pricing.p3F2": "Webhooks signés HMAC-SHA256 + alertes courriel",
+          "pricing.p3F3": "Extraction PDF d'appels d'offres et diff d'addendas",
+          "pricing.p3F4": "Soutien direct ingénierie et Loi 25",
+          "pricing.p3Btn": "Démarrer Business (599 $ CAD/mois) →",
+          "pricing.legalLine": "Tous les résultats sont des dossiers multi-registres de vérification publique issus de données ouvertes canadiennes et américaines. Les agents IA autonomes peuvent aussi payer à l'appel sans inscription via x402 USDC sur Base Mainnet ci-dessous.",
+          "reveal.badge": "PAIEMENT CONFIRMÉ",
+          "reveal.title": "Votre clé API Bashō active",
+          "reveal.copyBtn": "Copier la clé",
+          "reveal.useBtn": "Enregistrer et ouvrir le Rayon-X",
+          "api.eyebrow": "Pour agents IA et développeurs · API & MCP",
+          "api.title": "Intelligence publique et marchés publics canadiens par API (v2.0.1).",
           "api.subtitle": "Interrogez 3,4 M+ dossiers en périphérie : contrats dédupliqués (738 k+), appels d'offres actifs, EIMT PTET (157 k+), subventions provinciales (59 602 >=25 k$ AB/QC/BC/ON/NS), flottes et logistique TC, cannabis (913 + 50 insp.), essais cliniques SC (9 885), mines et minéraux critiques (896), sites contaminés (40 432 FED/QC/ON), biens immobiliers fédéraux DFRP et surplus SPAC (20 028), R&D trois organismes (54 036), Loi 96 OQLF art. 152.1 / 204.29 (15 550 cert. + 24 NC hard FAIL), BSIF + 487 AMF QC, OPC QC/ON/NS, permis alcool QC/BC (31 003), conventions collectives QC (8 484), eau AB/ON (11 347), spectre ISDE (47,5 k), brevets OPIC (nov. 2025), S-211 (13,2 k), grands projets (4 611 : FED/AB/BC/ON/QC), données réglementaires REC, bâtiments ESG/SST/déversements ON, T3010 (85,5 k), F&A, StatCan IPCCB/SCHL, Santé Canada/rappels (45 k+), offres SOSA/VOR (9 k+), PDGES/GES ON (9 172) et INRP (124 k), 109 k+ lobbyisme (CA/QC/BC/ON), 33 contrôles de conformité uniques, LCSA, anomalies et 2 393 fiches via 76 routes REST payantes ou 12 outils MCP.",
           "api.liveBadge": "EN LIGNE · BASE MAINNET (eip155:8453)",
           "api.cPermits": "Permis scorés",
@@ -2012,25 +2478,25 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
-          "api.requestKey": "Demander une clé API prépayée →",
+          "api.requestKey": "Acheter une clé API prépayée (dès 49 $ CAD) →",
           "api.mcpTitle": "Serveur MCP · 12 outils",
           "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
           "api.copyBtn": "Copier",
           "toast.snippetCopied": "Copié dans le presse-papiers.",
           "nav.studio": "Bashō Studio",
           "nav.contact": "Contact",
-          "hero.eyebrow": "Données publiques canadiennes sur rails x402 · API REST, MCP & Notes",
-          "hero.h1": "Les données publiques canadiennes sur rails x402.",
-          "hero.subtitle": "3,4 M+ dossiers structurés (marchés publics, LCSA, conformité 33 contrôles uniques, main-d'œuvre EIMT/PTET, subventions 5 prov., flottes/logistique TC, cannabis, mines et minéraux critiques [896], sites contaminés [40,4 k FED/QC/ON], biens fédéraux DFRP et surplus SPAC, R&D trois organismes, S-211, grands projets FED/AB/BC/ON/QC [4 611], énergie REC, bâtiments ESG/SST ON, F&A, T3010, spectre, brevets OPIC nov. 2025, GES ECCC/ON [9 172] et INRP, Santé Canada et rappels, IPCCB/SCHL, lobbyisme CA/QC/BC/ON, permis [13 villes] et réseaux électriques) — payables à l'appel en x402 USDC sur Base Mainnet (76 routes REST payantes · 12 outils MCP) ou en notes Go/No-Go de 4 pages.",
+          "hero.eyebrow": "Rayon-X fournisseurs canadiens · 33 registres publics · API & MCP v2.0.1",
+          "hero.h1": "Vérifiez tout fournisseur canadien dans 33 registres publics en quelques secondes.",
+          "hero.subtitle": "Lancez un Rayon-X public sans inscription sur tout fournisseur, sous-traitant ou partenaire canadien — RBQ et Loi 96 OQLF (art. 152.1 / 204.29), radiations fédérales, insolvabilités LACC, sanctions, décisions TCCE, rappels et contrats américains.",
           "hero.ctaSecondary": "Notre méthodologie",
-          "cap.c1Title": "x402 USDC sur Base Mainnet",
-          "cap.c1Sub": "Sans inscription : règlement autonome de 0,05 $ à 1,00 $ par appel via HTTP 402.",
-          "cap.c2Title": "Serveur MCP à 12 outils",
-          "cap.c2Sub": "JSON-RPC 2.0 Streamable HTTP sur 3,4 M+ dossiers publics canadiens (v2.0.1, DB2/DB3 intégrés).",
-          "cap.c3Title": "Bilingue FR / EN",
-          "cap.c3Sub": "Couverture native des marchés publics et registres canadiens.",
-          "cap.c4Title": "Notes Go/No-Go de 4 pages",
-          "cap.c4Sub": "Critères cités par page pour estimateurs et agents de soumission.",
+          "cap.c1Title": "Vérification 33 registres",
+          "cap.c1Sub": "Registres fédéraux, provinciaux et municipaux dédupliqués, dont OQLF art. 152.1 / 204.29, RBQ et LACC.",
+          "cap.c2Title": "Lot CSV 100 lignes et alertes",
+          "cap.c2Sub": "Filtrez vos listes dans le navigateur, imprimez des dossiers PDF et recevez des alertes courriel ou webhooks.",
+          "cap.c3Title": "12 outils MCP et 76 routes REST",
+          "cap.c3Sub": "MCP HTTP v2.0.1 + x402 USDC sur Base Mainnet et clés Bearer prépayées sur 3,4 M+ dossiers.",
+          "cap.c4Title": "Bilingue FR / EN · Loi 25",
+          "cap.c4Sub": "Couverture québécoise et pancanadienne native avec dates de fraîcheur par source.",
           "method.eyebrow": "Méthodologie",
           "method.title": "Des dossiers d'appels d'offres publics aux décisions éclairées.",
           "method.subtitle": "Un processus rigoureux en quatre étapes pour révéler les critères éliminatoires, contraintes d'échéancier et risques commerciaux avant d'engager vos heures d'estimation.",
@@ -2456,11 +2922,743 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
     }
 
     // =========================================================================
+    // VENDOR RISK X-RAY, CSV BATCH, STRIPE CHECKOUT & ONE-TIME KEY REVEAL
+    // =========================================================================
+    const API_BASE = "https://api.basho.ca";
+    const KEY_STORAGE = "basho-api-key";
+    let lastDossierPayload = null;
+    let parsedBatchRows = [];
+    let batchResults = [];
+    let batchFilter = "ALL";
+    let batchAbort = false;
+    let revealedKeyValue = null;
+
+    function fmtCad(n) {
+      const num = Number(n || 0);
+      if (!Number.isFinite(num) || num <= 0) return "$0 CAD";
+      if (num >= 1e9) return `$${(num / 1e9).toFixed(2)}B CAD`;
+      if (num >= 1e6) return `$${(num / 1e6).toFixed(2)}M CAD`;
+      if (num >= 1e3) return `$${Math.round(num / 1e3).toLocaleString("en-US")}K CAD`;
+      return `$${Math.round(num).toLocaleString("en-US")} CAD`;
+    }
+
+    function getSavedApiKey() {
+      try {
+        return (localStorage.getItem(KEY_STORAGE) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function updateKeyBadge() {
+      const k = getSavedApiKey();
+      const input = document.getElementById("ws-api-key");
+      const badge = document.getElementById("ws-key-badge");
+      if (input && input.value !== k) input.value = k;
+      if (!badge) return;
+      if (k) {
+        const tail = k.length > 10 ? `${k.slice(0, 7)}...${k.slice(-4)}` : "saved";
+        badge.className = "px-3 py-1.5 rounded-full font-mono text-[11px] badge-active font-semibold";
+        badge.textContent = lang === "fr" ? `Clé enregistrée (${tail})` : `API key active (${tail})`;
+      } else {
+        badge.className = "px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary";
+        badge.textContent = lang === "fr" ? "Aucune clé API enregistrée" : "No API key saved";
+      }
+    }
+
+    function saveApiKey() {
+      const input = document.getElementById("ws-api-key");
+      const val = (input?.value || "").trim();
+      if (!val) {
+        showToast(lang === "fr" ? "Veuillez saisir une clé bsh_..." : "Enter a bsh_... API key first.");
+        return;
+      }
+      try { localStorage.setItem(KEY_STORAGE, val); } catch (e) {}
+      updateKeyBadge();
+      showToast(lang === "fr" ? "Clé API enregistrée dans ce navigateur." : "API key saved in browser.");
+    }
+
+    function clearApiKey() {
+      try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
+      const input = document.getElementById("ws-api-key");
+      if (input) input.value = "";
+      updateKeyBadge();
+      showToast(lang === "fr" ? "Clé API effacée." : "API key cleared.");
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById("ws-api-key");
+      if (!input) return;
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function switchWorkspaceTab(tab) {
+      const isSingle = tab === "single";
+      document.getElementById("ws-panel-single")?.classList.toggle("hidden", !isSingle);
+      document.getElementById("ws-panel-batch")?.classList.toggle("hidden", isSingle);
+      const bSingle = document.getElementById("tab-btn-single");
+      const bBatch = document.getElementById("tab-btn-batch");
+      const activeCls = "px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors";
+      const idleCls = "px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors";
+      if (bSingle) { bSingle.className = isSingle ? activeCls : idleCls; bSingle.setAttribute("aria-selected", String(isSingle)); }
+      if (bBatch) { bBatch.className = !isSingle ? activeCls : idleCls; bBatch.setAttribute("aria-selected", String(!isSingle)); }
+    }
+
+    function jumpToWorkspaceWithEntity(name) {
+      switchWorkspaceTab("single");
+      const nameEl = document.getElementById("ws-entity-name");
+      if (nameEl && name) nameEl.value = name;
+      document.getElementById("xray-workspace")?.scrollIntoView({ behavior: "smooth" });
+      if (getSavedApiKey() && name) {
+        runSingleDossier(null);
+      }
+    }
+
+    async function quickHeroPreview(q) {
+      const inp = document.getElementById("hero-xray-input");
+      if (inp) inp.value = q;
+      await runHeroXrayPreview(null, q);
+    }
+
+    const LOCKED_LABELS = {
+      rbq_restrictions: { en: "RBQ Restrictions", fr: "Restrictions RBQ" },
+      oqlf_s152_1: { en: "OQLF Bill 96 s. 152.1", fr: "Loi 96 OQLF art. 152.1" },
+      insolvency_ccaa: { en: "OSB CCAA Insolvency", fr: "Insolvabilité LACC" },
+      citt_bid_protests: { en: "CITT Bid Protests", fr: "Décisions TCCE" },
+      us_cross_border: { en: "US Cross-Border & SEC", fr: "Contrats É.-U. & SEC" },
+    };
+
+    async function runHeroXrayPreview(e, overrideQ) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById("hero-xray-input");
+      const body = document.getElementById("hero-xray-body");
+      const cacheBadge = document.getElementById("hero-xray-cache");
+      const q = (overrideQ || inp?.value || "").trim();
+      if (q.length < 2) {
+        showToast(lang === "fr" ? "Saisissez au moins 2 caractères." : "Enter at least 2 characters.");
+        return;
+      }
+      if (body) {
+        body.innerHTML = `<div class="py-6 text-center font-mono text-xs text-secondary">${lang === "fr" ? "Interrogation des registres indexés..." : "Querying indexed registries..."}</div>`;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/v1/xray/preview?q=${encodeURIComponent(q)}`);
+        const xCache = res.headers.get("X-Cache") || "LIVE";
+        if (cacheBadge) cacheBadge.textContent = `33 REGISTRIES · ${xCache}`;
+        const d = await res.json();
+        if (!res.ok) {
+          body.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-700 dark:text-red-300">${escHtml(d.error || "Preview error")}</div>`;
+          return;
+        }
+        if (!d.found || !d.entity) {
+          body.innerHTML = `
+            <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-2">
+              <div class="font-semibold text-sm">${lang === "fr" ? "Aucune entité indexée trouvée pour" : "No indexed entity match for"} “${escHtml(q)}”</div>
+              <p class="text-xs text-secondary">${lang === "fr" ? "Essayez le nom légal sans suffixe (ex. Pomerleau) ou lancez une vérification complète sur les 33 registres." : "Try a shorter legal name (e.g. Pomerleau) or run a full 33-registry compliance check in the workspace below."}</p>
+            </div>`;
+          return;
+        }
+        const ent = d.entity;
+        const ps = d.preview_summary || {};
+        const sigCount = Number(ps.risk_signals_detected || 0);
+        const sigTone = sigCount > 0
+          ? "bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-200"
+          : "bg-emerald-500/12 border-emerald-500/35 text-emerald-800 dark:text-emerald-200";
+        const lockedPills = (ps.locked_fields || []).map((f) => {
+          const lbl = LOCKED_LABELS[f]?.[lang] || f;
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-subtle border border-hairline font-mono text-[10px] text-secondary">🔒 ${escHtml(lbl)}</span>`;
+        }).join("");
+        const altCands = (d.candidates || []).slice(1, 5);
+        const candHtml = altCands.length
+          ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="font-mono text-[10px] text-tertiary">${lang === "fr" ? "Autres matchs :" : "Other matches:"}</span>${altCands.map((c) => `<button type="button" onclick="quickHeroPreview('${escHtml(c.legal_name).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-subtle border border-hairline hover:border-[#2E8B57] text-[10px] font-mono">${escHtml(c.legal_name)}${c.province ? ` (${escHtml(c.province)})` : ""}</button>`).join("")}</div>`
+          : "";
+
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-base tracking-tight">${escHtml(ent.legal_name)}</div>
+                <div class="font-mono text-[11px] text-secondary mt-0.5">
+                  ${escHtml([ent.city, ent.province].filter(Boolean).join(", ") || "Canada")}
+                  · ${ent.has_neq ? "NEQ ✓" : "NEQ —"}
+                  · ${ent.has_federal_bn ? "BN ✓" : "BN —"}
+                  · as_of ${escHtml(ps.as_of || "")}
+                </div>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline text-tertiary shrink-0">${escHtml(ent.entity_id)}</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl border ${sigTone} flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-xs font-bold">
+                  ${ps.registries_checked || 33} ${lang === "fr" ? "registres vérifiés" : "registries checked"} — ${sigCount} ${lang === "fr" ? "signal(aux) détecté(s)" : (sigCount === 1 ? "signal detected" : "signals detected")}
+                </div>
+                <div class="text-[11px] opacity-85 mt-0.5">
+                  ${lang === "fr" ? "Contrats publics :" : "Public contracts:"} ${Number(ent.public_contracts_count || 0).toLocaleString("en-US")} (${fmtCad(ent.public_contracts_cad)})
+                  ${Number(ps.rbq_records_matched || 0) > 0 ? ` · RBQ: ${ps.rbq_records_matched}` : ""}
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-tertiary">${lang === "fr" ? "Détails verrouillés dans le dossier complet :" : "Locked fields in full dossier:"}</div>
+              <div class="flex flex-wrap gap-1.5">${lockedPills}</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a href="#pricing" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors">
+                ${lang === "fr" ? "Débloquer le dossier — 49 $ CAD →" : "Unlock Full Dossier — $49 CAD →"}
+              </a>
+              <button type="button" onclick="jumpToWorkspaceWithEntity('${escHtml(ent.legal_name).replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-lg text-xs font-medium surface-card hover:border-[#2E8B57] transition-colors">
+                ${lang === "fr" ? "J'ai déjà une clé bsh_..." : "Use existing bsh_... key →"}
+              </button>
+            </div>
+            ${candHtml}
+          </div>`;
+      } catch (err) {
+        body.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-700 dark:text-red-300">${lang === "fr" ? "Erreur réseau vers api.basho.ca." : "Network error reaching api.basho.ca."}</div>`;
+      }
+    }
+
+    function verdictBadgeHtml(verdict) {
+      const v = String(verdict || "UNKNOWN").toUpperCase();
+      if (v === "FAIL" || v === "HIGH_RISK" || v === "DISQUALIFIED") {
+        return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300">${escHtml(v)}</span>`;
+      }
+      if (v === "WARN" || v === "REVIEW" || v === "CONDITIONAL") {
+        return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200">${escHtml(v)}</span>`;
+      }
+      return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold badge-active">${escHtml(v)}</span>`;
+    }
+
+    function printDossier() {
+      document.body.classList.add("printing-dossier");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-dossier"), 400);
+    }
+
+    function downloadDossierJson() {
+      if (!lastDossierPayload) return;
+      const blob = new Blob([JSON.stringify(lastDossierPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `basho-verification-dossier-${Date.now()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function runSingleDossier(e) {
+      if (e) e.preventDefault();
+      const errBox = document.getElementById("ws-single-err");
+      const outBox = document.getElementById("dossier-printable");
+      const btn = document.getElementById("ws-single-run");
+      if (errBox) errBox.classList.add("hidden");
+
+      const apiKey = getSavedApiKey() || (document.getElementById("ws-api-key")?.value || "").trim();
+      if (!apiKey) {
+        if (errBox) {
+          errBox.textContent = lang === "fr"
+            ? "Clé API requise. Collez votre clé bsh_... ci-dessus ou achetez un forfait 49 $ CAD ci-dessous."
+            : "API key required. Paste your bsh_... key above or purchase a $49 CAD Credit Pack below.";
+          errBox.classList.remove("hidden");
+        }
+        return;
+      }
+      const name = (document.getElementById("ws-entity-name")?.value || "").trim();
+      const neq = (document.getElementById("ws-entity-neq")?.value || "").trim();
+      const jur = document.getElementById("ws-entity-jur")?.value || "ALL";
+      const includeKyb = Boolean(document.getElementById("ws-include-kyb")?.checked);
+      if (!name) return;
+
+      if (btn) { btn.disabled = true; btn.textContent = lang === "fr" ? "Analyse..." : "Running..."; }
+      try {
+        const headers = { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
+        const compReq = fetch(`${API_BASE}/v1/compliance/check`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ name, ...(neq ? { neq } : {}), jurisdiction: jur }),
+        });
+        const kybReq = includeKyb
+          ? fetch(`${API_BASE}/v1/kyb/discrepancy-check`, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ name, ...(neq ? { neq } : {}) }),
+            })
+          : Promise.resolve(null);
+
+        const [compResp, kybResp] = await Promise.all([compReq, kybReq]);
+        const comp = await compResp.json().catch(() => ({}));
+        if (!compResp.ok) {
+          throw new Error(comp.error || `Compliance API returned HTTP ${compResp.status}`);
+        }
+        const kyb = kybResp && kybResp.ok ? await kybResp.json().catch(() => null) : null;
+        lastDossierPayload = { generated_at: new Date().toISOString(), dossier_type: "Multi-Registry Public Record Verification Dossier", compliance: comp, kyb };
+
+        const checks = Array.isArray(comp.checks) ? [...comp.checks] : [];
+        const order = { FAIL: 0, WARN: 1, PASS: 2, INFO: 3 };
+        checks.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
+        const failCnt = checks.filter((c) => c.status === "FAIL").length;
+        const warnCnt = checks.filter((c) => c.status === "WARN").length;
+        const passCnt = checks.filter((c) => c.status === "PASS").length;
+
+        const checksHtml = checks.map((ck) => {
+          const badge = ck.status === "FAIL"
+            ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35"
+            : ck.status === "WARN"
+              ? "bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/35"
+              : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30";
+          const recCount = Array.isArray(ck.records) ? ck.records.length : 0;
+          return `
+            <tr class="align-top">
+              <td class="py-2 px-3 font-mono text-[11px] font-semibold">${escHtml(ck.registry || "")}</td>
+              <td class="py-2 px-3"><span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${badge}">${escHtml(ck.status || "")}</span></td>
+              <td class="py-2 px-3 text-xs text-secondary">${escHtml(ck.summary || "")}${recCount ? ` <span class="font-mono text-[10px] text-tertiary">(${recCount} rec.)</span>` : ""}</td>
+            </tr>`;
+        }).join("");
+
+        const freshnessEntries = Object.entries(comp.freshness || {});
+        const freshnessHtml = freshnessEntries.length
+          ? `<div class="space-y-2 pt-3 border-t border-hairline">
+               <div class="font-mono text-[11px] uppercase tracking-wider text-secondary">${lang === "fr" ? "Fraîcheur par registre source (as_of)" : "Per-Source Freshness Dates (as_of)"}</div>
+               <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                 ${freshnessEntries.map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-subtle border border-hairline">${escHtml(k)}: ${escHtml(String(v || "—").slice(0, 10))}</span>`).join("")}
+               </div>
+             </div>`
+          : "";
+
+        const kybHtml = kyb
+          ? `<div class="p-4 rounded-xl bg-subtle border border-hairline space-y-2">
+               <div class="flex flex-wrap items-center justify-between gap-2">
+                 <span class="font-mono text-xs font-bold uppercase tracking-wider accent-text">KYB Discrepancy &amp; Cross-Border Summary</span>
+                 ${verdictBadgeHtml(kyb.verdict || "REVIEW")}
+               </div>
+               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px] pt-1">
+                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Sanctions: <strong>${(kyb.sanctions_hits || []).length}</strong></div>
+                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Flags: <strong>${(kyb.flags || []).length}</strong></div>
+                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">US Awards: <strong>${kyb.us_cross_border?.us_awards_count ?? 0}</strong></div>
+                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Footprint: <strong>${kyb.physical_footprint?.places_count ?? 0}</strong></div>
+               </div>
+               ${kyb.audit_sha256 ? `<div class="font-mono text-[10px] text-tertiary break-all">SHA-256: ${escHtml(kyb.audit_sha256)}</div>` : ""}
+             </div>`
+          : "";
+
+        outBox.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-hairline">
+            <div class="space-y-1">
+              <div class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold">Multi-Registry Public Record Verification Dossier</div>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight">${escHtml(comp.entity?.legal_name || name)}</h3>
+              <div class="font-mono text-xs text-secondary">
+                Entity ID: ${escHtml(comp.entity?.entity_id || "—")}
+                · NEQ: ${escHtml(comp.entity?.neq || neq || "—")}
+                · Jurisdiction: ${escHtml(jur)}
+                · Generated: ${escHtml(new Date().toISOString().slice(0, 19).replace("T", " "))} UTC
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${verdictBadgeHtml(comp.verdict)}
+              <button type="button" onclick="printDossier()" class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white">${lang === "fr" ? "Imprimer / PDF" : "Print / Save PDF"}</button>
+              <button type="button" onclick="downloadDossierJson()" class="no-print px-3 py-1.5 rounded-lg text-xs font-mono surface-card hover:border-[#2E8B57]">JSON</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold">${comp.total_checks || checks.length}</div><div class="text-[10px] text-secondary">Checks Run</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-red-600 dark:text-red-400">${failCnt}</div><div class="text-[10px] text-secondary">FAIL</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-amber-600 dark:text-amber-400">${warnCnt}</div><div class="text-[10px] text-secondary">WARN</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold accent-text">${passCnt}</div><div class="text-[10px] text-secondary">PASS</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-xs font-bold">FED: ${comp.eligible_federal === false ? "NO" : "OK"}<br/>QC: ${comp.eligible_quebec_public === false ? "NO" : "OK"}</div><div class="text-[10px] text-secondary mt-0.5">Public Bid Flags</div></div>
+          </div>
+
+          ${kybHtml}
+
+          <div class="overflow-x-auto rounded-xl border border-hairline">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+                <tr><th class="py-2 px-3">Registry</th><th class="py-2 px-3">Status</th><th class="py-2 px-3">Verification Summary</th></tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">${checksHtml}</tbody>
+            </table>
+          </div>
+
+          ${freshnessHtml}
+
+          <div class="p-3.5 rounded-xl bg-subtle border border-hairline text-[11px] text-secondary leading-relaxed">
+            <strong>${lang === "fr" ? "Avis juridique :" : "Legal Notice:"}</strong>
+            ${lang === "fr"
+              ? "Ce Dossier multi-registres de vérification publique est compilé à partir de registres gouvernementaux ouverts canadiens et américains à titre informatif uniquement. Il ne constitue pas un avis juridique ni une garantie de statut légal. Vérifiez l'admissibilité directement auprès des autorités émettrices."
+              : "This Multi-Registry Public Record Verification Dossier is compiled from Canadian and U.S. open government registries for informational due diligence only. It does not constitute legal advice or guarantee legal standing. Verify statutory eligibility directly with issuing authorities."}
+            <a href="/terms.html" class="underline ml-1">basho.ca/terms.html</a> ·
+            <a href="/privacy.html" class="underline">basho.ca/privacy.html</a>
+          </div>
+        `;
+        outBox.classList.remove("hidden");
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = String(err?.message || "Failed to generate dossier");
+          errBox.classList.remove("hidden");
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = SITE_CONFIG.i18n[lang]["ws.runDossierBtn"]; }
+      }
+    }
+
+    // --- 100-Row CSV Batch Runner ---
+    function parseCsvText(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(cell.trim()); cell = ""; }
+          else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && text[i + 1] === "\n") i++;
+            row.push(cell.trim());
+            if (row.some((c) => c.length > 0)) rows.push(row);
+            row = []; cell = "";
+          } else cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some((c) => c.length > 0)) rows.push(row);
+      }
+      return rows;
+    }
+
+    function downloadSampleCsv() {
+      const csv = "company_name,neq,province\nPomerleau Inc.,,QC\nSuncor Energy Inc.,,AB\nHydro-Québec,,QC\n";
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "basho-sample-vendors.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function handleCsvFileSelect(event) {
+      const file = event.target.files?.[0];
+      const metaEl = document.getElementById("ws-batch-meta");
+      const errEl = document.getElementById("ws-batch-err");
+      const startBtn = document.getElementById("ws-batch-start");
+      if (errEl) errEl.classList.add("hidden");
+      parsedBatchRows = [];
+      if (!file) { if (startBtn) startBtn.disabled = true; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const rawRows = parseCsvText(String(reader.result || ""));
+        if (rawRows.length < 2) {
+          if (errEl) { errEl.textContent = "CSV must contain a header row and at least 1 company row."; errEl.classList.remove("hidden"); }
+          if (startBtn) startBtn.disabled = true;
+          return;
+        }
+        const headers = rawRows[0].map((h) => h.toLowerCase().replace(/[^a-z0-9_]/g, ""));
+        const nameIdx = headers.findIndex((h) => h === "company_name" || h === "company" || h === "name" || h === "vendor");
+        const neqIdx = headers.findIndex((h) => h === "neq");
+        const provIdx = headers.findIndex((h) => h === "province" || h === "jurisdiction" || h === "prov");
+        if (nameIdx < 0) {
+          if (errEl) { errEl.textContent = "Missing required 'company_name' column in CSV header."; errEl.classList.remove("hidden"); }
+          if (startBtn) startBtn.disabled = true;
+          return;
+        }
+        const items = [];
+        for (let i = 1; i < rawRows.length; i++) {
+          const r = rawRows[i];
+          const cname = (r[nameIdx] || "").trim();
+          if (!cname) continue;
+          items.push({
+            company_name: cname,
+            neq: neqIdx >= 0 ? (r[neqIdx] || "").trim() : "",
+            province: provIdx >= 0 ? (r[provIdx] || "").trim().toUpperCase() : "ALL",
+          });
+        }
+        if (items.length > 100) {
+          if (errEl) {
+            errEl.textContent = `CSV contains ${items.length} rows — truncated to the first 100 rows (browser batch cap).`;
+            errEl.classList.remove("hidden");
+          }
+        }
+        parsedBatchRows = items.slice(0, 100);
+        if (metaEl) metaEl.textContent = `Loaded ${parsedBatchRows.length} vendor rows from ${file.name} (est. $${parsedBatchRows.length.toFixed(2)} USD at $1.00/compliance check).`;
+        if (startBtn) startBtn.disabled = parsedBatchRows.length === 0;
+      };
+      reader.readAsText(file);
+    }
+
+    function setBatchFilter(f) {
+      batchFilter = f;
+      document.querySelectorAll(".bfilter-btn").forEach((b) => {
+        const active = b.getAttribute("data-bfilter") === f;
+        b.className = active
+          ? "bfilter-btn px-2.5 py-1 rounded-lg bg-[#2E8B57] text-white"
+          : "bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white";
+      });
+      renderBatchTable();
+    }
+
+    function renderBatchTable() {
+      const tbody = document.getElementById("ws-batch-tbody");
+      if (!tbody) return;
+      const rows = batchFilter === "ALL" ? batchResults : batchResults.filter((r) => r.verdict === batchFilter);
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td class="py-2 px-3 font-medium">${escHtml(r.company_name)}</td>
+          <td class="py-2 px-3 font-mono text-[11px] text-secondary">${escHtml(r.neq || "—")}</td>
+          <td class="py-2 px-3 font-mono text-[11px]">${escHtml(r.province || "ALL")}</td>
+          <td class="py-2 px-3">${verdictBadgeHtml(r.verdict)}</td>
+          <td class="py-2 px-3 font-mono text-[11px]">${r.total_checks} (${r.fail_count}F / ${r.warn_count}W)</td>
+          <td class="py-2 px-3 text-[11px] text-secondary">${escHtml(r.flagged_registries || "—")}</td>
+          <td class="py-2 px-3 font-mono text-[10px] text-tertiary">${escHtml(r.as_of || "—")}</td>
+        </tr>`).join("");
+    }
+
+    function stopCsvBatch() {
+      batchAbort = true;
+    }
+
+    async function runCsvBatch() {
+      const errEl = document.getElementById("ws-batch-err");
+      const startBtn = document.getElementById("ws-batch-start");
+      const stopBtn = document.getElementById("ws-batch-stop");
+      const exportBtn = document.getElementById("ws-batch-export");
+      const progWrap = document.getElementById("ws-batch-progress-wrap");
+      const progBar = document.getElementById("ws-batch-progress-bar");
+      const progLbl = document.getElementById("ws-batch-progress-label");
+      const countsLbl = document.getElementById("ws-batch-counts");
+      const resWrap = document.getElementById("ws-batch-results-wrap");
+
+      if (errEl) errEl.classList.add("hidden");
+      const apiKey = getSavedApiKey() || (document.getElementById("ws-api-key")?.value || "").trim();
+      if (!apiKey) {
+        if (errEl) { errEl.textContent = "API key required before running batch checks."; errEl.classList.remove("hidden"); }
+        return;
+      }
+      if (!parsedBatchRows.length) return;
+
+      batchAbort = false;
+      batchResults = [];
+      if (progWrap) progWrap.classList.remove("hidden");
+      if (resWrap) resWrap.classList.remove("hidden");
+      if (startBtn) startBtn.disabled = true;
+      if (stopBtn) stopBtn.classList.remove("hidden");
+      if (exportBtn) exportBtn.disabled = true;
+
+      const total = parsedBatchRows.length;
+      let done = 0, idx = 0;
+
+      const updateProgress = () => {
+        const pct = Math.round((done / total) * 100);
+        if (progBar) progBar.style.width = `${pct}%`;
+        if (progLbl) progLbl.textContent = `${done} / ${total} (${pct}%)`;
+        const fc = batchResults.filter((r) => r.verdict === "FAIL").length;
+        const wc = batchResults.filter((r) => r.verdict === "WARN").length;
+        const pc = batchResults.filter((r) => r.verdict === "PASS").length;
+        if (countsLbl) countsLbl.textContent = `FAIL: ${fc} · WARN: ${wc} · PASS: ${pc}`;
+      };
+
+      const worker = async () => {
+        while (!batchAbort) {
+          const myIdx = idx++;
+          if (myIdx >= total) break;
+          const item = parsedBatchRows[myIdx];
+          const jur = ["QC", "ON", "BC", "AB"].includes(item.province) ? item.province : "ALL";
+          try {
+            const resp = await fetch(`${API_BASE}/v1/compliance/check`, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+              body: JSON.stringify({ name: item.company_name, ...(item.neq ? { neq: item.neq } : {}), jurisdiction: jur }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.status === 401 || resp.status === 402) {
+              batchAbort = true;
+              if (errEl) { errEl.textContent = data.error || `Stopped on HTTP ${resp.status}.`; errEl.classList.remove("hidden"); }
+              break;
+            }
+            if (!resp.ok) {
+              batchResults.push({ company_name: item.company_name, neq: item.neq, province: jur, verdict: "ERROR", total_checks: 0, fail_count: 0, warn_count: 0, flagged_registries: data.error || `HTTP ${resp.status}`, as_of: "" });
+            } else {
+              const cks = Array.isArray(data.checks) ? data.checks : [];
+              const flagged = cks.filter((c) => c.status === "FAIL" || c.status === "WARN").map((c) => `${c.registry}:${c.status}`);
+              const freshVals = Object.values(data.freshness || {}).filter(Boolean).map((v) => String(v).slice(0, 10)).sort();
+              batchResults.push({
+                company_name: item.company_name,
+                neq: data.entity?.neq || item.neq || "",
+                province: jur,
+                verdict: String(data.verdict || "PASS").toUpperCase(),
+                total_checks: Number(data.total_checks || cks.length),
+                fail_count: cks.filter((c) => c.status === "FAIL").length,
+                warn_count: cks.filter((c) => c.status === "WARN").length,
+                flagged_registries: flagged.join("; "),
+                as_of: freshVals.length ? freshVals[freshVals.length - 1] : "",
+              });
+            }
+          } catch (e) {
+            batchResults.push({ company_name: item.company_name, neq: item.neq, province: jur, verdict: "ERROR", total_checks: 0, fail_count: 0, warn_count: 0, flagged_registries: "Network error", as_of: "" });
+          }
+          done++;
+          updateProgress();
+          renderBatchTable();
+          await new Promise((r) => setTimeout(r, 250));
+        }
+      };
+
+      await Promise.all([worker(), worker()]);
+      if (startBtn) startBtn.disabled = false;
+      if (stopBtn) stopBtn.classList.add("hidden");
+      if (exportBtn) exportBtn.disabled = batchResults.length === 0;
+    }
+
+    function downloadBatchResultsCsv() {
+      if (!batchResults.length) return;
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const header = ["company_name", "neq", "province", "verdict", "total_checks", "fail_count", "warn_count", "flagged_registries", "as_of"];
+      const lines = [header.join(",")].concat(
+        batchResults.map((r) => header.map((k) => esc(r[k])).join(",")),
+      );
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `basho-verification-batch-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // --- Self-Serve Stripe Checkout & Post-Checkout One-Time Key Reveal ---
+    async function startCheckout(plan, btnEl) {
+      const statusBox = document.getElementById("checkout-status");
+      const email = (document.getElementById("checkout-email")?.value || "").trim();
+      const origText = btnEl ? btnEl.textContent : "";
+      if (statusBox) statusBox.classList.add("hidden");
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = lang === "fr" ? "Connexion à Stripe..." : "Connecting to Stripe..."; }
+      try {
+        const res = await fetch(`${API_BASE}/v1/billing/checkout`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ plan, ...(email ? { email } : {}) }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.checkout_url) {
+          window.location.href = data.checkout_url;
+          return;
+        }
+        if (statusBox) {
+          if (res.status === 503) {
+            statusBox.innerHTML = lang === "fr"
+              ? `<strong>Paiement en ligne en cours d'activation.</strong> En attendant la mise en ligne finale de Stripe, écrivez directement à <a href="mailto:nicolas@basho.ca?subject=Basho%20API%20Key%20(${encodeURIComponent(plan)})" class="underline accent-text font-mono">nicolas@basho.ca</a> pour une clé immédiate ou utilisez x402 USDC ci-dessous.`
+              : `<strong>Online Stripe checkout is completing final activation.</strong> For an immediate prepaid API key right now, email <a href="mailto:nicolas@basho.ca?subject=Basho%20API%20Key%20(${encodeURIComponent(plan)})" class="underline accent-text font-mono">nicolas@basho.ca</a> or settle per call via x402 USDC below.`;
+          } else {
+            statusBox.textContent = data.error || `Checkout error (HTTP ${res.status})`;
+          }
+          statusBox.classList.remove("hidden");
+        }
+      } catch (e) {
+        if (statusBox) {
+          statusBox.textContent = lang === "fr" ? "Erreur réseau lors de la création de session." : "Network error starting checkout session.";
+          statusBox.classList.remove("hidden");
+        }
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = origText; }
+      }
+    }
+
+    function openKeyRevealModal() {
+      const m = document.getElementById("key-reveal-modal");
+      if (!m) return;
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeKeyRevealModal() {
+      const m = document.getElementById("key-reveal-modal");
+      if (!m) return;
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function copyRevealedKey() {
+      if (!revealedKeyValue) return;
+      copyText(revealedKeyValue);
+      showToast(lang === "fr" ? "Clé API copiée." : "API key copied.");
+    }
+
+    function applyRevealedKey() {
+      if (!revealedKeyValue) return;
+      try { localStorage.setItem(KEY_STORAGE, revealedKeyValue); } catch (e) {}
+      updateKeyBadge();
+      closeKeyRevealModal();
+      document.getElementById("xray-workspace")?.scrollIntoView({ behavior: "smooth" });
+      showToast(lang === "fr" ? "Clé enregistrée — prêt pour le Rayon-X." : "Key saved — ready to run Verification Dossiers.");
+    }
+
+    async function checkPostCheckoutReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const status = params.get("checkout");
+      const sessionId = (params.get("session_id") || "").trim();
+      if (status === "cancel") {
+        showToast(lang === "fr" ? "Paiement annulé." : "Checkout cancelled.");
+        try { window.history.replaceState({}, "", window.location.pathname + window.location.hash); } catch (e) {}
+        return;
+      }
+      if (status !== "success" || !sessionId) return;
+
+      openKeyRevealModal();
+      const body = document.getElementById("reveal-body");
+      const meta = document.getElementById("reveal-meta");
+      if (body) body.innerHTML = `<div class="font-mono text-xs text-secondary">${lang === "fr" ? "Finalisation de votre clé API..." : "Finalizing your live API key..."}</div>`;
+
+      let data = null;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          const res = await fetch(`${API_BASE}/v1/billing/session?session_id=${encodeURIComponent(sessionId)}`);
+          if (res.ok) { data = await res.json(); break; }
+          if (res.status !== 404) { data = await res.json().catch(() => ({ error: `HTTP ${res.status}` })); break; }
+        } catch (e) {}
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+
+      try { window.history.replaceState({}, "", window.location.pathname); } catch (e) {}
+
+      if (!data || data.error) {
+        if (body) body.innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${escHtml(data?.error || "Payment received — if your key did not appear yet, check your email or contact nicolas@basho.ca.")}</div>`;
+        return;
+      }
+      if (meta) meta.textContent = `${data.email || ""} · ${data.plan || ""} · $${Number(data.credit_balance_usd || 0).toFixed(2)} USD balance`;
+      if (data.api_key) {
+        revealedKeyValue = data.api_key;
+        document.getElementById("reveal-copy-btn")?.classList.remove("hidden");
+        document.getElementById("reveal-use-btn")?.classList.remove("hidden");
+        if (body) {
+          body.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-xs break-all select-all">${escHtml(data.api_key)}</div>
+            <p class="text-xs text-amber-700 dark:text-amber-300 font-medium">${lang === "fr" ? "Important : cette clé n'est affichée qu'une seule fois pour des raisons de sécurité. Copiez-la ou enregistrez-la maintenant." : "Important: For security, this API key is revealed only once. Copy it or save it to your browser now."}</p>`;
+        }
+      } else {
+        if (body) {
+          body.innerHTML = `<div class="p-3.5 rounded-xl bg-subtle border border-hairline text-xs text-secondary">${lang === "fr" ? "Cette clé a déjà été affichée ou a expiré. Utilisez la clé sauvegardée ou vérifiez votre courriel de bienvenue." : "This session's key was already revealed or expired. Use your saved key or check your welcome email."}</div>`;
+        }
+      }
+    }
+
+    // =========================================================================
     // INIT
     // =========================================================================
     function renderAll() {
       renderStaticText();
       renderVentures();
+      updateKeyBadge();
+      const inp = document.getElementById("hero-xray-input");
+      if (inp) {
+        inp.placeholder = lang === "fr"
+          ? "Essayez : Pomerleau, Suncor Energy, Hydro-Québec ou un NEQ (10 chiffres)..."
+          : "Try: Pomerleau, Suncor Energy, Hydro-Québec, or any 10-digit NEQ...";
+      }
     }
 
     (function init() {
@@ -2474,9 +3672,9 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
         }
       } catch (e) {}
 
-
       renderAll();
       loadApiStats();
+      checkPostCheckoutReturn();
 
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
