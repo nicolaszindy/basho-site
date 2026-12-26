@@ -161,7 +161,8 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/tribunal-insights` | \$0.10 | AI-extracted structured legal & bid-protest intelligence from full-text A2AJ CITT & Competition Tribunal rulings (`>=2020`, compact summaries only) |
 | `GET /v1/municipal-capex` | \$0.05 | Multi-year Canadian municipal capital plans & pre-RFP infrastructure pipeline (Montréal, Toronto, Vancouver, Edmonton) |
 | `GET /v1/regulatory-dockets` | \$0.10 | AI-extracted BAPE Québec (2020–2026) environmental & energy regulatory docket intelligence (compact summaries only) |
-| `GET /v1/major-infra` | \$0.10 | Crown corp & major public infrastructure pipeline (QC PQI `CC-BY 4.0`, Infrastructure Ontario Nov 2026, BC Hydro 2026, Hydro-Québec 13 industrial grid zones Dec 2026) |
+| `GET /v1/major-infra` | \$0.10 | Net-new Crown corp & major public infrastructure pipeline (Infrastructure Ontario Nov 2026, BC Hydro 2026, Hydro-Québec 13 industrial grid zones Dec 2026; QC PQI is on `/v1/major-projects`) |
+| `GET /v1/council-signals` | \$0.05 | Municipal council decisions & pre-RFP civic signals (>=2024; Montréal `CC-BY 4.0`, Toronto `OGL-Toronto`, Vancouver `OGL-Vancouver`, Calgary `OGL-Calgary`) |
 | `GET /v1/energy-regulatory` | \$0.05 | Canada Energy Regulator (CER) pipeline incidents (>=2018), DPR contravention reports & major pipeline profiles (OGL-Canada) |
 | `POST /v1/compliance/check` | \$1.00 | 35-check Canadian contractor compliance audit (30 DB1 checks + DB2 MAPAQ, HC Recalls, OSB CCAA, Competition Tribunal & CITT); hard FAIL reserved for debarment/ineligibility/bankruptcy/bans/OQLF s. 152 |
 | `POST /v1/kyb/discrepancy-check` | \$1.00 | KYB & beneficial ownership discrepancy check (CBCA, sanctions, FINTRAC MSB & 93 AMPs, 1,341 OSFI & 487 QC AMF entities, phoenix links) with SHA-256 audit artifact |

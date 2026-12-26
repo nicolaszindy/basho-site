@@ -94,6 +94,7 @@
         "https://api.basho.ca/v1/municipal-capex",
         "https://api.basho.ca/v1/regulatory-dockets",
         "https://api.basho.ca/v1/major-infra",
+        "https://api.basho.ca/v1/council-signals",
         "https://api.basho.ca/v1/energy-regulatory",
         "https://api.basho.ca/v1/federal-signals",
         "https://api.basho.ca/v1/grid/hq",
@@ -656,7 +657,15 @@
             "url": "https://api.basho.ca/v1/major-infra",
             "price_usd": "$0.10",
             "network": "eip155:8453",
-            "description": "Crown corp & major public infrastructure pipeline (QC PQI CC-BY 4.0, Infrastructure Ontario Nov 2026, BC Hydro 2026, Hydro-Qu\u00e9bec 13 grid zones)"
+            "description": "Crown corp & major public infrastructure pipeline (Infrastructure Ontario Nov 2026, BC Hydro 2026, Hydro-Qu\u00e9bec 13 grid zones; QC PQI is on /v1/major-projects)"
+        },
+        {
+            "method": "GET",
+            "path": "/v1/council-signals",
+            "url": "https://api.basho.ca/v1/council-signals",
+            "price_usd": "$0.05",
+            "network": "eip155:8453",
+            "description": "Municipal council decisions & pre-RFP civic signals (>=2024; Montr\u00e9al CC-BY 4.0, Toronto OGL, Vancouver OGL, Calgary OGL)"
         },
         {
             "method": "GET",
