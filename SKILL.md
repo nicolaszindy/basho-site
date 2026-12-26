@@ -23,7 +23,7 @@ Before spending USDC or credits, inspect live row counts, schemas, and sample pa
 
 | Endpoint | Purpose |
 |---|---|
-| `GET https://api.basho.ca/.well-known/x402` | Machine-readable x402 v2 route manifest (72 concrete paid routes; 73 total incl. `/v1/entities/{id}/history`), Base USDC asset, facilitator & MCP metadata |
+| `GET https://api.basho.ca/.well-known/x402` | Machine-readable x402 v2 route manifest (73 concrete paid routes; 74 total incl. `/v1/entities/{id}/history`), Base USDC asset, facilitator & MCP metadata |
 | `GET https://api.basho.ca/v1/catalog` | Live row counts, cities, portals, date ranges & query parameter lists |
 | `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `osfi_entities`, `eccc_ghgrp`, `eccc_npri`, `ontario_ecr`, `macro_construction`, `hc_products`, `hc_cannabis`, `hc_recalls`, `tc_recalls`, `mergers`, `charity_financials`, `spectrum`, `cipo_patents`, `s211`, `major_projects`, `ontario_spills`, `cer_energy`, `dfo`, `ontario_buildings`, `ontario_ohs`, `tfwp_lmias`, `provincial_grants`, `tc_logistics`, `nrcan_mines`, `contaminated_sites`, `federal_property`, `nserc_rd`, `oqlf`, `financial_regulators`, `consumer_protection`, `water_licences`, `clinical_trials`, `alcohol_permits`, `labor_agreements`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
 | `GET https://api.basho.ca/mcp/manifest.json` | Live MCP tool names, exact prices, and schemas |
@@ -158,6 +158,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `GET /v1/sec-filings` | \$0.05 | 9,464 SEC EDGAR filings for 202 verified Canadian cross-listed issuers (`40-F`, `20-F`, `6-K`; 38.2% linked) |
 | `GET /v1/places` | \$0.05 | 33,117 Overture Maps Canadian commercial places (entity-linked + high-confidence B2B) |
 | `GET /v1/parliament` | \$0.05 | 642 federal parliamentary proceedings (LEGISinfo bills, OpenParliament committees & speeches) |
+| `GET /v1/tribunal-insights` | \$0.10 | AI-extracted structured legal & bid-protest intelligence from full-text A2AJ CITT & Competition Tribunal rulings (`>=2020`, compact summaries only) |
 | `POST /v1/compliance/check` | \$1.00 | 35-check Canadian contractor compliance audit (30 DB1 checks + DB2 MAPAQ, HC Recalls, OSB CCAA, Competition Tribunal & CITT); hard FAIL reserved for debarment/ineligibility/bankruptcy/bans/OQLF s. 152 |
 | `POST /v1/kyb/discrepancy-check` | \$1.00 | KYB & beneficial ownership discrepancy check (CBCA, sanctions, FINTRAC MSB & 93 AMPs, 1,341 OSFI & 487 QC AMF entities, phoenix links) with SHA-256 audit artifact |
 | `POST /v1/docs/verify` | \$1.00 | Async bilingual compliance document & Quebec Bill 96 PDF verification (`multipart/form-data`) |
