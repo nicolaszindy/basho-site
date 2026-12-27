@@ -202,6 +202,20 @@
         box-shadow: none !important;
         break-inside: avoid;
       }
+      #dossier-printable .overflow-x-auto {
+        overflow: visible !important;
+      }
+      #dossier-printable table {
+        table-layout: fixed;
+        width: 100% !important;
+      }
+      #dossier-printable td, #dossier-printable th {
+        word-break: break-word;
+        white-space: normal !important;
+      }
+      #dossier-printable .evidence-record {
+        break-inside: avoid;
+      }
       .reveal {
         opacity: 1 !important;
         transform: none !important;
@@ -704,9 +718,10 @@
         <div id="ws-panel-single" class="space-y-5">
           <form id="ws-single-form" class="surface-card rounded-2xl p-5 space-y-4 no-print-dossier" onsubmit="runSingleDossier(event)">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              <div class="sm:col-span-5">
+              <div class="sm:col-span-5 relative">
                 <label for="ws-entity-name" class="block font-mono text-[11px] uppercase tracking-wider text-secondary mb-1" data-i18n="ws.companyLabel">Company Name *</label>
-                <input id="ws-entity-name" type="text" required placeholder="e.g. Pomerleau Inc." class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+                <input id="ws-entity-name" type="text" required autocomplete="off" oninput="scheduleEntitySuggest()" onfocus="scheduleEntitySuggest()" placeholder="e.g. Pomerleau Inc." class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+                <div id="ws-entity-suggest" class="hidden absolute left-0 right-0 top-full mt-1 z-30 surface-card rounded-xl shadow-lg max-h-64 overflow-y-auto divide-y divide-hairline"></div>
               </div>
               <div class="sm:col-span-3">
                 <label for="ws-entity-neq" class="block font-mono text-[11px] uppercase tracking-wider text-secondary mb-1" data-i18n="ws.neqLabel">NEQ (optional)</label>
@@ -726,6 +741,7 @@
                 <button id="ws-single-run" type="submit" class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="ws.runDossierBtn">Generate Dossier</button>
               </div>
             </div>
+            <div class="text-[11px] text-tertiary" data-i18n="ws.neqHint">Tip: Select a suggested entity above or enter a 10-digit NEQ to lock exact-entity matching before spending credits.</div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-secondary">
               <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input id="ws-include-kyb" type="checkbox" checked class="accent-[#2E8B57]" />
@@ -1999,6 +2015,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.tabBatch": "CSV Batch Runner (up to 100 rows)",
           "ws.companyLabel": "Company Name *",
           "ws.neqLabel": "NEQ (optional)",
+          "ws.neqHint": "Tip: Select a suggested entity above or enter a 10-digit NEQ to lock exact-entity matching before spending credits.",
           "ws.jurLabel": "Jurisdiction",
           "ws.runDossierBtn": "Generate Dossier",
           "ws.includeKyb": "Include KYB Discrepancy & Cross-Border Check (+$1.00 USD alongside $1.00 33-check compliance)",
@@ -2237,6 +2254,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.tabBatch": "Lot CSV (jusqu'à 100 lignes)",
           "ws.companyLabel": "Nom de l'entreprise *",
           "ws.neqLabel": "NEQ (facultatif)",
+          "ws.neqHint": "Conseil : sélectionnez une entité suggérée ci-dessus ou saisissez un NEQ (10 chiffres) pour verrouiller la correspondance exacte avant de consommer des crédits.",
           "ws.jurLabel": "Juridiction",
           "ws.runDossierBtn": "Produire le dossier",
           "ws.includeKyb": "Inclure vérification KYB et transfrontalière (+1,00 $ USD en plus du contrôle 33 registres à 1,00 $)",
@@ -2855,10 +2873,84 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       if (bBatch) { bBatch.className = !isSingle ? activeCls : idleCls; bBatch.setAttribute("aria-selected", String(!isSingle)); }
     }
 
-    function jumpToWorkspaceWithEntity(name) {
+    let suggestTimer = null;
+    let suggestCache = {};
+    let suggestItems = [];
+
+    function hideEntitySuggest() {
+      const box = document.getElementById("ws-entity-suggest");
+      if (box) box.classList.add("hidden");
+    }
+
+    function pickSuggestedEntity(idx) {
+      const c = suggestItems[idx];
+      if (!c) return;
+      const nameEl = document.getElementById("ws-entity-name");
+      const neqEl = document.getElementById("ws-entity-neq");
+      const jurEl = document.getElementById("ws-entity-jur");
+      if (nameEl) nameEl.value = c.legal_name || "";
+      if (neqEl) neqEl.value = c.neq || "";
+      if (jurEl && ["QC", "ON", "BC", "AB"].includes(String(c.province || "").toUpperCase())) {
+        jurEl.value = String(c.province).toUpperCase();
+      }
+      hideEntitySuggest();
+    }
+
+    function scheduleEntitySuggest() {
+      if (suggestTimer) clearTimeout(suggestTimer);
+      const inp = document.getElementById("ws-entity-name");
+      const box = document.getElementById("ws-entity-suggest");
+      const q = (inp?.value || "").trim();
+      if (!box || q.length < 3) {
+        hideEntitySuggest();
+        return;
+      }
+      suggestTimer = setTimeout(async () => {
+        const key = q.toLowerCase().replace(/\s+/g, " ");
+        try {
+          let data = suggestCache[key];
+          if (!data) {
+            const res = await fetch(`${API_BASE}/v1/xray/preview?q=${encodeURIComponent(q)}`);
+            if (!res.ok) return;
+            data = await res.json();
+            suggestCache[key] = data;
+          }
+          const cands = Array.isArray(data?.candidates) ? data.candidates.slice(0, 5) : [];
+          suggestItems = cands;
+          if (!cands.length) {
+            hideEntitySuggest();
+            return;
+          }
+          box.innerHTML = cands.map((c, idx) => `
+            <button type="button" onmousedown="event.preventDefault(); pickSuggestedEntity(${idx})" class="w-full text-left px-3.5 py-2.5 hover:bg-subtle transition-colors flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold truncate">${escHtml(c.legal_name || "")}</div>
+                <div class="font-mono text-[10px] text-secondary truncate">
+                  ${escHtml([c.city, c.province].filter(Boolean).join(", ") || "Canada")}
+                  ${c.neq ? ` · NEQ ${escHtml(c.neq)}` : (c.has_neq ? " · NEQ ✓" : "")}
+                  ${c.public_contracts_count ? ` · ${Number(c.public_contracts_count)} ${lang === "fr" ? "contrats" : "contracts"}` : ""}
+                </div>
+              </div>
+              <span class="font-mono text-[10px] accent-text shrink-0">${lang === "fr" ? "Choisir" : "Select"}</span>
+            </button>`).join("");
+          box.classList.remove("hidden");
+        } catch (e) {}
+      }, 320);
+    }
+
+    document.addEventListener("click", (e) => {
+      const box = document.getElementById("ws-entity-suggest");
+      const inp = document.getElementById("ws-entity-name");
+      if (box && !box.contains(e.target) && e.target !== inp) hideEntitySuggest();
+    });
+
+    function jumpToWorkspaceWithEntity(name, neq) {
       switchWorkspaceTab("single");
       const nameEl = document.getElementById("ws-entity-name");
+      const neqEl = document.getElementById("ws-entity-neq");
       if (nameEl && name) nameEl.value = name;
+      if (neqEl) neqEl.value = neq || "";
+      hideEntitySuggest();
       document.getElementById("xray-workspace")?.scrollIntoView({ behavior: "smooth" });
       if (getSavedApiKey() && name) {
         runSingleDossier(null);
@@ -2931,7 +3023,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
                 <div class="font-bold text-base tracking-tight">${escHtml(ent.legal_name)}</div>
                 <div class="font-mono text-[11px] text-secondary mt-0.5">
                   ${escHtml([ent.city, ent.province].filter(Boolean).join(", ") || "Canada")}
-                  · ${ent.has_neq ? "NEQ ✓" : "NEQ —"}
+                  · ${ent.neq ? `NEQ ${escHtml(ent.neq)}` : (ent.has_neq ? "NEQ ✓" : "NEQ —")}
                   · ${ent.has_federal_bn ? "BN ✓" : "BN —"}
                   · as_of ${escHtml(ps.as_of || "")}
                 </div>
@@ -2960,7 +3052,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
               <a href="#pricing" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors">
                 ${lang === "fr" ? "Débloquer le dossier — 49 $ CAD →" : "Unlock Full Dossier — $49 CAD →"}
               </a>
-              <button type="button" onclick="jumpToWorkspaceWithEntity('${escHtml(ent.legal_name).replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-lg text-xs font-medium surface-card hover:border-[#2E8B57] transition-colors">
+              <button type="button" onclick="jumpToWorkspaceWithEntity('${escHtml(ent.legal_name).replace(/'/g, "\\'")}', '${escHtml(ent.neq || "").replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-lg text-xs font-medium surface-card hover:border-[#2E8B57] transition-colors">
                 ${lang === "fr" ? "J'ai déjà une clé bsh_..." : "Use existing bsh_... key →"}
               </button>
             </div>
@@ -2973,13 +3065,144 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
 
     function verdictBadgeHtml(verdict) {
       const v = String(verdict || "UNKNOWN").toUpperCase();
-      if (v === "FAIL" || v === "HIGH_RISK" || v === "DISQUALIFIED") {
+      if (v === "FAIL" || v === "HIGH_RISK" || v === "CRITICAL" || v === "DISQUALIFIED") {
         return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300">${escHtml(v)}</span>`;
       }
       if (v === "WARN" || v === "REVIEW" || v === "CONDITIONAL") {
         return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200">${escHtml(v)}</span>`;
       }
       return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold badge-active">${escHtml(v)}</span>`;
+    }
+
+    const REGISTRY_LABELS = {
+      FED_OSIC: { en: "Federal Debarment & Suspension (PSPC OSIC)", fr: "Fournisseurs inadmissibles fédéraux (SPAC OSIC)" },
+      AMP_RENA: { en: "Quebec Ineligible Contractors (AMP RENA)", fr: "Entreprises non admissibles au Québec (AMP RENA)" },
+      AMP_REA: { en: "Quebec Public Contracts Authorization (AMP REA)", fr: "Entreprises autorisées — marchés publics (AMP REA)" },
+      RBQ_LICENCE: { en: "Quebec Construction Licence (RBQ)", fr: "Licence d'entrepreneur en construction (RBQ)" },
+      TRIBUNAL_RULINGS: { en: "Procurement Rulings (CITT & Quebec AMP)", fr: "Décisions en marchés publics (TCCE et AMP)" },
+      QC_REQ: { en: "Quebec Enterprise Register (REQ)", fr: "Registre des entreprises du Québec (REQ)" },
+      QC_CNESST: { en: "Quebec Workplace Safety Convictions (CNESST)", fr: "Condamnations SST et travail (CNESST)" },
+      ON_MLITSD: { en: "Ontario Workplace Safety Convictions (MLITSD)", fr: "Condamnations SST Ontario (MLITSD)" },
+      FINTRAC_AMP: { en: "FINTRAC AML Monetary Penalties", fr: "Sanctions pécuniaires anti-blanchiment (CANAFE)" },
+      QC_MELCCFP_SAP: { en: "Quebec Environmental Penalties (MELCCFP SAP)", fr: "Sanctions administratives environnementales (MELCCFP)" },
+      QC_MELCCFP_CONV: { en: "Quebec Environmental Convictions (MELCCFP)", fr: "Condamnations environnementales (MELCCFP)" },
+      CER_NONCOMPLIANCE: { en: "Federal Pipeline Non-Compliance (CER)", fr: "Non-conformités pipelines fédéraux (REC)" },
+      ON_PCC_ENF: { en: "Ontario Career College Enforcement", fr: "Avis d'exécution collèges privés Ontario" },
+      ESDC_TFWP_NONCOMP: { en: "Temporary Foreign Worker Non-Compliance (ESDC)", fr: "Employeurs non conformes PTET/PMI (EDSC)" },
+      QC_OQLF_NONCOMP: { en: "Quebec Bill 96 Francisation (OQLF s. 152.1)", fr: "Francisation Loi 96 Québec (OQLF art. 152.1)" },
+      HC_CANNABIS_INSP: { en: "Health Canada Cannabis Inspections", fr: "Inspections cannabis Santé Canada" },
+      AB_ENV_ENF: { en: "Alberta Environmental Enforcement Orders", fr: "Ordonnances environnementales Alberta" },
+      CFIA_LICENCE_SUSP: { en: "CFIA Licence Suspensions (2013–2017)", fr: "Suspensions de licences ACIA (2013–2017)" },
+      HC_PMRA_INSP: { en: "Health Canada Pest-Control Inspections (PMRA)", fr: "Inspections antiparasitaires (ARLA Santé Canada)" },
+      HC_VAPING_ENF: { en: "Health Canada Vaping Enforcement", fr: "Mesures d'application vapotage Santé Canada" },
+      ON_ENV_PENALTY: { en: "Ontario Environmental Penalties (MECP)", fr: "Pénalités environnementales Ontario (MECP)" },
+      ON_OINP_ENF: { en: "Ontario Immigration Act Enforcement (OINP)", fr: "Contraventions Loi sur l'immigration ON (POCI)" },
+      CNSC_AMP: { en: "Nuclear Safety Penalties (CNSC AMP)", fr: "Sanctions sûreté nucléaire (CCSN)" },
+      FED_ENV_OFFENDERS: { en: "Federal Environmental Offenders Registry", fr: "Registre fédéral des contrevenants environnementaux" },
+      CER_INCIDENT: { en: "Federal Pipeline Incidents (CER)", fr: "Incidents de pipelines fédéraux (REC)" },
+      REQ_INSOLVENCY: { en: "Quebec REQ Insolvency & Bankruptcy", fr: "Insolvabilité et faillite (REQ Québec)" },
+      ON_ENV_ECR: { en: "Ontario Environmental Compliance Exceedances", fr: "Dépassements environnementaux Ontario (ECR)" },
+      BC_ORGBOOK: { en: "BC Corporate Registry (OrgBook BC v4)", fr: "Registre des sociétés C.-B. (OrgBook BC v4)" },
+      DB2_QC_MAPAQ: { en: "Quebec Food Safety Convictions (MAPAQ)", fr: "Condamnations salubrité alimentaire (MAPAQ)" },
+      DB2_HC_RECALL: { en: "Health Canada Safety Recalls", fr: "Rappels et avis de sécurité Santé Canada" },
+      DB2_OSB_CCAA: { en: "OSB Corporate Insolvency (CCAA)", fr: "Insolvabilité corporative BSIF/BSF (LACC)" },
+      DB2_COMPETITION_TRIBUNAL: { en: "Competition Tribunal Proceedings", fr: "Décisions du Tribunal de la concurrence" },
+      DB2_CITT_PROCUREMENT: { en: "CITT Trade & Procurement Decisions", fr: "Décisions commerciales et marchés (TCCE)" },
+    };
+
+    const KYB_FLAG_LABELS = {
+      SANCTIONS_HIT: { en: "Sanctions List Match", fr: "Correspondance liste de sanctions" },
+      PHOENIX_RISK_LINK: { en: "Shared Director / Phoenix Risk Link", fr: "Lien dirigeant partagé / risque phénix" },
+      UNDECLARED_BENEFICIAL_OWNER: { en: "Undeclared CBCA Beneficial Owner", fr: "Propriétaire effectif LCSA non déclaré" },
+      DECLARED_OWNER_MISMATCH: { en: "Declared Owner Not Found in CBCA ISC", fr: "Propriétaire déclaré absent du registre LCSA" },
+      OWNERSHIP_PCT_MISMATCH: { en: "Declared Ownership % Discrepancy", fr: "Écart sur le pourcentage de participation" },
+      UNDECLARED_DIRECTOR: { en: "Undeclared Corporate Director", fr: "Administrateur non déclaré" },
+      FINTRAC_REVOKED: { en: "FINTRAC MSB Registration Revoked", fr: "Inscription ESM CANAFE révoquée" },
+      FINTRAC_AMP_PENALTY: { en: "FINTRAC AML Monetary Penalty", fr: "Sanction pécuniaire CANAFE (AML)" },
+    };
+
+    function registryLabel(code) {
+      const m = REGISTRY_LABELS[code];
+      return m ? (m[lang] || m.en) : String(code || "");
+    }
+
+    function matchBadgeHtml(mt) {
+      if (!mt) return "";
+      if (mt === "id") {
+        return `<span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">${lang === "fr" ? "Match ID" : "ID Match"}</span>`;
+      }
+      if (mt === "exact_name") {
+        return `<span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30">${lang === "fr" ? "Nom exact" : "Exact Name"}</span>`;
+      }
+      return `<span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30">${lang === "fr" ? "Nom partiel" : "Partial Name"}</span>`;
+    }
+
+    function safeHttpsUrl(u) {
+      const s = String(u || "").trim();
+      return /^https:\/\//i.test(s) ? s : "";
+    }
+
+    function parseRecordSummary(r) {
+      const parts = [];
+      let d = null;
+      if (r?.details_json) {
+        try {
+          d = typeof r.details_json === "string" ? JSON.parse(r.details_json) : r.details_json;
+        } catch (e) {}
+      }
+      if (r?.licence_no) parts.push(`RBQ ${r.licence_no}`);
+      if (r?.neq || d?.neq) parts.push(`NEQ ${r.neq || d.neq}`);
+      if (r?.status || d?.status_label) parts.push(String(d?.status_label || r.status));
+      if (r?.restriction && String(r.restriction).toLowerCase() !== "non") parts.push(`Restriction: ${r.restriction}`);
+      if (r?.subcategories) {
+        const subs = String(r.subcategories);
+        parts.push(`Subcat: ${subs.length > 50 ? subs.slice(0, 50) + "…" : subs}`);
+      }
+      const pen = r?.penalty_amount ?? d?.penalty_cad ?? d?.penalty;
+      if (pen !== undefined && pen !== null && String(pen).trim() !== "" && Number(pen) !== 0) {
+        const num = Number(pen);
+        parts.push(Number.isFinite(num) ? `Penalty: $${num.toLocaleString("en-US")} CAD` : `Penalty: ${String(pen)}`);
+      }
+      if (d?.violations_count) parts.push(`${d.violations_count} violation(s)`);
+      if (d?.act) parts.push(String(d.act));
+      if (r?.citation) parts.push(String(r.citation));
+      if (r?.monitor_or_trustee) parts.push(`Monitor: ${r.monitor_or_trustee}`);
+      if (d?.location) parts.push(String(d.location));
+      if (r?.key_takeaway) parts.push(String(r.key_takeaway).slice(0, 160));
+      else if (r?.summary) parts.push(String(r.summary).slice(0, 160));
+      else if (d?.summary) parts.push(String(d.summary).slice(0, 160));
+      return parts.filter(Boolean).join(" · ");
+    }
+
+    function renderEvidenceRecordCard(r) {
+      const matchedName = r.entity_name || r.company_name || r.case_name || r.holder_name || r.legal_name || r.name || r.title || "—";
+      const rawDate = r.event_date || r.filing_date || r.decision_date || r.action_date || r.recall_date || r.certif_date || r.registration_date || "";
+      const dateStr = rawDate ? String(rawDate).slice(0, 10) : "";
+      const url = safeHttpsUrl(r.source_url || r.document_url || r.monitor_url);
+      const detailText = parseRecordSummary(r);
+      return `
+        <div class="evidence-record p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline text-[11px] space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span class="font-semibold text-ink dark:text-[#F2F0EB]">${escHtml(matchedName)}</span>
+              ${matchBadgeHtml(r.match_type)}
+              ${dateStr ? `<span class="font-mono text-[10px] text-tertiary">${escHtml(dateStr)}</span>` : ""}
+            </div>
+            ${url ? `<a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] accent-text hover:underline shrink-0">${lang === "fr" ? "Source officielle ↗" : "Official Source ↗"}</a>` : ""}
+          </div>
+          ${detailText ? `<div class="text-[11px] text-secondary leading-snug">${escHtml(detailText)}</div>` : ""}
+        </div>`;
+    }
+
+    function toggleExtraEvidence(checkIdx, totalCount) {
+      const box = document.getElementById(`ev-extra-${checkIdx}`);
+      const btn = document.getElementById(`ev-btn-${checkIdx}`);
+      if (!box || !btn) return;
+      const opening = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !opening);
+      btn.textContent = opening
+        ? (lang === "fr" ? "Afficher moins" : "Show fewer")
+        : (lang === "fr" ? `Afficher les ${totalCount} dossiers` : `Show all ${totalCount} records`);
     }
 
     function printDossier() {
@@ -3001,6 +3224,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
 
     async function runSingleDossier(e) {
       if (e) e.preventDefault();
+      hideEntitySuggest();
       const errBox = document.getElementById("ws-single-err");
       const outBox = document.getElementById("dossier-printable");
       const btn = document.getElementById("ws-single-run");
@@ -3047,28 +3271,54 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
         lastDossierPayload = { generated_at: new Date().toISOString(), dossier_type: "Multi-Registry Public Record Verification Dossier", compliance: comp, kyb };
 
         const checks = Array.isArray(comp.checks) ? [...comp.checks] : [];
-        const order = { FAIL: 0, WARN: 1, PASS: 2, INFO: 3 };
+        const order = { FAIL: 0, WARN: 1, PASS: 2, NOT_FOUND: 3, SKIPPED: 4, TIMEOUT: 5, UNAVAILABLE: 6 };
         checks.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
         const failCnt = checks.filter((c) => c.status === "FAIL").length;
         const warnCnt = checks.filter((c) => c.status === "WARN").length;
         const passCnt = checks.filter((c) => c.status === "PASS").length;
+        const naCnt = checks.length - failCnt - warnCnt - passCnt;
 
-        const checksHtml = checks.map((ck) => {
-          const badge = ck.status === "FAIL"
+        const checksHtml = checks.map((ck, idx) => {
+          const st = String(ck.status || "");
+          const badge = st === "FAIL"
             ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35"
-            : ck.status === "WARN"
+            : st === "WARN"
               ? "bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/35"
-              : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30";
-          const recCount = Array.isArray(ck.records) ? ck.records.length : 0;
+              : st === "PASS"
+                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+                : "bg-subtle text-secondary border-hairline";
+          const recs = Array.isArray(ck.records) ? ck.records : [];
+          const summaryStr = String(ck.summary || "");
+          const hasCountInSummary = /\(\s*\d+\s+(?:active\s+|historical\s+)?(?:record|decision|mention)/i.test(summaryStr);
+          const countPill = recs.length && !hasCountInSummary ? ` <span class="font-mono text-[10px] text-tertiary">(${recs.length} rec.)</span>` : "";
+
+          let evidenceHtml = "";
+          if (recs.length && (st === "FAIL" || st === "WARN" || st === "PASS")) {
+            const firstThree = recs.slice(0, 3).map(renderEvidenceRecordCard).join("");
+            const remaining = recs.slice(3);
+            const extraHtml = remaining.length
+              ? `<div id="ev-extra-${idx}" class="hidden space-y-1.5 mt-1.5">${remaining.map(renderEvidenceRecordCard).join("")}</div>
+                 <button id="ev-btn-${idx}" type="button" onclick="toggleExtraEvidence(${idx}, ${recs.length})" class="no-print mt-1.5 font-mono text-[10px] accent-text hover:underline">${lang === "fr" ? `Afficher les ${recs.length} dossiers` : `Show all ${recs.length} records`}</button>`
+              : "";
+            evidenceHtml = `<div class="mt-2.5 space-y-1.5">${firstThree}${extraHtml}</div>`;
+          }
+
           return `
             <tr class="align-top">
-              <td class="py-2 px-3 font-mono text-[11px] font-semibold">${escHtml(ck.registry || "")}</td>
-              <td class="py-2 px-3"><span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${badge}">${escHtml(ck.status || "")}</span></td>
-              <td class="py-2 px-3 text-xs text-secondary">${escHtml(ck.summary || "")}${recCount ? ` <span class="font-mono text-[10px] text-tertiary">(${recCount} rec.)</span>` : ""}</td>
+              <td class="py-2.5 px-3">
+                <div class="text-xs font-semibold">${escHtml(registryLabel(ck.registry))}</div>
+                <div class="font-mono text-[10px] text-tertiary">${escHtml(ck.registry || "")}</div>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${badge}">${escHtml(st)}</span></td>
+              <td class="py-2.5 px-3 text-xs text-secondary">
+                <div>${escHtml(summaryStr)}${countPill}</div>
+                ${evidenceHtml}
+              </td>
             </tr>`;
         }).join("");
 
-        const freshnessEntries = Object.entries(comp.freshness || {});
+        const rawFreshness = comp.data_freshness || comp.freshness || {};
+        const freshnessEntries = Object.entries(rawFreshness).filter(([, v]) => Boolean(v));
         const freshnessHtml = freshnessEntries.length
           ? `<div class="space-y-2 pt-3 border-t border-hairline">
                <div class="font-mono text-[11px] uppercase tracking-wider text-secondary">${lang === "fr" ? "Fraîcheur par registre source (as_of)" : "Per-Source Freshness Dates (as_of)"}</div>
@@ -3078,30 +3328,74 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
              </div>`
           : "";
 
-        const kybHtml = kyb
-          ? `<div class="p-4 rounded-xl bg-subtle border border-hairline space-y-2">
-               <div class="flex flex-wrap items-center justify-between gap-2">
-                 <span class="font-mono text-xs font-bold uppercase tracking-wider accent-text">KYB Discrepancy &amp; Cross-Border Summary</span>
-                 ${verdictBadgeHtml(kyb.verdict || "REVIEW")}
-               </div>
-               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px] pt-1">
-                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Sanctions: <strong>${(kyb.sanctions_hits || []).length}</strong></div>
-                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Flags: <strong>${(kyb.flags || []).length}</strong></div>
-                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">US Awards: <strong>${kyb.us_cross_border?.us_awards_count ?? 0}</strong></div>
-                 <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Footprint: <strong>${kyb.physical_footprint?.places_count ?? 0}</strong></div>
-               </div>
-               ${kyb.audit_sha256 ? `<div class="font-mono text-[10px] text-tertiary break-all">SHA-256: ${escHtml(kyb.audit_sha256)}</div>` : ""}
-             </div>`
-          : "";
+        let kybHtml = "";
+        if (kyb) {
+          const flagsList = Array.isArray(kyb.flags) ? kyb.flags : [];
+          const flagsBadgesHtml = flagsList.length
+            ? `<div class="flex flex-wrap gap-1.5 pt-1">${flagsList.map((fl) => {
+                const lbl = KYB_FLAG_LABELS[fl]?.[lang] || fl;
+                return `<span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold bg-red-500/15 border border-red-500/35 text-red-700 dark:text-red-300">${escHtml(lbl)} (${escHtml(fl)})</span>`;
+              }).join("")}</div>`
+            : `<div class="text-[11px] text-secondary">${lang === "fr" ? "Aucun drapeau KYB détecté (sanctions, CANAFE, liens phénix, divergence LCSA)." : "No KYB risk flags detected (sanctions, FINTRAC, phoenix links, CBCA discrepancies)."}</div>`;
+
+          const kybEvidenceCards = [];
+          for (const r of (kyb.fintrac_amps || [])) {
+            kybEvidenceCards.push(renderEvidenceRecordCard({ ...r, summary: `FINTRAC AML Penalty · ${parseRecordSummary(r)}` }));
+          }
+          for (const r of (kyb.sanctions_hits || [])) {
+            kybEvidenceCards.push(renderEvidenceRecordCard({ entity_name: r.name, summary: `Sanctions (${r.source || "list"}) · ${r.program || ""} · Ref: ${r.reference_id || "—"}` }));
+          }
+          for (const r of (kyb.phoenix_risk_links || [])) {
+            kybEvidenceCards.push(renderEvidenceRecordCard({ entity_name: r.source_name, event_date: r.latest_event_date, summary: `Phoenix Link via ${r.person_name || "shared officer"} · Sources: ${r.risk_sources || "—"}` }));
+          }
+          const disc = kyb.discrepancies || {};
+          for (const d of [...(disc.owner_discrepancies || []), ...(disc.undeclared_isc_owners || []), ...(disc.director_discrepancies || []), ...(disc.undeclared_registry_directors || [])]) {
+            if (d.type === "NO_ISC_RECORD_TO_VERIFY" || d.type === "NO_DIRECTOR_RECORD_TO_VERIFY") continue;
+            kybEvidenceCards.push(renderEvidenceRecordCard({ entity_name: d.declared_name || d.registry_name || "CBCA Discrepancy", summary: `${d.type}${d.declared_pct != null ? ` (declared ${d.declared_pct}%)` : ""}` }));
+          }
+
+          const usAwards = kyb.us_cross_border?.usaspending_awards ?? kyb.us_cross_border?.us_awards_count ?? 0;
+          const secFilings = kyb.us_cross_border?.sec_filings ?? 0;
+          const placesCnt = kyb.physical_footprint?.matched_places ?? kyb.physical_footprint?.places_count ?? 0;
+          const insolvCnt = kyb.insolvency_filings?.count ?? 0;
+
+          kybHtml = `
+            <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider accent-text">${lang === "fr" ? "Synthèse KYB et transfrontalière" : "KYB Discrepancy & Cross-Border Summary"}</span>
+                ${verdictBadgeHtml(kyb.verdict || "REVIEW")}
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-[11px] pt-1">
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Sanctions: <strong>${(kyb.sanctions_hits || []).length}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Flags: <strong>${flagsList.length}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">CCAA: <strong>${insolvCnt}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">US / SEC: <strong>${usAwards} / ${secFilings}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">${lang === "fr" ? "Sites" : "Footprint"}: <strong>${placesCnt}</strong></div>
+              </div>
+              ${flagsBadgesHtml}
+              ${kybEvidenceCards.length ? `<div class="space-y-1.5 pt-1">${kybEvidenceCards.join("")}</div>` : ""}
+              ${kyb.audit_sha256 ? `<div class="font-mono text-[10px] text-tertiary break-all">SHA-256: ${escHtml(kyb.audit_sha256)}</div>` : ""}
+            </div>`;
+        }
+
+        const resolved = comp.resolved_entity || kyb?.entity || comp.entity || null;
+        const displayLegalName = resolved?.legal_name || name;
+        const resolvedEid = resolved?.entity_id || "—";
+        const resolvedNeq = resolved?.neq || comp.query?.neq || neq || "—";
+        const queryDiffers = resolved?.legal_name && resolved.legal_name.toLowerCase().trim() !== name.toLowerCase().trim();
 
         outBox.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-hairline">
-            <div class="space-y-1">
+            <div class="space-y-1.5">
               <div class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold">Multi-Registry Public Record Verification Dossier</div>
-              <h3 class="text-xl sm:text-2xl font-bold tracking-tight">${escHtml(comp.entity?.legal_name || name)}</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight">${escHtml(displayLegalName)}</h3>
+                ${resolved?.match_type ? matchBadgeHtml(resolved.match_type) : ""}
+              </div>
+              ${queryDiffers ? `<div class="font-mono text-[11px] text-tertiary">${lang === "fr" ? "Requête :" : "Query:"} “${escHtml(name)}”</div>` : ""}
               <div class="font-mono text-xs text-secondary">
-                Entity ID: ${escHtml(comp.entity?.entity_id || "—")}
-                · NEQ: ${escHtml(comp.entity?.neq || neq || "—")}
+                Entity ID: ${escHtml(resolvedEid)}
+                · NEQ: ${escHtml(resolvedNeq)}
                 · Jurisdiction: ${escHtml(jur)}
                 · Generated: ${escHtml(new Date().toISOString().slice(0, 19).replace("T", " "))} UTC
               </div>
@@ -3113,12 +3407,13 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs">
-            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold">${comp.total_checks || checks.length}</div><div class="text-[10px] text-secondary">Checks Run</div></div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold">${comp.total_checks || checks.length}</div><div class="text-[10px] text-secondary">${lang === "fr" ? "Contrôles" : "Checks Run"}</div></div>
             <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-red-600 dark:text-red-400">${failCnt}</div><div class="text-[10px] text-secondary">FAIL</div></div>
             <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-amber-600 dark:text-amber-400">${warnCnt}</div><div class="text-[10px] text-secondary">WARN</div></div>
             <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold accent-text">${passCnt}</div><div class="text-[10px] text-secondary">PASS</div></div>
-            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-xs font-bold">FED: ${comp.eligible_federal === false ? "NO" : "OK"}<br/>QC: ${comp.eligible_quebec_public === false ? "NO" : "OK"}</div><div class="text-[10px] text-secondary mt-0.5">Public Bid Flags</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-secondary">${naCnt}</div><div class="text-[10px] text-secondary">${lang === "fr" ? "S.O. / Ignorés" : "N/A · Skipped"}</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-xs font-bold">FED: ${comp.eligible_federal === false ? "NO" : "OK"}<br/>QC: ${comp.eligible_quebec_public === false ? "NO" : "OK"}</div><div class="text-[10px] text-secondary mt-0.5">${lang === "fr" ? "Marchés publics" : "Public Bid Flags"}</div></div>
           </div>
 
           ${kybHtml}
@@ -3126,7 +3421,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           <div class="overflow-x-auto rounded-xl border border-hairline">
             <table class="w-full text-left border-collapse">
               <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
-                <tr><th class="py-2 px-3">Registry</th><th class="py-2 px-3">Status</th><th class="py-2 px-3">Verification Summary</th></tr>
+                <tr><th class="py-2 px-3">${lang === "fr" ? "Registre" : "Registry"}</th><th class="py-2 px-3">${lang === "fr" ? "Statut" : "Status"}</th><th class="py-2 px-3">${lang === "fr" ? "Synthèse et preuves" : "Verification Summary & Evidence"}</th></tr>
               </thead>
               <tbody class="divide-y divide-hairline">${checksHtml}</tbody>
             </table>
@@ -3336,10 +3631,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             } else {
               const cks = Array.isArray(data.checks) ? data.checks : [];
               const flagged = cks.filter((c) => c.status === "FAIL" || c.status === "WARN").map((c) => `${c.registry}:${c.status}`);
-              const freshVals = Object.values(data.freshness || {}).filter(Boolean).map((v) => String(v).slice(0, 10)).sort();
+              const freshVals = Object.values(data.data_freshness || data.freshness || {}).filter(Boolean).map((v) => String(v).slice(0, 10)).sort();
               batchResults.push({
                 company_name: item.company_name,
-                neq: data.entity?.neq || item.neq || "",
+                neq: data.resolved_entity?.neq || data.entity?.neq || item.neq || "",
                 province: jur,
                 verdict: String(data.verdict || "PASS").toUpperCase(),
                 total_checks: Number(data.total_checks || cks.length),
