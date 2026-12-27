@@ -649,7 +649,7 @@
             <!-- Secondary CTAs -->
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="#pricing" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-ink text-white hover:bg-neutral-800 dark:bg-[#F2F0EB] dark:text-[#0D0E10] transition-colors" data-i18n="hero.ctaPricing">
-                Self-Serve Plans (from $49 CAD) &rarr;
+                Self-Serve Plans (from $49 USD) &rarr;
               </a>
               <a href="#xray-workspace" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium surface-card surface-card-hover transition-colors" data-i18n="hero.ctaWorkspace">
                 100-Row CSV Batch Runner &rarr;
@@ -753,7 +753,7 @@
               <button type="button" onclick="saveApiKey()" class="px-3.5 py-2 rounded-lg bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold transition-colors" data-i18n="ws.saveKeyBtn">Save Key</button>
               <button type="button" onclick="clearApiKey()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs text-secondary hover:text-red-600 transition-colors" data-i18n="ws.clearKeyBtn">Clear</button>
             </div>
-            <a href="#pricing" class="font-mono text-xs accent-text hover:underline whitespace-nowrap" data-i18n="ws.needKey">Need a key? Buy $49 CAD pack &rarr;</a>
+            <a href="#pricing" class="font-mono text-xs accent-text hover:underline whitespace-nowrap" data-i18n="ws.needKey">Need a key? Buy $49 USD pack &rarr;</a>
           </div>
         </div>
 
@@ -869,7 +869,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 2C. SELF-SERVE PRICING (CAD)                                        -->
+    <!-- 2C. SELF-SERVE PRICING (USD)                                        -->
     <!-- =================================================================== -->
     <section id="pricing" class="py-16 sm:py-20 border-b border-hairline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -877,10 +877,10 @@
           <div class="max-w-2xl">
             <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold mb-1.5" data-i18n="pricing.eyebrow">Self-Serve Plans · Instant API Key</div>
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight" data-i18n="pricing.title">
-              Transparent CAD pricing. Start in 60 seconds.
+              Transparent USD pricing. Start in 60 seconds.
             </h2>
             <p class="text-sm sm:text-base text-secondary mt-2 leading-relaxed" data-i18n="pricing.subtitle">
-              Checkout via Stripe in CAD and receive your live <code class="font-mono">bsh_...</code> API key immediately on return — usable across the web X-Ray, 100-row CSV batch runner, REST API, and 12-tool MCP server.
+              Checkout via Stripe in USD and receive your live <code class="font-mono">bsh_...</code> API key immediately on return — usable across the web X-Ray, 100-row CSV batch runner, REST API, and 12-tool MCP server.
             </p>
           </div>
           <div class="w-full lg:w-80">
@@ -892,7 +892,7 @@
         <div id="checkout-status" class="hidden p-4 rounded-xl bg-subtle border border-hairline text-xs leading-relaxed"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Pack $49 CAD -->
+          <!-- Pack $49 USD -->
           <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -900,7 +900,7 @@
                 <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline">No subscription</span>
               </div>
               <div>
-                <div class="text-3xl font-bold tracking-tight">$49 <span class="text-sm font-mono font-normal text-secondary">CAD</span></div>
+                <div class="text-3xl font-bold tracking-tight">$49 <span class="text-sm font-mono font-normal text-secondary">USD</span></div>
                 <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p1Sub">$49 USD credit balance — ~49 full 33-registry compliance dossiers or 980 standard lookups.</p>
               </div>
               <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
@@ -910,10 +910,10 @@
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p1F4">Credits never expire</span></li>
               </ul>
             </div>
-            <button type="button" onclick="startCheckout('pack_49', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57] transition-colors" data-i18n="pricing.p1Btn">Buy $49 CAD Credit Pack &rarr;</button>
+            <button type="button" onclick="startCheckout('pack_49', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57] transition-colors" data-i18n="pricing.p1Btn">Buy $49 USD Credit Pack &rarr;</button>
           </div>
 
-          <!-- Pro $199 CAD/mo -->
+          <!-- Pro $199 USD/mo -->
           <div class="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-6 border-2 border-[#2E8B57] shadow-md">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -921,20 +921,20 @@
                 <span class="font-mono text-[10px] px-2 py-0.5 rounded badge-active font-semibold" data-i18n="pricing.popular">MOST POPULAR</span>
               </div>
               <div>
-                <div class="text-3xl font-bold tracking-tight">$199 <span class="text-sm font-mono font-normal text-secondary">CAD/mo</span></div>
+                <div class="text-3xl font-bold tracking-tight">$199 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
                 <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p2Sub">$250/mo credit allowance — built for compliance &amp; procurement teams.</p>
               </div>
               <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F1">Everything in Credit Pack + $250/mo credits</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F2">100-Row CSV Batch screening &amp; CSV export</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F3">Email watchlists (alert_email) on RBQ/insolvency deltas</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F4">Cancel anytime · CAD invoicing</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F4">Cancel anytime · USD invoicing</span></li>
               </ul>
             </div>
-            <button type="button" onclick="startCheckout('pro_199', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="pricing.p2Btn">Start Pro ($199 CAD/mo) &rarr;</button>
+            <button type="button" onclick="startCheckout('pro_199', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="pricing.p2Btn">Start Pro ($199 USD/mo) &rarr;</button>
           </div>
 
-          <!-- Business $599 CAD/mo -->
+          <!-- Business $599 USD/mo -->
           <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -942,7 +942,7 @@
                 <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline">ERP &amp; Agents</span>
               </div>
               <div>
-                <div class="text-3xl font-bold tracking-tight">$599 <span class="text-sm font-mono font-normal text-secondary">CAD/mo</span></div>
+                <div class="text-3xl font-bold tracking-tight">$599 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
                 <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p3Sub">$1,000/mo credit allowance — high-volume ERP integrations, underwriting pipelines &amp; signed webhooks.</p>
               </div>
               <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
@@ -952,7 +952,7 @@
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F4">Direct engineering &amp; Law 25 compliance support</span></li>
               </ul>
             </div>
-            <button type="button" onclick="startCheckout('biz_599', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57] transition-colors" data-i18n="pricing.p3Btn">Start Business ($599 CAD/mo) &rarr;</button>
+            <button type="button" onclick="startCheckout('biz_599', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57] transition-colors" data-i18n="pricing.p3Btn">Start Business ($599 USD/mo) &rarr;</button>
           </div>
         </div>
 
@@ -1625,7 +1625,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
                 </div>
                 <p class="text-xs text-secondary leading-relaxed" data-i18n="api.bearerDesc">Prepaid USD credits for engineering teams, ERPs, and production pipelines.</p>
                 <div class="pt-1">
-                  <a href="#pricing" class="font-mono text-xs accent-text hover:underline" data-i18n="api.requestKey">Buy a prepaid API key (from $49 CAD) →</a>
+                  <a href="#pricing" class="font-mono text-xs accent-text hover:underline" data-i18n="api.requestKey">Buy a prepaid API key (from $49 USD) →</a>
                 </div>
               </div>
             </div>
@@ -2042,7 +2042,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "nav.api": "API & MCP",
           "hero.ctaBriefs": "Regional Briefs →",
           "hero.ctaApi": "API, MCP & x402 →",
-          "hero.ctaPricing": "Self-Serve Plans (from $49 CAD) →",
+          "hero.ctaPricing": "Self-Serve Plans (from $49 USD) →",
           "hero.ctaWorkspace": "100-Row CSV Batch Runner →",
           "hero.ctaSkill": "Agent SKILL.md ↗",
           "hero.xrayBtn": "Run Free X-Ray →",
@@ -2059,7 +2059,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.showBtn": "Show",
           "ws.saveKeyBtn": "Save Key",
           "ws.clearKeyBtn": "Clear",
-          "ws.needKey": "Need a key? Buy $49 CAD pack →",
+          "ws.needKey": "Need a key? Buy $49 USD pack →",
           "ws.tabSingle": "Single Entity Dossier",
           "ws.tabBatch": "CSV Batch Runner (up to 100 rows)",
           "ws.companyLabel": "Company Name *",
@@ -2075,8 +2075,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.batchStopBtn": "Stop",
           "ws.batchExportBtn": "Download Results CSV",
           "pricing.eyebrow": "Self-Serve Plans · Instant API Key",
-          "pricing.title": "Transparent CAD pricing. Start in 60 seconds.",
-          "pricing.subtitle": "Checkout via Stripe in CAD and receive your live bsh_... API key immediately on return — usable across the web X-Ray, 100-row CSV batch runner, REST API, and 12-tool MCP server.",
+          "pricing.title": "Transparent USD pricing. Start in 60 seconds.",
+          "pricing.subtitle": "Checkout via Stripe in USD and receive your live bsh_... API key immediately on return — usable across the web X-Ray, 100-row CSV batch runner, REST API, and 12-tool MCP server.",
           "pricing.emailLabel": "Work Email (optional — pre-fills Stripe)",
           "pricing.p1Tag": "One-Time Credit Pack",
           "pricing.p1Sub": "$49 USD credit balance — ~49 full 33-registry compliance dossiers or 980 standard lookups.",
@@ -2084,22 +2084,22 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "pricing.p1F2": "Printable Verification Dossiers + KYB checks",
           "pricing.p1F3": "Full access to 76 REST routes & 12 MCP tools",
           "pricing.p1F4": "Credits never expire",
-          "pricing.p1Btn": "Buy $49 CAD Credit Pack →",
+          "pricing.p1Btn": "Buy $49 USD Credit Pack →",
           "pricing.p2Tag": "Pro · Vendor Risk",
           "pricing.popular": "MOST POPULAR",
-          "pricing.p2Sub": "$250/mo credit allowance — built for compliance & procurement teams.",
+          "pricing.p2Sub": "$250 USD/mo credit allowance — built for compliance & procurement teams.",
           "pricing.p2F1": "Everything in Credit Pack + $250/mo credits",
           "pricing.p2F2": "100-Row CSV Batch screening & CSV export",
           "pricing.p2F3": "Email watchlists (alert_email) on RBQ/insolvency deltas",
-          "pricing.p2F4": "Cancel anytime · CAD invoicing",
-          "pricing.p2Btn": "Start Pro ($199 CAD/mo) →",
+          "pricing.p2F4": "Cancel anytime · USD invoicing",
+          "pricing.p2Btn": "Start Pro ($199 USD/mo) →",
           "pricing.p3Tag": "Business API",
-          "pricing.p3Sub": "$1,000/mo credit allowance — high-volume ERP integrations, underwriting pipelines & signed webhooks.",
+          "pricing.p3Sub": "$1,000 USD/mo credit allowance — high-volume ERP integrations, underwriting pipelines & signed webhooks.",
           "pricing.p3F1": "$1,000/mo credit allowance (effective 40% bonus)",
           "pricing.p3F2": "Signed HMAC-SHA256 webhooks + email watchlists",
           "pricing.p3F3": "Async RFP PDF extraction & addendum diffing",
           "pricing.p3F4": "Direct engineering & Law 25 compliance support",
-          "pricing.p3Btn": "Start Business ($599 CAD/mo) →",
+          "pricing.p3Btn": "Start Business ($599 USD/mo) →",
           "pricing.legalLine": "All dossiers are Multi-Registry Public Record Verification Dossiers compiled from open Canadian & U.S. government data. Autonomous AI agents can also settle per-call with zero signup via Base Mainnet x402 USDC below.",
           "reveal.badge": "PAYMENT CONFIRMED",
           "reveal.title": "Your Live Bashō API Key",
@@ -2184,7 +2184,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.x402Desc": "Zero signup or API keys required. Autonomous agents pay exact per-call USDC via HTTP 402 challenges.",
           "api.bearerTitle": "Prepaid Bearer API Keys",
           "api.bearerDesc": "Prepaid USD credits for engineering teams, ERPs, and production pipelines.",
-          "api.requestKey": "Buy a prepaid API key (from $49 CAD) →",
+          "api.requestKey": "Buy a prepaid API key (from $49 USD) →",
           "api.mcpTitle": "MCP Server · 12 Tools",
           "api.mcpDesc": "Connect AI agents directly via JSON-RPC 2.0 (protocol 2025-03-26) for instant tool discovery and execution.",
           "api.copyBtn": "Copy",
@@ -2281,7 +2281,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "nav.api": "API & MCP",
           "hero.ctaBriefs": "Notes régionales →",
           "hero.ctaApi": "API, MCP & x402 →",
-          "hero.ctaPricing": "Forfaits autonomes (dès 49 $ CAD) →",
+          "hero.ctaPricing": "Forfaits autonomes (dès 49 $ USD) →",
           "hero.ctaWorkspace": "Lot CSV 100 fournisseurs →",
           "hero.ctaSkill": "Guide agent SKILL.md ↗",
           "hero.xrayBtn": "Aperçu gratuit →",
@@ -2298,7 +2298,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.showBtn": "Afficher",
           "ws.saveKeyBtn": "Enregistrer",
           "ws.clearKeyBtn": "Effacer",
-          "ws.needKey": "Pas de clé ? Forfait 49 $ CAD →",
+          "ws.needKey": "Pas de clé ? Forfait 49 $ USD →",
           "ws.tabSingle": "Dossier entité unique",
           "ws.tabBatch": "Lot CSV (jusqu'à 100 lignes)",
           "ws.companyLabel": "Nom de l'entreprise *",
@@ -2314,8 +2314,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.batchStopBtn": "Arrêter",
           "ws.batchExportBtn": "Télécharger résultats CSV",
           "pricing.eyebrow": "Forfaits autonomes · Clé API instantanée",
-          "pricing.title": "Tarification transparente en CAD. Prêt en 60 secondes.",
-          "pricing.subtitle": "Réglez par Stripe en CAD et obtenez votre clé API bsh_... immédiatement au retour — utilisable dans le Rayon-X web, le lot CSV 100 lignes, l'API REST et le serveur MCP à 12 outils.",
+          "pricing.title": "Tarification transparente en USD. Prêt en 60 secondes.",
+          "pricing.subtitle": "Réglez par Stripe en USD et obtenez votre clé API bsh_... immédiatement au retour — utilisable dans le Rayon-X web, le lot CSV 100 lignes, l'API REST et le serveur MCP à 12 outils.",
           "pricing.emailLabel": "Courriel professionnel (facultatif — pré-remplit Stripe)",
           "pricing.p1Tag": "Crédit prépayé unique",
           "pricing.p1Sub": "Solde de 49 $ USD — environ 49 dossiers complets (33 registres) ou 980 requêtes standard.",
@@ -2323,22 +2323,22 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "pricing.p1F2": "Dossiers de vérification imprimables + contrôles KYB",
           "pricing.p1F3": "Accès complet aux 76 routes REST et 12 outils MCP",
           "pricing.p1F4": "Crédits sans expiration",
-          "pricing.p1Btn": "Acheter le forfait 49 $ CAD →",
+          "pricing.p1Btn": "Acheter le forfait 49 $ USD →",
           "pricing.p2Tag": "Pro · Risque fournisseurs",
           "pricing.popular": "PLUS POPULAIRE",
-          "pricing.p2Sub": "Allocation de 250 $/mois en crédits — conçu pour équipes de conformité et d'approvisionnement.",
+          "pricing.p2Sub": "Allocation de 250 $ USD/mois en crédits — conçu pour équipes de conformité et d'approvisionnement.",
           "pricing.p2F1": "Tout le forfait Crédit + 250 $/mois de crédits",
           "pricing.p2F2": "Filtrage par lot CSV (100 lignes) et export CSV",
           "pricing.p2F3": "Alertes par courriel (alert_email) sur changements RBQ/LACC",
-          "pricing.p2F4": "Annulation en tout temps · Facturation CAD",
-          "pricing.p2Btn": "Démarrer Pro (199 $ CAD/mois) →",
+          "pricing.p2F4": "Annulation en tout temps · Facturation USD",
+          "pricing.p2Btn": "Démarrer Pro (199 $ USD/mois) →",
           "pricing.p3Tag": "Business API",
-          "pricing.p3Sub": "Allocation de 1 000 $/mois — intégrations ERP à grand volume, cautionnement et webhooks signés.",
+          "pricing.p3Sub": "Allocation de 1 000 $ USD/mois — intégrations ERP à grand volume, cautionnement et webhooks signés.",
           "pricing.p3F1": "1 000 $/mois en crédits API (boni effectif de 40 %)",
           "pricing.p3F2": "Webhooks signés HMAC-SHA256 + alertes courriel",
           "pricing.p3F3": "Extraction PDF d'appels d'offres et diff d'addendas",
           "pricing.p3F4": "Soutien direct ingénierie et Loi 25",
-          "pricing.p3Btn": "Démarrer Business (599 $ CAD/mois) →",
+          "pricing.p3Btn": "Démarrer Business (599 $ USD/mois) →",
           "pricing.legalLine": "Tous les résultats sont des dossiers multi-registres de vérification publique issus de données ouvertes canadiennes et américaines. Les agents IA autonomes peuvent aussi payer à l'appel sans inscription via x402 USDC sur Base Mainnet ci-dessous.",
           "reveal.badge": "PAIEMENT CONFIRMÉ",
           "reveal.title": "Votre clé API Bashō active",
@@ -2423,7 +2423,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "api.x402Desc": "Sans inscription ni clé API. Les agents autonomes règlent chaque appel en USDC via HTTP 402.",
           "api.bearerTitle": "Clés API Bearer prépayées",
           "api.bearerDesc": "Crédits USD prépayés pour équipes d'ingénierie, ERP et pipelines de production.",
-          "api.requestKey": "Acheter une clé API prépayée (dès 49 $ CAD) →",
+          "api.requestKey": "Acheter une clé API prépayée (dès 49 $ USD) →",
           "api.mcpTitle": "Serveur MCP · 12 outils",
           "api.mcpDesc": "Connectez vos agents IA en JSON-RPC 2.0 (protocole 2025-03-26) pour découverte et exécution directes.",
           "api.copyBtn": "Copier",
@@ -3202,7 +3202,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
 
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <a href="#pricing" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors">
-                ${lang === "fr" ? "Débloquer le dossier — 49 $ CAD →" : "Unlock Full Dossier — $49 CAD →"}
+                ${lang === "fr" ? "Débloquer le dossier — 49 $ USD →" : "Unlock Full Dossier — $49 USD →"}
               </a>
               <button type="button" onclick="jumpToWorkspaceWithEntity('${escHtml(ent.legal_name).replace(/'/g, "\\'")}', '${escHtml(ent.neq || "").replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-lg text-xs font-medium surface-card hover:border-[#2E8B57] transition-colors">
                 ${lang === "fr" ? "J'ai déjà une clé bsh_..." : "Use existing bsh_... key →"}
@@ -3406,8 +3406,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       if (!apiKey) {
         if (errBox) {
           errBox.textContent = lang === "fr"
-            ? "Clé API requise. Collez votre clé bsh_... ci-dessus ou achetez un forfait 49 $ CAD ci-dessous."
-            : "API key required. Paste your bsh_... key above or purchase a $49 CAD Credit Pack below.";
+            ? "Clé API requise. Collez votre clé bsh_... ci-dessus ou achetez un forfait 49 $ USD ci-dessous."
+            : "API key required. Paste your bsh_... key above or purchase a $49 USD Credit Pack below.";
           errBox.classList.remove("hidden");
         }
         return;
