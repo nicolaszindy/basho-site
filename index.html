@@ -731,8 +731,9 @@
               Paste your prepaid Bashō API key (stored locally in your browser) to generate printable verification dossiers or screen up to 100 vendors from CSV.
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span id="ws-key-badge" class="px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary">No API key saved</span>
+            <div id="ws-account-pill" class="hidden flex flex-wrap items-center gap-1.5"></div>
           </div>
         </div>
 
@@ -2849,6 +2850,9 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
     let batchFilter = "ALL";
     let batchAbort = false;
     let revealedKeyValue = null;
+    let currentAccountProfile = null;
+    let accountPillError = null;
+    let accountLoading = false;
 
     function fmtCad(n) {
       const num = Number(n || 0);
@@ -2867,20 +2871,115 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       }
     }
 
+    function renderAccountPill() {
+      const pill = document.getElementById("ws-account-pill");
+      if (!pill) return;
+      const k = getSavedApiKey();
+      if (!k) {
+        pill.innerHTML = "";
+        pill.classList.add("hidden");
+        return;
+      }
+      pill.classList.remove("hidden");
+      const refreshBtn = `<button type="button" onclick="refreshAccountBalance(true)" title="${lang === "fr" ? "Actualiser le solde" : "Refresh balance"}" class="px-1.5 py-1 rounded-full bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Refresh balance">↻</button>`;
+      if (accountLoading && !currentAccountProfile) {
+        pill.innerHTML = `<span class="px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary">${lang === "fr" ? "Vérification du solde..." : "Checking balance..."}</span>`;
+        return;
+      }
+      if (accountPillError) {
+        const errTxt = accountPillError === "invalid_key"
+          ? (lang === "fr" ? "Clé invalide ou révoquée (401)" : "Invalid or revoked key (401)")
+          : (lang === "fr" ? "Solde indisponible" : "Balance unavailable");
+        pill.innerHTML = `<span class="px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-red-500/15 border border-red-500/35 text-red-700 dark:text-red-300">${escHtml(errTxt)}</span>${refreshBtn}`;
+        return;
+      }
+      if (!currentAccountProfile) {
+        pill.innerHTML = refreshBtn;
+        return;
+      }
+      const p = currentAccountProfile;
+      const planShort = p.plan === "pack_49"
+        ? (lang === "fr" ? "Forfait 49 $" : "Credit Pack")
+        : p.plan === "pro_199"
+          ? "Pro"
+          : p.plan === "biz_599"
+            ? (lang === "fr" ? "Affaires API" : "Business API")
+            : (lang === "fr" ? "Crédits API" : "API Credits");
+      const balStr = `$${Number(p.balance_usd ?? 0).toFixed(2)} USD`;
+      const lowBal = Number(p.balance_cents ?? 0) < 500;
+      const lowHtml = lowBal
+        ? `<a href="#pricing" class="px-2.5 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200 hover:underline">${lang === "fr" ? "Solde bas — Recharger →" : "Low balance — Top up →"}</a>`
+        : "";
+      pill.innerHTML = `<span class="px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-ink dark:text-[#F2F0EB]"><strong>${escHtml(planShort)}</strong> · <span class="accent-text font-semibold">${escHtml(balStr)}</span></span>${lowHtml}${refreshBtn}`;
+    }
+
+    function applyPassiveBalanceHeader(resp) {
+      if (!resp || !resp.headers) return false;
+      const raw = resp.headers.get("X-Basho-Balance-USD");
+      if (!raw) return false;
+      const val = Number(raw);
+      if (!Number.isFinite(val)) return false;
+      const cents = Math.max(0, Math.round(val * 100));
+      accountPillError = null;
+      if (currentAccountProfile) {
+        currentAccountProfile = { ...currentAccountProfile, balance_cents: cents, balance_usd: Number(val.toFixed(2)) };
+      } else {
+        currentAccountProfile = { plan: "custom", plan_label: "Prepaid API Credits", billing_type: "credits", balance_cents: cents, balance_usd: Number(val.toFixed(2)) };
+      }
+      renderAccountPill();
+      return true;
+    }
+
+    async function refreshAccountBalance(showErrors) {
+      const k = getSavedApiKey() || (document.getElementById("ws-api-key")?.value || "").trim();
+      if (!k) {
+        currentAccountProfile = null;
+        accountPillError = null;
+        renderAccountPill();
+        return;
+      }
+      accountLoading = true;
+      renderAccountPill();
+      try {
+        const res = await fetch(`${API_BASE}/v1/account`, {
+          headers: { Authorization: `Bearer ${k}` },
+        });
+        if (res.status === 401) {
+          currentAccountProfile = null;
+          accountPillError = "invalid_key";
+          if (showErrors) {
+            showToast(lang === "fr" ? "Clé API invalide ou révoquée (HTTP 401)." : "API key invalid or revoked (HTTP 401).");
+          }
+        } else if (res.ok) {
+          currentAccountProfile = await res.json();
+          accountPillError = null;
+        } else {
+          accountPillError = "network";
+        }
+      } catch (e) {
+        accountPillError = "network";
+      } finally {
+        accountLoading = false;
+        renderAccountPill();
+      }
+    }
+
     function updateKeyBadge() {
       const k = getSavedApiKey();
       const input = document.getElementById("ws-api-key");
       const badge = document.getElementById("ws-key-badge");
       if (input && input.value !== k) input.value = k;
-      if (!badge) return;
-      if (k) {
-        const tail = k.length > 10 ? `${k.slice(0, 7)}...${k.slice(-4)}` : "saved";
-        badge.className = "px-3 py-1.5 rounded-full font-mono text-[11px] badge-active font-semibold";
-        badge.textContent = lang === "fr" ? `Clé enregistrée (${tail})` : `API key active (${tail})`;
-      } else {
-        badge.className = "px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary";
-        badge.textContent = lang === "fr" ? "Aucune clé API enregistrée" : "No API key saved";
+      if (badge) {
+        if (k) {
+          const tail = k.length > 10 ? `${k.slice(0, 7)}...${k.slice(-4)}` : "saved";
+          badge.className = "px-3 py-1.5 rounded-full font-mono text-[11px] badge-active font-semibold";
+          badge.textContent = lang === "fr" ? `Clé enregistrée (${tail})` : `API key active (${tail})`;
+        } else {
+          badge.className = "px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary";
+          badge.textContent = lang === "fr" ? "Aucune clé API enregistrée" : "No API key saved";
+        }
       }
+      renderAccountPill();
     }
 
     function saveApiKey() {
@@ -2891,7 +2990,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
         return;
       }
       try { localStorage.setItem(KEY_STORAGE, val); } catch (e) {}
+      currentAccountProfile = null;
+      accountPillError = null;
       updateKeyBadge();
+      refreshAccountBalance(true);
       showToast(lang === "fr" ? "Clé API enregistrée dans ce navigateur." : "API key saved in browser.");
     }
 
@@ -2899,6 +3001,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
       const input = document.getElementById("ws-api-key");
       if (input) input.value = "";
+      currentAccountProfile = null;
+      accountPillError = null;
       updateKeyBadge();
       showToast(lang === "fr" ? "Clé API effacée." : "API key cleared.");
     }
@@ -3332,11 +3436,29 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           : Promise.resolve(null);
 
         const [compResp, kybResp] = await Promise.all([compReq, kybReq]);
+        if (compResp.status === 401) {
+          currentAccountProfile = null;
+          accountPillError = "invalid_key";
+          renderAccountPill();
+        }
         const comp = await compResp.json().catch(() => ({}));
         if (!compResp.ok) {
           throw new Error(comp.error || `Compliance API returned HTTP ${compResp.status}`);
         }
         const kyb = kybResp && kybResp.ok ? await kybResp.json().catch(() => null) : null;
+        // Update balance pill immediately from passive balance headers (preferring lower post-deduction value across parallel calls)
+        const hdrVals = [compResp, kybResp]
+          .map((r) => r?.headers?.get("X-Basho-Balance-USD"))
+          .map((v) => (v !== null && v !== undefined && v !== "" ? Number(v) : NaN))
+          .filter((n) => Number.isFinite(n));
+        if (hdrVals.length && currentAccountProfile) {
+          const minBal = Math.min(...hdrVals);
+          currentAccountProfile = { ...currentAccountProfile, balance_cents: Math.round(minBal * 100), balance_usd: Number(minBal.toFixed(2)) };
+          accountPillError = null;
+          renderAccountPill();
+        } else {
+          refreshAccountBalance(false);
+        }
         lastDossierPayload = { generated_at: new Date().toISOString(), dossier_type: "Multi-Registry Public Record Verification Dossier", compliance: comp, kyb };
 
         const checks = Array.isArray(comp.checks) ? [...comp.checks] : [];
@@ -3452,8 +3574,98 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
         const displayLegalName = resolved?.legal_name || name;
         const resolvedEid = resolved?.entity_id || "—";
         const resolvedNeq = resolved?.neq || comp.query?.neq || neq || "—";
+        const resolvedBn9 = String(resolved?.federal_bn || "").replace(/\D/g, "").slice(0, 9);
         const queryDiffers = resolved?.legal_name && resolved.legal_name.toLowerCase().trim() !== name.toLowerCase().trim();
         const generatedUtc = `${new Date().toISOString().slice(0, 19).replace("T", " ")} UTC`;
+
+        // M1: Monitored Registry History (Last 12 Months)
+        const recentChanges = Array.isArray(comp.recent_changes) ? comp.recent_changes : [];
+        const monitoredSince = String(comp.monitored_since || "2026-12-25").slice(0, 10);
+        const CHANGE_SRC_LABELS = {
+          contractor_risk: { en: "Enforcement / Risk Registry", fr: "Registre risques / sanctions" },
+          rbq_licences: { en: "RBQ Licence", fr: "Licence RBQ" },
+          qc_req_entreprises: { en: "Quebec REQ", fr: "REQ Québec" },
+          fed_corporations: { en: "Federal CBCA", fr: "Sociétés LCSA" },
+          insolvency_filings: { en: "OSB Insolvency", fr: "Insolvabilité BSF" },
+          enforcement_actions: { en: "Enforcement Action", fr: "Mesure d'application" },
+          overture_places: { en: "Physical Footprint", fr: "Établissements" },
+          entities: { en: "Entity Risk Score", fr: "Score de risque" },
+        };
+        const historyHtml = `
+          <div class="print-keep-together p-4 rounded-xl bg-subtle border border-hairline space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-secondary">${lang === "fr" ? "Historique surveillé des registres (12 derniers mois)" : "Monitored Registry History (Last 12 Months)"}</span>
+              <span class="font-mono text-[10px] text-tertiary">${lang === "fr" ? `Référence : ${escHtml(monitoredSince)}` : `Baseline: ${escHtml(monitoredSince)}`}</span>
+            </div>
+            ${recentChanges.length ? `<div class="space-y-1.5">${recentChanges.map((ch) => {
+              const sev = String(ch.severity || "INFO").toUpperCase();
+              const sevCls = sev === "HIGH"
+                ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35"
+                : sev === "MEDIUM"
+                  ? "bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/35"
+                  : "bg-[#FAF9F6] dark:bg-[#0D0E10] text-secondary border-hairline";
+              const srcLbl = CHANGE_SRC_LABELS[ch.source_table]?.[lang] || ch.source_table || "Registry";
+              const dt = String(ch.detected_at || "").slice(0, 10);
+              const detail = ch.change_type === "NEW_RISK_EVENT"
+                ? `${ch.record_id || ""} — ${String(ch.new_value || "").slice(0, 140)}`
+                : `${ch.field_name || "field"}: ${ch.old_value ?? "—"} → ${ch.new_value ?? "—"}`;
+              return `<div class="evidence-record p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline text-[11px] flex flex-wrap items-start justify-between gap-2">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-[10px] text-tertiary">${escHtml(dt)}</span>
+                    <span class="font-semibold text-ink dark:text-[#F2F0EB]">${escHtml(srcLbl)}</span>
+                    <span class="print-badge px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${sevCls}">${escHtml(sev)}</span>
+                  </div>
+                  <div class="text-[11px] text-secondary break-words">${escHtml(detail)}</div>
+                </div>
+              </div>`;
+            }).join("")}</div>` : `<div class="text-xs text-secondary flex items-center gap-2"><span class="print-badge inline-block w-2 h-2 rounded-full bg-[#2E8B57] shrink-0"></span><span>${lang === "fr" ? "0 changement défavorable détecté dans les registres depuis la référence (déc. 2026)." : "0 adverse registry changes detected since baseline (Dec 2026)."}</span></div>`}
+          </div>`;
+
+        // M3: Statutory Tax & Pre-Award Checklist (official portal links — zero scraping)
+        const craGstUrl = lang === "fr"
+          ? "https://www.canada.ca/fr/agence-revenu/services/services-electroniques/services-numeriques-entreprises/validation-numero-compte-tps-tvh.html"
+          : "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/confirming-a-gst-hst-account-number.html";
+        const rqQstUrl = lang === "fr"
+          ? "https://www.revenuquebec.ca/fr/services-en-ligne/outils/valider-un-numero-dinscription-au-fichier-de-la-tvq/"
+          : "https://www.revenuquebec.ca/en/online-services/online-services-and-tools/online-services-and-tools-for-businesses/validating-a-qst-registration-number/";
+        const rqAttestUrl = lang === "fr"
+          ? "https://www.revenuquebec.ca/fr/entreprises/taxes/attestation-de-revenu-quebec/"
+          : "https://www.revenuquebec.ca/en/businesses/taxes/attestation-de-revenu-quebec/";
+        const idChips = [
+          resolvedNeq && resolvedNeq !== "—"
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline font-mono text-[10px]">NEQ: <strong>${escHtml(resolvedNeq)}</strong><button type="button" onclick="copyText('${escHtml(resolvedNeq)}'); showToast('${lang === "fr" ? "NEQ copié" : "NEQ copied"}');" class="no-print ml-0.5 text-tertiary hover:text-[#2E8B57]" title="${lang === "fr" ? "Copier NEQ" : "Copy NEQ"}">⧉</button></span>`
+            : "",
+          resolvedBn9
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline font-mono text-[10px]">BN9: <strong>${escHtml(resolvedBn9)}</strong><button type="button" onclick="copyText('${escHtml(resolvedBn9)}'); showToast('${lang === "fr" ? "NE9 copié" : "BN9 copied"}');" class="no-print ml-0.5 text-tertiary hover:text-[#2E8B57]" title="${lang === "fr" ? "Copier NE9" : "Copy BN9"}">⧉</button></span>`
+            : "",
+        ].filter(Boolean).join("");
+        const taxChecklistHtml = `
+          <div class="print-keep-together p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-secondary">${lang === "fr" ? "Liste fiscale statutaire et pré-octroi (portails officiels)" : "Statutory Tax & Pre-Award Checklist (Official Portals)"}</span>
+              ${idChips ? `<div class="flex flex-wrap items-center gap-1.5">${idChips}</div>` : ""}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <a href="${craGstUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline hover:border-[#2E8B57] transition-colors flex items-center justify-between gap-2">
+                <span class="font-medium">${lang === "fr" ? "Registre TPS/TVH (ARC)" : "CRA GST/HST Registry"}</span>
+                <span class="font-mono text-[10px] accent-text shrink-0">↗</span>
+              </a>
+              <a href="${rqQstUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline hover:border-[#2E8B57] transition-colors flex items-center justify-between gap-2">
+                <span class="font-medium">${lang === "fr" ? "Fichier TVQ (Revenu Québec)" : "Revenu Québec QST Registry"}</span>
+                <span class="font-mono text-[10px] accent-text shrink-0">↗</span>
+              </a>
+              <a href="${rqAttestUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline hover:border-[#2E8B57] transition-colors flex items-center justify-between gap-2">
+                <span class="font-medium">${lang === "fr" ? "Attestation Revenu Québec (ClicSÉQUR)" : "Attestation de Revenu Québec (ClicSÉQUR)"}</span>
+                <span class="font-mono text-[10px] accent-text shrink-0">↗</span>
+              </a>
+            </div>
+            <div class="text-[11px] text-secondary leading-snug">
+              ${lang === "fr"
+                ? "Note statutaire : Les contrats publics et sous-contrats de construction au Québec ≥ 25 000 $ exigent une Attestation de Revenu Québec valide avant l'octroi."
+                : "Statutory note: Quebec public contracts and construction subcontracts ≥ $25,000 require a valid Attestation de Revenu Québec prior to award."}
+            </div>
+          </div>`;
 
         outBox.innerHTML = `
           <div class="print-keep-together space-y-4">
@@ -3518,6 +3730,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
               <tbody class="divide-y divide-hairline">${checksHtml}</tbody>
             </table>
           </div>
+
+          ${historyHtml}
+
+          ${taxChecklistHtml}
 
           ${freshnessHtml}
 
@@ -3715,9 +3931,15 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
             const data = await resp.json().catch(() => ({}));
             if (resp.status === 401 || resp.status === 402) {
               batchAbort = true;
+              if (resp.status === 401) {
+                currentAccountProfile = null;
+                accountPillError = "invalid_key";
+                renderAccountPill();
+              }
               if (errEl) { errEl.textContent = data.error || `Stopped on HTTP ${resp.status}.`; errEl.classList.remove("hidden"); }
               break;
             }
+            applyPassiveBalanceHeader(resp);
             if (!resp.ok) {
               batchResults.push({ company_name: item.company_name, neq: item.neq, province: jur, verdict: "ERROR", total_checks: 0, fail_count: 0, warn_count: 0, flagged_registries: data.error || `HTTP ${resp.status}`, as_of: "" });
             } else {
@@ -3750,6 +3972,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       if (startBtn) startBtn.disabled = false;
       if (stopBtn) stopBtn.classList.add("hidden");
       if (exportBtn) exportBtn.disabled = batchResults.length === 0;
+      refreshAccountBalance(false);
     }
 
     function downloadBatchResultsCsv() {
@@ -3829,7 +4052,10 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
     function applyRevealedKey() {
       if (!revealedKeyValue) return;
       try { localStorage.setItem(KEY_STORAGE, revealedKeyValue); } catch (e) {}
+      currentAccountProfile = null;
+      accountPillError = null;
       updateKeyBadge();
+      refreshAccountBalance(false);
       closeKeyRevealModal();
       document.getElementById("xray-workspace")?.scrollIntoView({ behavior: "smooth" });
       showToast(lang === "fr" ? "Clé enregistrée — prêt pour le Rayon-X." : "Key saved — ready to run Verification Dossiers.");
@@ -3891,6 +4117,9 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       renderStaticText();
       renderVentures();
       updateKeyBadge();
+      if (getSavedApiKey() && !currentAccountProfile && !accountPillError && !accountLoading) {
+        refreshAccountBalance(false);
+      }
       const inp = document.getElementById("hero-xray-input");
       if (inp) {
         inp.placeholder = lang === "fr"
