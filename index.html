@@ -184,6 +184,10 @@
     }
 
     /* Clean print stylesheet — isolates Verification Dossier when printing */
+    @page {
+      size: auto;
+      margin: 10mm 12mm;
+    }
     @media print {
       header, #mobile-drawer, #toast-container, #venture-modal, #key-reveal-modal, #basho-canada-hex, button, .no-print {
         display: none !important;
@@ -193,14 +197,43 @@
       body.printing-dossier #xray-workspace .no-print-dossier {
         display: none !important;
       }
-      body {
+      html, body {
+        height: auto !important;
+        min-height: 0 !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
         background: #FFFFFF !important;
         color: #141413 !important;
+      }
+      body.printing-dossier main,
+      body.printing-dossier #xray-workspace,
+      body.printing-dossier #xray-workspace > div,
+      body.printing-dossier #ws-panel-single {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
       }
       .surface-card {
         border: 1px solid #D1D5DB !important;
         box-shadow: none !important;
         break-inside: avoid;
+      }
+      body.printing-dossier #dossier-printable {
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+      body.printing-dossier #dossier-printable > :last-child {
+        margin-bottom: 0 !important;
       }
       #dossier-printable .overflow-x-auto {
         overflow: visible !important;
@@ -209,12 +242,27 @@
         table-layout: fixed;
         width: 100% !important;
       }
+      #dossier-printable thead {
+        display: table-header-group;
+      }
       #dossier-printable td, #dossier-printable th {
         word-break: break-word;
         white-space: normal !important;
       }
-      #dossier-printable .evidence-record {
-        break-inside: avoid;
+      #dossier-printable tr,
+      #dossier-printable tbody tr,
+      #dossier-printable .evidence-record,
+      #dossier-printable .print-keep-together {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      #dossier-printable .print-brand-bar,
+      #dossier-printable .print-brand-bar svg,
+      #dossier-printable .print-badge,
+      #dossier-printable .evidence-record,
+      #dossier-printable [class*="bg-"] {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .reveal {
         opacity: 1 !important;
@@ -3066,12 +3114,12 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
     function verdictBadgeHtml(verdict) {
       const v = String(verdict || "UNKNOWN").toUpperCase();
       if (v === "FAIL" || v === "HIGH_RISK" || v === "CRITICAL" || v === "DISQUALIFIED") {
-        return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300">${escHtml(v)}</span>`;
+        return `<span class="print-badge px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300">${escHtml(v)}</span>`;
       }
       if (v === "WARN" || v === "REVIEW" || v === "CONDITIONAL") {
-        return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200">${escHtml(v)}</span>`;
+        return `<span class="print-badge px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200">${escHtml(v)}</span>`;
       }
-      return `<span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold badge-active">${escHtml(v)}</span>`;
+      return `<span class="print-badge px-2.5 py-1 rounded-full font-mono text-xs font-bold badge-active">${escHtml(v)}</span>`;
     }
 
     const REGISTRY_LABELS = {
@@ -3129,17 +3177,37 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
     function matchBadgeHtml(mt) {
       if (!mt) return "";
       if (mt === "id") {
-        return `<span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">${lang === "fr" ? "Match ID" : "ID Match"}</span>`;
+        return `<span class="print-badge px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">${lang === "fr" ? "Match ID" : "ID Match"}</span>`;
       }
       if (mt === "exact_name") {
-        return `<span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30">${lang === "fr" ? "Nom exact" : "Exact Name"}</span>`;
+        return `<span class="print-badge px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30">${lang === "fr" ? "Nom exact" : "Exact Name"}</span>`;
       }
-      return `<span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30">${lang === "fr" ? "Nom partiel" : "Partial Name"}</span>`;
+      return `<span class="print-badge px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30">${lang === "fr" ? "Nom partiel" : "Partial Name"}</span>`;
     }
 
     function safeHttpsUrl(u) {
       const s = String(u || "").trim();
       return /^https:\/\//i.test(s) ? s : "";
+    }
+
+    function cleanEvidenceSnippet(raw, existingCitation) {
+      let s = String(raw || "").replace(/\s+/g, " ").trim();
+      if (!s) return "";
+      s = s.replace(/\s*Decision Content\s+There is no document available for this decision\.?\s*$/i, "").trim();
+      s = s.replace(/\s*Decision Content\s*$/i, "").trim();
+      const cittMatch = s.match(/Collection\s+(.+?)\s+Publication Date\s+[\d-]+\s+Case Number\(s\)\s+([A-Z0-9-]+(?:\s*,\s*[A-Z0-9-]+)*)\s+Case Type\s+\S+(?:\s+Notes)?\s*(.*)$/i);
+      if (cittMatch) {
+        const col = cittMatch[1].trim();
+        const caseNo = cittMatch[2].trim();
+        const body = cittMatch[3].trim();
+        const citNorm = String(existingCitation || "").toLowerCase();
+        const prefix = caseNo && !citNorm.includes(caseNo.toLowerCase()) ? `${caseNo} · ` : "";
+        s = `${prefix}${col}${body ? ` — ${body}` : ""}`.trim();
+      } else {
+        s = s.replace(/^.*?\bCase Type\s+Decision(?:\s+Notes)?\s+/i, "").trim();
+      }
+      if (s.length > 240) s = s.slice(0, 237).trimEnd() + "…";
+      return s;
     }
 
     function parseRecordSummary(r) {
@@ -3168,9 +3236,9 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       if (r?.citation) parts.push(String(r.citation));
       if (r?.monitor_or_trustee) parts.push(`Monitor: ${r.monitor_or_trustee}`);
       if (d?.location) parts.push(String(d.location));
-      if (r?.key_takeaway) parts.push(String(r.key_takeaway).slice(0, 160));
-      else if (r?.summary) parts.push(String(r.summary).slice(0, 160));
-      else if (d?.summary) parts.push(String(d.summary).slice(0, 160));
+      const rawSnippet = r?.key_takeaway || r?.summary || d?.summary || "";
+      const cleanSnippet = cleanEvidenceSnippet(rawSnippet, r?.citation);
+      if (cleanSnippet) parts.push(cleanSnippet);
       return parts.filter(Boolean).join(" · ");
     }
 
@@ -3241,7 +3309,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
         return;
       }
       const name = (document.getElementById("ws-entity-name")?.value || "").trim();
-      const neq = (document.getElementById("ws-entity-neq")?.value || "").trim();
+      const rawNeq = (document.getElementById("ws-entity-neq")?.value || "").trim();
+      const neq = rawNeq.replace(/\D/g, "") || rawNeq;
       const jur = document.getElementById("ws-entity-jur")?.value || "ALL";
       const includeKyb = Boolean(document.getElementById("ws-include-kyb")?.checked);
       if (!name) return;
@@ -3289,11 +3358,12 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
                 : "bg-subtle text-secondary border-hairline";
           const recs = Array.isArray(ck.records) ? ck.records : [];
           const summaryStr = String(ck.summary || "");
+          const rendersEvidence = recs.length > 0 && (st === "FAIL" || st === "WARN" || st === "PASS");
           const hasCountInSummary = /\(\s*\d+\s+(?:active\s+|historical\s+)?(?:record|decision|mention)/i.test(summaryStr);
-          const countPill = recs.length && !hasCountInSummary ? ` <span class="font-mono text-[10px] text-tertiary">(${recs.length} rec.)</span>` : "";
+          const countPill = recs.length && !hasCountInSummary && !rendersEvidence ? ` <span class="font-mono text-[10px] text-tertiary">(${recs.length} rec.)</span>` : "";
 
           let evidenceHtml = "";
-          if (recs.length && (st === "FAIL" || st === "WARN" || st === "PASS")) {
+          if (rendersEvidence) {
             const firstThree = recs.slice(0, 3).map(renderEvidenceRecordCard).join("");
             const remaining = recs.slice(3);
             const extraHtml = remaining.length
@@ -3309,7 +3379,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
                 <div class="text-xs font-semibold">${escHtml(registryLabel(ck.registry))}</div>
                 <div class="font-mono text-[10px] text-tertiary">${escHtml(ck.registry || "")}</div>
               </td>
-              <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${badge}">${escHtml(st)}</span></td>
+              <td class="py-2.5 px-3 whitespace-nowrap"><span class="print-badge px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${badge}">${escHtml(st)}</span></td>
               <td class="py-2.5 px-3 text-xs text-secondary">
                 <div>${escHtml(summaryStr)}${countPill}</div>
                 ${evidenceHtml}
@@ -3320,7 +3390,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
         const rawFreshness = comp.data_freshness || comp.freshness || {};
         const freshnessEntries = Object.entries(rawFreshness).filter(([, v]) => Boolean(v));
         const freshnessHtml = freshnessEntries.length
-          ? `<div class="space-y-2 pt-3 border-t border-hairline">
+          ? `<div class="print-keep-together space-y-2 pt-3 border-t border-hairline">
                <div class="font-mono text-[11px] uppercase tracking-wider text-secondary">${lang === "fr" ? "Fraîcheur par registre source (as_of)" : "Per-Source Freshness Dates (as_of)"}</div>
                <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
                  ${freshnessEntries.map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-subtle border border-hairline">${escHtml(k)}: ${escHtml(String(v || "—").slice(0, 10))}</span>`).join("")}
@@ -3334,7 +3404,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           const flagsBadgesHtml = flagsList.length
             ? `<div class="flex flex-wrap gap-1.5 pt-1">${flagsList.map((fl) => {
                 const lbl = KYB_FLAG_LABELS[fl]?.[lang] || fl;
-                return `<span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold bg-red-500/15 border border-red-500/35 text-red-700 dark:text-red-300">${escHtml(lbl)} (${escHtml(fl)})</span>`;
+                return `<span class="print-badge px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold bg-red-500/15 border border-red-500/35 text-red-700 dark:text-red-300">${escHtml(lbl)} (${escHtml(fl)})</span>`;
               }).join("")}</div>`
             : `<div class="text-[11px] text-secondary">${lang === "fr" ? "Aucun drapeau KYB détecté (sanctions, CANAFE, liens phénix, divergence LCSA)." : "No KYB risk flags detected (sanctions, FINTRAC, phoenix links, CBCA discrepancies)."}</div>`;
 
@@ -3360,17 +3430,17 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           const insolvCnt = kyb.insolvency_filings?.count ?? 0;
 
           kybHtml = `
-            <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
+            <div class="print-keep-together p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-xs font-bold uppercase tracking-wider accent-text">${lang === "fr" ? "Synthèse KYB et transfrontalière" : "KYB Discrepancy & Cross-Border Summary"}</span>
                 ${verdictBadgeHtml(kyb.verdict || "REVIEW")}
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-[11px] pt-1">
-                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Sanctions: <strong>${(kyb.sanctions_hits || []).length}</strong></div>
-                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Flags: <strong>${flagsList.length}</strong></div>
-                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">CCAA: <strong>${insolvCnt}</strong></div>
-                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">US / SEC: <strong>${usAwards} / ${secFilings}</strong></div>
-                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">${lang === "fr" ? "Sites" : "Footprint"}: <strong>${placesCnt}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline whitespace-nowrap">Sanctions: <strong>${(kyb.sanctions_hits || []).length}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline whitespace-nowrap">Flags: <strong>${flagsList.length}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline whitespace-nowrap">CCAA: <strong>${insolvCnt}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline whitespace-nowrap">US / SEC: <strong>${usAwards} / ${secFilings}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline whitespace-nowrap">${lang === "fr" ? "Sites" : "Footprint"}: <strong>${placesCnt}</strong></div>
               </div>
               ${flagsBadgesHtml}
               ${kybEvidenceCards.length ? `<div class="space-y-1.5 pt-1">${kybEvidenceCards.join("")}</div>` : ""}
@@ -3383,31 +3453,52 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
         const resolvedEid = resolved?.entity_id || "—";
         const resolvedNeq = resolved?.neq || comp.query?.neq || neq || "—";
         const queryDiffers = resolved?.legal_name && resolved.legal_name.toLowerCase().trim() !== name.toLowerCase().trim();
+        const generatedUtc = `${new Date().toISOString().slice(0, 19).replace("T", " ")} UTC`;
 
         outBox.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-hairline">
-            <div class="space-y-1.5">
-              <div class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold">Multi-Registry Public Record Verification Dossier</div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-xl sm:text-2xl font-bold tracking-tight">${escHtml(displayLegalName)}</h3>
-                ${resolved?.match_type ? matchBadgeHtml(resolved.match_type) : ""}
+          <div class="print-keep-together space-y-4">
+            <div class="print-brand-bar flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b-2 border-[#2E8B57]/35">
+              <div class="flex items-center gap-2.5">
+                <svg width="32" height="32" class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
+                <svg class="h-[18px] w-auto block" viewBox="0 0 118 24" fill="none" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="Bashō">
+                  <path d="M2 3 H18 V21 H2 Z M10 12 H18" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="M26 21 V3 H42 V21 M26 12 H42" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="M66 3 H50 V12 H66 V21 H50" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="M74 3 V21 M90 3 V21 M74 12 H90" stroke="currentColor" stroke-width="2.6"/>
+                  <rect x="98" y="9.5" width="16" height="11.5" stroke="currentColor" stroke-width="2.6"/>
+                  <rect x="96.7" y="1.4" width="18.6" height="4.4" fill="#2E8B57"/>
+                </svg>
+                <span class="hidden sm:inline text-xs text-tertiary">|</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider accent-text font-semibold">${lang === "fr" ? "Dossier de vérification publique" : "Multi-Registry Public Record Verification Dossier"}</span>
               </div>
-              ${queryDiffers ? `<div class="font-mono text-[11px] text-tertiary">${lang === "fr" ? "Requête :" : "Query:"} “${escHtml(name)}”</div>` : ""}
-              <div class="font-mono text-xs text-secondary">
-                Entity ID: ${escHtml(resolvedEid)}
-                · NEQ: ${escHtml(resolvedNeq)}
-                · Jurisdiction: ${escHtml(jur)}
-                · Generated: ${escHtml(new Date().toISOString().slice(0, 19).replace("T", " "))} UTC
+              <div class="font-mono text-[10px] text-secondary text-right">
+                <span class="font-semibold text-ink dark:text-[#F2F0EB]">basho.ca</span> · ${escHtml(generatedUtc)}
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              ${verdictBadgeHtml(comp.verdict)}
-              <button type="button" onclick="printDossier()" class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white">${lang === "fr" ? "Imprimer / PDF" : "Print / Save PDF"}</button>
-              <button type="button" onclick="downloadDossierJson()" class="no-print px-3 py-1.5 rounded-lg text-xs font-mono surface-card hover:border-[#2E8B57]">JSON</button>
+
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-hairline">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-bold tracking-tight">${escHtml(displayLegalName)}</h3>
+                  ${resolved?.match_type ? matchBadgeHtml(resolved.match_type) : ""}
+                </div>
+                ${queryDiffers ? `<div class="font-mono text-[11px] text-tertiary">${lang === "fr" ? "Requête :" : "Query:"} “${escHtml(name)}”</div>` : ""}
+                <div class="font-mono text-xs text-secondary">
+                  Entity ID: ${escHtml(resolvedEid)}
+                  · NEQ: ${escHtml(resolvedNeq)}
+                  · Jurisdiction: ${escHtml(jur)}
+                  · Generated: ${escHtml(generatedUtc)}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${verdictBadgeHtml(comp.verdict)}
+                <button type="button" onclick="printDossier()" class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white">${lang === "fr" ? "Imprimer / PDF" : "Print / Save PDF"}</button>
+                <button type="button" onclick="downloadDossierJson()" class="no-print px-3 py-1.5 rounded-lg text-xs font-mono surface-card hover:border-[#2E8B57]">JSON</button>
+              </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
+          <div class="print-keep-together grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
             <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold">${comp.total_checks || checks.length}</div><div class="text-[10px] text-secondary">${lang === "fr" ? "Contrôles" : "Checks Run"}</div></div>
             <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-red-600 dark:text-red-400">${failCnt}</div><div class="text-[10px] text-secondary">FAIL</div></div>
             <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-amber-600 dark:text-amber-400">${warnCnt}</div><div class="text-[10px] text-secondary">WARN</div></div>
@@ -3420,6 +3511,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
 
           <div class="overflow-x-auto rounded-xl border border-hairline">
             <table class="w-full text-left border-collapse">
+              <colgroup><col style="width:24%" /><col style="width:12%" /><col style="width:64%" /></colgroup>
               <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
                 <tr><th class="py-2 px-3">${lang === "fr" ? "Registre" : "Registry"}</th><th class="py-2 px-3">${lang === "fr" ? "Statut" : "Status"}</th><th class="py-2 px-3">${lang === "fr" ? "Synthèse et preuves" : "Verification Summary & Evidence"}</th></tr>
               </thead>
@@ -3429,7 +3521,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
 
           ${freshnessHtml}
 
-          <div class="p-3.5 rounded-xl bg-subtle border border-hairline text-[11px] text-secondary leading-relaxed">
+          <div class="print-keep-together p-3.5 rounded-xl bg-subtle border border-hairline text-[11px] text-secondary leading-relaxed">
             <strong>${lang === "fr" ? "Avis juridique :" : "Legal Notice:"}</strong>
             ${lang === "fr"
               ? "Ce Dossier multi-registres de vérification publique est compilé à partir de registres gouvernementaux ouverts canadiens et américains à titre informatif uniquement. Il ne constitue pas un avis juridique ni une garantie de statut légal. Vérifiez l'admissibilité directement auprès des autorités émettrices."
