@@ -767,7 +767,7 @@
         <div id="ws-panel-single" class="space-y-5">
           <form id="ws-single-form" class="surface-card rounded-2xl p-5 space-y-4 no-print-dossier" onsubmit="runSingleDossier(event)">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              <div class="sm:col-span-5 relative">
+              <div class="sm:col-span-4 relative">
                 <label for="ws-entity-name" class="block font-mono text-[11px] uppercase tracking-wider text-secondary mb-1" data-i18n="ws.companyLabel">Company Name *</label>
                 <input id="ws-entity-name" type="text" required autocomplete="off" oninput="scheduleEntitySuggest()" onfocus="scheduleEntitySuggest()" placeholder="e.g. Pomerleau Inc." class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
                 <div id="ws-entity-suggest" class="hidden absolute left-0 right-0 top-full mt-1 z-30 surface-card rounded-xl shadow-lg max-h-64 overflow-y-auto divide-y divide-hairline"></div>
@@ -786,17 +786,17 @@
                   <option value="AB">AB</option>
                 </select>
               </div>
-              <div class="sm:col-span-2 flex items-end">
-                <button id="ws-single-run" type="submit" class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="ws.runDossierBtn">Generate Dossier</button>
+              <div class="sm:col-span-3 flex items-end">
+                <button id="ws-single-run" type="submit" class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="ws.runDossierBtn">Run Full Dossier ($2.00)</button>
               </div>
             </div>
             <div class="text-[11px] text-tertiary" data-i18n="ws.neqHint">Tip: Select a suggested entity above or enter a 10-digit NEQ to lock exact-entity matching before spending credits.</div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-secondary">
-              <label class="inline-flex items-center gap-2 cursor-pointer">
-                <input id="ws-include-kyb" type="checkbox" checked class="accent-[#2E8B57]" />
-                <span data-i18n="ws.includeKyb">Include KYB Discrepancy &amp; Cross-Border Check (+$1.00 USD alongside $1.00 33-check compliance)</span>
+              <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-ink dark:text-[#F2F0EB]">
+                <input id="ws-include-kyb" type="checkbox" checked onchange="syncSingleRunButton()" class="accent-[#2E8B57]" />
+                <span data-i18n="ws.includeKyb">Include KYB &amp; Cross-Border Discrepancy Check (+$1.00)</span>
               </label>
-              <span class="font-mono text-[10px] text-tertiary">POST /v1/compliance/check + /v1/kyb/discrepancy-check</span>
+              <span id="ws-single-endpoints" class="font-mono text-[10px] text-tertiary">POST /v1/compliance/check ($1.00) + /v1/kyb/discrepancy-check ($1.00)</span>
             </div>
             <div id="ws-single-err" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs font-medium"></div>
           </form>
@@ -818,7 +818,7 @@
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <input id="ws-csv-file" type="file" accept=".csv,text/csv" onchange="handleCsvFileSelect(event)" class="flex-1 text-xs font-mono file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-hairline file:bg-subtle file:text-xs file:font-semibold hover:file:border-[#2E8B57]" />
-              <button id="ws-batch-start" type="button" onclick="runCsvBatch()" disabled class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] disabled:opacity-40 text-white transition-colors" data-i18n="ws.batchStartBtn">Run Batch Check</button>
+              <button id="ws-batch-start" type="button" onclick="runCsvBatch()" disabled class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] disabled:opacity-40 text-white transition-colors whitespace-nowrap" data-i18n="ws.batchStartBtn">Run Batch Check ($1.00/row)</button>
               <button id="ws-batch-stop" type="button" onclick="stopCsvBatch()" class="hidden px-4 py-2.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors" data-i18n="ws.batchStopBtn">Stop</button>
               <button id="ws-batch-export" type="button" onclick="downloadBatchResultsCsv()" disabled class="px-4 py-2.5 rounded-lg text-xs font-semibold surface-card surface-card-hover disabled:opacity-40 transition-colors" data-i18n="ws.batchExportBtn">Download Results CSV</button>
             </div>
@@ -901,7 +901,7 @@
               </div>
               <div>
                 <div class="text-3xl font-bold tracking-tight">$49 <span class="text-sm font-mono font-normal text-secondary">USD</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p1Sub">$49 USD credit balance — ~49 full 33-registry compliance dossiers or 980 standard lookups.</p>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p1Sub">$49 USD credit balance — 24 full dossiers ($2.00 each) or 49 standalone compliance/API checks ($1.00).</p>
               </div>
               <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p1F1">Instant auto-minted bsh_... API key</span></li>
@@ -922,10 +922,10 @@
               </div>
               <div>
                 <div class="text-3xl font-bold tracking-tight">$199 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p2Sub">$250/mo credit allowance — built for compliance &amp; procurement teams.</p>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p2Sub">$250 USD/mo credit allowance — 125 full dossiers ($2.00) or 250 standalone checks ($1.00).</p>
               </div>
               <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F1">Everything in Credit Pack + $250/mo credits</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F1">Everything in Credit Pack + $250 USD/mo credits</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F2">100-Row CSV Batch screening &amp; CSV export</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F3">Email watchlists (alert_email) on RBQ/insolvency deltas</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p2F4">Cancel anytime · USD invoicing</span></li>
@@ -943,10 +943,10 @@
               </div>
               <div>
                 <div class="text-3xl font-bold tracking-tight">$599 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p3Sub">$1,000/mo credit allowance — high-volume ERP integrations, underwriting pipelines &amp; signed webhooks.</p>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="pricing.p3Sub">$1,000 USD/mo credit allowance — 500 full dossiers ($2.00) or 1,000 standalone checks ($1.00).</p>
               </div>
               <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F1">$1,000/mo credit allowance (effective 40% bonus)</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F1">$1,000 USD/mo credit allowance (effective 40% bonus)</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F2">Signed HMAC-SHA256 webhooks + email watchlists</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F3">Async RFP PDF extraction &amp; addendum diffing</span></li>
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="pricing.p3F4">Direct engineering &amp; Law 25 compliance support</span></li>
@@ -2066,12 +2066,13 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.neqLabel": "NEQ (optional)",
           "ws.neqHint": "Tip: Select a suggested entity above or enter a 10-digit NEQ to lock exact-entity matching before spending credits.",
           "ws.jurLabel": "Jurisdiction",
-          "ws.runDossierBtn": "Generate Dossier",
-          "ws.includeKyb": "Include KYB Discrepancy & Cross-Border Check (+$1.00 USD alongside $1.00 33-check compliance)",
+          "ws.runDossierBtn": "Run Full Dossier ($2.00)",
+          "ws.runComplianceBtn": "Run Compliance Audit ($1.00)",
+          "ws.includeKyb": "Include KYB & Cross-Border Discrepancy Check (+$1.00)",
           "ws.batchTitle": "Upload Vendor CSV (max 100 rows)",
           "ws.batchDesc": "Columns: company_name (required), optional neq and province. Runs throttled 33-check compliance calls ($1.00/row) directly from your browser.",
           "ws.sampleCsvBtn": "Download Sample CSV",
-          "ws.batchStartBtn": "Run Batch Check",
+          "ws.batchStartBtn": "Run Batch Check ($1.00/row)",
           "ws.batchStopBtn": "Stop",
           "ws.batchExportBtn": "Download Results CSV",
           "pricing.eyebrow": "Self-Serve Plans · Instant API Key",
@@ -2079,7 +2080,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "pricing.subtitle": "Checkout via Stripe in USD and receive your live bsh_... API key immediately on return — usable across the web X-Ray, 100-row CSV batch runner, REST API, and 12-tool MCP server.",
           "pricing.emailLabel": "Work Email (optional — pre-fills Stripe)",
           "pricing.p1Tag": "One-Time Credit Pack",
-          "pricing.p1Sub": "$49 USD credit balance — ~49 full 33-registry compliance dossiers or 980 standard lookups.",
+          "pricing.p1Sub": "$49 USD credit balance — 24 full dossiers ($2.00 each) or 49 standalone compliance/API checks ($1.00).",
           "pricing.p1F1": "Instant auto-minted bsh_... API key",
           "pricing.p1F2": "Printable Verification Dossiers + KYB checks",
           "pricing.p1F3": "Full access to 76 REST routes & 12 MCP tools",
@@ -2087,15 +2088,15 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "pricing.p1Btn": "Buy $49 USD Credit Pack →",
           "pricing.p2Tag": "Pro · Vendor Risk",
           "pricing.popular": "MOST POPULAR",
-          "pricing.p2Sub": "$250 USD/mo credit allowance — built for compliance & procurement teams.",
-          "pricing.p2F1": "Everything in Credit Pack + $250/mo credits",
+          "pricing.p2Sub": "$250 USD/mo credit allowance — 125 full dossiers ($2.00) or 250 standalone checks ($1.00).",
+          "pricing.p2F1": "Everything in Credit Pack + $250 USD/mo credits",
           "pricing.p2F2": "100-Row CSV Batch screening & CSV export",
           "pricing.p2F3": "Email watchlists (alert_email) on RBQ/insolvency deltas",
           "pricing.p2F4": "Cancel anytime · USD invoicing",
           "pricing.p2Btn": "Start Pro ($199 USD/mo) →",
           "pricing.p3Tag": "Business API",
-          "pricing.p3Sub": "$1,000 USD/mo credit allowance — high-volume ERP integrations, underwriting pipelines & signed webhooks.",
-          "pricing.p3F1": "$1,000/mo credit allowance (effective 40% bonus)",
+          "pricing.p3Sub": "$1,000 USD/mo credit allowance — 500 full dossiers ($2.00) or 1,000 standalone checks ($1.00).",
+          "pricing.p3F1": "$1,000 USD/mo credit allowance (effective 40% bonus)",
           "pricing.p3F2": "Signed HMAC-SHA256 webhooks + email watchlists",
           "pricing.p3F3": "Async RFP PDF extraction & addendum diffing",
           "pricing.p3F4": "Direct engineering & Law 25 compliance support",
@@ -2305,12 +2306,13 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "ws.neqLabel": "NEQ (facultatif)",
           "ws.neqHint": "Conseil : sélectionnez une entité suggérée ci-dessus ou saisissez un NEQ (10 chiffres) pour verrouiller la correspondance exacte avant de consommer des crédits.",
           "ws.jurLabel": "Juridiction",
-          "ws.runDossierBtn": "Produire le dossier",
-          "ws.includeKyb": "Inclure vérification KYB et transfrontalière (+1,00 $ USD en plus du contrôle 33 registres à 1,00 $)",
+          "ws.runDossierBtn": "Générer le dossier complet (2,00 $)",
+          "ws.runComplianceBtn": "Audit de conformité (1,00 $)",
+          "ws.includeKyb": "Inclure la vérification KYB et transfrontalière (+1,00 $)",
           "ws.batchTitle": "Téléverser un CSV fournisseurs (100 lignes max.)",
           "ws.batchDesc": "Colonnes : company_name (requis), neq et province (facultatifs). Exécute des contrôles 33 registres cadencés (1,00 $/ligne) depuis votre navigateur.",
           "ws.sampleCsvBtn": "Télécharger CSV exemple",
-          "ws.batchStartBtn": "Lancer le lot",
+          "ws.batchStartBtn": "Lancer le lot (1,00 $/ligne)",
           "ws.batchStopBtn": "Arrêter",
           "ws.batchExportBtn": "Télécharger résultats CSV",
           "pricing.eyebrow": "Forfaits autonomes · Clé API instantanée",
@@ -2318,7 +2320,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "pricing.subtitle": "Réglez par Stripe en USD et obtenez votre clé API bsh_... immédiatement au retour — utilisable dans le Rayon-X web, le lot CSV 100 lignes, l'API REST et le serveur MCP à 12 outils.",
           "pricing.emailLabel": "Courriel professionnel (facultatif — pré-remplit Stripe)",
           "pricing.p1Tag": "Crédit prépayé unique",
-          "pricing.p1Sub": "Solde de 49 $ USD — environ 49 dossiers complets (33 registres) ou 980 requêtes standard.",
+          "pricing.p1Sub": "Solde de 49 $ USD — 24 dossiers complets (2,00 $ chacun) ou 49 audits de conformité / appels API (1,00 $).",
           "pricing.p1F1": "Clé API bsh_... générée instantanément",
           "pricing.p1F2": "Dossiers de vérification imprimables + contrôles KYB",
           "pricing.p1F3": "Accès complet aux 76 routes REST et 12 outils MCP",
@@ -2326,15 +2328,15 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           "pricing.p1Btn": "Acheter le forfait 49 $ USD →",
           "pricing.p2Tag": "Pro · Risque fournisseurs",
           "pricing.popular": "PLUS POPULAIRE",
-          "pricing.p2Sub": "Allocation de 250 $ USD/mois en crédits — conçu pour équipes de conformité et d'approvisionnement.",
-          "pricing.p2F1": "Tout le forfait Crédit + 250 $/mois de crédits",
+          "pricing.p2Sub": "Allocation de 250 $ USD/mois — 125 dossiers complets (2,00 $) ou 250 audits autonomes (1,00 $).",
+          "pricing.p2F1": "Tout le forfait Crédit + 250 $ USD/mois de crédits",
           "pricing.p2F2": "Filtrage par lot CSV (100 lignes) et export CSV",
           "pricing.p2F3": "Alertes par courriel (alert_email) sur changements RBQ/LACC",
           "pricing.p2F4": "Annulation en tout temps · Facturation USD",
           "pricing.p2Btn": "Démarrer Pro (199 $ USD/mois) →",
           "pricing.p3Tag": "Business API",
-          "pricing.p3Sub": "Allocation de 1 000 $ USD/mois — intégrations ERP à grand volume, cautionnement et webhooks signés.",
-          "pricing.p3F1": "1 000 $/mois en crédits API (boni effectif de 40 %)",
+          "pricing.p3Sub": "Allocation de 1 000 $ USD/mois — 500 dossiers complets (2,00 $) ou 1 000 audits autonomes (1,00 $).",
+          "pricing.p3F1": "1 000 $ USD/mois en crédits API (boni effectif de 40 %)",
           "pricing.p3F2": "Webhooks signés HMAC-SHA256 + alertes courriel",
           "pricing.p3F3": "Extraction PDF d'appels d'offres et diff d'addendas",
           "pricing.p3F4": "Soutien direct ingénierie et Loi 25",
@@ -3753,7 +3755,23 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
           errBox.classList.remove("hidden");
         }
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = SITE_CONFIG.i18n[lang]["ws.runDossierBtn"]; }
+        if (btn) { btn.disabled = false; }
+        syncSingleRunButton();
+      }
+    }
+
+    function syncSingleRunButton() {
+      const btn = document.getElementById("ws-single-run");
+      const kybChecked = Boolean(document.getElementById("ws-include-kyb")?.checked);
+      const epNote = document.getElementById("ws-single-endpoints");
+      if (btn && !btn.disabled) {
+        const key = kybChecked ? "ws.runDossierBtn" : "ws.runComplianceBtn";
+        btn.textContent = SITE_CONFIG.i18n[lang][key] || (kybChecked ? "Run Full Dossier ($2.00)" : "Run Compliance Audit ($1.00)");
+      }
+      if (epNote) {
+        epNote.textContent = kybChecked
+          ? "POST /v1/compliance/check ($1.00) + /v1/kyb/discrepancy-check ($1.00)"
+          : "POST /v1/compliance/check ($1.00)";
       }
     }
 
@@ -4117,6 +4135,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
       renderStaticText();
       renderVentures();
       updateKeyBadge();
+      syncSingleRunButton();
       if (getSavedApiKey() && !currentAccountProfile && !accountPillError && !accountLoading) {
         refreshAccountBalance(false);
       }
