@@ -3739,13 +3739,21 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC" \
 
           ${freshnessHtml}
 
-          <div class="print-keep-together p-3.5 rounded-xl bg-subtle border border-hairline text-[11px] text-secondary leading-relaxed">
-            <strong>${lang === "fr" ? "Avis juridique :" : "Legal Notice:"}</strong>
-            ${lang === "fr"
-              ? "Ce Dossier multi-registres de vérification publique est compilé à partir de registres gouvernementaux ouverts canadiens et américains à titre informatif uniquement. Il ne constitue pas un avis juridique ni une garantie de statut légal. Vérifiez l'admissibilité directement auprès des autorités émettrices."
-              : "This Multi-Registry Public Record Verification Dossier is compiled from Canadian and U.S. open government registries for informational due diligence only. It does not constitute legal advice or guarantee legal standing. Verify statutory eligibility directly with issuing authorities."}
-            <a href="/terms.html" class="underline ml-1">basho.ca/terms.html</a> ·
-            <a href="/privacy.html" class="underline">basho.ca/privacy.html</a>
+          <div class="print-keep-together p-3.5 rounded-xl bg-subtle border border-hairline text-[11px] text-secondary leading-relaxed space-y-1.5">
+            <div>
+              <strong>${lang === "fr" ? "Avis juridique :" : "Legal Notice:"}</strong>
+              ${lang === "fr"
+                ? "Ce Dossier multi-registres de vérification publique est compilé à partir de registres gouvernementaux ouverts canadiens et américains à titre informatif uniquement. Il ne constitue pas un avis juridique ni une garantie de statut légal. Vérifiez l'admissibilité directement auprès des autorités émettrices."
+                : "This Multi-Registry Public Record Verification Dossier is compiled from Canadian and U.S. open government registries for informational due diligence only. It does not constitute legal advice or guarantee legal standing. Verify statutory eligibility directly with issuing authorities."}
+              <a href="/terms.html" class="underline ml-1">basho.ca/terms.html</a> ·
+              <a href="/privacy.html" class="underline">basho.ca/privacy.html</a>
+            </div>
+            <div class="text-[10px] text-tertiary">
+              <strong>${lang === "fr" ? "Avis FCRA / Usage B2B uniquement :" : "FCRA Notice / B2B Use Only:"}</strong>
+              ${lang === "fr"
+                ? "Bashō est une plateforme B2B d'intelligence corporative, n'est pas une agence d'évaluation du crédit (U.S. FCRA, 15 U.S.C. § 1681 et seq.) et ne peut être utilisée pour évaluer des particuliers (crédit, emploi, logement ou assurance)."
+                : "Bashō is a B2B corporate intelligence platform, is not a Consumer Reporting Agency under the U.S. Fair Credit Reporting Act (15 U.S.C. § 1681 et seq.), and may not be used to evaluate individuals for credit, employment, tenant screening, or insurance."}
+            </div>
           </div>
         `;
         outBox.classList.remove("hidden");

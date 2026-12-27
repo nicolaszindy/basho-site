@@ -69,18 +69,24 @@
         <p class="font-medium">Bashō is NOT a law firm, government authority, or consumer credit reporting agency. Our outputs do NOT constitute legal advice, financial advice, or an official government compliance certificate, attestation, or warranty of eligibility. Before disqualifying a bidder, awarding a contract, underwriting surety/credit, or making any statutory filing, users MUST verify critical records directly with the authoritative issuing government registries (e.g., REQ, RBQ, AMP/RENA, OQLF, OSB, PSPC, ISED, OSFI).</p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-lg font-bold">2. Acceptance &amp; Eligible B2B Use</h2>
-        <p>By accessing <code>basho.ca</code>, calling <code>api.basho.ca</code> (via Bearer API key or x402 payment header), or connecting an AI agent to <code>api.basho.ca/mcp</code>, you agree to these Terms on behalf of the business or organization you represent. You agree NOT to use Bashō outputs for individual consumer credit, residential tenant, or personal employment eligibility decisions, unlawful harassment/surveillance, or denial-of-service / abusive scraping attacks against our edge infrastructure.</p>
+      <section id="fcra" class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2.5">
+        <h2 class="text-base font-bold">2. Not a Consumer Reporting Agency (FCRA Notice)</h2>
+        <p>Bashō is strictly a <strong>business-to-business (B2B) corporate intelligence and public-record verification platform</strong>. Bashō is <strong>NOT a "Consumer Reporting Agency"</strong> as defined by the U.S. Fair Credit Reporting Act (<strong>15 U.S.C. § 1681 et seq.</strong>, "FCRA") or equivalent Canadian provincial consumer reporting legislation, and does not assemble, maintain, or furnish "consumer reports" regarding individuals.</p>
+        <p class="font-medium">Accordingly, you may NOT use Bashō, its APIs, MCP tools, or Verification Dossiers—in whole or in part—to evaluate natural persons for consumer credit, personal insurance underwriting, employment or background screening, residential tenant screening, or any other purpose governed by the FCRA.</p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">3. Entity Matching &amp; AI Extraction Caveats</h2>
+        <h2 class="text-lg font-bold">3. Acceptance &amp; Eligible B2B Use</h2>
+        <p>By accessing <code>basho.ca</code>, calling <code>api.basho.ca</code> (via Bearer API key or x402 payment header), or connecting an AI agent to <code>api.basho.ca/mcp</code>, you agree to these Terms on behalf of the business or organization you represent. You agree NOT to use Bashō outputs for individual consumer credit, residential tenant, personal insurance, or personal employment eligibility decisions, unlawful harassment/surveillance, or denial-of-service / abusive scraping attacks against our edge infrastructure.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">4. Entity Matching &amp; AI Extraction Caveats</h2>
         <p>Cross-registry entity resolution relies on corporate identifiers (NEQ, BN9, CBCA corporation number) where published, and normalized corporate name heuristics elsewhere. Similarly, structured tender briefs, regulatory dockets, and tribunal insights use automated large-language-model extraction. Upstream government feeds may lag real-time statutory changes, contain typographical errors, or involve similarly named legal entities. All data is provided strictly <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of merchantability, completeness, or fitness for a particular purpose.</p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">4. Pricing, Prepaid Credits &amp; x402 USDC Finality</h2>
+        <h2 class="text-lg font-bold">5. Pricing, Prepaid Credits &amp; x402 USDC Finality</h2>
         <ul class="list-disc pl-6 space-y-1.5">
           <li><strong>x402 Protocol Calls:</strong> Per-request USDC micro-payments settled on Base Mainnet (<code>eip155:8453</code>) are cryptographically final upon HTTP <code>2xx</code> response delivery. Invalid request payloads rejected pre-gate (<code>HTTP 400</code>) or transient database overloads (<code>HTTP 503</code>) are never settled.</li>
           <li><strong>Prepaid Bearer Credits:</strong> API credits are deducted per successful call according to live prices published at <code>GET /</code> and <code>GET /v1/catalog</code>. If an asynchronous PDF extraction job (<code>/v1/rfp/*</code>, <code>/v1/docs/verify</code>) fails or database overload occurs, deducted Bearer credits are automatically refunded to your account balance. Unused prepaid credit packs are otherwise non-refundable except where required by law.</li>
@@ -88,17 +94,17 @@
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">5. Limitation of Liability</h2>
+        <h2 class="text-lg font-bold">6. Limitation of Liability</h2>
         <p>To the maximum extent permitted by applicable law, neither Bashō nor its founder, officers, or suppliers shall be liable for any indirect, incidental, consequential, exemplary, or lost-profit/lost-bid damages arising out of or relating to the use or inability to use the service or any inaccuracy or latency in public-registry data. <strong>In all events, Bashō's aggregate cumulative liability for all claims shall not exceed the total fees actually paid by you to Bashō during the twelve (12) months immediately preceding the event giving rise to liability (or $100 CAD for free/unauthenticated usage).</strong></p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">6. Governing Law &amp; Venue</h2>
+        <h2 class="text-lg font-bold">7. Governing Law &amp; Venue</h2>
         <p>These Terms are governed exclusively by the laws of the <strong>Province of Québec</strong> and the federal laws of <strong>Canada</strong> applicable therein, without regard to conflict-of-laws rules. Any dispute not resolved amicably shall be submitted to the exclusive jurisdiction of the courts of the <strong>judicial district of Québec (Québec City, QC, Canada)</strong>.</p>
       </section>
 
       <section id="attributions" class="space-y-3 border-t border-hairline dark:border-darkBorder pt-6">
-        <h2 class="text-lg font-bold">7. Mandatory Open Data Licences &amp; Attribution Schedule</h2>
+        <h2 class="text-lg font-bold">8. Mandatory Open Data Licences &amp; Attribution Schedule</h2>
         <p>Bashō gratefully incorporates public information licensed under the following open-government and public-domain frameworks (none of the issuing governments endorse Bashō or our derived analytical outputs):</p>
         <ul class="list-disc pl-6 space-y-1.5 text-xs sm:text-sm">
           <li><strong>Government of Canada:</strong> Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" class="text-forest underline" target="_blank" rel="noopener">Open Government Licence – Canada (OGL-Canada)</a> and the <a href="https://www.statcan.gc.ca/en/reference/licence" class="text-forest underline" target="_blank" rel="noopener">Statistics Canada Open Licence</a>.</li>
@@ -124,18 +130,24 @@
         <p class="font-medium">Bashō N'EST PAS un cabinet d'avocats, un organisme gouvernemental ni une agence d'évaluation du crédit à la consommation. Nos résultats NE CONSTITUENT PAS un avis juridique, une attestation gouvernementale officielle ni une garantie de conformité ou d'admissibilité contractuelle. Avant d'écarter un soumissionnaire, d'octroyer un contrat, d'émettre un cautionnement ou de prendre toute décision juridique ou financière, l'utilisateur DOIT vérifier directement les informations auprès des registres officiels émetteurs (REQ, RBQ, AMP/RENA, OQLF, BSF, SPAC, ISDE, BSIF).</p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-lg font-bold">2. Acceptation et usage commercial B2B autorisé</h2>
-        <p>En consultant <code>basho.ca</code> ou en interrogeant <code>api.basho.ca</code> / <code>api.basho.ca/mcp</code>, vous acceptez les présentes conditions au nom de l'entreprise que vous représentez. Il est strictement interdit d'utiliser les services de Bashō à des fins d'évaluation du crédit personnel, de sélection de locataires résidentiels ou d'embauche individuelle, de harcèlement ou d'attaques par déni de service contre notre infrastructure.</p>
+      <section id="fcra-fr" class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2.5">
+        <h2 class="text-base font-bold">2. Non-agence d'évaluation du crédit (Avis FCRA)</h2>
+        <p>Bashō est strictement une <strong>plateforme interentreprises (B2B) d'intelligence corporative et de vérification de registres publics</strong>. Bashō <strong>N'EST PAS une agence d'évaluation du crédit</strong> (« Consumer Reporting Agency ») au sens du <em>U.S. Fair Credit Reporting Act</em> (<strong>15 U.S.C. § 1681 et seq.</strong>, « FCRA ») ni des lois canadiennes équivalentes sur les renseignements de consommation, et ne constitue ni ne fournit de « rapports de consommateur » sur des particuliers.</p>
+        <p class="font-medium">Par conséquent, il est strictement interdit d'utiliser Bashō, ses API, ses outils MCP ou ses Dossiers de vérification—en tout ou en partie—pour évaluer des personnes physiques à des fins de crédit à la consommation, d'assurance personnelle, d'embauche ou de vérification d'antécédents, de sélection de locataires résidentiels ou à toute autre fin régie par le FCRA.</p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">3. Appariement d'entités et limites de l'extraction automatisée</h2>
+        <h2 class="text-lg font-bold">3. Acceptation et usage commercial B2B autorisé</h2>
+        <p>En consultant <code>basho.ca</code> ou en interrogeant <code>api.basho.ca</code> / <code>api.basho.ca/mcp</code>, vous acceptez les présentes conditions au nom de l'entreprise que vous représentez. Il est strictement interdit d'utiliser les services de Bashō à des fins d'évaluation du crédit personnel, d'assurance personnelle, de sélection de locataires résidentiels ou d'embauche individuelle, de harcèlement ou d'attaques par déni de service contre notre infrastructure.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">4. Appariement d'entités et limites de l'extraction automatisée</h2>
         <p>Le rapprochement inter-registres repose sur des identifiants officiels (NEQ, NE/BN9, numéro LCSA) lorsqu'ils sont publiés, ou sur la normalisation algorithmique des dénominations sociales. De même, les synthèses d'appels d'offres et de décisions reposent sur une extraction automatisée par modèle de langue. Les sources gouvernementales en amont peuvent comporter des délais de mise à jour, des homonymes ou des erreurs de saisie. Les services sont fournis strictement <strong>« TELS QUELS »</strong> et <strong>« SELON LA DISPONIBILITÉ »</strong>, sans garantie expresse ou implicite d'exhaustivité ou d'exactitude.</p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">4. Tarification, crédits prépayés et finalité des paiements x402</h2>
+        <h2 class="text-lg font-bold">5. Tarification, crédits prépayés et finalité des paiements x402</h2>
         <ul class="list-disc pl-6 space-y-1.5">
           <li><strong>Protocole x402 (USDC sur Base) :</strong> Les micro-paiements réglés sur Base Mainnet (<code>eip155:8453</code>) sont définitifs dès la livraison d'une réponse HTTP <code>2xx</code>. Les requêtes invalides rejetées avant traitement (<code>HTTP 400</code>) ou en surcharge temporaire (<code>HTTP 503</code>) ne sont jamais débitées.</li>
           <li><strong>Crédits API prépayés :</strong> Les crédits sont débités selon la grille publiée sur <code>GET /</code> et <code>GET /v1/catalog</code>. En cas d'échec technique d'une tâche PDF asynchrone (<code>/v1/rfp/*</code>, <code>/v1/docs/verify</code>) ou d'erreur serveur <code>5xx</code>, les crédits débités sont recrédités automatiquement au solde du compte. Les crédits prépayés non utilisés ne sont autrement pas remboursables, sous réserve des lois applicables.</li>
@@ -143,17 +155,17 @@
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">5. Limitation de responsabilité</h2>
+        <h2 class="text-lg font-bold">6. Limitation de responsabilité</h2>
         <p>Dans toute la mesure permise par la loi, Bashō et son dirigeant ne sauraient être tenus responsables de tout dommage indirect, accessoire, consécutif ou perte de profit/d'appel d'offres découlant de l'utilisation du service ou d'une latence/inexactitude d'un registre public. <strong>En toutes circonstances, la responsabilité totale et cumulative de Bashō est expressément plafonnée au montant total des frais effectivement payés par le client à Bashō au cours des douze (12) mois précédant le fait générateur (ou à 100 $ CA pour tout usage gratuit).</strong></p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">6. Droit applicable et élection de domicile</h2>
+        <h2 class="text-lg font-bold">7. Droit applicable et élection de domicile</h2>
         <p>Les présentes conditions sont régies exclusivement par les lois en vigueur dans la <strong>province de Québec</strong> et les lois fédérales du <strong>Canada</strong> qui s'y appliquent. Tout différend relève de la compétence exclusive des tribunaux du <strong>district judiciaire de Québec (Québec, QC, Canada)</strong>.</p>
       </section>
 
       <section class="space-y-3 border-t border-hairline dark:border-darkBorder pt-6">
-        <h2 class="text-lg font-bold">7. Licences de données ouvertes et attributions obligatoires</h2>
+        <h2 class="text-lg font-bold">8. Licences de données ouvertes et attributions obligatoires</h2>
         <p>Les produits de Bashō intègrent des informations du secteur public diffusées sous les licences ouvertes suivantes (aucun organisme public émetteur ne cautionne Bashō ni nos analyses dérivées) :</p>
         <ul class="list-disc pl-6 space-y-1.5 text-xs sm:text-sm">
           <li><strong>Gouvernement du Canada :</strong> Contient des informations octroyées sous la <a href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" class="text-forest underline" target="_blank" rel="noopener">Licence du gouvernement ouvert – Canada (LGO-Canada)</a> et la <a href="https://www.statcan.gc.ca/fr/reference/licence" class="text-forest underline" target="_blank" rel="noopener">Licence ouverte de Statistique Canada</a>.</li>
