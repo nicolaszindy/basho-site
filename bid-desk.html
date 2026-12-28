@@ -69,6 +69,8 @@
             <span class="text-tertiary" data-i18n="hero.samplesLbl">Public Radar Brief Samples:</span>
             <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] accent-text font-semibold">EN &nearr;</a>
             <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] accent-text font-semibold">FR &nearr;</a>
+            <span class="text-tertiary px-1">&middot;</span>
+            <a href="/briefs/" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary hover:text-[#2E8B57]" data-i18n="hero.briefsLink">Regional Municipal Briefs &rarr;</a>
           </div>
           <div class="text-secondary">
             <span data-i18n="hero.subPrompt">Vetting a subcontractor across 36 registries?</span>
@@ -79,7 +81,7 @@
     </section>
 
     <!-- 3-TAB BID-DESK WORKSPACE -->
-    <section id="workspace" class="py-12 border-b border-hairline">
+    <section id="biddesk-workspace" class="py-12 border-b border-hairline">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2" role="tablist">
@@ -111,7 +113,16 @@
           <!-- Sub-section A: Pre-RFP Pipeline -->
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-base font-bold" data-i18n="p1.preTitle">Pre-RFP Municipal Capital Plans, Bylaws &amp; Crown Infra</h2>
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 class="text-base font-bold" data-i18n="p1.preTitle">Pre-RFP Municipal Capital Plans, Bylaws &amp; Crown Infra</h2>
+                <span class="font-mono text-[11px] text-secondary">
+                  <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="accent-text hover:underline">Radar EN</a>
+                  &middot;
+                  <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="accent-text hover:underline">FR</a>
+                  &middot;
+                  <a href="/briefs/" class="hover:text-[#2E8B57] hover:underline" data-i18n="p1.briefsLink">Regional Briefs &rarr;</a>
+                </span>
+              </div>
               <span class="font-mono text-[11px] text-tertiary">GET /v1/bid-desk/pre-rfp ($0.25 USD)</span>
             </div>
             <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runPreRfp(event)">
@@ -320,6 +331,7 @@
         "hero.h1": "Bashō Bid-Desk",
         "hero.sub": "Municipal capital plans, 90–270d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.",
         "hero.samplesLbl": "Public Radar Brief Samples:",
+        "hero.briefsLink": "Regional Municipal Briefs →",
         "hero.subPrompt": "Vetting a subcontractor across 36 registries?",
         "hero.subLink": "Open Vendor Risk X-Ray →",
         "tab.pipeline": "1. Pre-RFP & Expiring Incumbents",
@@ -331,6 +343,7 @@
         "ws.clearKey": "Clear",
         "ws.needKey": "Bid-Desk plan ↓",
         "p1.preTitle": "Pre-RFP Municipal Capital Plans, Bylaws & Crown Infra",
+        "p1.briefsLink": "Regional Briefs →",
         "p1.incTitle": "Expiring Federal Contracts & Standing Offers (90–270d)",
         "f.province": "Province",
         "f.sector": "Sector",
@@ -369,6 +382,7 @@
         "hero.h1": "Bashō Bid-Desk",
         "hero.sub": "Plans d'immobilisations municipaux, contrats fédéraux arrivant à échéance (90–270 jours), écarts de soumissions SEAO, dépassements de coûts et comparaison cumulative d'addendas PDF.",
         "hero.samplesLbl": "Exemples publics de bulletins Radar :",
+        "hero.briefsLink": "Bulletins municipaux régionaux →",
         "hero.subPrompt": "Vérifier un sous-traitant sur 36 registres ?",
         "hero.subLink": "Ouvrir Rayon-X Fournisseur →",
         "tab.pipeline": "1. Pré-AO et titulaires à échéance",
@@ -380,6 +394,7 @@
         "ws.clearKey": "Effacer",
         "ws.needKey": "Forfait Bid-Desk ↓",
         "p1.preTitle": "Plans d'immobilisations municipaux, règlements et infrastructures",
+        "p1.briefsLink": "Bulletins régionaux →",
         "p1.incTitle": "Contrats fédéraux et offres à commandes arrivant à échéance (90–270 j)",
         "f.province": "Province",
         "f.sector": "Secteur",
