@@ -119,9 +119,8 @@
                   <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="accent-text hover:underline">Radar EN</a>
                   &middot;
                   <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="accent-text hover:underline">FR</a>
-                  &middot;
-                  <a href="/briefs/" class="hover:text-[#2E8B57] hover:underline" data-i18n="p1.briefsLink">Regional Briefs &rarr;</a>
                 </span>
+                <a href="/briefs/" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p1.briefsLink">Regional Municipal Briefs &rarr;</a>
               </div>
               <span class="font-mono text-[11px] text-tertiary">GET /v1/bid-desk/pre-rfp ($0.25 USD)</span>
             </div>
@@ -219,7 +218,7 @@
           <form class="surface-card rounded-2xl p-5 sm:p-6 space-y-4" onsubmit="runSpecGuardDiff(event)">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <div class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD · POST /v1/rfp/diff ($2.50 USD / Included in Bid-Desk)</div>
+                <div class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD · POST /v1/rfp/diff ($2.50 USD)</div>
                 <h2 class="text-lg font-bold mt-1" data-i18n="sg.title">Cumulative Base RFP vs. 1–5 Addenda Redline</h2>
                 <p class="text-xs text-secondary mt-1" data-i18n="sg.ocrNotice">Supports digital-text PDFs; scanned/image-only pages flagged automatically. Independent estimator verification against official portal documents is required prior to bid submission.</p>
               </div>
@@ -261,8 +260,8 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-1">
-            <p class="font-mono text-xs uppercase tracking-wider text-tertiary" data-i18n="pr.eyebrow">Bid-Desk Subscription · USD Base</p>
-            <h2 class="text-xl font-bold tracking-tight" data-i18n="pr.title">Simple access for estimating &amp; capture teams</h2>
+            <p class="font-mono text-xs uppercase tracking-wider text-tertiary" data-i18n="pr.eyebrow">Universal USD Pricing · X-Ray, Bid-Desk &amp; API</p>
+            <h2 class="text-xl font-bold tracking-tight" data-i18n="pr.title">One universal credit balance across every Bashō tool</h2>
             <p class="text-xs text-secondary" data-i18n="pr.note">Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.</p>
           </div>
           <div class="w-full sm:w-72">
@@ -273,28 +272,45 @@
 
         <div id="checkout-status" class="hidden p-3.5 rounded-xl bg-subtle border border-hairline text-xs"></div>
 
-        <div class="surface-card rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="font-bold text-lg" data-i18n="p.bdName">Bid-Desk</span>
-              <span class="font-mono text-sm accent-text font-bold">$149 USD/mo</span>
+        <!-- Uniform 3-Card Horizontal Grid: Starter / Pro / Team -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.starterName">Starter</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.starterPrice">$25 USD</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.starterDesc">$30 in non-expiring universal credits (15 dossiers, 12 SpecGuard diffs, or 600 API calls).</p>
             </div>
-            <p class="text-xs text-secondary leading-relaxed" data-i18n="p.bdDesc">
-              Live filtered access to Pre-RFP municipal capex, expiring incumbents, SEAO bid spreads &amp; buyer overruns, plus 15 digital-PDF SpecGuard addendum diffs/month ($2.50 USD overage) and $150/mo API credit allowance.
-            </p>
+            <button type="button" onclick="checkoutBidDesk('starter_25', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.starterBtn">Buy Starter ($25)</button>
           </div>
-          <button type="button" onclick="checkoutBidDesk('biddesk_149', this)" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white shrink-0" data-i18n="p.bdBtn">Subscribe to Bid-Desk ($149/mo)</button>
+
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.proName">Pro</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.proPrice">$59 USD/mo</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.proDesc">$100/mo universal credits (50 dossiers, 40 SpecGuard diffs, or 2,000 API calls) + 50 monitored vendors &amp; email alerts.</p>
+            </div>
+            <button type="button" onclick="checkoutBidDesk('monitor_59', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.proBtn">Subscribe ($59/mo)</button>
+          </div>
+
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.teamName">Team</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.teamPrice">$149 USD/mo</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
+            </div>
+            <button type="button" onclick="checkoutBidDesk('biddesk_149', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.teamBtn">Subscribe ($149/mo)</button>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-secondary px-1">
-          <div>
-            <span data-i18n="pr.paygLead">Occasional bidder?</span>
-            <a href="/xray.html#pricing" class="font-mono accent-text hover:underline ml-1" data-i18n="pr.paygLink">Use non-expiring Pay-As-You-Go credit packs ($25 / $79 USD) &rarr;</a>
-          </div>
-          <div>
-            <span data-i18n="pr.waitLead">Want automated Monday Radar Briefs by email?</span>
-            <a href="mailto:support@basho.ca?subject=Weekly%20Radar%20Briefs%20Waitlist" class="font-mono accent-text hover:underline ml-1" data-i18n="pr.waitLink">Join the waitlist (support@basho.ca) &rarr;</a>
-          </div>
+        <div class="text-xs text-secondary px-1">
+          <span data-i18n="pr.waitLead">Want automated Monday Radar Briefs by email?</span>
+          <a href="mailto:support@basho.ca?subject=Weekly%20Radar%20Briefs%20Waitlist" class="font-mono accent-text hover:underline ml-1" data-i18n="pr.waitLink">Join the waitlist (support@basho.ca) &rarr;</a>
         </div>
       </div>
     </section>
@@ -340,9 +356,9 @@
         "ws.keyLabel": "API Key (bsh_...)",
         "ws.saveKey": "Save",
         "ws.clearKey": "Clear",
-        "ws.needKey": "Bid-Desk plan ↓",
+        "ws.needKey": "Plans & credits ↓",
         "p1.preTitle": "Pre-RFP Municipal Capital Plans, Bylaws & Crown Infra",
-        "p1.briefsLink": "Regional Briefs →",
+        "p1.briefsLink": "Regional Municipal Briefs →",
         "p1.incTitle": "Expiring Federal Contracts & Standing Offers (90–270d)",
         "f.province": "Province",
         "f.sector": "Sector",
@@ -364,15 +380,22 @@
         "sg.addendaDrop": "Drop Addendum 1–5 PDFs here or click to add multiple",
         "sg.diffBtn": "Run SpecGuard Redline →",
         "sg.sampleBtn": "Load Verified Sample",
-        "pr.eyebrow": "Bid-Desk Subscription · USD Base",
-        "pr.title": "Simple access for estimating & capture teams",
+        "pr.eyebrow": "Universal USD Pricing · X-Ray, Bid-Desk & API",
+        "pr.title": "One universal credit balance across every Bashō tool",
         "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
         "pr.email": "Work Email (optional)",
-        "p.bdName": "Bid-Desk",
-        "p.bdDesc": "Live filtered access to Pre-RFP municipal capex, expiring incumbents, SEAO bid spreads & buyer overruns, plus 15 digital-PDF SpecGuard addendum diffs/month ($2.50 USD overage) and $150/mo API credit allowance.",
-        "p.bdBtn": "Subscribe to Bid-Desk ($149/mo)",
-        "pr.paygLead": "Occasional bidder?",
-        "pr.paygLink": "Use non-expiring Pay-As-You-Go credit packs ($25 / $79 USD) →",
+        "p.starterName": "Starter",
+        "p.starterPrice": "$25 USD",
+        "p.starterDesc": "$30 in non-expiring universal credits (15 dossiers, 12 SpecGuard diffs, or 600 API calls).",
+        "p.starterBtn": "Buy Starter ($25)",
+        "p.proName": "Pro",
+        "p.proPrice": "$59 USD/mo",
+        "p.proDesc": "$100/mo universal credits (50 dossiers, 40 SpecGuard diffs, or 2,000 API calls) + 50 monitored vendors & email alerts.",
+        "p.proBtn": "Subscribe ($59/mo)",
+        "p.teamName": "Team",
+        "p.teamPrice": "$149 USD/mo",
+        "p.teamDesc": "$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors & HMAC webhooks.",
+        "p.teamBtn": "Subscribe ($149/mo)",
         "pr.waitLead": "Want automated Monday Radar Briefs by email?",
         "pr.waitLink": "Join the waitlist (support@basho.ca) →",
       },
@@ -391,9 +414,9 @@
         "ws.keyLabel": "Clé API (bsh_...)",
         "ws.saveKey": "Enregistrer",
         "ws.clearKey": "Effacer",
-        "ws.needKey": "Forfait Bid-Desk ↓",
+        "ws.needKey": "Forfaits et crédits ↓",
         "p1.preTitle": "Plans d'immobilisations municipaux, règlements et infrastructures",
-        "p1.briefsLink": "Bulletins régionaux →",
+        "p1.briefsLink": "Bulletins municipaux régionaux →",
         "p1.incTitle": "Contrats fédéraux et offres à commandes arrivant à échéance (90–270 j)",
         "f.province": "Province",
         "f.sector": "Secteur",
@@ -415,15 +438,22 @@
         "sg.addendaDrop": "Déposez les addendas 1 à 5 ici ou cliquez pour ajouter",
         "sg.diffBtn": "Lancer SpecGuard →",
         "sg.sampleBtn": "Charger l'exemple vérifié",
-        "pr.eyebrow": "Abonnement Bid-Desk · Base USD",
-        "pr.title": "Accès simple pour équipes d'estimation et de soumission",
+        "pr.eyebrow": "Tarification universelle en USD · Rayon-X, Bid-Desk et API",
+        "pr.title": "Un solde de crédits universel pour tous les outils Bashō",
         "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
         "pr.email": "Courriel professionnel (optionnel)",
-        "p.bdName": "Bid-Desk",
-        "p.bdDesc": "Accès filtré en direct aux plans Pré-AO, titulaires à échéance, écarts SEAO et dépassements, plus 15 comparatifs SpecGuard PDF/mois (2,50 $ USD au-delà) et 150 $/mois de crédits API.",
-        "p.bdBtn": "S'abonner à Bid-Desk (149 $/mois)",
-        "pr.paygLead": "Soumissionnaire occasionnel ?",
-        "pr.paygLink": "Utilisez les lots prépayés sans expiration (25 $ / 79 $ USD) →",
+        "p.starterName": "Starter",
+        "p.starterPrice": "25 $ USD",
+        "p.starterDesc": "30 $ de crédits universels sans expiration (15 dossiers, 12 diffs SpecGuard ou 600 appels API).",
+        "p.starterBtn": "Acheter Starter (25 $)",
+        "p.proName": "Pro",
+        "p.proPrice": "59 $ USD/mois",
+        "p.proDesc": "100 $/mois de crédits universels (50 dossiers, 40 diffs SpecGuard ou 2 000 appels API) + 50 fournisseurs surveillés et alertes courriel.",
+        "p.proBtn": "S'abonner (59 $/mois)",
+        "p.teamName": "Équipe",
+        "p.teamPrice": "149 $ USD/mois",
+        "p.teamDesc": "300 $/mois de crédits universels (150 dossiers, 120 diffs SpecGuard ou 6 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
+        "p.teamBtn": "S'abonner (149 $/mois)",
         "pr.waitLead": "Intéressé par les bulletins Radar automatisés du lundi ?",
         "pr.waitLink": "Liste d'attente (support@basho.ca) →",
       },

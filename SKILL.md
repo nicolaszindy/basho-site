@@ -13,7 +13,7 @@ x402_discovery: https://api.basho.ca/.well-known/x402
 Use Bashō whenever a user or autonomous workflow needs **verified, structured Canadian public-sector data** across federal, provincial, and municipal registries:
 
 - **Public procurement, pricing & Bid-Desk intelligence:** 4,113 active tenders across 7 portals, 738,242 deduplicated awarded contracts, 130,603 Quebec SEAO bid spreads & cost overruns enriched with StatCan BCPI construction inflation & CMHC housing starts, 30,231 expiring federal incumbents, 9,069 active standing offers (PSPC SOSA + Ontario Enterprise VOR), 2,398 pre-computed bilingual Go/No-Go tender briefs, DB1+DB3 municipal council & borrowing-bylaw signals, 3,919 AI-extracted ATI/IAAC/council procurement signals, and 4 focused `/v1/bid-desk/*` routes.
-- **Canadian vendor due diligence, KYB & 36-check compliance:** 263,806 resolved Canadian entities (`NEQ` / `BN9` / `corp_number`, with `DB2.entity_redirects`), CBCA directors & Individuals with Significant Control (ISCs), corroborated Canadian & G7 sanctions (`US CSL`, `UK FCDO`, `EU FSF`, `OFAC`, `SEMA`, `UN`), US `SAM.gov` exclusions, World Bank/MDB debarments, FINTRAC MSB registry & AML AMPs, OSFI & Quebec AMF regulated institutions, Quebec Bill 96 / OQLF francisation (incl. non-compliant hard FAIL under s. 152.1 / s. 204.29), S-211 Forced Labour Act filings, Competition Bureau M&A reviews, CRA T3010 charity financials, ISED Spectrum TAFL, CIPO corporate patent portfolios (through Nov 2025), Health Canada DPD/MDALL/cannabis/clinical trials & recalls, Transport Canada VRDB recalls & logistics, 54,936 RBQ licences, `DB2` OSB CCAA/BIA insolvency & QC MAPAQ convictions, CITT/CT tribunal insights, OrgBook BC v4, phoenix-risk links, and procurement anomalies.
+- **Canadian vendor due diligence, KYB & 36-check compliance:** 244,266 deduplicated Canadian entities (`NEQ` / `BN9` / `corp_number`, with `DB2.entity_redirects`), CBCA directors & Individuals with Significant Control (ISCs), corroborated Canadian & G7 sanctions (`US CSL`, `UK FCDO`, `EU FSF`, `OFAC`, `SEMA`, `UN`), US `SAM.gov` exclusions, World Bank/MDB debarments, FINTRAC MSB registry & AML AMPs, OSFI & Quebec AMF regulated institutions, Quebec Bill 96 / OQLF francisation (incl. non-compliant hard FAIL under s. 152.1 / s. 204.29), S-211 Forced Labour Act filings, Competition Bureau M&A reviews, CRA T3010 charity financials, ISED Spectrum TAFL, CIPO corporate patent portfolios (through Nov 2025), Health Canada DPD/MDALL/cannabis/clinical trials & recalls, Transport Canada VRDB recalls & logistics, 54,936 RBQ licences, `DB2` OSB CCAA/BIA insolvency & QC MAPAQ convictions, CITT/CT tribunal insights, OrgBook BC v4, phoenix-risk links, and procurement anomalies.
 - **Regulatory, ESG/emissions, infrastructure & energy feeds:** Federal/QC/ON AI Register, Access to Information (ATI) summaries, IAAC environmental assessments, 4,616 Major Projects (FED/AB/BC/ON/QC), mines & critical minerals, ECCC + ON GHG facility emissions & NPRI releases, Ontario ECR/Spills/Large Buildings/OHS, federal & provincial grants, 13-city building permits, 114,240 lobbying disclosures (Federal OCL, Quebec CLQ, BC ORL & City of Toronto), DB3 Overture commercial places/Parliament/BAPE dockets/municipal capex/major infra, USASpending.gov & SEC EDGAR cross-border feeds, and hourly Hydro-Québec / IESO Ontario grid telemetry (`REST-only`).
 
 ---
@@ -45,8 +45,8 @@ Every x402 REST route and `POST /mcp` `tools/call` supports dual billing across 
    - Server responds with `HTTP 402 Payment Required` and a base64-encoded `PAYMENT-REQUIRED` header (x402 v2, `scheme: "exact"`, USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` on `eip155:8453`).
    - Sign and retry with `PAYMENT-SIGNATURE` using `@x402/fetch`, `@x402/mcp`, or any x402 v2 wallet client.
    - All 12 public MCP tools and 79 of 80 REST routes are priced **$0.05–$1.00 USD** (within the default `$1.00` `@x402/mcp` spend cap); `POST /v1/rfp/diff` is `$2.50 USD`.
-2. **Prepaid Bearer API Keys & Recurring Plans (`https://basho.ca/api.html#pricing`):**
-   - Pass `Authorization: Bearer bsh_...` to deduct from prepaid USD credits (`starter_25` $25, `batch_79` $79) or recurring plans (`monitor_59` $59/mo, `team_199` $199/mo, `biddesk_149` $149/mo). Stripe Adaptive Pricing converts locally (including CAD) at Checkout.
+2. **Prepaid Bearer API Keys & Universal USD Plans (`https://basho.ca/api.html#pricing`):**
+   - Pass `Authorization: Bearer bsh_...` to deduct from one universal USD credit balance across **Starter** (`starter_25`, $25 one-time / $30 non-expiring credits), **Pro** (`monitor_59` or alias `pro_59`, $59/mo / $100/mo credits + 50 watchlists & email alerts), or **Team** (`biddesk_149` or alias `team_149`, $149/mo / $300/mo credits + 250 watchlists & HMAC webhooks). Stripe Adaptive Pricing converts locally (including CAD) at Checkout.
    - Support: `support@basho.ca`
 
 ---
@@ -82,7 +82,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | `get_tender_brief` | $0.25 | Fetch pre-computed EN/FR Go/No-Go tender brief by `reference_number` (2,398 briefs; check `has_brief=1` via `search_procurement(kind="tenders")`) |
 | `map_entity_network` | $0.25 | Traverse corporate ownership graph: CBCA directors, ISCs, phoenix-risk links, shared-address clusters & contract-splitting clusters |
 | `detect_anomalies` | $0.25 | Detect contract splitting, repeat tight-spread winners, lobby-to-award latency, shared-address risk & Quebec SEAO cost overruns |
-| `lookup_entity` | $0.25 | Cross-referenced Canadian company dossier across 263,806 entities (with `DB2.entity_redirects`), contract awards, permits, council signals, risk registries, 114,240 lobbying disclosures & compact `DB2`/`DB3` shard coverage counts |
+| `lookup_entity` | $0.25 | Cross-referenced Canadian company dossier across 244,266 deduplicated entities (with `DB2.entity_redirects`), contract awards, permits, council signals, risk registries, 114,240 lobbying disclosures & compact `DB2`/`DB3` shard coverage counts |
 | `pre_tender_radar` | $0.25 | Correlate active lobbying (Federal, QC, BC & Toronto), DB1+DB3 municipal council signals & borrowing bylaws, DB3 municipal capex & major infra pipeline, AI-extracted federal ATI/IAAC signals, expiring PSPC SOSA & Ontario VOR standing offers & open tenders |
 | `analyze_bid_spreads` | $0.25 | Query 130,603 historical Quebec SEAO OCDS bid spreads, bidder counts & UNSPSC pricing benchmarks enriched with StatCan BCPI inflation & CMHC housing starts |
 | `lookup_incumbents` | $0.05 | Look up 30,231 federal CanadaBuys incumbents (with expiry dates) & 9,069 active standing offers (PSPC SOSA + Ontario Enterprise VOR) |
@@ -101,7 +101,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 - **Civic, Footprint & Legal Intelligence (DB3):** `GET /v1/places`, `/v1/parliament`, `/v1/tribunal-insights`, `/v1/municipal-capex`, `/v1/regulatory-dockets`, `/v1/major-infra`, `/v1/council-signals`
 
 ### Tier 2 — $0.25 USD (8 Composite Intelligence & Bid-Desk Routes)
-- `GET /v1/entity` — Cross-referenced company dossier across 263,806 entities + DB2/DB3 shard counts
+- `GET /v1/entity` — Cross-referenced company dossier across 244,266 deduplicated entities + DB2/DB3 shard counts
 - `GET /v1/radar` — Cross-dataset pre-tender convergence radar
 - `GET /v1/pricing/spread` — 130,603 Quebec SEAO bid spreads + StatCan BCPI / CMHC inflation
 - `GET /v1/tenders/{ref}/brief` — 2,398 pre-computed EN/FR Go/No-Go briefs (`404` without charge if uncached)
@@ -121,8 +121,8 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 - `POST /v1/rfp/diff` — Async SpecGuard v0.2 cumulative RFP base vs. 1–5 addenda redline (`<=45 MB` total, scanned-page OCR warnings & verbatim citations)
 
 ### Bearer Subscription Mutation Routes ($0.05 USD, Requires Eligible Subscription Plan)
-- `POST /v1/watchlists` — Entity state-change alerts (`monitor_59` 50 / `team_199` 250; HTTPS HMAC webhooks require `team_199+`; free `GET`/`DELETE`)
-- `POST /v1/bid-desk/addendum-watch` — Tender addendum/closing-date watch alerts (max 50 active per account)
+- `POST /v1/watchlists` — Entity state-change alerts (`monitor_59` Pro: 50 / `biddesk_149` Team: 250; HTTPS HMAC webhooks require Team `biddesk_149`; free `GET`/`DELETE`)
+- `POST /v1/bid-desk/addendum-watch` — Tender addendum/closing-date watch alerts (50 on Pro, 250 + HMAC webhooks on Team)
 
 ---
 

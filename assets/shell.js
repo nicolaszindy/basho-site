@@ -82,11 +82,11 @@
   function planDisplayName(plan, lang) {
     const isFr = lang === "fr";
     const map = {
-      starter_25: isFr ? "Forfait Démarrage" : "Starter Pack",
-      batch_79: isFr ? "Forfait Lot" : "Batch Pack",
-      monitor_59: isFr ? "Veille (Monitor)" : "Monitor",
-      team_199: isFr ? "Équipe & API" : "Team & API",
-      biddesk_149: "Bid-Desk",
+      starter_25: "Starter",
+      monitor_59: "Pro",
+      biddesk_149: isFr ? "Équipe" : "Team",
+      batch_79: isFr ? "Forfait Lot (hérité)" : "Batch Pack (Legacy)",
+      team_199: isFr ? "Équipe (hérité)" : "Team (Legacy)",
       pack_49: isFr ? "Crédits prépayés" : "Credit Pack",
       pro_199: "Pro",
       biz_599: isFr ? "Affaires API" : "Business API",

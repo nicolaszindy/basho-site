@@ -222,30 +222,39 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
         <div id="checkout-status" class="hidden p-3.5 rounded-xl bg-subtle border border-hairline text-xs"></div>
 
-        <!-- Checkout Row: Starter / Batch / Team & API -->
+        <!-- Uniform 3-Card Horizontal Grid: Starter / Pro / Team -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between"><span class="font-bold text-sm" data-i18n="p.starterName">Starter Pack</span><span class="font-mono text-xs accent-text font-semibold">$25 USD</span></div>
-              <p class="text-xs text-secondary" data-i18n="p.starterDesc">$30 non-expiring API credits (600 raw calls or 15 full dossiers).</p>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.starterName">Starter</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.starterPrice">$25 USD</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.starterDesc">$30 in non-expiring universal credits (15 dossiers, 12 SpecGuard diffs, or 600 API calls).</p>
             </div>
-            <button type="button" onclick="checkoutApi('starter_25', this)" class="w-full py-2 px-3 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p.starterBtn">Buy Starter ($25)</button>
+            <button type="button" onclick="checkoutApi('starter_25', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.starterBtn">Buy Starter ($25)</button>
           </div>
 
           <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between"><span class="font-bold text-sm" data-i18n="p.batchName">Batch Pack</span><span class="font-mono text-xs accent-text font-semibold">$79 USD</span></div>
-              <p class="text-xs text-secondary" data-i18n="p.batchDesc">$130 non-expiring API credits (2,600 raw calls or 130 compliance checks).</p>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.proName">Pro</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.proPrice">$59 USD/mo</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.proDesc">$100/mo universal credits (50 dossiers, 40 SpecGuard diffs, or 2,000 API calls) + 50 monitored vendors &amp; email alerts.</p>
             </div>
-            <button type="button" onclick="checkoutApi('batch_79', this)" class="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="p.batchBtn">Buy Batch ($79)</button>
+            <button type="button" onclick="checkoutApi('monitor_59', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.proBtn">Subscribe ($59/mo)</button>
           </div>
 
           <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between"><span class="font-bold text-sm" data-i18n="p.teamName">Team &amp; API</span><span class="font-mono text-xs accent-text font-semibold">$199 USD/mo</span></div>
-              <p class="text-xs text-secondary" data-i18n="p.teamDesc">250 monitored watchlists, HMAC webhooks &amp; $500/mo API credit allowance.</p>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.teamName">Team</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.teamPrice">$149 USD/mo</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
             </div>
-            <button type="button" onclick="checkoutApi('team_199', this)" class="w-full py-2 px-3 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p.teamBtn">Subscribe ($199/mo)</button>
+            <button type="button" onclick="checkoutApi('biddesk_149', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.teamBtn">Subscribe ($149/mo)</button>
           </div>
         </div>
       </div>
@@ -289,20 +298,23 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "pr.eyebrow": "4-Tier Per-Call Pricing · Prepaid Credits or x402",
         "pr.title": "Transparent USD tiers across REST & MCP",
         "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
-        "pr.email": "Developer / Billing Email (optional)",
+        "pr.email": "Work Email (optional)",
         "t.raw": "Raw registry lookups (66 REST routes + 3 MCP tools)",
         "t.comp": "Composite entity dossiers, radar, spreads & Bid-Desk",
         "t.audit": "36-check compliance, KYB, CertLoop & RFP extraction",
         "t.diff": "SpecGuard cumulative multi-addendum PDF diff",
-        "p.starterName": "Starter Pack",
-        "p.starterDesc": "$30 non-expiring API credits (600 raw calls or 15 full dossiers).",
+        "p.starterName": "Starter",
+        "p.starterPrice": "$25 USD",
+        "p.starterDesc": "$30 in non-expiring universal credits (15 dossiers, 12 SpecGuard diffs, or 600 API calls).",
         "p.starterBtn": "Buy Starter ($25)",
-        "p.batchName": "Batch Pack",
-        "p.batchDesc": "$130 non-expiring API credits (2,600 raw calls or 130 compliance checks).",
-        "p.batchBtn": "Buy Batch ($79)",
-        "p.teamName": "Team & API",
-        "p.teamDesc": "250 monitored watchlists, HMAC webhooks & $500/mo API credit allowance.",
-        "p.teamBtn": "Subscribe ($199/mo)",
+        "p.proName": "Pro",
+        "p.proPrice": "$59 USD/mo",
+        "p.proDesc": "$100/mo universal credits (50 dossiers, 40 SpecGuard diffs, or 2,000 API calls) + 50 monitored vendors & email alerts.",
+        "p.proBtn": "Subscribe ($59/mo)",
+        "p.teamName": "Team",
+        "p.teamPrice": "$149 USD/mo",
+        "p.teamDesc": "$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors & HMAC webhooks.",
+        "p.teamBtn": "Subscribe ($149/mo)",
       },
       fr: {
         "hero.eyebrow": "v2.0.2 · 80 routes REST payantes · 12 outils MCP publics · 36 contrôles",
@@ -325,20 +337,23 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "pr.eyebrow": "Tarification à 4 paliers · Crédits prépayés ou x402",
         "pr.title": "Grille transparente en USD (REST et MCP)",
         "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
-        "pr.email": "Courriel développeur / facturation (optionnel)",
+        "pr.email": "Courriel professionnel (optionnel)",
         "t.raw": "Recherches de registres unitaires (66 routes REST + 3 outils MCP)",
         "t.comp": "Dossiers d'entité, radar, écarts SEAO et Bid-Desk",
         "t.audit": "Conformité 36 registres, KYB, CertLoop et extraction RFP",
         "t.diff": "Comparaison cumulative d'addendas PDF SpecGuard",
-        "p.starterName": "Forfait Démarrage",
-        "p.starterDesc": "30 $ en crédits sans expiration (600 appels unitaires ou 15 dossiers complets).",
-        "p.starterBtn": "Acheter Démarrage (25 $)",
-        "p.batchName": "Forfait Lot",
-        "p.batchDesc": "130 $ en crédits sans expiration (2 600 appels unitaires ou 130 audits).",
-        "p.batchBtn": "Acheter Lot (79 $)",
-        "p.teamName": "Équipe & API",
-        "p.teamDesc": "250 alertes surveillées, webhooks HMAC et 500 $/mois de crédits API.",
-        "p.teamBtn": "S'abonner (199 $/mois)",
+        "p.starterName": "Starter",
+        "p.starterPrice": "25 $ USD",
+        "p.starterDesc": "30 $ de crédits universels sans expiration (15 dossiers, 12 diffs SpecGuard ou 600 appels API).",
+        "p.starterBtn": "Acheter Starter (25 $)",
+        "p.proName": "Pro",
+        "p.proPrice": "59 $ USD/mois",
+        "p.proDesc": "100 $/mois de crédits universels (50 dossiers, 40 diffs SpecGuard ou 2 000 appels API) + 50 fournisseurs surveillés et alertes courriel.",
+        "p.proBtn": "S'abonner (59 $/mois)",
+        "p.teamName": "Équipe",
+        "p.teamPrice": "149 $ USD/mois",
+        "p.teamDesc": "300 $/mois de crédits universels (150 dossiers, 120 diffs SpecGuard ou 6 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
+        "p.teamBtn": "S'abonner (149 $/mois)",
       },
     };
 
@@ -349,7 +364,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       { name: "get_tender_brief", price: "$0.25", en: "Pre-computed EN/FR Go/No-Go brief by reference_number (check has_brief=1 first via search_procurement).", fr: "Synthèse Go/No-Go précalculée EN/FR par numéro de référence (vérifier has_brief=1 via search_procurement)." },
       { name: "map_entity_network", price: "$0.25", en: "Traverse corporate graph across CBCA directors, ISCs, phoenix-risk links, flagged address clusters & contract-splitting clusters.", fr: "Exploration du graphe corporatif : dirigeants LCSA, PCI, liens phénix, adresses partagées et fractionnement de contrats." },
       { name: "detect_anomalies", price: "$0.25", en: "Query contract splitting, repeat tight-spread winners, lobby-to-award latency, shared-address clusters & SEAO cost overruns.", fr: "Détection de fractionnement de contrats, écarts serrés répétés, latence lobby-octroi et dépassements SEAO." },
-      { name: "lookup_entity", price: "$0.25", en: "Cross-referenced Canadian company dossier across 263K+ entities, contract awards, permits, council signals, risk registries & lobbying.", fr: "Dossier d'entreprise recoupé sur plus de 263 k entités, contrats, permis, signaux municipaux, risques et lobbyisme." },
+      { name: "lookup_entity", price: "$0.25", en: "Cross-referenced Canadian company dossier across 244K+ deduplicated entities, contract awards, permits, council signals, risk registries & lobbying.", fr: "Dossier d'entreprise recoupé sur plus de 244 k entités dédupliquées, contrats, permis, signaux municipaux, risques et lobbyisme." },
       { name: "pre_tender_radar", price: "$0.25", en: "Correlate active lobbying, municipal council signals, capital plans, AI-extracted ATI/IAAC signals, expiring standing offers & open tenders.", fr: "Radar pré-appel d'offres corrélant lobbyisme, signaux municipaux, plans d'immobilisations, signaux AI et offres à commandes." },
       { name: "analyze_bid_spreads", price: "$0.25", en: "130K+ historical Quebec SEAO bid spreads & bidder counts enriched with StatCan BCPI inflation & CMHC housing starts.", fr: "130 k+ écarts de soumissions SEAO historiques enrichis de l'indice BCPI StatCan et des mises en chantier SCHL." },
       { name: "lookup_incumbents", price: "$0.05", en: "Federal CanadaBuys incumbent awards with expiry dates plus active PSPC SOSA & Ontario Enterprise VOR standing offers.", fr: "Titulaires fédéraux CanadaBuys avec dates d'échéance et offres à commandes actives SPAC SOSA et Ontario VOR." },

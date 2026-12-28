@@ -219,8 +219,8 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-1">
-            <p class="font-mono text-xs uppercase tracking-wider text-tertiary" data-i18n="pr.eyebrow">Prepaid Credit Packs · USD Base</p>
-            <h2 class="text-xl font-bold tracking-tight" data-i18n="pr.title">Pay as you verify — no subscription required</h2>
+            <p class="font-mono text-xs uppercase tracking-wider text-tertiary" data-i18n="pr.eyebrow">Universal USD Pricing · X-Ray, Bid-Desk &amp; API</p>
+            <h2 class="text-xl font-bold tracking-tight" data-i18n="pr.title">One universal credit balance across every Bashō tool</h2>
             <p class="text-xs text-secondary" data-i18n="pr.note">Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.</p>
           </div>
           <div class="w-full sm:w-72">
@@ -231,61 +231,41 @@
 
         <div id="checkout-status" class="hidden p-3.5 rounded-xl bg-subtle border border-hairline text-xs"></div>
 
-        <!-- Primary: Pay-As-You-Go Credit Packs -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="surface-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-base" data-i18n="p.starterName">Starter Pack</span>
-                <span class="font-mono text-xs accent-text font-semibold">$25 USD</span>
+        <!-- Uniform 3-Card Horizontal Grid: Starter / Pro / Team -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.starterName">Starter</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.starterPrice">$25 USD</span>
               </div>
-              <p class="text-xs text-secondary" data-i18n="p.starterDesc">$30 in non-expiring credits — 15 full compliance + KYB dossiers or 30 compliance-only checks.</p>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.starterDesc">$30 in non-expiring universal credits (15 dossiers, 12 SpecGuard diffs, or 600 API calls).</p>
             </div>
-            <button type="button" onclick="checkoutXray('starter_25', this)" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white shrink-0" data-i18n="p.starterBtn">Buy Starter ($25)</button>
+            <button type="button" onclick="checkoutXray('starter_25', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.starterBtn">Buy Starter ($25)</button>
           </div>
 
-          <div class="surface-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-base" data-i18n="p.batchName">Batch Pack</span>
-                <span class="font-mono text-xs accent-text font-semibold">$79 USD</span>
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.proName">Pro</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.proPrice">$59 USD/mo</span>
               </div>
-              <p class="text-xs text-secondary" data-i18n="p.batchDesc">$130 in non-expiring credits — 65 full dossiers or 130 compliance-only CSV screens.</p>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.proDesc">$100/mo universal credits (50 dossiers, 40 SpecGuard diffs, or 2,000 API calls) + 50 monitored vendors &amp; email alerts.</p>
             </div>
-            <button type="button" onclick="checkoutXray('batch_79', this)" class="px-4 py-2 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57] shrink-0" data-i18n="p.batchBtn">Buy Batch ($79)</button>
+            <button type="button" onclick="checkoutXray('monitor_59', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.proBtn">Subscribe ($59/mo)</button>
+          </div>
+
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base" data-i18n="p.teamName">Team</span>
+                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.teamPrice">$149 USD/mo</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
+            </div>
+            <button type="button" onclick="checkoutXray('biddesk_149', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.teamBtn">Subscribe ($149/mo)</button>
           </div>
         </div>
-
-        <!-- Secondary Quiet Row: Recurring Monitoring Plans -->
-        <details class="surface-card rounded-xl p-4">
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-mono text-secondary hover:text-[#2E8B57]">
-            <span data-i18n="pr.teamsToggle">Monitoring ongoing vendor rosters? View monthly team plans ($59 / $199 USD/mo)</span>
-            <span>&#9662;</span>
-          </summary>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 mt-3 border-t border-hairline">
-            <div class="p-4 rounded-lg bg-subtle border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="font-semibold text-sm" data-i18n="p.monName">Monitor</span>
-                  <span class="font-mono text-xs accent-text">$59 USD/mo</span>
-                </div>
-                <p class="text-xs text-secondary" data-i18n="p.monDesc">50 monitored vendors + 50 monthly dossiers + email alerts.</p>
-              </div>
-              <button type="button" onclick="checkoutXray('monitor_59', this)" class="px-3.5 py-2 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57] shrink-0" data-i18n="p.monBtn">Subscribe ($59/mo)</button>
-            </div>
-
-            <div class="p-4 rounded-lg bg-subtle border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="font-semibold text-sm" data-i18n="p.teamName">Team &amp; API</span>
-                  <span class="font-mono text-xs accent-text">$199 USD/mo</span>
-                </div>
-                <p class="text-xs text-secondary" data-i18n="p.teamDesc">250 monitored vendors + 250 monthly dossiers + HTTPS webhooks.</p>
-              </div>
-              <button type="button" onclick="checkoutXray('team_199', this)" class="px-3.5 py-2 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57] shrink-0" data-i18n="p.teamBtn">Subscribe ($199/mo)</button>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
   </main>
@@ -345,23 +325,22 @@
         "batch.start": "Run Batch",
         "batch.stop": "Stop",
         "batch.export": "Export CSV ↓",
-        "pr.eyebrow": "Prepaid Credit Packs · USD Base",
-        "pr.title": "Pay as you verify — no subscription required",
+        "pr.eyebrow": "Universal USD Pricing · X-Ray, Bid-Desk & API",
+        "pr.title": "One universal credit balance across every Bashō tool",
         "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
         "pr.email": "Work Email (optional)",
-        "p.starterName": "Starter Pack",
-        "p.starterDesc": "$30 in non-expiring credits — 15 full compliance + KYB dossiers or 30 compliance-only checks.",
+        "p.starterName": "Starter",
+        "p.starterPrice": "$25 USD",
+        "p.starterDesc": "$30 in non-expiring universal credits (15 dossiers, 12 SpecGuard diffs, or 600 API calls).",
         "p.starterBtn": "Buy Starter ($25)",
-        "p.batchName": "Batch Pack",
-        "p.batchDesc": "$130 in non-expiring credits — 65 full dossiers or 130 compliance-only CSV screens.",
-        "p.batchBtn": "Buy Batch ($79)",
-        "pr.teamsToggle": "Monitoring ongoing vendor rosters? View monthly team plans ($59 / $199 USD/mo)",
-        "p.monName": "Monitor",
-        "p.monDesc": "50 monitored vendors + 50 monthly dossiers + email alerts.",
-        "p.monBtn": "Subscribe ($59/mo)",
-        "p.teamName": "Team & API",
-        "p.teamDesc": "250 monitored vendors + 250 monthly dossiers + HTTPS webhooks.",
-        "p.teamBtn": "Subscribe ($199/mo)",
+        "p.proName": "Pro",
+        "p.proPrice": "$59 USD/mo",
+        "p.proDesc": "$100/mo universal credits (50 dossiers, 40 SpecGuard diffs, or 2,000 API calls) + 50 monitored vendors & email alerts.",
+        "p.proBtn": "Subscribe ($59/mo)",
+        "p.teamName": "Team",
+        "p.teamPrice": "$149 USD/mo",
+        "p.teamDesc": "$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors & HMAC webhooks.",
+        "p.teamBtn": "Subscribe ($149/mo)",
       },
       fr: {
         "hero.eyebrow": "36 registres officiels · Dossiers de vérification imprimables",
@@ -393,23 +372,22 @@
         "batch.start": "Lancer le lot",
         "batch.stop": "Arrêter",
         "batch.export": "Exporter CSV ↓",
-        "pr.eyebrow": "Crédits prépayés · Base USD",
-        "pr.title": "Payez à l'usage — sans abonnement requis",
+        "pr.eyebrow": "Tarification universelle en USD · Rayon-X, Bid-Desk et API",
+        "pr.title": "Un solde de crédits universel pour tous les outils Bashō",
         "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
         "pr.email": "Courriel professionnel (optionnel)",
-        "p.starterName": "Forfait Démarrage",
-        "p.starterDesc": "30 $ en crédits sans expiration — 15 dossiers complets conformité + KYB ou 30 audits conformité.",
-        "p.starterBtn": "Acheter Démarrage (25 $)",
-        "p.batchName": "Forfait Lot",
-        "p.batchDesc": "130 $ en crédits sans expiration — 65 dossiers complets ou 130 vérifications CSV conformité.",
-        "p.batchBtn": "Acheter Lot (79 $)",
-        "pr.teamsToggle": "Surveillance continue de fournisseurs ? Voir les forfaits mensuels (59 $ / 199 $ USD/mois)",
-        "p.monName": "Veille (Monitor)",
-        "p.monDesc": "50 fournisseurs surveillés + 50 dossiers mensuels + alertes courriel.",
-        "p.monBtn": "S'abonner (59 $/mois)",
-        "p.teamName": "Équipe & API",
-        "p.teamDesc": "250 fournisseurs surveillés + 250 dossiers mensuels + webhooks HTTPS.",
-        "p.teamBtn": "S'abonner (199 $/mois)",
+        "p.starterName": "Starter",
+        "p.starterPrice": "25 $ USD",
+        "p.starterDesc": "30 $ de crédits universels sans expiration (15 dossiers, 12 diffs SpecGuard ou 600 appels API).",
+        "p.starterBtn": "Acheter Starter (25 $)",
+        "p.proName": "Pro",
+        "p.proPrice": "59 $ USD/mois",
+        "p.proDesc": "100 $/mois de crédits universels (50 dossiers, 40 diffs SpecGuard ou 2 000 appels API) + 50 fournisseurs surveillés et alertes courriel.",
+        "p.proBtn": "S'abonner (59 $/mois)",
+        "p.teamName": "Équipe",
+        "p.teamPrice": "149 $ USD/mois",
+        "p.teamDesc": "300 $/mois de crédits universels (150 dossiers, 120 diffs SpecGuard ou 6 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
+        "p.teamBtn": "S'abonner (149 $/mois)",
       },
     };
 
