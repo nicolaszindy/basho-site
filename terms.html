@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service &amp; Open Data Attribution — Bashō</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō Terms of Service, Multi-Registry Public Record Verification Dossier disclaimers, liability limits, Québec governing law, and Open Data Attribution schedule." />
+  <meta name="description" content="Bashō Terms of Service, Multi-Registry Public Record Verification Dossier disclaimers, CertLoop &amp; SpecGuard non-warranty clauses, subscription terms, liability limits, Québec governing law, and Open Data Attribution schedule." />
   <link rel="canonical" href="https://basho.ca/terms.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -21,7 +21,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
@@ -60,13 +60,13 @@
       <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
         <p class="font-mono text-xs uppercase tracking-widest text-forest">API, MCP &amp; Web Terms of Service</p>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Terms of Service &amp; Open Data Attribution</h1>
-        <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Effective Date &amp; Last Updated: December 26, 2026</p>
+        <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Effective Date &amp; Last Updated: December 28, 2026 · Support: <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a></p>
       </div>
 
       <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
         <h2 class="text-base font-bold">1. Nature of Outputs — Multi-Registry Public Record Verification Dossiers</h2>
         <p>All responses, scores, flags, AI-extracted summaries, watchlists, and JSON/PDF artifacts delivered by Bashō (<code>api.basho.ca</code> and <code>basho.ca</code>) constitute <strong>"Multi-Registry Public Record Verification Dossiers"</strong> compiled from third-party government open-data feeds and public registries as of their recorded ingestion timestamps.</p>
-        <p class="font-medium">Bashō is NOT a law firm, government authority, or consumer credit reporting agency. Our outputs do NOT constitute legal advice, financial advice, or an official government compliance certificate, attestation, or warranty of eligibility. Before disqualifying a bidder, awarding a contract, underwriting surety/credit, or making any statutory filing, users MUST verify critical records directly with the authoritative issuing government registries (e.g., REQ, RBQ, AMP/RENA, OQLF, OSB, PSPC, ISED, OSFI).</p>
+        <p class="font-medium">Bashō is NOT a law firm, insurance broker, surety underwriter, government authority, or consumer credit reporting agency. Our outputs do NOT constitute legal advice, insurance or coverage advice, financial advice, or an official government compliance certificate, attestation, or warranty of eligibility. Before disqualifying a bidder, awarding a contract, releasing a progress holdback, underwriting surety/credit, or making any statutory filing, users MUST verify critical records directly with the authoritative issuing government registries (e.g., REQ, RBQ, AMP/RENA, CNESST, WSIB, OQLF, OSB, PSPC, ISED, OSFI) and insurance carriers.</p>
       </section>
 
       <section id="fcra" class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2.5">
@@ -81,30 +81,47 @@
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">4. Entity Matching &amp; AI Extraction Caveats</h2>
-        <p>Cross-registry entity resolution relies on corporate identifiers (NEQ, BN9, CBCA corporation number) where published, and normalized corporate name heuristics elsewhere. Similarly, structured tender briefs, regulatory dockets, and tribunal insights use automated large-language-model extraction. Upstream government feeds may lag real-time statutory changes, contain typographical errors, or involve similarly named legal entities. All data is provided strictly <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of merchantability, completeness, or fitness for a particular purpose.</p>
-      </section>
-
-      <section class="space-y-3">
-        <h2 class="text-lg font-bold">5. Pricing, Prepaid Credits &amp; x402 USDC Finality</h2>
-        <ul class="list-disc pl-6 space-y-1.5">
-          <li><strong>x402 Protocol Calls:</strong> Per-request USDC micro-payments settled on Base Mainnet (<code>eip155:8453</code>) are cryptographically final upon HTTP <code>2xx</code> response delivery. Invalid request payloads rejected pre-gate (<code>HTTP 400</code>) or transient database overloads (<code>HTTP 503</code>) are never settled.</li>
-          <li><strong>Prepaid Bearer Credits:</strong> API credits are deducted per successful call according to live prices published at <code>GET /</code> and <code>GET /v1/catalog</code>. If an asynchronous PDF extraction job (<code>/v1/rfp/*</code>, <code>/v1/docs/verify</code>) fails or database overload occurs, deducted Bearer credits are automatically refunded to your account balance. Unused prepaid credit packs are otherwise non-refundable except where required by law.</li>
+        <h2 class="text-lg font-bold">4. Entity Matching, AI Extraction, CertLoop &amp; SpecGuard Non-Warranty Clauses</h2>
+        <p>Cross-registry entity resolution relies on corporate identifiers (NEQ, BN9, CBCA corporation number) where published, and normalized corporate name heuristics elsewhere. Upstream government feeds may lag real-time statutory changes, contain typographical errors, or involve similarly named legal entities (homonyms). Potential name-only matches are flagged for manual review and are never conclusive determinations of affiliation or sanction status. All data and automated extractions are provided strictly <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of merchantability, completeness, or fitness for a particular purpose.</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>CertLoop (<code>/v1/certloop/verify</code>) — Subcontractor COI &amp; Statutory Clearance Non-Warranty:</strong> CertLoop provides <strong>assistive document extraction and registry cross-checking only</strong> for subcontractor Certificates of Insurance (such as ACORD 25 / CSIO forms), Québec CNESST compliance attestations (including solidary liability risk under <strong>Art. 316 of the <em>Act respecting industrial accidents and occupational diseases</em> — LATMP</strong>), and Ontario WSIB clearance certificates. <strong>Bashō is NOT an insurance broker, licensed adjuster, legal advisor, or surety.</strong> CertLoop does not inspect underlying insurance policies, endorsements, exclusions, or insurer solvency, nor does it issue or substitute for an official CNESST attestation de conformité or WSIB clearance certificate. <strong>Mandatory human review and sign-off by qualified procurement, risk, or legal personnel is required</strong> before permitting site mobilization, executing subcontracts, or releasing progress payments or statutory holdbacks.</li>
+          <li><strong>SpecGuard / AddendumDiff (<code>/v1/rfp/addendum-diff</code>, <code>/v1/rfp/*</code>) — Bid Document Non-Warranty:</strong> SpecGuard and RFP extraction tools provide assistive automated comparison and summarization of solicitation PDFs. Bashō makes <strong>no warranty against missed addenda, misread schedules, scanned or image-only PDF pages, degraded OCR text, unparsed tables/drawings, scope omissions, or bid disqualification</strong>. <strong>Independent human verification by a qualified estimator or project manager against the official issuing-portal documents is mandatory</strong> prior to pricing, signing, or submitting any bid or tender.</li>
         </ul>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">6. Limitation of Liability</h2>
-        <p>To the maximum extent permitted by applicable law, neither Bashō nor its founder, officers, or suppliers shall be liable for any indirect, incidental, consequential, exemplary, or lost-profit/lost-bid damages arising out of or relating to the use or inability to use the service or any inaccuracy or latency in public-registry data. <strong>In all events, Bashō's aggregate cumulative liability for all claims shall not exceed the total fees actually paid by you to Bashō during the twelve (12) months immediately preceding the event giving rise to liability (or $100 CAD for free/unauthenticated usage).</strong></p>
+        <h2 class="text-lg font-bold">5. Pricing (USD Base), Prepaid Credits, Subscriptions &amp; Refunds</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Currency &amp; Adaptive Pricing:</strong> All Bashō API, credit-pack, and subscription base prices are denominated in <strong>United States Dollars (USD)</strong>. Where enabled at Stripe Checkout, <strong>Stripe Adaptive Pricing</strong> may display and settle charges in your local currency (such as CAD) at Stripe's live exchange rate.</li>
+          <li><strong>x402 Protocol Calls:</strong> Per-request USDC micro-payments settled on Base Mainnet (<code>eip155:8453</code>) are cryptographically final upon HTTP <code>2xx</code> response delivery. Invalid request payloads rejected pre-gate (<code>HTTP 400</code>) or transient database overloads (<code>HTTP 503</code>) are never settled. If a settled asynchronous x402 job (<code>/v1/rfp/*</code> or <code>/v1/certloop/verify</code>) fails due to a Bashō technical error, the job is flagged with <code>refund_required: true</code> and you may contact <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a> with your job ID and transaction hash for manual reimbursement or account credit.</li>
+          <li><strong>Prepaid Bearer Credits &amp; Async Job Failure Refunds:</strong> API credits are deducted per successful call according to live prices published at <code>GET /</code> and <code>GET /v1/catalog</code>. One-time prepaid credit packs (e.g., Starter, Batch) do not expire. If an asynchronous PDF extraction or verification job (<code>/v1/rfp/*</code>, <code>/v1/certloop/verify</code>, or <code>/v1/docs/verify</code>) transitions to <code>FAILED</code> due to a technical failure, or if a server/database overload (<code>HTTP 5xx</code>) occurs, deducted Bearer credits are <strong>automatically refunded to your account balance</strong>. Unused prepaid credit packs are otherwise non-refundable except where required by applicable law.</li>
+          <li><strong>Stripe Recurring Subscriptions, Auto-Renewal &amp; Cancellation (Québec-Compliant Terms):</strong> Monthly subscription plans (such as Monitor, Team, and Bid-Desk) renew automatically on a monthly billing cycle via Stripe at the stated USD price (or Stripe Adaptive Pricing equivalent) until cancelled. Before checkout confirmation, Stripe displays the recurring price, billing interval, and renewal terms. You may cancel your subscription at any time without penalty via the Stripe Customer Portal or by emailing <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a> prior to the next renewal date; cancellation stops future charges and takes effect at the end of the current paid billing period (or immediately upon full refund/chargeback, at which point recurring plan entitlements and unspent subscription credits are revoked). If a renewal payment fails, the subscription enters <code>past_due</code> status and monthly quota refreshes are paused until payment succeeds. Refunds on recurring subscriptions are provided where required under Québec and Canadian law or in the event of a billing error; contact <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a> within 14 days of a disputed charge.</li>
+        </ul>
+      </section>
+
+      <section id="rectification" class="space-y-3">
+        <h2 class="text-lg font-bold">6. Public Directory (<code>/entity/*</code>) Rectification &amp; Removal Procedure</h2>
+        <p>Bashō publishes factual public-registry profile pages under <code>/entity/*</code> compiled strictly from official government open-data releases. If an organization or individual believes a profile page contains an inaccurate, outdated, misattributed, or improperly matched public record—or seeks suppression/de-indexing of personal information under Québec Law 25 or PIPEDA—submit a written request to <a href="mailto:support@basho.ca" class="text-forest underline font-medium">support@basho.ca</a> including:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>The exact <code>/entity/*</code> URL (or entity ID / NEQ / BN9) and specific record at issue;</li>
+          <li>Supporting documentation or a link to the updated official government registry entry (where requesting rectification); and</li>
+          <li>Whether you are requesting data correction, homonym disambiguation, or removal/de-indexing.</li>
+        </ul>
+        <p>Bashō reviews all requests in good faith and completes verified corrections, disambiguations, or removals within <strong>thirty (30) calendar days</strong> (and typically within 5 business days for obvious matching errors or personal-information suppression) at no charge.</p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">7. Governing Law &amp; Venue</h2>
+        <h2 class="text-lg font-bold">7. Limitation of Liability</h2>
+        <p>To the maximum extent permitted by applicable law, neither Bashō nor its founder, officers, or suppliers shall be liable for any indirect, incidental, consequential, exemplary, solidary-liability (including CNESST Art. 316 LATMP or WSIB assessments), uninsured-loss, bid-disqualification, or lost-profit/lost-bid damages arising out of or relating to the use or inability to use the service, CertLoop, SpecGuard, or any inaccuracy, omission, or latency in public-registry data. <strong>In all events, Bashō's aggregate cumulative liability for all claims shall not exceed the total fees actually paid by you to Bashō during the twelve (12) months immediately preceding the event giving rise to liability (or $100 USD for free/unauthenticated usage).</strong></p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">8. Governing Law &amp; Venue</h2>
         <p>These Terms are governed exclusively by the laws of the <strong>Province of Québec</strong> and the federal laws of <strong>Canada</strong> applicable therein, without regard to conflict-of-laws rules. Any dispute not resolved amicably shall be submitted to the exclusive jurisdiction of the courts of the <strong>judicial district of Québec (Québec City, QC, Canada)</strong>.</p>
       </section>
 
       <section id="attributions" class="space-y-3 border-t border-hairline dark:border-darkBorder pt-6">
-        <h2 class="text-lg font-bold">8. Mandatory Open Data Licences &amp; Attribution Schedule</h2>
+        <h2 class="text-lg font-bold">9. Mandatory Open Data Licences &amp; Attribution Schedule</h2>
         <p>Bashō gratefully incorporates public information licensed under the following open-government and public-domain frameworks (none of the issuing governments endorse Bashō or our derived analytical outputs):</p>
         <ul class="list-disc pl-6 space-y-1.5 text-xs sm:text-sm">
           <li><strong>Government of Canada:</strong> Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" class="text-forest underline" target="_blank" rel="noopener">Open Government Licence – Canada (OGL-Canada)</a> and the <a href="https://www.statcan.gc.ca/en/reference/licence" class="text-forest underline" target="_blank" rel="noopener">Statistics Canada Open Licence</a>.</li>
@@ -121,13 +138,13 @@
       <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
         <p class="font-mono text-xs uppercase tracking-widest text-forest">Conditions d'utilisation API, MCP et Web</p>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Conditions d'utilisation et attributions</h1>
-        <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Entrée en vigueur et dernière mise à jour : 26 décembre 2026</p>
+        <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Entrée en vigueur et dernière mise à jour : 28 décembre 2026 · Soutien : <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a></p>
       </div>
 
       <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
         <h2 class="text-base font-bold">1. Nature des résultats — Dossiers de vérification multi-registres issus de documents publics</h2>
         <p>L'ensemble des réponses JSON, pointages, indicateurs de risque, synthèses extraites par IA et alertes fournis par Bashō (<code>api.basho.ca</code> et <code>basho.ca</code>) constituent des <strong>« Dossiers de vérification multi-registres issus de documents publics »</strong> compilés à partir de jeux de données ouvertes et de registres publics gouvernementaux à leur date d'ingestion indiquée.</p>
-        <p class="font-medium">Bashō N'EST PAS un cabinet d'avocats, un organisme gouvernemental ni une agence d'évaluation du crédit à la consommation. Nos résultats NE CONSTITUENT PAS un avis juridique, une attestation gouvernementale officielle ni une garantie de conformité ou d'admissibilité contractuelle. Avant d'écarter un soumissionnaire, d'octroyer un contrat, d'émettre un cautionnement ou de prendre toute décision juridique ou financière, l'utilisateur DOIT vérifier directement les informations auprès des registres officiels émetteurs (REQ, RBQ, AMP/RENA, OQLF, BSF, SPAC, ISDE, BSIF).</p>
+        <p class="font-medium">Bashō N'EST PAS un cabinet d'avocats, un courtier d'assurance, une compagnie de cautionnement, un organisme gouvernemental ni une agence d'évaluation du crédit à la consommation. Nos résultats NE CONSTITUENT PAS un avis juridique, un conseil en assurance, une attestation gouvernementale officielle ni une garantie de conformité ou d'admissibilité contractuelle. Avant d'écarter un soumissionnaire, d'octroyer un contrat, de libérer une retenue contractuelle, d'émettre un cautionnement ou de prendre toute décision juridique ou financière, l'utilisateur DOIT vérifier directement les informations auprès des registres officiels émetteurs (REQ, RBQ, AMP/RENA, CNESST, WSIB, OQLF, BSF, SPAC, ISDE, BSIF) et des assureurs.</p>
       </section>
 
       <section id="fcra-fr" class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2.5">
@@ -142,30 +159,47 @@
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">4. Appariement d'entités et limites de l'extraction automatisée</h2>
-        <p>Le rapprochement inter-registres repose sur des identifiants officiels (NEQ, NE/BN9, numéro LCSA) lorsqu'ils sont publiés, ou sur la normalisation algorithmique des dénominations sociales. De même, les synthèses d'appels d'offres et de décisions reposent sur une extraction automatisée par modèle de langue. Les sources gouvernementales en amont peuvent comporter des délais de mise à jour, des homonymes ou des erreurs de saisie. Les services sont fournis strictement <strong>« TELS QUELS »</strong> et <strong>« SELON LA DISPONIBILITÉ »</strong>, sans garantie expresse ou implicite d'exhaustivité ou d'exactitude.</p>
-      </section>
-
-      <section class="space-y-3">
-        <h2 class="text-lg font-bold">5. Tarification, crédits prépayés et finalité des paiements x402</h2>
-        <ul class="list-disc pl-6 space-y-1.5">
-          <li><strong>Protocole x402 (USDC sur Base) :</strong> Les micro-paiements réglés sur Base Mainnet (<code>eip155:8453</code>) sont définitifs dès la livraison d'une réponse HTTP <code>2xx</code>. Les requêtes invalides rejetées avant traitement (<code>HTTP 400</code>) ou en surcharge temporaire (<code>HTTP 503</code>) ne sont jamais débitées.</li>
-          <li><strong>Crédits API prépayés :</strong> Les crédits sont débités selon la grille publiée sur <code>GET /</code> et <code>GET /v1/catalog</code>. En cas d'échec technique d'une tâche PDF asynchrone (<code>/v1/rfp/*</code>, <code>/v1/docs/verify</code>) ou d'erreur serveur <code>5xx</code>, les crédits débités sont recrédités automatiquement au solde du compte. Les crédits prépayés non utilisés ne sont autrement pas remboursables, sous réserve des lois applicables.</li>
+        <h2 class="text-lg font-bold">4. Appariement d'entités, extraction IA et exclusions de garantie CertLoop et SpecGuard</h2>
+        <p>Le rapprochement inter-registres repose sur des identifiants officiels (NEQ, NE/BN9, numéro LCSA) lorsqu'ils sont publiés, ou sur la normalisation algorithmique des dénominations sociales. Les sources gouvernementales en amont peuvent comporter des délais de mise à jour, des homonymes ou des erreurs de saisie. Les correspondances nominatives potentielles nécessitent une vérification manuelle et ne constituent jamais une conclusion définitive d'affiliation ou de sanction. Tous les services et extractions automatisées sont fournis strictement <strong>« TELS QUELS »</strong> et <strong>« SELON LA DISPONIBILITÉ »</strong>, sans garantie expresse ou implicite d'exhaustivité ou d'exactitude.</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>CertLoop (<code>/v1/certloop/verify</code>) — Exonération certificats d'assurance (COI) et attestations légales :</strong> CertLoop offre uniquement une <strong>extraction documentaire d'assistance et un recoupement de registres</strong> pour les certificats d'assurance de sous-traitants (ACORD 25 / CSIO), les attestations CNESST du Québec (y compris le risque de responsabilité solidaire prévu à l'<strong>article 316 de la <em>Loi sur les accidents du travail et les maladies professionnelles</em> — LATMP</strong>) et les attestations WSIB de l'Ontario. <strong>Bashō N'EST PAS un courtier d'assurance, un expert en sinistres, un conseiller juridique ni une caution.</strong> CertLoop n'analyse pas les polices d'assurance intégrales, les avenants ni les exclusions et ne remplace pas une attestation officielle de conformité CNESST ou WSIB. <strong>Une révision et une validation humaines par du personnel qualifié (approvisionnement, gestion des risques ou affaires juridiques) sont obligatoires</strong> avant toute mobilisation sur chantier, signature de sous-contrat ou libération de retenue.</li>
+          <li><strong>SpecGuard / AddendumDiff (<code>/v1/rfp/addendum-diff</code>, <code>/v1/rfp/*</code>) — Exonération documents d'appel d'offres :</strong> SpecGuard et les outils d'analyse d'appels d'offres fournissent une comparaison automatisée à titre d'aide uniquement. Bashō <strong>n'offre aucune garantie contre un addenda manqué, des pages numérisées ou exclusivement graphiques, des erreurs de reconnaissance optique (OCR), des omissions de portée ou la disqualification d'une soumission</strong>. <strong>Une vérification humaine indépendante par un estimateur qualifié à partir des documents officiels du donneur d'ouvrage est obligatoire</strong> avant de fixer un prix ou de déposer une soumission.</li>
         </ul>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">6. Limitation de responsabilité</h2>
-        <p>Dans toute la mesure permise par la loi, Bashō et son dirigeant ne sauraient être tenus responsables de tout dommage indirect, accessoire, consécutif ou perte de profit/d'appel d'offres découlant de l'utilisation du service ou d'une latence/inexactitude d'un registre public. <strong>En toutes circonstances, la responsabilité totale et cumulative de Bashō est expressément plafonnée au montant total des frais effectivement payés par le client à Bashō au cours des douze (12) mois précédant le fait générateur (ou à 100 $ CA pour tout usage gratuit).</strong></p>
+        <h2 class="text-lg font-bold">5. Tarification (base USD), crédits prépayés, abonnements et remboursements</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Devise et conversion locale :</strong> Tous les tarifs de base de Bashō (appels API, lots de crédits et abonnements) sont établis en <strong>dollars américains (USD)</strong>. Lorsque l'option est active sur Stripe Checkout, <strong>Stripe Adaptive Pricing</strong> peut afficher et facturer le montant dans votre devise locale (p. ex. CAD) au taux de change en vigueur de Stripe.</li>
+          <li><strong>Protocole x402 (USDC sur Base) :</strong> Les micro-paiements réglés sur Base Mainnet (<code>eip155:8453</code>) sont définitifs dès la livraison d'une réponse HTTP <code>2xx</code>. Les requêtes invalides rejetées avant traitement (<code>HTTP 400</code>) ou en surcharge temporaire (<code>HTTP 503</code>) ne sont jamais débitées. En cas d'échec technique d'une tâche asynchrone x402 déjà réglée (<code>/v1/rfp/*</code> ou <code>/v1/certloop/verify</code>), la tâche est marquée <code>refund_required: true</code> et vous pouvez écrire à <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a> avec votre identifiant de tâche et l'empreinte de transaction pour un remboursement ou crédit manuel.</li>
+          <li><strong>Crédits API prépayés et remboursement des tâches PDF échouées :</strong> Les crédits sont débités selon la grille publiée sur <code>GET /</code> et <code>GET /v1/catalog</code>. Les lots de crédits prépayés ponctuels n'expirent pas. En cas d'échec technique d'une tâche PDF asynchrone (<code>/v1/rfp/*</code>, <code>/v1/certloop/verify</code> ou <code>/v1/docs/verify</code>) passant à l'état <code>FAILED</code> ou d'erreur serveur <code>5xx</code>, les crédits Bearer débités sont <strong>recrédités automatiquement au solde du compte</strong>. Les crédits prépayés non utilisés ne sont autrement pas remboursables, sous réserve des lois applicables.</li>
+          <li><strong>Abonnements récurrents Stripe, renouvellement automatique et annulation (conformité Québec) :</strong> Les forfaits mensuels (Monitor, Team, Bid-Desk) se renouvellent automatiquement chaque mois par l'entremise de Stripe au tarif USD indiqué (ou son équivalent Adaptive Pricing) jusqu'à annulation. Les modalités de renouvellement, le prix et la périodicité sont présentés avant toute confirmation de paiement. Vous pouvez annuler votre abonnement en tout temps, sans pénalité, via le portail client Stripe ou par courriel à <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a> avant la date de renouvellement suivante ; l'annulation empêche toute facturation future et prend effet à la fin de la période déjà payée (ou immédiatement en cas de remboursement intégral ou de rétrofacturation, avec révocation des droits récurrents et des crédits d'abonnement non utilisés). En cas d'échec de paiement, l'abonnement passe au statut <code>past_due</code> et le renouvellement mensuel des quotas est suspendu jusqu'au règlement. Les demandes de remboursement liées à une erreur de facturation ou à un droit légal doivent être adressées à <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a>.</li>
+        </ul>
+      </section>
+
+      <section id="rectification-fr" class="space-y-3">
+        <h2 class="text-lg font-bold">6. Procédure de rectification et de retrait du répertoire public (<code>/entity/*</code>)</h2>
+        <p>Bashō publie des fiches factuelles sous <code>/entity/*</code> compilées exclusivement à partir de jeux de données gouvernementaux ouverts. Si une organisation ou une personne estime qu'une fiche contient un renseignement inexact, périmé ou mal apparié, ou demande la suppression/désindexation de renseignements personnels en vertu de la Loi 25 ou de la LPRPDE, transmettez une demande écrite à <a href="mailto:support@basho.ca" class="text-forest underline font-medium">support@basho.ca</a> en précisant :</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>L'URL exacte <code>/entity/*</code> (ou l'identifiant d'entité / NEQ / NE9) et l'enregistrement visé ;</li>
+          <li>Tout justificatif ou lien vers le registre officiel mis à jour (en cas de demande de rectification) ; et</li>
+          <li>Si la demande porte sur une correction, une levée d'homonymie ou un retrait/une désindexation.</li>
+        </ul>
+        <p>Bashō traite chaque demande de bonne foi et effectue les corrections, désambiguïsations ou retraits vérifiés dans un délai maximal de <strong>trente (30) jours civils</strong> (et généralement sous 5 jours ouvrables pour une erreur manifeste d'appariement ou un retrait de renseignement personnel), sans frais.</p>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-bold">7. Droit applicable et élection de domicile</h2>
+        <h2 class="text-lg font-bold">7. Limitation de responsabilité</h2>
+        <p>Dans toute la mesure permise par la loi, Bashō et son dirigeant ne sauraient être tenus responsables de tout dommage indirect, accessoire, consécutif, cotisation solidaire (notamment en vertu de l'article 316 LATMP de la CNESST ou de la WSIB), perte non assurée, disqualification d'appel d'offres ou perte de profit découlant de l'utilisation du service, de CertLoop, de SpecGuard ou d'une latence/inexactitude d'un registre public. <strong>En toutes circonstances, la responsabilité totale et cumulative de Bashō est expressément plafonnée au montant total des frais effectivement payés par le client à Bashō au cours des douze (12) mois précédant le fait générateur (ou à 100 $ US pour tout usage gratuit).</strong></p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold">8. Droit applicable et élection de domicile</h2>
         <p>Les présentes conditions sont régies exclusivement par les lois en vigueur dans la <strong>province de Québec</strong> et les lois fédérales du <strong>Canada</strong> qui s'y appliquent. Tout différend relève de la compétence exclusive des tribunaux du <strong>district judiciaire de Québec (Québec, QC, Canada)</strong>.</p>
       </section>
 
       <section class="space-y-3 border-t border-hairline dark:border-darkBorder pt-6">
-        <h2 class="text-lg font-bold">8. Licences de données ouvertes et attributions obligatoires</h2>
+        <h2 class="text-lg font-bold">9. Licences de données ouvertes et attributions obligatoires</h2>
         <p>Les produits de Bashō intègrent des informations du secteur public diffusées sous les licences ouvertes suivantes (aucun organisme public émetteur ne cautionne Bashō ni nos analyses dérivées) :</p>
         <ul class="list-disc pl-6 space-y-1.5 text-xs sm:text-sm">
           <li><strong>Gouvernement du Canada :</strong> Contient des informations octroyées sous la <a href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" class="text-forest underline" target="_blank" rel="noopener">Licence du gouvernement ouvert – Canada (LGO-Canada)</a> et la <a href="https://www.statcan.gc.ca/fr/reference/licence" class="text-forest underline" target="_blank" rel="noopener">Licence ouverte de Statistique Canada</a>.</li>
@@ -179,7 +213,7 @@
 
   <footer class="border-t border-hairline dark:border-darkBorder py-8 text-xs text-slateMuted dark:text-gray-400">
     <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>© 2026–2027 Bashō · 124-524 rue Bourdages, Québec, QC, Canada</div>
+      <div>© 2026–2027 Bashō · 124-524 rue Bourdages, Québec, QC, Canada · <a href="mailto:support@basho.ca" class="hover:text-forest underline">support@basho.ca</a></div>
       <div class="flex gap-4 font-mono">
         <a href="/" class="hover:text-forest">Home</a>
         <a href="/privacy.html" class="hover:text-forest">Privacy (Law 25)</a>
