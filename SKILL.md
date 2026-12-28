@@ -46,7 +46,7 @@ Every x402 REST route and `POST /mcp` `tools/call` supports dual billing across 
    - Sign and retry with `PAYMENT-SIGNATURE` using `@x402/fetch`, `@x402/mcp`, or any x402 v2 wallet client.
    - All 12 public MCP tools and 79 of 80 REST routes are priced **$0.05–$1.00 USD** (within the default `$1.00` `@x402/mcp` spend cap); `POST /v1/rfp/diff` is `$2.50 USD`.
 2. **Prepaid Bearer API Keys & Universal USD Plans (`https://basho.ca/api.html#pricing`):**
-   - Pass `Authorization: Bearer bsh_...` to deduct from one universal USD credit balance across **Starter** (`starter_25`, $25 one-time / $30 non-expiring credits), **Pro** (`monitor_59` or alias `pro_59`, $59/mo / $100/mo credits + 50 watchlists & email alerts), or **Team** (`biddesk_149` or alias `team_149`, $149/mo / $300/mo credits + 250 watchlists & HMAC webhooks). Stripe Adaptive Pricing converts locally (including CAD) at Checkout.
+   - Pass `Authorization: Bearer bsh_...` to deduct from one universal USD credit balance across **Starter** (`starter_25`, $25 one-time / $30 non-expiring credits), **Pro** (`monitor_59` or alias `pro_59`, $59/mo / $100/mo credits + 50 watchlists & email alerts), or **Business** (`biddesk_149` or aliases `business_149`, `team_149`, $149/mo / $500/mo credits + 250 watchlists & HMAC webhooks). Stripe Adaptive Pricing converts locally (including CAD) at Checkout.
    - Support: `support@basho.ca`
 
 ---
@@ -121,8 +121,8 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 - `POST /v1/rfp/diff` — Async SpecGuard v0.2 cumulative RFP base vs. 1–5 addenda redline (`<=45 MB` total, scanned-page OCR warnings & verbatim citations)
 
 ### Bearer Subscription Mutation Routes ($0.05 USD, Requires Eligible Subscription Plan)
-- `POST /v1/watchlists` — Entity state-change alerts (`monitor_59` Pro: 50 / `biddesk_149` Team: 250; HTTPS HMAC webhooks require Team `biddesk_149`; free `GET`/`DELETE`)
-- `POST /v1/bid-desk/addendum-watch` — Tender addendum/closing-date watch alerts (50 on Pro, 250 + HMAC webhooks on Team)
+- `POST /v1/watchlists` — Entity state-change alerts (`monitor_59` Pro: 50 / `biddesk_149` Business: 250; HTTPS HMAC webhooks require Business `biddesk_149`; free `GET`/`DELETE`)
+- `POST /v1/bid-desk/addendum-watch` — Tender addendum/closing-date watch alerts (50 on Pro, 250 + HMAC webhooks on Business)
 
 ---
 

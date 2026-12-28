@@ -84,7 +84,7 @@
     const map = {
       starter_25: "Starter",
       monitor_59: "Pro",
-      biddesk_149: isFr ? "Équipe" : "Team",
+      biddesk_149: isFr ? "Affaires" : "Business",
       batch_79: isFr ? "Forfait Lot (hérité)" : "Batch Pack (Legacy)",
       team_199: isFr ? "Équipe (hérité)" : "Team (Legacy)",
       pack_49: isFr ? "Crédits prépayés" : "Credit Pack",

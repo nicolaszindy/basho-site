@@ -15,7 +15,7 @@
 - Contact & Support: support@basho.ca
 - Payment Rails: x402 exact (USDC on Base eip155:8453) or Authorization: Bearer <api_key>
 - Pricing Tiers (USD): $0.05 (raw lookups) · $0.25 (composite dossier / radar / spreads / Bid-Desk) · $1.00 (36-check compliance / KYB / RFP extract / doc verify / CertLoop) · $2.50 (SpecGuard multi-addendum diff)
-- Prepaid & Recurring Plans (USD, Stripe Adaptive Pricing available for CAD/local currencies): Starter starter_25 ($25 one-time, $30 credits), Pro monitor_59 ($59/mo, $100/mo credits + 50 watchlists), Team biddesk_149 ($149/mo, $300/mo credits + 250 watchlists + HMAC webhooks); aliases: pro_59, team_149
+- Prepaid & Recurring Plans (USD, Stripe Adaptive Pricing available for CAD/local currencies): Starter starter_25 ($25 one-time, $30 credits), Pro monitor_59 ($59/mo, $100/mo credits + 50 watchlists), Business biddesk_149 ($149/mo, $500/mo credits + 250 watchlists + HMAC webhooks); aliases: pro_59, business_149, team_149
 
 ## Free Discovery & Polling Endpoints
 - GET /.well-known/x402 (Free): Machine-readable x402 v2 discovery manifest (all 80 paid REST routes + POST /mcp, prices, network, facilitator & MCP metadata)
@@ -117,9 +117,9 @@
 ### Tier 4 — $2.50 USD (1 Multi-Document Diff Endpoint)
 - POST /v1/rfp/diff ($2.50): Async SpecGuard v0.2 cumulative RFP base vs. 1–5 addenda redline (<=45 MB total) with superseding tracking, scanned-page OCR warnings & verbatim citations
 
-### Bearer Subscription Mutation Routes ($0.05 USD, Requires Eligible Plan: Pro monitor_59 / Team biddesk_149)
-- POST /v1/watchlists ($0.05, Bearer only): Subscribe to entity state-change alerts (50 on Pro, 250 + HMAC webhooks on Team; free GET /v1/watchlists & DELETE /v1/watchlists/{id})
-- POST /v1/bid-desk/addendum-watch ($0.05, Bearer only): Subscribe to tender addendum & closing-date watch alerts (50 on Pro, 250 + HMAC webhooks on Team)
+### Bearer Subscription Mutation Routes ($0.05 USD, Requires Eligible Plan: Pro monitor_59 / Business biddesk_149)
+- POST /v1/watchlists ($0.05, Bearer only): Subscribe to entity state-change alerts (50 on Pro, 250 + HMAC webhooks on Business; free GET /v1/watchlists & DELETE /v1/watchlists/{id})
+- POST /v1/bid-desk/addendum-watch ($0.05, Bearer only): Subscribe to tender addendum & closing-date watch alerts (50 on Pro, 250 + HMAC webhooks on Business)
 
 ## Remote MCP Server (POST /mcp — 12 Public Tools, $0.05–$1.00 USD)
 - $1.00: audit_canadian_entity, kyb_discrepancy_check
