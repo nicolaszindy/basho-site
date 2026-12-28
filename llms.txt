@@ -18,6 +18,7 @@
 - GET /v1/catalog (Free): Live row counts, cities, portals, date ranges, and exact column schemas per endpoint
 - GET /v1/sample/{resource} (Free): Live sample payload for permits, signals, contracts, tenders, tender_brief, rulings, lobbying, entity, radar, compliance, kyb_discrepancy, docs_verify, pricing_spread, incumbents, ai_register, ati, iaac, grants, cfia_amps, cer_incidents, city_permits, extracted_signals, grid_hq, grid_ieso, osfi_entities, eccc_ghgrp, eccc_npri, ontario_ecr, macro_construction, hc_products, hc_cannabis, hc_recalls, tc_recalls, mergers, charity_financials, spectrum, cipo_patents, s211, major_projects, ontario_spills, cer_energy, dfo, ontario_buildings, ontario_ohs, tfwp_lmias, provincial_grants, tc_logistics, nrcan_mines, contaminated_sites, federal_property, nserc_rd, oqlf, financial_regulators, consumer_protection, water_licences, clinical_trials, alcohol_permits, labor_agreements, rfp_extract, rfp_diff, or mcp
 - GET /v1/rfp/jobs/{id} (Free): Poll async RFP extract/diff & doc_verify job status and retrieve completed JSON
+- GET /v1/certloop/jobs/{id} (Free): Poll async CertLoop COI/CNESST/WSIB compliance job status (Bearer or job poll token)
 
 ## Paid Endpoints & Pricing (USD)
 - GET /v1/permits ($0.10): 969 scored commercial & multi-unit building permits ($250K+) across Québec City, Montréal, Ottawa, Toronto, Calgary & Vancouver (params: city, min_score, min_cost, trade, q, limit, offset)
@@ -93,7 +94,8 @@
 - GET /v1/energy-regulatory ($0.05): Canada Energy Regulator (CER) pipeline incidents (>=2018), DPR contravention reports & major pipeline profiles (OGL-Canada)
 - POST /v1/compliance/check ($1.00): Contractor compliance audit across 33 unique checks (authoritative DB2 OSB CCAA & QC MAPAQ, DB2 HC Recalls, Competition Tribunal & CITT, OQLF Bill 96 s. 152.1 / s. 204.29) + CITT/AMP rulings. Hard FAIL reserved for debarment/ineligibility/bankruptcy/bans/OQLF s. 152.1 / s. 204.29; inspection findings return REVIEW.
 - POST /v1/rfp/extract ($1.50): Async Canadian RFP PDF extraction into structured Go/No-Go JSON
-- POST /v1/rfp/diff ($2.50): Async RFP base vs. 1–5 addenda diff & clause risk extraction
+- POST /v1/rfp/diff ($2.50): Async SpecGuard v0.2 cumulative multi-addendum diff (1 Base + 1–5 Addenda PDFs, max 45 MB total) with superseding clause tracking, OCR scan warnings, verbatim citation verification & CSV export
+- POST /v1/certloop/verify ($1.00): Async CertLoop compliance verification (1 PDF <= 25 MB + project requirements JSON) for US ACORD 25 COIs, Quebec CNESST 3-stage attestations & Ontario WSIB quarterly clearances (human sign-off required)
 - POST /v1/kyb/discrepancy-check ($1.00): Canadian KYB & beneficial ownership discrepancy check (CBCA ISC, directors, sanctions, FINTRAC MSB & 93 AML AMPs, 1,341 OSFI & 487 QC AMF regulated entities, phoenix-risk links) with SHA-256 audit artifact
 - POST /v1/docs/verify ($1.00): Async bilingual compliance document & Quebec Bill 96 verification (RBQ/CNESST attestations, insurance certs, corporate articles)
 - POST /mcp ($0.10–$1.00/call by tool): JSON-RPC 2.0 MCP server exposing 12 public tools: audit_canadian_entity, kyb_discrepancy_check, map_entity_network, score_tender_opportunity, get_tender_brief, pre_tender_radar, analyze_bid_spreads, lookup_incumbents, lookup_entity, detect_anomalies, search_federal_signals (40 datasets), search_procurement (legacy tool names remain callable in tools/call)

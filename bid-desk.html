@@ -95,6 +95,7 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#2E8B57]" aria-label="Primary">
         <a href="#workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.workspace">Workspace</a>
         <a href="#pricing" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.pricing">Pricing</a>
+        <a href="/certloop.html" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.certloop">CertLoop</a>
         <a href="/#xray-workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
         <a href="/briefs/" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.briefs">Briefs</a>
       </nav>
@@ -191,6 +192,13 @@
 
         <!-- TAB 1: PRE-RFP PIPELINE -->
         <div id="panel-prerfp" class="bd-panel space-y-4">
+          <div class="surface-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-secondary" data-i18n="pr.sampleIntro">Want this full Pre-RFP digest in your inbox every Monday with a deduplicated CSV? Inspect a live published edition first:</div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0 font-mono text-xs">
+              <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg badge-active font-semibold hover:opacity-90 transition-opacity" data-i18n="pr.sampleEn">View Live Sample Brief (EN) &nearr;</a>
+              <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-semibold transition-colors" data-i18n="pr.sampleFr">Sample (FR) &nearr;</a>
+            </div>
+          </div>
           <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runPreRfp(event)">
             <div class="sm:col-span-2">
               <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.province">Province</label>
@@ -281,7 +289,7 @@
           <div class="rounded-2xl p-5 bg-amber-500/10 border border-amber-500/35 space-y-1.5">
             <div class="font-mono text-[11px] uppercase font-bold text-amber-800 dark:text-amber-300" data-i18n="add.seaoBadge">QUEBEC PROCUREMENT ALERT · SEAO FEB 2026 CHANGE</div>
             <p class="text-sm font-semibold" data-i18n="add.seaoTitle">SEAO removed native email addendum alerts in February 2026 — one missed addendum can disqualify your bid or hide $250K+ in liquidated damages.</p>
-            <p class="text-xs text-secondary" data-i18n="add.seaoDesc">Register any SEAO, CanadaBuys, MERX, or bids&amp;tenders solicitation below for automated change monitoring, then drop the base RFP + 1–5 addenda into SpecGuard for a cumulative verbatim redline on our local 96GB GPU.</p>
+            <p class="text-xs text-secondary" data-i18n="add.seaoDesc">Register any SEAO, CanadaBuys, MERX, or bids&amp;tenders solicitation below for automated change monitoring, then drop the base RFP + 1–5 addenda into SpecGuard v0.2 for a cumulative, source-verified redline with superseding clause tracking and scanned-page OCR warnings.</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -320,26 +328,44 @@
               <div id="out-watch" class="text-xs"></div>
             </form>
 
-            <!-- Right: Embedded SpecGuard Cumulative Redline Workflow -->
+            <!-- Right: Embedded SpecGuard v0.2 Cumulative Redline Workflow -->
             <form class="surface-card rounded-2xl p-5 space-y-4" onsubmit="runSpecGuardDiff(event)">
-              <div>
-                <div class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD CUMULATIVE DIFF · POST /v1/rfp/diff ($2.50 / Included)</div>
-                <h3 class="text-base font-bold mt-1" data-i18n="add.diffTitle">Cumulative Base RFP vs. 1–5 Addenda Redline</h3>
-              </div>
-              <div class="space-y-2.5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.basePdf">Base RFP / Spec PDF (&le;20 MB) *</label>
-                  <input id="sg-base" type="file" accept=".pdf,application/pdf" required class="w-full text-xs font-mono file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-hairline file:bg-subtle file:text-xs" />
+                  <div class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD v0.2 · POST /v1/rfp/diff ($2.50 / Included)</div>
+                  <h3 class="text-base font-bold mt-1" data-i18n="add.diffTitle">Cumulative Base RFP vs. 1–5 Addenda Redline</h3>
+                </div>
+                <span id="sg-size-meter" class="px-2.5 py-1 rounded-full font-mono text-[10px] bg-subtle border border-hairline text-secondary">0.0 / 45 MB</span>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.basePdf">Base RFP / Spec PDF (1 file) *</label>
+                  <div id="sg-base-drop" class="rounded-xl border-2 border-dashed border-hairline hover:border-[#2E8B57] bg-subtle/60 p-3 text-center cursor-pointer transition-colors">
+                    <input id="sg-base" type="file" accept=".pdf,application/pdf" class="hidden" />
+                    <div id="sg-base-label" class="text-xs text-secondary" data-i18n="add.baseDrop">Drop Base Tender PDF here or click to browse</div>
+                  </div>
                 </div>
                 <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.addendaPdf">Addenda PDFs (1–5 files, total &le;35 MB) *</label>
-                  <input id="sg-addenda" type="file" accept=".pdf,application/pdf" multiple required class="w-full text-xs font-mono file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-hairline file:bg-subtle file:text-xs" />
+                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.addendaPdf">Addenda PDFs (1–5 files, combined &le;45 MB, auto-sorted chronologically) *</label>
+                  <div id="sg-addenda-drop" class="rounded-xl border-2 border-dashed border-hairline hover:border-[#2E8B57] bg-subtle/60 p-3 text-center cursor-pointer transition-colors">
+                    <input id="sg-addenda" type="file" accept=".pdf,application/pdf" multiple class="hidden" />
+                    <div id="sg-addenda-empty" class="text-xs text-secondary" data-i18n="add.addendaDrop">Drop Addendum 1–5 PDFs here or click to add multiple</div>
+                    <div id="sg-addenda-list" class="hidden space-y-1.5 text-left"></div>
+                  </div>
                 </div>
               </div>
-              <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10]" data-i18n="add.diffBtn">Run SpecGuard Cumulative Redline &rarr;</button>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <button id="sg-submit-btn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10]" data-i18n="add.diffBtn">Run SpecGuard v0.2 Redline &rarr;</button>
+                <button type="button" onclick="loadSpecGuardSample()" class="py-2.5 px-3.5 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="add.sampleBtn">Load Verified Sample</button>
+              </div>
               <div id="out-diff" class="text-xs"></div>
             </form>
           </div>
+
+          <!-- Full-Width SpecGuard v0.2 Cumulative Redline Report -->
+          <div id="sg-report-container" class="hidden space-y-4"></div>
         </div>
 
         <!-- TAB 5: SUBCONTRACTOR QUICK-CHECK -->
@@ -408,7 +434,17 @@
                 <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f4">$400/mo prepaid API &amp; X-Ray credit allowance</span></li>
               </ul>
             </div>
-            <button type="button" onclick="startBidCheckout('radar_399', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p1.btn">Start Radar Briefs ($399/mo) &rarr;</button>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-subtle border border-hairline font-mono text-[11px]">
+                <span class="text-secondary" data-i18n="p1.sampleLabel">View Live Sample Brief:</span>
+                <span class="flex items-center gap-2">
+                  <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="accent-text font-semibold underline hover:opacity-80">EN &nearr;</a>
+                  <span class="text-tertiary">/</span>
+                  <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="accent-text font-semibold underline hover:opacity-80">FR &nearr;</a>
+                </span>
+              </div>
+              <button type="button" onclick="startBidCheckout('radar_399', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p1.btn">Start Radar Briefs ($399/mo) &rarr;</button>
+            </div>
           </div>
 
           <!-- Capture $499/mo -->
@@ -462,6 +498,7 @@
       <div>© 2026–2027 Bashō Intelligence · <a href="mailto:nicolas@basho.ca" class="font-mono hover:underline">nicolas@basho.ca</a></div>
       <div class="flex flex-wrap gap-5 font-mono">
         <a href="/" class="hover:text-ink dark:hover:text-white">X-Ray Home</a>
+        <a href="/certloop.html" class="hover:text-ink dark:hover:text-white">CertLoop</a>
         <a href="/briefs/" class="hover:text-ink dark:hover:text-white">Regional Briefs</a>
         <a href="/terms.html" class="hover:text-ink dark:hover:text-white">Terms</a>
         <a href="/privacy.html" class="hover:text-ink dark:hover:text-white">Privacy (Law 25)</a>
@@ -492,8 +529,12 @@
       en: {
         "nav.workspace": "Workspace",
         "nav.pricing": "Pricing",
+        "nav.certloop": "CertLoop",
         "nav.xray": "Vendor X-Ray",
         "nav.briefs": "Briefs",
+        "pr.sampleIntro": "Want this full Pre-RFP digest in your inbox every Monday with a deduplicated CSV? Inspect a live published edition first:",
+        "pr.sampleEn": "View Live Sample Brief (EN) ↗",
+        "pr.sampleFr": "Sample (FR) ↗",
         "hero.eyebrow": "Canadian Pre-Tender Intelligence · Bid Spreads · SpecGuard Addendum Copilot",
         "hero.h1": "Win Canadian public contracts 6–18 months before the RFP drops.",
         "hero.subtitle": "Track $35.3B+ in municipal capital plans and borrowing bylaws, 90–270d expiring federal/Ontario incumbents with active lobbying convergence, 130K+ SEAO #1 vs #2 bid spreads, cumulative PDF addendum redlines, and 5-check subcontractor screening in one bilingual Bid-Desk.",
@@ -531,7 +572,7 @@
         "btn.runSubCheck": "Run 5-Check Screen ($0.25)",
         "add.seaoBadge": "QUEBEC PROCUREMENT ALERT · SEAO FEB 2026 CHANGE",
         "add.seaoTitle": "SEAO removed native email addendum alerts in February 2026 — one missed addendum can disqualify your bid or hide $250K+ in liquidated damages.",
-        "add.seaoDesc": "Register any SEAO, CanadaBuys, MERX, or bids&tenders solicitation below for automated change monitoring, then drop the base RFP + 1–5 addenda into SpecGuard for a cumulative verbatim redline on our local 96GB GPU.",
+        "add.seaoDesc": "Register any SEAO, CanadaBuys, MERX, or bids&tenders solicitation below for automated change monitoring, then drop the base RFP + 1–5 addenda into SpecGuard v0.2 for a cumulative, source-verified redline with superseding clause tracking and scanned-page OCR warnings.",
         "add.watchTitle": "Subscribe to Solicitation Addendum Alerts",
         "add.portal": "Portal",
         "add.solNo": "Solicitation / Ref # *",
@@ -539,9 +580,13 @@
         "add.webhook": "HTTPS Webhook (optional)",
         "add.watchBtn": "Activate Addendum Watch →",
         "add.diffTitle": "Cumulative Base RFP vs. 1–5 Addenda Redline",
-        "add.basePdf": "Base RFP / Spec PDF (<=20 MB) *",
-        "add.addendaPdf": "Addenda PDFs (1–5 files, total <=35 MB) *",
-        "add.diffBtn": "Run SpecGuard Cumulative Redline →",
+        "add.basePdf": "Base RFP / Spec PDF (1 file) *",
+        "add.baseDrop": "Drop Base Tender PDF here or click to browse",
+        "add.addendaPdf": "Addenda PDFs (1–5 files, combined <=45 MB, auto-sorted chronologically) *",
+        "add.addendaDrop": "Drop Addendum 1–5 PDFs here or click to add multiple",
+        "add.diffBtn": "Run SpecGuard v0.2 Redline →",
+        "add.sampleBtn": "Load Verified Sample",
+        "p1.sampleLabel": "View Live Sample Brief:",
         "price.eyebrow": "Bid-Desk Plans · USD Billing",
         "price.title": "Built for AEC, Construction & GovTech Capture Teams",
         "price.subtitle": "One extra $1.5M public contract pays for 15+ years of Bid-Desk. Self-serve Stripe checkout mints your live bsh_... API key immediately.",
@@ -572,8 +617,12 @@
       fr: {
         "nav.workspace": "Espace Bid-Desk",
         "nav.pricing": "Tarifs",
+        "nav.certloop": "CertLoop",
         "nav.xray": "Rayon-X Fournisseurs",
         "nav.briefs": "Bulletins",
+        "pr.sampleIntro": "Recevez ce bulletin Pré-AO complet chaque lundi avec son fichier CSV dédupliqué — consultez un exemplaire en direct :",
+        "pr.sampleEn": "Voir l'exemple (EN) ↗",
+        "pr.sampleFr": "Exemple (FR) ↗",
         "hero.eyebrow": "Veille pré-AO canadienne · Écarts de soumissions · Copilote addenda SpecGuard",
         "hero.h1": "Remportez vos contrats publics 6 à 18 mois avant la publication de l'appel d'offres.",
         "hero.subtitle": "Suivez 35,3 G$+ de PDI municipaux et règlements d'emprunt, les titulaires fédéraux/ontariens expirant dans 90–270 jours avec convergence lobby, 130 603 écarts SEAO (#1 vs #2), la surveillance d'addenda SEAO + comparateur SpecGuard et la vérification rapide 5 registres des sous-traitants.",
@@ -611,7 +660,7 @@
         "btn.runSubCheck": "Vérifier 5 registres (0,25 $)",
         "add.seaoBadge": "ALERTE MARCHÉS PUBLICS QUÉBEC · CHANGEMENT SEAO FÉV. 2026",
         "add.seaoTitle": "Le SEAO a retiré ses alertes courriel natives d'addenda en février 2026 — un seul addenda manqué peut entraîner un rejet ou 250 k$+ de pénalités cachées.",
-        "add.seaoDesc": "Inscrivez un numéro SEAO, AchatsCanada, MERX ou bids&tenders ci-dessous pour la veille automatisée, puis déposez l'appel d'offres de base + 1 à 5 addenda dans SpecGuard pour un comparatif cumulatif mot à mot sur notre GPU local 96 Go.",
+        "add.seaoDesc": "Inscrivez un numéro SEAO, AchatsCanada, MERX ou bids&tenders ci-dessous pour la veille automatisée, puis déposez l'appel d'offres de base + 1 à 5 addenda dans SpecGuard v0.2 pour un comparatif cumulatif avec suivi des clauses remplacées et alertes OCR.",
         "add.watchTitle": "Activer la veille d'addenda sur un appel d'offres",
         "add.portal": "Portail",
         "add.solNo": "Numéro d'appel d'offres *",
@@ -619,9 +668,13 @@
         "add.webhook": "Webhook HTTPS (optionnel)",
         "add.watchBtn": "Activer la veille d'addenda →",
         "add.diffTitle": "Comparatif cumulatif devis de base vs 1–5 addenda",
-        "add.basePdf": "Devis de base PDF (<=20 Mo) *",
-        "add.addendaPdf": "Addenda PDF (1–5 fichiers, total <=35 Mo) *",
-        "add.diffBtn": "Lancer l'analyse SpecGuard →",
+        "add.basePdf": "Devis de base PDF (1 fichier) *",
+        "add.baseDrop": "Glissez le devis de base PDF ici ou cliquez pour choisir",
+        "add.addendaPdf": "Addenda PDF (1–5 fichiers, total <=45 Mo, tri chronologique auto) *",
+        "add.addendaDrop": "Glissez les addenda 1–5 PDF ici ou cliquez pour ajouter",
+        "add.diffBtn": "Lancer SpecGuard v0.2 →",
+        "add.sampleBtn": "Charger l'exemple vérifié",
+        "p1.sampleLabel": "Voir l'exemple en direct :",
         "price.eyebrow": "Forfaits Bid-Desk · Facturation USD",
         "price.title": "Conçu pour les équipes d'estimation, génie et GovTech",
         "price.subtitle": "Un seul contrat public supplémentaire de 1,5 M$ paie plus de 15 ans de Bid-Desk. Paiement Stripe autonome avec clé bsh_... instantanée.",
@@ -981,28 +1034,588 @@
       }
     }
 
+    const SPECGUARD_MAX_TOTAL = 45 * 1024 * 1024;
+    const sgState = {
+      baseFile: null,
+      addendaFiles: [],
+      report: null,
+      csvSummary: "",
+      sevFilter: "ALL",
+      tradeFilter: "ALL",
+      supersededOnly: false,
+      searchText: "",
+      pollTimer: null,
+    };
+
+    const SPECGUARD_SAMPLE_REPORT = {
+      job_id: "sample_northgate_v02",
+      project_title: "Northgate Regional Medical Pavilion — Central Utility Plant & Core Shell Expansion (NMC-2027-0418)",
+      overall_risk_level: "CRITICAL",
+      executive_summary: "Cumulative audit across Base Tender + Addendum 01 + Addendum 02: Addendum 02 supersedes Addendum 01 on both Liquidated Damages ($2,500 -> $5,000 -> $3,500/day, 7.5% cap) and Bid Closing Date (Feb 18 -> Feb 13 -> Feb 25, 2027), while retaining Addendum 01's 100% Performance/Payment Bonds, 495-day Substantial Completion compression, 500-ton magnetic-bearing chiller substitution, 100 kAIC switchboard upgrade, and 600 m3 contaminated soil scope. Addendum 02 also adds a UL-2085 48-hour generator fuel tank and 40 MPa concrete containment berm.",
+      base_filename: "Base_Spec_Northgate_Medical_Center.pdf",
+      addenda_filenames: ["Addendum_01_Northgate_Medical_Center.pdf", "Addendum_02_Northgate_Medical_Center.pdf"],
+      warnings: [],
+      metrics: {
+        wall_clock_seconds: 18.4,
+        total_citations_checked: 21,
+        post_guardrail_verified_citations: 21,
+        post_guardrail_accuracy_pct: 100.0,
+        superseded_changes_count: 2,
+        scanned_ocr_pages_flagged: 0,
+      },
+      changes: [
+        {
+          id: "CHG-001",
+          title: "Liquidated Damages Rate & Cap — Three-Way Revision",
+          risk_severity: "CRITICAL_COST",
+          impacted_trades: ["General Conditions"],
+          csi_division: "Div 00 - Procurement and Contracting Requirements",
+          csi_section: "00 72 00",
+          category: "LIQUIDATED_DAMAGES",
+          was_summary: "Base Tender: $2,500/day LD, capped at 5% of Contract Price",
+          now_summary: "Controlling (Add. 02): $3,500/day LD, capped at 7.5% of Contract Price",
+          cost_schedule_impact: "Net increase of $1,000/day over Base; cap rises from 5% to 7.5% (~$2.14M max exposure on $28.5M budget).",
+          base_page: 4,
+          base_quote: "the Contractor shall pay to the Owner Liquidated Damages of $2,500 per calendar day for each and every calendar day",
+          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf",
+          addendum_page: 1,
+          addendum_quote: "The Contractor shall pay to the Owner Liquidated Damages of $3,500 per calendar day for each calendar day Substantial Completion is delayed",
+          supersedes_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
+          supersedes_page: 1,
+          supersedes_quote: "The Contractor shall pay to the Owner Liquidated Damages of $5,000 per calendar day for each and every calendar day",
+          revision_history: ["Base p.4: $2,500/day, 5% cap", "Addendum 01 p.1: $5,000/day, 10% cap", "Addendum 02 p.1: $3,500/day, 7.5% cap"],
+          base_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          supersedes_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          citation_verified: true,
+        },
+        {
+          id: "CHG-002",
+          title: "Bid Closing Date — Three-Way Revision",
+          risk_severity: "SCHEDULE_TRAP",
+          impacted_trades: ["General Conditions"],
+          csi_division: "Div 00 - Procurement and Contracting Requirements",
+          csi_section: "00 21 13",
+          category: "SCHEDULE_DEADLINE",
+          was_summary: "Base Tender: Bid Closing February 18, 2027 at 2:00 PM EST",
+          now_summary: "Controlling (Add. 02): Bid Closing February 25, 2027 at 2:00 PM EST",
+          cost_schedule_impact: "Net 7-day extension from Base after Add. 01 had compressed deadline to Feb 13.",
+          base_page: 2,
+          base_quote: "Bid Closing Date & Time February 18, 2027 at 2:00 PM EST",
+          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf",
+          addendum_page: 1,
+          addendum_quote: "DELETE the revised closing deadline of February 13, 2027 at 2:00 PM EST and REPLACE with the final Bid Closing Date of February 25, 2027 at 2:00 PM EST",
+          supersedes_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
+          supersedes_page: 1,
+          supersedes_quote: "DELETE the Base Tender Bid Closing Date of February 18, 2027 at 2:00 PM EST in Section 00 21 13 Article 1.1",
+          revision_history: ["Base p.2: Feb 18, 2027 2:00 PM", "Addendum 01 p.1: Feb 13, 2027 2:00 PM", "Addendum 02 p.1: Feb 25, 2027 2:00 PM"],
+          base_citation_check: { verified: true, match_type: "VERIFIED_EXACT" },
+          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          supersedes_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          citation_verified: true,
+        },
+        {
+          id: "CHG-003",
+          title: "Performance & Payment Bonding Doubled to 100%",
+          risk_severity: "CRITICAL_COST",
+          impacted_trades: ["General Conditions"],
+          csi_division: "Div 00 - Procurement and Contracting Requirements",
+          csi_section: "00 61 13",
+          category: "BONDING_INSURANCE",
+          was_summary: "Base Tender: 50% Performance Bond and 50% Labour & Material Payment Bond",
+          now_summary: "Controlling (Add. 01): 100% Performance Bond and 100% Labour & Material Payment Bond",
+          cost_schedule_impact: "Surety premium increase; total bond exposure doubles from ~$14.25M to ~$28.5M.",
+          base_page: 3,
+          base_quote: "the successful General Contractor shall furnish a 50% Performance Bond and a 50% Labour and Material Payment Bond",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
+          addendum_page: 1,
+          addendum_quote: "The successful General Contractor shall furnish a 100% Performance Bond and a 100% Labour and Material Payment Bond",
+          supersedes_addendum: null,
+          supersedes_page: null,
+          supersedes_quote: null,
+          revision_history: [],
+          base_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          supersedes_citation_check: null,
+          citation_verified: true,
+        },
+        {
+          id: "CHG-004",
+          title: "Mandatory Chiller Substitution — 450-ton Oil-Lubricated to 500-ton Magnetic-Bearing",
+          risk_severity: "CRITICAL_COST",
+          impacted_trades: ["Mechanical/HVAC"],
+          csi_division: "Div 23 - Heating, Ventilating, and Air Conditioning (HVAC)",
+          csi_section: "23 64 16",
+          category: "MATERIAL_SUBSTITUTION",
+          was_summary: "Base Tender: Two 450-ton Trane CVHF450 oil-lubricated centrifugal chillers, R-514A, 350A feeders",
+          now_summary: "Controlling (Add. 01): Two 500-ton oil-free magnetic-bearing chillers (York YMC2-S0500AA or Carrier 19MV-500), R-1234ze(E), 400A feeders",
+          cost_schedule_impact: "Major HVAC equipment cost jump + long-lead procurement risk + structural slab and electrical feeder upgrades.",
+          base_page: 7,
+          base_quote: "Furnish and install two (2) factory-packaged 450-ton water-cooled centrifugal chillers (CH-1 and CH-2)",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
+          addendum_page: 2,
+          addendum_quote: "SUBSTITUTE two (2) 500-ton oil-free magnetic-bearing centrifugal chillers, Basis of Design York Model YMC2-S0500AA",
+          supersedes_addendum: null,
+          supersedes_page: null,
+          supersedes_quote: null,
+          revision_history: [],
+          base_citation_check: { verified: true, match_type: "VERIFIED_EXACT" },
+          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          supersedes_citation_check: null,
+          citation_verified: true,
+        },
+        {
+          id: "CHG-005",
+          title: "Electrical Switchboard Upgrade to 100 kAIC & Active Harmonic Filters",
+          risk_severity: "CRITICAL_COST",
+          impacted_trades: ["Electrical"],
+          csi_division: "Div 26 - Electrical",
+          csi_section: "26 24 13",
+          category: "MATERIAL_SUBSTITUTION",
+          was_summary: "Base Tender: 65 kAIC switchboard, 350A chiller feeders",
+          now_summary: "Controlling (Add. 01): 100 kAIC switchboard, 400A feeders, active harmonic filters (<5% THDi)",
+          cost_schedule_impact: "Higher interrupting rating switchgear + dedicated harmonic filtration + larger feeders.",
+          base_page: 9,
+          base_quote: "minimum short-circuit interrupting rating of 65 kAIC symmetrical at 600V AC",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
+          addendum_page: 2,
+          addendum_quote: "REVISE Section 26 24 13 Main Switchboard MSB-CUP short-circuit interrupting rating from 65 kAIC to 100 kAIC",
+          supersedes_addendum: null,
+          supersedes_page: null,
+          supersedes_quote: null,
+          revision_history: [],
+          base_citation_check: { verified: true, match_type: "VERIFIED_EXACT" },
+          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          supersedes_citation_check: null,
+          citation_verified: true,
+        },
+        {
+          id: "CHG-006",
+          title: "Contaminated Soil Disposal Scope — 150 m3 to 600 m3",
+          risk_severity: "CRITICAL_COST",
+          impacted_trades: ["Civil"],
+          csi_division: "Div 31 - Earthwork",
+          csi_section: "31 23 16",
+          category: "SCOPE_CHANGE",
+          was_summary: "Base Tender: Base Bid includes disposal of up to 150 m3 impacted soil",
+          now_summary: "Controlling (Add. 01): Base Bid includes disposal of up to 600 m3 impacted soil",
+          cost_schedule_impact: "4x Base Bid soil disposal volume increase for excavation, manifests, and licensed tipping.",
+          base_page: 10,
+          base_quote: "The Contractor's Base Bid shall include excavation, stockpiling, and licensed off-site disposal of up to 150 cubic meters",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
+          addendum_page: 3,
+          addendum_quote: "DELETE the Base Bid threshold of 150 cubic meters and REPLACE with 600 cubic meters",
+          supersedes_addendum: null,
+          supersedes_page: null,
+          supersedes_quote: null,
+          revision_history: [],
+          base_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          supersedes_citation_check: null,
+          citation_verified: true,
+        },
+        {
+          id: "CHG-007",
+          title: "Standby Generator 48-Hour Fuel Storage & Concrete Containment Berm (New Scope)",
+          risk_severity: "SCOPE_SHIFT",
+          impacted_trades: ["Electrical", "Structural"],
+          csi_division: "Div 26 - Electrical",
+          csi_section: "26 32 13",
+          category: "SCOPE_CHANGE",
+          was_summary: "No standby generator fuel storage or concrete berm in Base Tender",
+          now_summary: "Controlling (Add. 02): UL-2085 double-wall sub-base diesel tank (48h) + 150mm 40 MPa reinforced concrete spill berm",
+          cost_schedule_impact: "Net-new electrical/structural scope added directly to Base Bid.",
+          base_page: null,
+          base_quote: null,
+          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf",
+          addendum_page: 2,
+          addendum_quote: "ADD to the Base Bid under Section 26 32 13 a UL-2085 listed double-wall sub-base diesel fuel tank",
+          supersedes_addendum: null,
+          supersedes_page: null,
+          supersedes_quote: null,
+          revision_history: [],
+          base_citation_check: { verified: true, match_type: "NOT_APPLICABLE" },
+          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
+          supersedes_citation_check: null,
+          citation_verified: true,
+        },
+      ],
+      mandatory_acknowledgments: [
+        "Sign and attach Addendum No. 01 acknowledgment to Form of Tender Appendix A (Addendum 01 p.3).",
+        "Acknowledge BOTH Addendum No. 01 and Addendum No. 02 prior to February 25, 2027 at 2:00 PM EST or bid is disqualified (Addendum 02 p.2).",
+      ],
+      estimator_checklist: [
+        "Confirm surety capacity for 100% Performance + 100% Payment Bond (doubled from 50%).",
+        "Re-quote two 500-ton magnetic-bearing chillers (5-yr OEM warranty) + 100 kAIC switchboard + 400A feeders.",
+        "Increase Base Bid contaminated soil disposal from 150 m3 to 600 m3 and price UL-2085 48h fuel tank + concrete berm.",
+      ],
+    };
+
+    function fmtBytesMb(bytes) {
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    function refreshSpecGuardFilesUI() {
+      const baseLbl = document.getElementById("sg-base-label");
+      const addEmpty = document.getElementById("sg-addenda-empty");
+      const addList = document.getElementById("sg-addenda-list");
+      const meter = document.getElementById("sg-size-meter");
+      if (!baseLbl || !addEmpty || !addList || !meter) return;
+
+      let total = sgState.baseFile ? sgState.baseFile.size : 0;
+      sgState.addendaFiles.forEach((f) => { total += f.size; });
+      const over = total > SPECGUARD_MAX_TOTAL;
+      meter.textContent = `${fmtBytesMb(total)} / 45.0 MB`;
+      meter.className = "px-2.5 py-1 rounded-full font-mono text-[10px] border " + (over ? "bg-red-500/15 border-red-500/40 text-red-700 dark:text-red-300 font-bold" : "bg-subtle border-hairline text-secondary");
+
+      if (sgState.baseFile) {
+        baseLbl.innerHTML = `<div class="flex items-center justify-between gap-2 text-left"><span class="font-mono text-xs font-semibold truncate text-ink dark:text-white">BASE: ${esc(sgState.baseFile.name)} (${fmtBytesMb(sgState.baseFile.size)})</span><button type="button" onclick="event.stopPropagation(); sgState.baseFile=null; refreshSpecGuardFilesUI();" class="px-2 py-0.5 rounded bg-subtle border border-hairline text-[10px] hover:text-red-600">✕</button></div>`;
+      } else {
+        baseLbl.textContent = (I18N[lang] || I18N.en)["add.baseDrop"];
+      }
+
+      if (sgState.addendaFiles.length) {
+        addEmpty.classList.add("hidden");
+        addList.classList.remove("hidden");
+        addList.innerHTML = sgState.addendaFiles.map((f, i) => `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg surface-card">
+            <span class="font-mono text-[11px] truncate">#${i + 1} ${esc(f.name)} <span class="text-tertiary">(${fmtBytesMb(f.size)})</span></span>
+            <button type="button" onclick="event.stopPropagation(); sgState.addendaFiles.splice(${i},1); refreshSpecGuardFilesUI();" class="text-[11px] text-secondary hover:text-red-600 px-1">✕</button>
+          </div>
+        `).join("") + (sgState.addendaFiles.length < 5 ? `<div class="text-[10px] text-center text-tertiary pt-0.5">+ Click or drop to add more (${sgState.addendaFiles.length}/5)</div>` : "");
+      } else {
+        addEmpty.classList.remove("hidden");
+        addList.classList.add("hidden");
+      }
+    }
+
+    function wireSpecGuardDropzones() {
+      const bZone = document.getElementById("sg-base-drop");
+      const bIn = document.getElementById("sg-base");
+      const aZone = document.getElementById("sg-addenda-drop");
+      const aIn = document.getElementById("sg-addenda");
+      if (!bZone || !bIn || !aZone || !aIn) return;
+
+      bZone.addEventListener("click", (e) => { if (!e.target.closest("button")) bIn.click(); });
+      bIn.addEventListener("change", () => {
+        if (bIn.files && bIn.files[0]) { sgState.baseFile = bIn.files[0]; refreshSpecGuardFilesUI(); }
+        bIn.value = "";
+      });
+      ["dragenter", "dragover"].forEach((ev) => bZone.addEventListener(ev, (e) => { e.preventDefault(); bZone.classList.add("border-[#2E8B57]"); }));
+      ["dragleave", "drop"].forEach((ev) => bZone.addEventListener(ev, (e) => { e.preventDefault(); bZone.classList.remove("border-[#2E8B57]"); }));
+      bZone.addEventListener("drop", (e) => {
+        const f = Array.from(e.dataTransfer?.files || []).find((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf");
+        if (f) { sgState.baseFile = f; refreshSpecGuardFilesUI(); }
+      });
+
+      const addMany = (files) => {
+        const pdfs = files.filter((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf");
+        for (const f of pdfs) {
+          if (sgState.addendaFiles.length >= 5) break;
+          sgState.addendaFiles.push(f);
+        }
+        refreshSpecGuardFilesUI();
+      };
+      aZone.addEventListener("click", (e) => { if (!e.target.closest("button")) aIn.click(); });
+      aIn.addEventListener("change", () => {
+        if (aIn.files && aIn.files.length) addMany(Array.from(aIn.files));
+        aIn.value = "";
+      });
+      ["dragenter", "dragover"].forEach((ev) => aZone.addEventListener(ev, (e) => { e.preventDefault(); aZone.classList.add("border-[#2E8B57]"); }));
+      ["dragleave", "drop"].forEach((ev) => aZone.addEventListener(ev, (e) => { e.preventDefault(); aZone.classList.remove("border-[#2E8B57]"); }));
+      aZone.addEventListener("drop", (e) => addMany(Array.from(e.dataTransfer?.files || [])));
+    }
+
+    function buildSpecGuardCsv(report) {
+      const headers = [
+        "Change ID", "Risk Severity", "Category", "Impacted Trades", "CSI Division", "CSI Section",
+        "Title", "Was (Base / Prior)", "Now (Controlling Addendum)", "Cost / Schedule Impact",
+        "Source Addendum", "Supersedes Addendum", "Supersedes Page", "Supersedes Quote",
+        "Base Page", "Base Verbatim Quote", "Addendum Page", "Addendum Verbatim Quote",
+        "Revision History", "Citation Verified",
+      ];
+      const cell = (v) => {
+        const s = String(v == null ? "" : v);
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [headers.map(cell).join(",")];
+      for (const c of (report.changes || [])) {
+        lines.push([
+          c.id, c.risk_severity, c.category, (c.impacted_trades || []).join("; "),
+          c.csi_division || "", c.csi_section || "", c.title, c.was_summary, c.now_summary,
+          c.cost_schedule_impact, c.source_addendum || c.addendum_doc || "",
+          c.supersedes_addendum || "", c.supersedes_page ?? "", c.supersedes_quote || "",
+          c.base_page ?? "", c.base_quote || "", c.addendum_page ?? "", c.addendum_quote || "",
+          (c.revision_history || []).join(" | "), c.citation_verified ? "YES" : "FLAGGED",
+        ].map(cell).join(","));
+      }
+      return lines.join("\r\n");
+    }
+
+    function exportSpecGuardCsv() {
+      if (!sgState.report) return;
+      const csvText = sgState.csvSummary || buildSpecGuardCsv(sgState.report);
+      const blob = new Blob(["\uFEFF" + csvText], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `specguard-redline-${(sgState.report.job_id || "report").replace(/[^a-zA-Z0-9_-]/g, "")}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function loadSpecGuardSample() {
+      sgState.report = SPECGUARD_SAMPLE_REPORT;
+      sgState.csvSummary = "";
+      sgState.sevFilter = "ALL";
+      sgState.tradeFilter = "ALL";
+      sgState.supersededOnly = false;
+      sgState.searchText = "";
+      document.getElementById("out-diff").innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono text-secondary">${lang === "fr" ? "Exemple cumulatif vérifié chargé (Devis de base + Addenda 01 et 02) — cliquez sur Exporter CSV ou filtrez ci-dessous." : "Loaded verified cumulative sample (Base + Addenda 01 & 02) — filter by trade/severity or export CSV below."}</div>`;
+      renderSpecGuardReport();
+    }
+
+    function setSgFilter(kind, val) {
+      if (kind === "sev") sgState.sevFilter = val;
+      if (kind === "trade") sgState.tradeFilter = val;
+      if (kind === "sup") sgState.supersededOnly = Boolean(val);
+      if (kind === "q") sgState.searchText = String(val || "").toLowerCase();
+      renderSpecGuardChanges();
+    }
+
+    function renderSpecGuardReport() {
+      const box = document.getElementById("sg-report-container");
+      const r = sgState.report;
+      if (!box || !r) return;
+      box.classList.remove("hidden");
+      const changes = r.changes || [];
+      const warnings = r.warnings || (r.stage1 && r.stage1.warnings) || [];
+      const metrics = r.metrics || {};
+      const trapsCount = changes.filter((c) => c.risk_severity === "CRITICAL_COST" || c.risk_severity === "SCHEDULE_TRAP").length;
+      const supCount = changes.filter((c) => c.supersedes_addendum).length;
+      const verifiedCites = metrics.post_guardrail_verified_citations ?? changes.filter((c) => c.citation_verified).length;
+      const totalCites = metrics.total_citations_checked ?? changes.length;
+      const citePct = metrics.post_guardrail_accuracy_pct != null ? Number(metrics.post_guardrail_accuracy_pct).toFixed(1) : (totalCites ? ((verifiedCites / totalCites) * 100).toFixed(1) : "100.0");
+
+      const riskCls = r.overall_risk_level === "CRITICAL"
+        ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35"
+        : r.overall_risk_level === "HIGH"
+          ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35"
+          : "badge-active";
+
+      const ocrBanner = warnings.length ? `
+        <div class="rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 p-5 space-y-2">
+          <div class="font-mono text-xs font-bold uppercase text-amber-800 dark:text-amber-300">SCANNED_PAGE_OCR_REQUIRED — ${warnings.length} Image-Only / Low-Text Page(s) Detected (&lt;40 chars)</div>
+          <p class="text-xs text-secondary">The following page(s) yielded fewer than 40 extractable characters and were preserved with explicit OCR warnings so scanned clauses or drawing notes are never silently dropped:</p>
+          <ul class="space-y-1 font-mono text-[11px] text-amber-900 dark:text-amber-200">
+            ${warnings.map((w) => `<li>• [${esc(w.code || "SCANNED_PAGE_OCR_REQUIRED")}] ${esc(w.filename)} p.${esc(w.page_number)} (${esc(w.char_count)} chars)</li>`).join("")}
+          </ul>
+        </div>` : "";
+
+      const chainPills = [
+        `<span class="px-2 py-0.5 rounded bg-subtle border border-hairline">BASE: ${esc(r.base_filename || "base.pdf")}</span>`,
+        ...(r.addenda_filenames || []).map((fn, i) => `<span class="text-tertiary">&rarr;</span><span class="px-2 py-0.5 rounded badge-active">#${i + 1} ${esc(fn)}</span>`),
+      ].join(" ");
+
+      const ackHtml = (r.mandatory_acknowledgments || []).length
+        ? (r.mandatory_acknowledgments || []).map((x) => `<li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 font-mono">!</span><span>${esc(x)}</span></li>`).join("")
+        : `<li class="text-tertiary">No specific acknowledgment clauses extracted.</li>`;
+      const chkHtml = (r.estimator_checklist || []).length
+        ? (r.estimator_checklist || []).map((x) => `<li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span>${esc(x)}</span></li>`).join("")
+        : `<li class="text-tertiary">Review each controlling clause above before bid submission.</li>`;
+
+      box.innerHTML = `
+        ${ocrBanner}
+        <div class="surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-hairline pb-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD v0.2 SOURCE-VERIFIED CUMULATIVE REDLINE</span>
+                <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${riskCls}">${esc(r.overall_risk_level || "HIGH")} RISK</span>
+              </div>
+              <h3 class="text-lg font-bold">${esc(r.project_title || "Cumulative Addendum Redline")}</h3>
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">${chainPills}</div>
+            </div>
+            <button type="button" onclick="exportSpecGuardCsv()" class="shrink-0 px-4 py-2 rounded-xl bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold">Export Redline CSV &darr;</button>
+          </div>
+
+          <p class="text-xs sm:text-sm text-secondary leading-relaxed">${esc(r.executive_summary || "")}</p>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+            <div class="rounded-xl bg-subtle border border-hairline p-3.5"><div class="text-[10px] uppercase text-tertiary">Governing Changes</div><div class="text-xl font-bold mt-1">${changes.length}</div></div>
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3.5"><div class="text-[10px] uppercase text-amber-800 dark:text-amber-300">Superseded Clauses</div><div class="text-xl font-bold text-amber-800 dark:text-amber-300 mt-1">${supCount}</div></div>
+            <div class="rounded-xl bg-red-500/10 border border-red-500/30 p-3.5"><div class="text-[10px] uppercase text-red-700 dark:text-red-300">Cost &amp; Schedule Traps</div><div class="text-xl font-bold text-red-700 dark:text-red-300 mt-1">${trapsCount}</div></div>
+            <div class="rounded-xl badge-active p-3.5"><div class="text-[10px] uppercase">Verified Citations</div><div class="text-xl font-bold mt-1">${citePct}% <span class="text-[11px] font-normal">(${verifiedCites}/${totalCites})</span></div></div>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-hairline">
+            <div class="flex flex-wrap items-center gap-1.5" id="sg-sev-filters">
+              ${["ALL", "CRITICAL_COST", "SCHEDULE_TRAP", "SCOPE_SHIFT", "CLARIFICATION"].map((sv) =>
+                `<button type="button" data-sg-sev="${sv}" onclick="setSgFilter('sev','${sv}')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] border transition-colors ${sgState.sevFilter === sv ? "bg-[#2E8B57] text-white border-[#2E8B57]" : "bg-subtle border-hairline text-secondary"}">${sv === "ALL" ? "All" : sv.replace("_", " ")}</button>`
+              ).join("")}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs font-mono text-amber-800 dark:text-amber-300 cursor-pointer">
+                <input type="checkbox" ${sgState.supersededOnly ? "checked" : ""} onchange="setSgFilter('sup', this.checked)" />
+                SUPERSEDES only
+              </label>
+              <input type="search" oninput="setSgFilter('q', this.value)" placeholder="Filter CSI, trade, clause..." class="rounded-lg px-3 py-1.5 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+            </div>
+          </div>
+
+          <div id="sg-changes-list" class="space-y-3"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-hairline text-xs">
+            <div class="rounded-xl bg-subtle border border-hairline p-4 space-y-2">
+              <div class="font-mono text-[11px] uppercase font-bold text-amber-800 dark:text-amber-300">Mandatory Addendum Acknowledgments</div>
+              <ul class="space-y-1.5 text-secondary">${ackHtml}</ul>
+            </div>
+            <div class="rounded-xl bg-subtle border border-hairline p-4 space-y-2">
+              <div class="font-mono text-[11px] uppercase font-bold accent-text">Pre-Bid Estimator Checklist</div>
+              <ul class="space-y-1.5 text-secondary">${chkHtml}</ul>
+            </div>
+          </div>
+        </div>`;
+      renderSpecGuardChanges();
+    }
+
+    function renderSpecGuardChanges() {
+      const container = document.getElementById("sg-changes-list");
+      const r = sgState.report;
+      if (!container || !r) return;
+
+      document.querySelectorAll("[data-sg-sev]").forEach((btn) => {
+        const active = btn.getAttribute("data-sg-sev") === sgState.sevFilter;
+        btn.className = "px-2.5 py-1 rounded-lg font-mono text-[11px] border transition-colors " + (active ? "bg-[#2E8B57] text-white border-[#2E8B57]" : "bg-subtle border-hairline text-secondary");
+      });
+
+      const filtered = (r.changes || []).filter((c) => {
+        if (sgState.sevFilter !== "ALL" && c.risk_severity !== sgState.sevFilter) return false;
+        if (sgState.supersededOnly && !c.supersedes_addendum) return false;
+        if (sgState.searchText) {
+          const hay = `${c.id} ${c.title} ${c.csi_division || ""} ${c.csi_section || ""} ${(c.impacted_trades || []).join(" ")} ${c.was_summary} ${c.now_summary} ${c.addendum_quote || ""} ${c.base_quote || ""}`.toLowerCase();
+          if (!hay.includes(sgState.searchText)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-subtle border border-hairline text-xs text-secondary text-center">No changes match the active filter.</div>`;
+        return;
+      }
+
+      const sevStyle = {
+        CRITICAL_COST: "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35",
+        SCHEDULE_TRAP: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35",
+        SCOPE_SHIFT: "bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/35",
+        CLARIFICATION: "bg-subtle text-secondary border-hairline",
+      };
+
+      container.innerHTML = filtered.map((c) => {
+        const sCls = sevStyle[c.risk_severity] || sevStyle.CLARIFICATION;
+        const supBadge = c.supersedes_addendum
+          ? `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40">SUPERSEDES ${esc(c.supersedes_addendum)}${c.supersedes_page ? " p." + esc(c.supersedes_page) : ""}</span>`
+          : "";
+        const citeBadge = c.citation_verified
+          ? `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold badge-active">✓ VERIFIED CITATIONS</span>`
+          : `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/35">⚠ CHECK SOURCE PAGE</span>`;
+        const revTimeline = c.supersedes_addendum ? `
+          <div class="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3 space-y-1.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Superseding Clause History (${esc(c.supersedes_addendum)} p.${esc(c.supersedes_page || "?")} &rarr; ${esc(c.source_addendum)} p.${esc(c.addendum_page)})</div>
+            ${(c.revision_history || []).length ? `<div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">${c.revision_history.map((h) => `<span class="px-2 py-0.5 rounded surface-card">${esc(h)}</span>`).join('<span class="text-tertiary">&rarr;</span>')}</div>` : ""}
+            ${c.supersedes_quote ? `<blockquote class="font-mono text-[11px] text-secondary border-l-2 border-amber-500 pl-2.5 italic">Superseded (${esc(c.supersedes_addendum)} p.${esc(c.supersedes_page || "?")}): "${esc(c.supersedes_quote)}"</blockquote>` : ""}
+          </div>` : "";
+        return `
+          <article class="rounded-xl surface-card p-4 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-xs font-bold">${esc(c.id)}</span>
+                  <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${sCls}">${esc(c.risk_severity)}</span>
+                  ${supBadge}
+                  ${citeBadge}
+                </div>
+                <h4 class="text-sm font-bold">${esc(c.title)}</h4>
+                <div class="font-mono text-[10px] text-tertiary">${esc((c.impacted_trades || []).join(" · "))}${c.csi_division ? " · " + esc(c.csi_division) : ""}${c.csi_section ? " (Sec " + esc(c.csi_section) + ")" : ""}</div>
+              </div>
+            </div>
+            ${revTimeline}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="rounded-lg bg-subtle border border-hairline p-3 space-y-1.5">
+                <div class="font-mono text-[10px] uppercase font-bold text-secondary">WAS — ${c.base_page ? `Base p.${esc(c.base_page)}` : "Net-New in Addendum"}</div>
+                <p class="text-xs">${esc(c.was_summary)}</p>
+                ${c.base_quote ? `<blockquote class="font-mono text-[11px] text-secondary border-l-2 border-hairline pl-2.5 italic">"${esc(c.base_quote)}"</blockquote>` : ""}
+              </div>
+              <div class="rounded-lg bg-subtle border border-[#2E8B57]/40 p-3 space-y-1.5">
+                <div class="font-mono text-[10px] uppercase font-bold accent-text">NOW (CONTROLLING) — ${esc(c.source_addendum || c.addendum_doc)} p.${esc(c.addendum_page)}</div>
+                <p class="text-xs font-medium">${esc(c.now_summary)}</p>
+                ${c.addendum_quote ? `<blockquote class="font-mono text-[11px] text-secondary border-l-2 border-[#2E8B57] pl-2.5 italic">"${esc(c.addendum_quote)}"</blockquote>` : ""}
+              </div>
+            </div>
+            <div class="text-xs text-secondary"><strong class="text-ink dark:text-white">Estimator Impact:</strong> ${esc(c.cost_schedule_impact)}</div>
+          </article>`;
+      }).join("");
+    }
+
+    async function pollSpecGuardJob(jobId, key, startedMs) {
+      const out = document.getElementById("out-diff");
+      try {
+        const r = await fetch(API_BASE + "/v1/rfp/jobs/" + encodeURIComponent(jobId), {
+          headers: { Authorization: "Bearer " + key },
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+        const elapsed = ((Date.now() - startedMs) / 1000).toFixed(0);
+        if (j.status === "COMPLETED" && j.result) {
+          sgState.report = j.result.report || j.result;
+          sgState.csvSummary = j.result.csv_summary || "";
+          out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">SpecGuard v0.2 complete (${elapsed}s) — ${esc((sgState.report.changes || []).length)} verified change(s).</div>`;
+          renderSpecGuardReport();
+          return;
+        }
+        if (j.status === "FAILED") {
+          out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 font-mono">Job failed: ${esc(j.error || "Unknown error")}</div>`;
+          return;
+        }
+        out.innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono text-secondary">Processing ${esc(jobId)} (${esc(j.status || "PENDING")}) · ${elapsed}s elapsed...</div>`;
+        sgState.pollTimer = setTimeout(() => pollSpecGuardJob(jobId, key, startedMs), 3000);
+      } catch (err) {
+        out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">${esc(err.message)}</div>`;
+      }
+    }
+
     async function runSpecGuardDiff(ev) {
       ev.preventDefault();
+      if (sgState.pollTimer) clearTimeout(sgState.pollTimer);
       const out = document.getElementById("out-diff");
       const key = getSavedKey();
       if (!key) {
-        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">Paste your bsh_... API key above to submit PDFs to SpecGuard (POST /v1/rfp/diff).</div>`;
+        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">Paste your bsh_... API key above to run live PDFs through SpecGuard v0.2 (POST /v1/rfp/diff), or click "Load Verified Sample" to inspect an example immediately.</div>`;
         return;
       }
-      const baseFile = document.getElementById("sg-base").files[0];
-      const addFiles = Array.from(document.getElementById("sg-addenda").files || []).slice(0, 5);
-      if (!baseFile || !addFiles.length) return;
+      if (!sgState.baseFile || !sgState.addendaFiles.length) {
+        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">Select 1 Base PDF and 1–5 Addendum PDFs first.</div>`;
+        return;
+      }
+      const totalBytes = sgState.baseFile.size + sgState.addendaFiles.reduce((s, f) => s + f.size, 0);
+      if (totalBytes > SPECGUARD_MAX_TOTAL) {
+        out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">Combined PDFs (${fmtBytesMb(totalBytes)}) exceed the 45 MB limit.</div>`;
+        return;
+      }
       const fd = new FormData();
-      fd.append("base", baseFile);
-      addFiles.forEach((f) => fd.append("addenda", f));
+      fd.append("base", sgState.baseFile);
+      sgState.addendaFiles.slice(0, 5).forEach((f) => fd.append("addenda", f));
       fd.append("lang", lang);
-      out.innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono">Uploading PDFs to SpecGuard 96GB GPU worker...</div>`;
+      out.innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono">Uploading ${1 + sgState.addendaFiles.length} PDF(s) (${fmtBytesMb(totalBytes)}) to SpecGuard v0.2...</div>`;
       try {
         const r = await fetch(API_BASE + "/v1/rfp/diff", { method: "POST", headers: { Authorization: "Bearer " + key }, body: fd });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
-        out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">Queued job ${esc(j.job_id)} — poll ${esc(API_BASE + j.poll_url)} (free)</div>`;
         refreshAccountPill();
+        out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">Queued ${esc(j.job_id)} — polling for verified redline...</div>`;
+        pollSpecGuardJob(j.job_id, key, Date.now());
       } catch (err) {
         out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">${esc(err.message)}</div>`;
       }
@@ -1056,6 +1669,8 @@
     }
 
     applyLang();
+    wireSpecGuardDropzones();
+    refreshSpecGuardFilesUI();
     renderPreRfp(PREVIEW_DATA.prerfp, true);
     renderIncumbents(PREVIEW_DATA.incumbents, true);
     renderBenchmarks(PREVIEW_DATA.benchmarks, true);

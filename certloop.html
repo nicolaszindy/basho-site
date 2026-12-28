@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bashō CertLoop — US &amp; Canada COI, CNESST &amp; WSIB Subcontractor Compliance</title>
+  <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
+  <meta name="description" content="Bashō CertLoop: Cross-border US ACORD 25 COI & endorsement audit, Quebec CNESST 3-stage compliance (Validation, Suivi, Attestation), Ontario WSIB 90-day quarterly cadence verification, verbatim page citations, human sign-off guardrails, EN/FR auto-chase previews & AP Payment-Hold CSV exports." />
+  <link rel="canonical" href="https://basho.ca/certloop.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            paper: '#F3F1EB',
+            ink: '#141413',
+            slateMuted: '#5A5853',
+            hairline: '#E4E0D8',
+            forest: '#2E8B57',
+            obsidian: '#0D0E10',
+            graphite: '#15171A',
+            darkBorder: '#26292E',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F1EB;
+      --border-hairline: #E4E0D8;
+      --border-strong: #CFC9BC;
+      --text-primary: #141413;
+      --text-secondary: #5A5853;
+      --text-tertiary: #848078;
+      --accent-primary: #2E8B57;
+      --accent-primary-bg: rgba(46, 139, 87, 0.12);
+      --accent-primary-border: rgba(46, 139, 87, 0.30);
+    }
+    html.dark {
+      --bg-canvas: #0D0E10;
+      --bg-surface: #15171A;
+      --bg-subtle: #1C1F24;
+      --border-hairline: #26292E;
+      --border-strong: #383D45;
+      --text-primary: #F2F0EB;
+      --text-secondary: #A19F99;
+      --text-tertiary: #73726E;
+    }
+    body { background-color: var(--bg-canvas); color: var(--text-primary); font-family: 'Chakra Petch', system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.2s ease, color 0.2s ease; }
+    .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-hairline); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .surface-card-hover:hover { border-color: var(--border-strong); box-shadow: 0 12px 30px -16px rgba(20, 20, 19, 0.09); }
+    .bg-subtle { background-color: var(--bg-subtle); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-tertiary { color: var(--text-tertiary); }
+    .border-hairline { border-color: var(--border-hairline); }
+    .accent-text { color: var(--accent-primary); }
+    .badge-active { color: var(--accent-primary); background-color: var(--accent-primary-bg); border: 1px solid var(--accent-primary-border); }
+    mark.cite-mark { background-color: rgba(245, 158, 11, 0.38); color: inherit; padding: 1px 3px; border-radius: 3px; outline: 1px solid rgba(217, 119, 6, 0.65); }
+  </style>
+<!-- basho-mobile-css -->
+<style>
+  @media (max-width: 768px) {
+    html, body { max-width: 100%; overflow-x: hidden; }
+    header > div { height: auto !important; padding: 0.45rem 1rem !important; flex-wrap: wrap !important; }
+    header nav { order: 3; display: flex !important; flex: 0 0 100%; width: 100%; justify-content: center !important; flex-wrap: wrap; gap: 0.5rem 1.25rem !important; margin-top: 0.35rem !important; padding: 0.5rem 0 !important; border-top: 1px solid #e2dfd7; }
+    .dark header nav { border-top-color: #2a2d33; }
+    input, textarea, select { font-size: 16px !important; }
+    .overflow-x-auto { -webkit-overflow-scrolling: touch; max-width: 100%; }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#2E8B57]/15 selection:text-[#2E8B57]">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF9F6]/90 dark:bg-[#0D0E10]/90 border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus:outline-none">
+        <svg width="42" height="42" class="w-[42px] h-[42px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
+        <span class="font-bold text-lg tracking-tight">Bashō <span class="accent-text font-mono text-xs uppercase ml-1">CertLoop</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#2E8B57]" aria-label="Primary">
+        <a href="#workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.matrix">Compliance Matrix</a>
+        <a href="#live-verifier" onclick="switchClTab('verifier')" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.verifier">Live Verifier</a>
+        <a href="#pricing" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.pricing">Pricing</a>
+        <a href="/bid-desk.html" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/#xray-workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-medium transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium transition-all">FR</button>
+        </div>
+        <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HERO -->
+    <section class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-6">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
+            <span class="w-2 h-2 rounded-full bg-[#2E8B57]"></span>
+            <span data-i18n="hero.eyebrow">US + Canada Subcontractor Compliance · ACORD 25 · Quebec CNESST · Ontario WSIB</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]" data-i18n="hero.h1">
+            Audit COIs, CNESST attestations &amp; WSIB clearances with verbatim citations.
+          </h1>
+          <p class="text-base sm:text-lg text-secondary leading-relaxed" data-i18n="hero.subtitle">
+            Catch CGL limit shortfalls, missing Waiver of Subrogation endorsements (CG 24 04), expiring Quebec CNESST 3-stage certificates (Art. 316 LATMP), and Ontario WSIB 90-day quarterly renewals — with mandatory human sign-off and 1-click AP Payment-Hold CSV exports.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#workspace" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="hero.ctaDemo">Explore Instant Demo &rarr;</a>
+            <a href="#live-verifier" onclick="switchClTab('verifier')" class="px-5 py-2.5 rounded-xl text-xs font-semibold surface-card surface-card-hover transition-colors" data-i18n="hero.ctaLive">Verify Live PDF ($1.00) &rarr;</a>
+            <a href="#pricing" class="px-4 py-2.5 rounded-xl text-xs font-mono surface-card surface-card-hover transition-colors" data-i18n="hero.ctaPricing">Plans from $199/mo &rarr;</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 font-mono text-xs">
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-xl font-bold accent-text">100%</div>
+            <div class="text-secondary mt-1" data-i18n="kpi.cites">Verbatim Page Citation Audit</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-xl font-bold">3 Stages</div>
+            <div class="text-secondary mt-1" data-i18n="kpi.cnesst">Quebec CNESST Lifecycle (Art. 316)</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-xl font-bold">90-Day</div>
+            <div class="text-secondary mt-1" data-i18n="kpi.wsib">Ontario WSIB Quarterly Cadence</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-xl font-bold">HITL</div>
+            <div class="text-secondary mt-1" data-i18n="kpi.hitl">Mandatory Human Sign-Off Guardrail</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CERTLOOP WORKSPACE -->
+    <section id="workspace" class="py-12 sm:py-16 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="ws.eyebrow">Interactive Compliance Workspace</div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="ws.title">Instant Cross-Border Demo &amp; Live PDF Verifier</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="downloadPaymentHoldCsv(true)" class="px-3.5 py-2 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="btn.exportHolds">Export Payment-Hold CSV &darr;</button>
+            <button type="button" onclick="downloadPaymentHoldCsv(false)" class="px-3.5 py-2 rounded-xl text-xs font-mono bg-subtle border border-hairline hover:border-[#2E8B57]" data-i18n="btn.exportAll">Full AP Register CSV</button>
+          </div>
+        </div>
+
+        <!-- Human-in-the-Loop Guardrail Banner -->
+        <div class="rounded-2xl p-4 bg-[#2E8B57]/10 border border-[#2E8B57]/30 text-xs leading-relaxed">
+          <strong class="accent-text font-mono uppercase" data-i18n="hitl.badge">HUMAN-IN-THE-LOOP GUARDRAIL:</strong>
+          <span class="text-secondary ml-1" data-i18n="hitl.desc">CertLoop strictly separates automated audit suggestions from final compliance approval (human_signoff_required: true). Every flagged limit shortfall, missing endorsement, or statutory clearance expiry cites an exact verbatim PDF quote and page number for human sign-off prior to payment release or hold.</span>
+        </div>
+
+        <!-- Workspace Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist">
+          <button id="cl-tbtn-matrix" type="button" onclick="switchClTab('matrix')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors" data-i18n="tab.matrix">1. Compliance Matrix (Instant Demo)</button>
+          <button id="cl-tbtn-chase" type="button" onclick="switchClTab('chase')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.chase">2. EN / FR Auto-Chase Preview</button>
+          <button id="cl-tbtn-verifier" type="button" onclick="switchClTab('verifier')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.verifier">3. Live PDF Verifier (API)</button>
+        </div>
+
+        <!-- TAB 1: COMPLIANCE MATRIX -->
+        <div id="cl-panel-matrix" class="cl-panel space-y-5">
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
+            <div class="surface-card rounded-xl p-3.5"><div class="text-[10px] uppercase text-tertiary" data-i18n="m.total">Total Vendors</div><div id="cl-kpi-total" class="text-2xl font-bold mt-1">3</div></div>
+            <div class="surface-card rounded-xl p-3.5"><div class="text-[10px] uppercase accent-text" data-i18n="m.active">Active / Compliant</div><div id="cl-kpi-active" class="text-2xl font-bold accent-text mt-1">1</div></div>
+            <div class="surface-card rounded-xl p-3.5"><div class="text-[10px] uppercase text-amber-700 dark:text-amber-300" data-i18n="m.expiring">Expiring &lt;30d</div><div id="cl-kpi-expiring" class="text-2xl font-bold text-amber-700 dark:text-amber-300 mt-1">1</div></div>
+            <div class="surface-card rounded-xl p-3.5"><div class="text-[10px] uppercase text-red-700 dark:text-red-300" data-i18n="m.noncomp">Non-Compliant</div><div id="cl-kpi-noncomp" class="text-2xl font-bold text-red-700 dark:text-red-300 mt-1">1</div></div>
+            <div class="surface-card rounded-xl p-3.5"><div class="text-[10px] uppercase text-red-700 dark:text-red-300" data-i18n="m.hold">Payment Hold</div><div id="cl-kpi-hold" class="text-2xl font-bold text-red-700 dark:text-red-300 mt-1">0</div></div>
+            <div class="surface-card rounded-xl p-3.5"><div class="text-[10px] uppercase text-secondary" data-i18n="m.pending">Pending Sign-Off</div><div id="cl-kpi-pending" class="text-2xl font-bold mt-1">3</div></div>
+          </div>
+
+          <!-- Filters Toolbar -->
+          <div class="surface-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" id="cl-status-filters">
+              <button type="button" data-status="ALL" onclick="setClStatusFilter('ALL')" class="cl-sf px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2E8B57] text-white" data-i18n="f.all">All</button>
+              <button type="button" data-status="ACTIVE" onclick="setClStatusFilter('ACTIVE')" class="cl-sf px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle border border-hairline text-secondary" data-i18n="f.active">Active</button>
+              <button type="button" data-status="EXPIRING_SOON" onclick="setClStatusFilter('EXPIRING_SOON')" class="cl-sf px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle border border-hairline text-secondary" data-i18n="f.expiring">Expiring &lt;30d</button>
+              <button type="button" data-status="NON_COMPLIANT" onclick="setClStatusFilter('NON_COMPLIANT')" class="cl-sf px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle border border-hairline text-secondary" data-i18n="f.noncomp">Non-Compliant</button>
+              <button type="button" data-status="PAYMENT_HOLD" onclick="setClStatusFilter('PAYMENT_HOLD')" class="cl-sf px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle border border-hairline text-secondary" data-i18n="f.hold">Payment Hold</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="cl-country-filter" onchange="renderMatrix()" class="rounded-lg px-3 py-1.5 text-xs bg-subtle border border-hairline">
+                <option value="ALL">All Jurisdictions (US + CA)</option>
+                <option value="US">United States (ACORD 25)</option>
+                <option value="CA">Canada (CNESST / WSIB)</option>
+              </select>
+              <input id="cl-search" type="search" oninput="renderMatrix()" placeholder="Search vendor, trade, RBQ, NEQ, WSIB..." class="rounded-lg px-3 py-1.5 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+            </div>
+          </div>
+
+          <!-- Compliance Matrix Table -->
+          <div class="surface-card rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+                  <tr>
+                    <th class="py-3 px-4" data-i18n="th.vendor">Subcontractor &amp; IDs</th>
+                    <th class="py-3 px-4" data-i18n="th.project">Project &amp; Requirements</th>
+                    <th class="py-3 px-4" data-i18n="th.doc">Document &amp; Statutory Stage</th>
+                    <th class="py-3 px-4" data-i18n="th.limits">Limits / Expiry</th>
+                    <th class="py-3 px-4" data-i18n="th.auto">Auto-Audit Suggestion</th>
+                    <th class="py-3 px-4" data-i18n="th.signoff">Human Sign-Off &amp; Status</th>
+                    <th class="py-3 px-4 text-right" data-i18n="th.actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cl-matrix-tbody" class="divide-y divide-[var(--border-hairline)]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EN / FR AUTO-CHASE PREVIEW -->
+        <div id="cl-panel-chase" class="cl-panel hidden space-y-4">
+          <div class="surface-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-4">
+              <div>
+                <div class="font-mono text-[11px] uppercase accent-text font-semibold" data-i18n="ch.eyebrow">BILINGUAL AUTO-CHASE DRAFT ENGINE · DRY-RUN PREVIEW</div>
+                <h3 class="text-lg font-bold mt-0.5" data-i18n="ch.title">Automated 30d / 14d / 7d / Expired / Gap-Correction Notices</h3>
+                <p class="text-xs text-secondary mt-1" data-i18n="ch.sub">Preview exact EN or FR vendor reminders citing verified certificate page quotes and statutory requirements (CNESST Art. 316 LATMP / WSIB 90-day cadence). Zero live emails are sent from this demo.</p>
+              </div>
+              <button type="button" onclick="copyChaseDraft()" class="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="ch.copy">Copy Draft Text</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="ch.vendor">Subcontractor</label>
+                <select id="ch-vendor" onchange="renderChasePreview()" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline"></select>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="ch.tier">Chase Tier</label>
+                <select id="ch-tier" onchange="renderChasePreview()" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="AUTO">Auto-detect from audit</option>
+                  <option value="GAP_CORRECTION">Gap Correction</option>
+                  <option value="30D">30-Day Reminder</option>
+                  <option value="14D">14-Day Reminder</option>
+                  <option value="7D">7-Day Urgent</option>
+                  <option value="EXPIRED">Expired / Hold Warning</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="ch.lang">Draft Language</label>
+                <div class="grid grid-cols-2 gap-1.5 font-mono text-xs">
+                  <button id="ch-lang-en" type="button" onclick="setChaseLang('en')" class="py-2 rounded-lg font-semibold bg-[#2E8B57] text-white">English (EN)</button>
+                  <button id="ch-lang-fr" type="button" onclick="setChaseLang('fr')" class="py-2 rounded-lg font-medium bg-subtle border border-hairline text-secondary">Français (FR)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-subtle border border-hairline p-4 space-y-2 text-xs">
+              <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] border-b border-hairline pb-2.5">
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-bold">PREVIEW ONLY (NO EMAIL SENT)</span>
+                <span><strong class="text-secondary">To:</strong> <span id="ch-to">—</span></span>
+                <span><strong class="text-secondary">Subject:</strong> <span id="ch-subject" class="font-semibold text-ink dark:text-white">—</span></span>
+              </div>
+              <pre id="ch-body" class="whitespace-pre-wrap font-mono text-xs leading-relaxed text-secondary pt-1"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LIVE PDF VERIFIER -->
+        <div id="cl-panel-verifier" class="cl-panel hidden space-y-5">
+          <div id="live-verifier" class="surface-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+            <label for="cl-api-key" class="font-mono text-xs uppercase tracking-wider text-secondary whitespace-nowrap" data-i18n="lv.keyLabel">API Key (bsh_...)</label>
+            <div class="flex-1 flex items-center gap-2">
+              <input id="cl-api-key" type="password" autocomplete="off" placeholder="bsh_... (shared with basho.ca X-Ray & Bid-Desk)" class="flex-1 rounded-lg px-3.5 py-2 text-xs font-mono bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+              <button type="button" onclick="saveClKey()" class="px-3.5 py-2 rounded-lg bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold" data-i18n="lv.saveKey">Save Key</button>
+              <button type="button" onclick="clearClKey()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs text-secondary hover:text-red-600" data-i18n="lv.clearKey">Clear</button>
+            </div>
+            <span id="cl-account-pill" class="hidden px-3 py-1.5 rounded-full font-mono text-[11px] badge-active whitespace-nowrap"></span>
+          </div>
+
+          <form class="surface-card rounded-2xl p-6 space-y-5" onsubmit="runLiveCertLoopVerify(event)">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-4">
+              <div>
+                <div class="font-mono text-[11px] uppercase accent-text font-semibold">POST https://api.basho.ca/v1/certloop/verify ($1.00 / Bearer or x402)</div>
+                <h3 class="text-lg font-bold mt-1" data-i18n="lv.title">Upload &amp; Verify Real COI / CNESST / WSIB PDF</h3>
+                <p class="text-xs text-secondary mt-0.5" data-i18n="lv.sub">3-stage deterministic + structured extraction + hard verbatim citation verification. Uploaded PDFs are auto-purged upon completion (max 24h retention).</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="lv.preset">Jurisdiction Template</label>
+                <select id="lv-preset" onchange="applyCertPreset()" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="US_ACORD">US ACORD 25 ($2M/$4M CGL + AI + WOS)</option>
+                  <option value="QC_CNESST">Quebec CNESST (Attestation — Final Payment)</option>
+                  <option value="ON_WSIB">Ontario WSIB (90-Day Quarterly Clearance)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="lv.projCode">Project Code</label>
+                <input id="lv-proj-code" type="text" value="PRJ-US-001" class="w-full rounded-lg px-3 py-2 text-xs font-mono bg-subtle border border-hairline" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="lv.gcName">General Contractor / Principal</label>
+                <input id="lv-gc-name" type="text" value="Northstar Commercial Builders LLC" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1">CGL Each Occ ($)</label>
+                <input id="lv-cgl-occ" type="number" min="0" step="500000" value="2000000" class="w-full rounded-lg px-3 py-2 text-xs font-mono bg-subtle border border-hairline" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1">CGL Aggregate ($)</label>
+                <input id="lv-cgl-agg" type="number" min="0" step="500000" value="4000000" class="w-full rounded-lg px-3 py-2 text-xs font-mono bg-subtle border border-hairline" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="lv.statutory">Statutory Clearance</label>
+                <select id="lv-statutory" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="NONE">NONE (US COI)</option>
+                  <option value="CNESST">CNESST (Quebec)</option>
+                  <option value="WSIB">WSIB (Ontario)</option>
+                  <option value="WCB">WCB (Other CA)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="lv.cnesstStage">CNESST Stage</label>
+                <select id="lv-cnesst-stage" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="">N/A</option>
+                  <option value="VALIDATION_CONFORMITE">1. Validation (Pre-Contract)</option>
+                  <option value="SUIVI_CONFORMITE">2. Suivi (Mid-Contract)</option>
+                  <option value="ATTESTATION_CONFORMITE">3. Attestation (Final Payment)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 text-xs">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="lv-ai" type="checkbox" checked />
+                <span data-i18n="lv.reqAi">Require Additional Insured (CG 20 10 / CG 20 37)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="lv-wos" type="checkbox" checked />
+                <span data-i18n="lv.reqWos">Require Waiver of Subrogation (CG 24 04)</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="lv.pdfLabel">Certificate PDF (ACORD 25 / Endorsement / CNESST / WSIB, &le;25 MB) *</label>
+              <input id="lv-file" type="file" accept=".pdf,application/pdf" required class="w-full text-xs font-mono file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border file:border-hairline file:bg-subtle file:text-xs" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="lv-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="lv.submitBtn">Run Live Certificate Verification ($1.00) &rarr;</button>
+              <span class="text-[11px] font-mono text-tertiary" data-i18n="lv.pollNote">Polls GET /v1/certloop/jobs/:id automatically &middot; human_signoff_required: true</span>
+            </div>
+            <div id="lv-status" class="text-xs"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING (US + CANADA) -->
+    <section id="pricing" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-2xl">
+          <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="price.eyebrow">CertLoop SaaS Plans · US &amp; Canada</div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1" data-i18n="price.title">Flat Cross-Border Compliance Pricing for General Contractors</h2>
+          <p class="text-sm text-secondary mt-2" data-i18n="price.subtitle">One platform covering US ACORD 25 COIs &amp; endorsements alongside Quebec CNESST 3-stage attestations and Ontario WSIB quarterly clearances. No per-certificate surcharges.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+          <!-- Growth $199/mo -->
+          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase text-secondary" data-i18n="p1.tag">Growth</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline" data-i18n="p1.cap">Up to 75 active vendors</span>
+              </div>
+              <div>
+                <div class="text-3xl font-bold">$199 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="p1.sub">For regional GCs &amp; project managers tracking up to 75 active subcontractors across unlimited projects.</p>
+              </div>
+              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f1">US ACORD 25 COI + CG 20 10 / CG 20 37 / CG 24 04 endorsement audit</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f2">Quebec CNESST 3-stage verification (Validation, Suivi, Attestation)</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f3">Ontario WSIB 90-day quarterly expiry tracking (20th Feb/May/Aug/Nov)</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f4">Verbatim page citations, human sign-off trail &amp; AP Payment-Hold CSV</span></li>
+              </ul>
+            </div>
+            <a href="mailto:nicolas@basho.ca?subject=CertLoop%20Growth%20Pilot%20(%24199%2Fmo%20%C2%B7%2075%20vendors)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold text-center surface-card hover:border-[#2E8B57] transition-colors" data-i18n="p1.btn">Start Pilot (Growth — $199/mo) &rarr;</a>
+          </div>
+
+          <!-- Scale $449/mo -->
+          <div class="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-6 border-2 border-[#2E8B57] shadow-md">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase accent-text font-semibold" data-i18n="p2.tag">Scale</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded badge-active font-semibold" data-i18n="p2.cap">Up to 300 active vendors</span>
+              </div>
+              <div>
+                <div class="text-3xl font-bold">$449 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
+                <p class="text-xs text-secondary mt-1.5" data-i18n="p2.sub">For multi-project commercial GCs managing up to 300 active subcontractors across US &amp; Canadian portfolios.</p>
+              </div>
+              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f1">Everything in Growth + multi-project coverage templates &amp; waivers</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f2">Bilingual EN/FR automated 30d/14d/7d/expired renewal chase workflows</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f3">AP Payment-Hold CSV exports formatted for Procore, Sage &amp; Vista</span></li>
+                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f4">Paired 36-registry Bashō Vendor Risk X-Ray &amp; RBQ/AMP escalation</span></li>
+              </ul>
+            </div>
+            <a href="mailto:nicolas@basho.ca?subject=CertLoop%20Scale%20Pilot%20(%24449%2Fmo%20%C2%B7%20300%20vendors)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold text-center bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p2.btn">Start Pilot (Scale — $449/mo) &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-hairline py-8 text-xs text-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>© 2026–2027 Bashō Intelligence · <a href="mailto:nicolas@basho.ca" class="font-mono hover:underline">nicolas@basho.ca</a></div>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="/" class="hover:text-ink dark:hover:text-white">X-Ray Home</a>
+        <a href="/bid-desk.html" class="hover:text-ink dark:hover:text-white">Bid-Desk</a>
+        <a href="/briefs/" class="hover:text-ink dark:hover:text-white">Regional Briefs</a>
+        <a href="/terms.html" class="hover:text-ink dark:hover:text-white">Terms</a>
+        <a href="/privacy.html" class="hover:text-ink dark:hover:text-white">Privacy (Law 25)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIDE-BY-SIDE GAP REVIEW MODAL -->
+  <div id="cl-review-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
+    <div class="surface-card rounded-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-hairline flex items-start justify-between gap-3">
+        <div>
+          <h3 id="rm-title" class="text-base sm:text-lg font-bold">Vendor Side-by-Side Compliance Review</h3>
+          <div id="rm-sub" class="text-xs text-secondary font-mono mt-0.5"></div>
+        </div>
+        <button type="button" onclick="closeReviewModal()" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-sm hover:text-red-600" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="rm-banner" class="px-5 py-3 bg-subtle border-b border-hairline grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+
+      <div class="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
+        <!-- Left Pane: Gaps, CNESST/WSIB Regulatory, Fields, Citations -->
+        <div class="overflow-y-auto p-5 space-y-5 text-xs">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-mono text-[11px] uppercase font-bold text-secondary">Flagged Compliance Gaps</h4>
+              <span id="rm-cite-badge" class="px-2 py-0.5 rounded-full font-mono text-[10px] badge-active font-bold"></span>
+            </div>
+            <div id="rm-gaps" class="space-y-2.5"></div>
+          </div>
+
+          <div id="rm-regulatory" class="space-y-2"></div>
+
+          <div class="space-y-2">
+            <h4 class="font-mono text-[11px] uppercase font-bold text-secondary">Extracted Fields vs. Project Requirements</h4>
+            <div id="rm-fields" class="overflow-x-auto"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-mono text-[11px] uppercase font-bold text-secondary">Verified Evidence Citations</h4>
+            <div id="rm-evidence" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Right Pane: Paginated Certificate Text Viewer with Highlight -->
+        <div class="flex flex-col overflow-hidden bg-subtle/40">
+          <div class="px-4 py-2.5 border-b border-hairline flex items-center justify-between gap-2 text-xs font-mono">
+            <span id="rm-doc-filename" class="truncate text-secondary">certificate.pdf</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="stepReviewPage(-1)" class="px-2 py-1 rounded bg-subtle border border-hairline">&larr; Prev</button>
+              <span id="rm-page-ind" class="px-2">Page 1 / 1</span>
+              <button type="button" onclick="stepReviewPage(1)" class="px-2 py-1 rounded bg-subtle border border-hairline">Next &rarr;</button>
+            </div>
+          </div>
+          <pre id="rm-text-pane" class="flex-1 overflow-y-auto p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-secondary"></pre>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-hairline bg-subtle flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <input id="rm-reviewer" type="text" value="Compliance Officer" placeholder="Reviewer name" class="rounded-lg px-3 py-1.5 text-xs surface-card w-44" />
+          <input id="rm-notes" type="text" placeholder="Optional human sign-off / payment hold notes..." class="rounded-lg px-3 py-1.5 text-xs surface-card flex-1 min-w-[180px]" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="recordHumanDecision('APPROVED')" class="px-3.5 py-2 rounded-xl bg-[#2E8B57] hover:bg-[#257347] text-white font-semibold">Approve &amp; Release</button>
+          <button type="button" onclick="recordHumanDecision('REQUEST_CORRECTION')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold">Request Correction</button>
+          <button type="button" onclick="recordHumanDecision('PAYMENT_HOLD')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold">Place Payment Hold</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cl-toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10] text-xs font-mono shadow-xl"></div>
+
+  <script>
+    const API_BASE = "https://api.basho.ca";
+    const KEY_STORAGE = "basho-api-key";
+    const LIABILITY_NOTICE = "AUTO-AUDIT SUGGESTION ONLY — HUMAN SIGN-OFF REQUIRED. CertLoop automated extraction and rule checks assist compliance review and do not constitute legal advice or formal insurance coverage verification. A qualified compliance officer must review the source certificate, endorsements, and statutory clearance before approving payment release.";
+
+    let lang = "en";
+    try {
+      const sl = localStorage.getItem("basho-lang");
+      if (sl === "fr" || (!sl && (navigator.language || "").toLowerCase().startsWith("fr"))) lang = "fr";
+    } catch (e) {}
+
+    const I18N = {
+      en: {
+        "nav.matrix": "Compliance Matrix",
+        "nav.verifier": "Live Verifier",
+        "nav.pricing": "Pricing",
+        "nav.biddesk": "Bid-Desk",
+        "nav.xray": "Vendor X-Ray",
+        "hero.eyebrow": "US + Canada Subcontractor Compliance · ACORD 25 · Quebec CNESST · Ontario WSIB",
+        "hero.h1": "Audit COIs, CNESST attestations & WSIB clearances with verbatim citations.",
+        "hero.subtitle": "Catch CGL limit shortfalls, missing Waiver of Subrogation endorsements (CG 24 04), expiring Quebec CNESST 3-stage certificates (Art. 316 LATMP), and Ontario WSIB 90-day quarterly renewals — with mandatory human sign-off and 1-click AP Payment-Hold CSV exports.",
+        "hero.ctaDemo": "Explore Instant Demo →",
+        "hero.ctaLive": "Verify Live PDF ($1.00) →",
+        "hero.ctaPricing": "Plans from $199/mo →",
+        "kpi.cites": "Verbatim Page Citation Audit",
+        "kpi.cnesst": "Quebec CNESST Lifecycle (Art. 316)",
+        "kpi.wsib": "Ontario WSIB Quarterly Cadence",
+        "kpi.hitl": "Mandatory Human Sign-Off Guardrail",
+        "ws.eyebrow": "Interactive Compliance Workspace",
+        "ws.title": "Instant Cross-Border Demo & Live PDF Verifier",
+        "btn.exportHolds": "Export Payment-Hold CSV ↓",
+        "btn.exportAll": "Full AP Register CSV",
+        "hitl.badge": "HUMAN-IN-THE-LOOP GUARDRAIL:",
+        "hitl.desc": "CertLoop strictly separates automated audit suggestions from final compliance approval (human_signoff_required: true). Every flagged limit shortfall, missing endorsement, or statutory clearance expiry cites an exact verbatim PDF quote and page number for human sign-off prior to payment release or hold.",
+        "tab.matrix": "1. Compliance Matrix (Instant Demo)",
+        "tab.chase": "2. EN / FR Auto-Chase Preview",
+        "tab.verifier": "3. Live PDF Verifier (API)",
+        "m.total": "Total Vendors",
+        "m.active": "Active / Compliant",
+        "m.expiring": "Expiring <30d",
+        "m.noncomp": "Non-Compliant",
+        "m.hold": "Payment Hold",
+        "m.pending": "Pending Sign-Off",
+        "f.all": "All",
+        "f.active": "Active",
+        "f.expiring": "Expiring <30d",
+        "f.noncomp": "Non-Compliant",
+        "f.hold": "Payment Hold",
+        "th.vendor": "Subcontractor & IDs",
+        "th.project": "Project & Requirements",
+        "th.doc": "Document & Statutory Stage",
+        "th.limits": "Limits / Expiry",
+        "th.auto": "Auto-Audit Suggestion",
+        "th.signoff": "Human Sign-Off & Status",
+        "th.actions": "Actions",
+        "ch.eyebrow": "BILINGUAL AUTO-CHASE DRAFT ENGINE · DRY-RUN PREVIEW",
+        "ch.title": "Automated 30d / 14d / 7d / Expired / Gap-Correction Notices",
+        "ch.sub": "Preview exact EN or FR vendor reminders citing verified certificate page quotes and statutory requirements (CNESST Art. 316 LATMP / WSIB 90-day cadence). Zero live emails are sent from this demo.",
+        "ch.copy": "Copy Draft Text",
+        "ch.vendor": "Subcontractor",
+        "ch.tier": "Chase Tier",
+        "ch.lang": "Draft Language",
+        "lv.keyLabel": "API Key (bsh_...)",
+        "lv.saveKey": "Save Key",
+        "lv.clearKey": "Clear",
+        "lv.title": "Upload & Verify Real COI / CNESST / WSIB PDF",
+        "lv.sub": "3-stage deterministic + structured extraction + hard verbatim citation verification. Uploaded PDFs are auto-purged upon completion (max 24h retention).",
+        "lv.preset": "Jurisdiction Template",
+        "lv.projCode": "Project Code",
+        "lv.gcName": "General Contractor / Principal",
+        "lv.statutory": "Statutory Clearance",
+        "lv.cnesstStage": "CNESST Stage",
+        "lv.reqAi": "Require Additional Insured (CG 20 10 / CG 20 37)",
+        "lv.reqWos": "Require Waiver of Subrogation (CG 24 04)",
+        "lv.pdfLabel": "Certificate PDF (ACORD 25 / Endorsement / CNESST / WSIB, <=25 MB) *",
+        "lv.submitBtn": "Run Live Certificate Verification ($1.00) →",
+        "lv.pollNote": "Polls GET /v1/certloop/jobs/:id automatically · human_signoff_required: true",
+        "price.eyebrow": "CertLoop SaaS Plans · US & Canada",
+        "price.title": "Flat Cross-Border Compliance Pricing for General Contractors",
+        "price.subtitle": "One platform covering US ACORD 25 COIs & endorsements alongside Quebec CNESST 3-stage attestations and Ontario WSIB quarterly clearances. No per-certificate surcharges.",
+        "p1.tag": "Growth",
+        "p1.cap": "Up to 75 active vendors",
+        "p1.sub": "For regional GCs & project managers tracking up to 75 active subcontractors across unlimited projects.",
+        "p1.f1": "US ACORD 25 COI + CG 20 10 / CG 20 37 / CG 24 04 endorsement audit",
+        "p1.f2": "Quebec CNESST 3-stage verification (Validation, Suivi, Attestation)",
+        "p1.f3": "Ontario WSIB 90-day quarterly expiry tracking (20th Feb/May/Aug/Nov)",
+        "p1.f4": "Verbatim page citations, human sign-off trail & AP Payment-Hold CSV",
+        "p1.btn": "Start Pilot (Growth — $199/mo) →",
+        "p2.tag": "Scale",
+        "p2.cap": "Up to 300 active vendors",
+        "p2.sub": "For multi-project commercial GCs managing up to 300 active subcontractors across US & Canadian portfolios.",
+        "p2.f1": "Everything in Growth + multi-project coverage templates & waivers",
+        "p2.f2": "Bilingual EN/FR automated 30d/14d/7d/expired renewal chase workflows",
+        "p2.f3": "AP Payment-Hold CSV exports formatted for Procore, Sage & Vista",
+        "p2.f4": "Paired 36-registry Bashō Vendor Risk X-Ray & RBQ/AMP escalation",
+        "p2.btn": "Start Pilot (Scale — $449/mo) →",
+      },
+      fr: {
+        "nav.matrix": "Matrice de conformité",
+        "nav.verifier": "Vérificateur PDF",
+        "nav.pricing": "Tarifs",
+        "nav.biddesk": "Bid-Desk",
+        "nav.xray": "Rayon-X Fournisseurs",
+        "hero.eyebrow": "Conformité sous-traitants É.-U. + Canada · ACORD 25 · CNESST Québec · WSIB Ontario",
+        "hero.h1": "Vérifiez vos COI, attestations CNESST et certificats WSIB avec citations mot à mot.",
+        "hero.subtitle": "Détectez les insuffisances CGL, les avenants manquants (CG 24 04), les attestations CNESST à 3 étapes expirant bientôt (art. 316 LATMP) et le cycle trimestriel WSIB de 90 jours — avec validation humaine obligatoire et export CSV Retenue de paiement.",
+        "hero.ctaDemo": "Explorer la démo instantanée →",
+        "hero.ctaLive": "Vérifier un PDF en direct (1,00 $) →",
+        "hero.ctaPricing": "Forfaits dès 199 $/mois →",
+        "kpi.cites": "Citations mot à mot vérifiées",
+        "kpi.cnesst": "Cycle CNESST en 3 étapes (art. 316)",
+        "kpi.wsib": "Cadence trimestrielle WSIB (90 j)",
+        "kpi.hitl": "Validation humaine obligatoire",
+        "ws.eyebrow": "Espace de conformité interactif",
+        "ws.title": "Démo transfrontalière instantanée & Vérificateur PDF en direct",
+        "btn.exportHolds": "Exporter CSV Retenues de paiement ↓",
+        "btn.exportAll": "Registre AP complet (CSV)",
+        "hitl.badge": "GARDE-FOU VALIDATION HUMAINE :",
+        "hitl.desc": "CertLoop sépare strictement les suggestions automatisées de l'approbation finale (human_signoff_required: true). Chaque écart de couverture, avenant manquant ou échéance cite exactement la page et le texte verbatim du PDF avant toute libération ou retenue de paiement.",
+        "tab.matrix": "1. Matrice de conformité (Démo)",
+        "tab.chase": "2. Aperçu relances FR / EN",
+        "tab.verifier": "3. Vérificateur PDF en direct (API)",
+        "m.total": "Sous-traitants",
+        "m.active": "Conformes / Actifs",
+        "m.expiring": "Expire <30 j",
+        "m.noncomp": "Non conformes",
+        "m.hold": "Retenue paiement",
+        "m.pending": "Attente signature",
+        "f.all": "Tous",
+        "f.active": "Conformes",
+        "f.expiring": "Expire <30 j",
+        "f.noncomp": "Non conformes",
+        "f.hold": "Retenue",
+        "th.vendor": "Sous-traitant et identifiants",
+        "th.project": "Projet et exigences",
+        "th.doc": "Document et étape légale",
+        "th.limits": "Plafonds / Échéance",
+        "th.auto": "Suggestion auto-audit",
+        "th.signoff": "Validation humaine et statut",
+        "th.actions": "Actions",
+        "ch.eyebrow": "MOTEUR DE RELANCE BILINGUE · APERÇU SIMULÉ",
+        "ch.title": "Avis automatisés 30 j / 14 j / 7 j / Expiré / Correction d'écart",
+        "ch.sub": "Prévisualisez les courriels FR ou EN citant les extraits vérifiés du certificat et les obligations CNESST (art. 316 LATMP) / WSIB. Aucun courriel réel n'est transmis depuis cette démo.",
+        "ch.copy": "Copier le brouillon",
+        "ch.vendor": "Sous-traitant",
+        "ch.tier": "Niveau de relance",
+        "ch.lang": "Langue du brouillon",
+        "lv.keyLabel": "Clé API (bsh_...)",
+        "lv.saveKey": "Enregistrer",
+        "lv.clearKey": "Effacer",
+        "lv.title": "Téléverser et vérifier un PDF COI / CNESST / WSIB",
+        "lv.sub": "Vérification en 3 étapes (extraction déterministe + structurée + citations mot à mot). Les PDF téléversés sont purgés automatiquement après analyse (rétention max. 24 h).",
+        "lv.preset": "Modèle de juridiction",
+        "lv.projCode": "Code projet",
+        "lv.gcName": "Entrepreneur général / Donneur d'ouvrage",
+        "lv.statutory": "Attestation légale",
+        "lv.cnesstStage": "Étape CNESST",
+        "lv.reqAi": "Exiger Assuré additionnel (CG 20 10 / CG 20 37)",
+        "lv.reqWos": "Exiger Renonciation à la subrogation (CG 24 04)",
+        "lv.pdfLabel": "Certificat PDF (ACORD 25 / Avenant / CNESST / WSIB, <=25 Mo) *",
+        "lv.submitBtn": "Lancer la vérification en direct (1,00 $) →",
+        "lv.pollNote": "Interroge GET /v1/certloop/jobs/:id automatiquement · human_signoff_required: true",
+        "price.eyebrow": "Forfaits SaaS CertLoop · É.-U. et Canada",
+        "price.title": "Tarification transfrontalière fixe pour entrepreneurs généraux",
+        "price.subtitle": "Une seule plateforme couvrant les COI ACORD 25 américains, les 3 étapes CNESST au Québec et les décharges trimestrielles WSIB en Ontario. Aucun frais par certificat.",
+        "p1.tag": "Croissance",
+        "p1.cap": "Jusqu'à 75 sous-traitants actifs",
+        "p1.sub": "Pour les entrepreneurs généraux gérant jusqu'à 75 sous-traitants actifs sur projets illimités.",
+        "p1.f1": "Audit COI ACORD 25 + avenants CG 20 10 / CG 20 37 / CG 24 04",
+        "p1.f2": "Vérification CNESST Québec en 3 étapes (Validation, Suivi, Attestation)",
+        "p1.f3": "Suivi trimestriel WSIB Ontario de 90 jours (20 fév./mai/août/nov.)",
+        "p1.f4": "Citations mot à mot, piste de validation humaine et CSV Retenues AP",
+        "p1.btn": "Démarrer un pilote (Croissance — 199 $/mois) →",
+        "p2.tag": "Échelle",
+        "p2.cap": "Jusqu'à 300 sous-traitants actifs",
+        "p2.sub": "Pour les entrepreneurs généraux multi-projets gérant jusqu'à 300 sous-traitants (É.-U. et Canada).",
+        "p2.f1": "Tout Croissance + modèles multi-projets et gestion des dérogations",
+        "p2.f2": "Relances bilingues FR/EN automatisées (30 j / 14 j / 7 j / expiré)",
+        "p2.f3": "Exports CSV Retenues AP prêts pour Procore, Sage et Vista",
+        "p2.f4": "Escalade Rayon-X Bashō 36 registres (RBQ, AMP, CNESST, sanctions)",
+        "p2.btn": "Démarrer un pilote (Échelle — 449 $/mois) →",
+      },
+    };
+
+    /* Pre-loaded verified static benchmark fixtures (US ACORD 25, QC CNESST Attestation, ON WSIB Clearance) */
+    const DEMO_VENDORS = [
+      {
+        id: "demo-us-acord",
+        name: "Apex Structural Steel LLC",
+        trade: "Structural Steel",
+        contact_name: "Marcus Vance",
+        email: "compliance@apexsteel-example.us",
+        preferred_lang: "en",
+        country: "US",
+        province_state: "NY",
+        project_code: "PRJ-US-001",
+        project_name: "Hudson River Medical Center Expansion",
+        gc_name: "Northstar Commercial Builders LLC",
+        project_currency: "USD",
+        req_cgl_each_occurrence: 2000000,
+        req_cgl_aggregate: 4000000,
+        req_auto_limit: 1000000,
+        req_umbrella_limit: 5000000,
+        req_workers_comp: 1000000,
+        req_additional_insured: true,
+        req_waiver_of_subrogation: true,
+        req_statutory_clearance: "NONE",
+        cnesst_required_stage: null,
+        status: "NON_COMPLIANT",
+        payment_hold: false,
+        decision: "PENDING_HUMAN_SIGNOFF",
+        reviewer_name: null,
+        decision_notes: "",
+        decided_at: null,
+        document: {
+          filename: "us_acord25_apex_steel.pdf",
+          doc_type: "ACORD_25_COI",
+          cnesst_stage: null,
+          wsib_quarter_cycle: null,
+          pages: [
+            {
+              page_number: 1,
+              text: "ACORD 25 (2016/03) — CERTIFICATE OF LIABILITY INSURANCE\nDATE (MM/DD/YYYY): 06/02/2026 | THIS CERTIFICATE IS ISSUED AS A MATTER OF INFORMATION ONLY\nPRODUCER: Empire Risk & Surety Brokers, LLC — 120 Delaware Ave, Suite 400, Buffalo, NY 14202\nINSURED: Apex Structural Steel LLC — 410 Niagara Industrial Pkwy, Buffalo, NY 14207\nINSURER A : Travelers Indemnity Company   NAIC # 25658\nINSURER B : Liberty Mutual Fire Insurance Co.   NAIC # 23035\nINSURER C : Hartford Casualty Insurance Co.   NAIC # 29424\n\nCOVERAGES — CERTIFICATE NUMBER: AC25-NY-2026-04918\nA | COMMERCIAL GENERAL LIABILITY (Occur) | ADDL INSD: Y | SUBR WVD: N | CGL-2026-88412 | 06/01/2026 - 06/01/2027\n    EACH OCCURRENCE: $1,000,000\n    GENERAL AGGREGATE: $2,000,000\nB | AUTOMOBILE LIABILITY (Any Auto) | ADDL INSD: Y | SUBR WVD: Y | AUT-2026-44109 | 06/01/2026 - 06/01/2027\n    COMBINED SINGLE LIMIT: $1,000,000\nA | UMBRELLA LIAB (Occur) | ADDL INSD: Y | SUBR WVD: Y | UMB-2026-99301 | 06/01/2026 - 06/01/2027\n    EACH OCCURRENCE: $5,000,000 | AGGREGATE: $5,000,000\nC | WORKERS COMPENSATION & EMPLOYERS' LIAB | SUBR WVD: Y | WCP-2026-77154 | 06/01/2026 - 06/01/2027\n    PER STATUTE | E.L. EACH ACCIDENT: $1,000,000\n\nDESCRIPTION OF OPERATIONS:\nProject: PRJ-US-001 — Hudson River Medical Center Expansion, Albany, NY (Structural Steel Subcontract).\nAdditional Insured: INCLUDED — Northstar Commercial Builders LLC is named as Additional Insured per CG 20 10 and CG 20 37.\nWaiver of Subrogation (CGL): SUBR WVD: N — Waiver of Subrogation (CG 24 04) is NOT INCLUDED on policy CGL-2026-88412.\nCERTIFICATE HOLDER: Northstar Commercial Builders LLC, 250 Hudson Plaza, Suite 900, Albany, NY 12207",
+            },
+            {
+              page_number: 2,
+              text: "POLICY ENDORSEMENT SCHEDULE — POLICY CGL-2026-88412\nInsured: Apex Structural Steel LLC | Carrier: Travelers Indemnity Company (NAIC # 25658)\n\n1. Form CG 20 10 04 13 — Additional Insured (Scheduled Person): ATTACHED & INCLUDED.\n   Scheduled Organization: Northstar Commercial Builders LLC (Project PRJ-US-001).\n2. Form CG 20 37 04 13 — Additional Insured (Completed Operations): ATTACHED & INCLUDED.\n3. Form CG 24 04 05 09 — Waiver of Transfer of Rights of Recovery Against Others to Us:\n   Waiver of Subrogation (CG 24 04): NOT INCLUDED — requires separate underwriting approval and endorsement fee.\n4. Primary CGL Limits Confirmation:\n   Policy CGL-2026-88412 Limit Schedule: EACH OCCURRENCE $1,000,000 | GENERAL AGGREGATE $2,000,000 (Eff 06/01/2026 - Exp 06/01/2027).",
+            },
+          ],
+        },
+        extraction: {
+          auto_audit_status: "SUGGEST_PAYMENT_HOLD",
+          human_signoff_required: true,
+          earliest_expiry_date: "2027-06-01",
+          days_to_expiry: 156,
+          citations_total: 7,
+          citations_verified: 7,
+          citation_accuracy_pct: 100.0,
+          audit_summary: "Auto-Audit Suggestion: PAYMENT HOLD — 3 compliance gap(s) flagged (CGL Each Occurrence $1M vs $2M; CGL General Aggregate $2M vs $4M; Missing CG 24 04 Waiver of Subrogation). Human sign-off required.",
+          structured_fields: {
+            doc_type: "ACORD_25_COI",
+            insured_name: "Apex Structural Steel LLC",
+            certificate_holder: "Northstar Commercial Builders LLC",
+            insurers: [
+              { letter: "A", name: "Travelers Indemnity Company", naic: "25658" },
+              { letter: "B", name: "Liberty Mutual Fire Insurance Co.", naic: "23035" },
+              { letter: "C", name: "Hartford Casualty Insurance Co.", naic: "29424" },
+            ],
+            policies: [
+              { coverage_type: "CGL", policy_number: "CGL-2026-88412", each_occurrence: 1000000, general_aggregate: 2000000, expiration_date: "2027-06-01" },
+              { coverage_type: "AUTO", policy_number: "AUT-2026-44109", combined_single_limit: 1000000, expiration_date: "2027-06-01" },
+              { coverage_type: "UMBRELLA", policy_number: "UMB-2026-99301", each_occurrence: 5000000, general_aggregate: 5000000, expiration_date: "2027-06-01" },
+              { coverage_type: "WORKERS_COMP", policy_number: "WCP-2026-77154", workers_comp_el_each_accident: 1000000, expiration_date: "2027-06-01" },
+            ],
+            additional_insured_included: true,
+            additional_insured_forms: ["CG 20 10", "CG 20 37"],
+            waiver_of_subrogation_included: false,
+            waiver_of_subrogation_forms: [],
+            clearance: null,
+            evidence_citations: [
+              { field: "CGL_EACH_OCCURRENCE", value: "$1,000,000", page_number: 1, verbatim_quote: "EACH OCCURRENCE: $1,000,000", quote_verified: true },
+              { field: "CGL_GENERAL_AGGREGATE", value: "$2,000,000", page_number: 1, verbatim_quote: "GENERAL AGGREGATE: $2,000,000", quote_verified: true },
+              { field: "ADDITIONAL_INSURED", value: "Included (CG 20 10, CG 20 37)", page_number: 1, verbatim_quote: "Additional Insured: INCLUDED — Northstar Commercial Builders LLC is named as Additional Insured per CG 20 10 and CG 20 37.", quote_verified: true },
+              { field: "WAIVER_OF_SUBROGATION", value: "NOT INCLUDED", page_number: 1, verbatim_quote: "Waiver of Subrogation (CG 24 04) is NOT INCLUDED on policy CGL-2026-88412.", quote_verified: true },
+            ],
+          },
+          gaps: [
+            {
+              gap_code: "CGL_EACH_OCCURRENCE_SHORTFALL",
+              severity: "CRITICAL",
+              category: "LIMIT_SHORTFALL",
+              title: "CGL Each Occurrence shortfall ($1,000,000 vs required $2,000,000)",
+              expected: ">= $2,000,000",
+              found: "$1,000,000 (shortfall $1,000,000)",
+              page_number: 1,
+              verbatim_quote: "EACH OCCURRENCE: $1,000,000",
+              quote_verified: true,
+              source_stage: "BOTH_VERIFIED",
+              auto_audit_recommendation: "Hold payment until insured increases primary CGL Each Occurrence to >= $2,000,000 or GC risk officer approves excess layer.",
+            },
+            {
+              gap_code: "CGL_AGGREGATE_SHORTFALL",
+              severity: "HIGH",
+              category: "LIMIT_SHORTFALL",
+              title: "CGL General Aggregate shortfall ($2,000,000 vs required $4,000,000)",
+              expected: ">= $4,000,000",
+              found: "$2,000,000",
+              page_number: 1,
+              verbatim_quote: "GENERAL AGGREGATE: $2,000,000",
+              quote_verified: true,
+              source_stage: "BOTH_VERIFIED",
+              auto_audit_recommendation: "Require revised ACORD 25 meeting >= $4,000,000 CGL General Aggregate.",
+            },
+            {
+              gap_code: "MISSING_WAIVER_OF_SUBROGATION",
+              severity: "HIGH",
+              category: "ENDORSEMENT_MISSING",
+              title: "Missing Waiver of Subrogation endorsement (CG 24 04)",
+              expected: "Waiver of Subrogation = Included (SUBR WVD = Y / CG 24 04)",
+              found: "Not included (SUBR WVD = N / CG 24 04 not attached)",
+              page_number: 2,
+              verbatim_quote: "Waiver of Subrogation (CG 24 04): NOT INCLUDED — requires separate underwriting approval and endorsement fee.",
+              quote_verified: true,
+              source_stage: "DETERMINISTIC_GUARDRAIL",
+              auto_audit_recommendation: "Request CG 24 04 Waiver of Subrogation endorsement from Travelers Indemnity Company before project approval.",
+            },
+          ],
+        },
+      },
+      {
+        id: "demo-qc-cnesst",
+        name: "Mécanique Laurentienne Inc.",
+        trade: "Mechanical / HVAC",
+        contact_name: "Sophie Gagnon",
+        email: "conformite@mecaniquelaurentienne-example.ca",
+        preferred_lang: "fr",
+        country: "CA",
+        province_state: "QC",
+        rbq_license: "5742-1908-01",
+        neq: "1174829301",
+        cnesst_employer_number: "8942105-01",
+        project_code: "PRJ-QC-001",
+        project_name: "Centre sportif Saint-Laurent (Phase Finale)",
+        gc_name: "Construction Boréal Inc.",
+        project_currency: "CAD",
+        req_cgl_each_occurrence: 5000000,
+        req_cgl_aggregate: 5000000,
+        req_auto_limit: 2000000,
+        req_umbrella_limit: 0,
+        req_workers_comp: 0,
+        req_additional_insured: true,
+        req_waiver_of_subrogation: false,
+        req_statutory_clearance: "CNESST",
+        cnesst_required_stage: "ATTESTATION_CONFORMITE",
+        status: "EXPIRING_SOON",
+        payment_hold: false,
+        decision: "PENDING_HUMAN_SIGNOFF",
+        reviewer_name: null,
+        decision_notes: "",
+        decided_at: null,
+        document: {
+          filename: "qc_cnesst_attestation_boreal.pdf",
+          doc_type: "CNESST_CLEARANCE",
+          cnesst_stage: "ATTESTATION_CONFORMITE",
+          wsib_quarter_cycle: null,
+          pages: [
+            {
+              page_number: 1,
+              text: "CNESST — ATTESTATION DE CONFORMITÉ\nCommission des normes, de l'équité, de la santé et de la sécurité du travail (Québec)\nÉtape du contrat : Attestation de conformité (paiement final / libération de la retenue — art. 316 LATMP)\nNuméro d'attestation : CNESST-ATT-2026-884192\nEmployeur : Mécanique Laurentienne Inc.\nAdresse : 6420, boul. Métropolitain Est, Montréal (Québec) H1S 1A7\nNEQ : 1174829301\nLicence RBQ : 5742-1908-01\nNuméro d'employeur : 8942105-01\nDonneur d'ouvrage : Construction Boréal Inc.\nProjet visé : PRJ-QC-001 — Centre sportif Saint-Laurent (Phase Finale)\nDate de délivrance : 2026-10-07 (7 octobre 2026)\nValide jusqu'au : 2027-01-05 (5 janvier 2027)\n\nSTATUT DE CONFORMITÉ DE L'EMPLOYEUR\nL'employeur Mécanique Laurentienne Inc. est en règle avec la CNESST à la date de délivrance.\nToutes les déclarations de salaires et cotisations exigibles ont été acquittées pour la période.\n\nCYCLE DES 3 ÉTAPES DE CONFORMITÉ CNESST\n1. Validation de conformité : vérifiée avant la signature du contrat (pré-contrat).\n2. Suivi de l'état de conformité : suivi continu en cours d'exécution des travaux.\n3. Attestation de conformité : exigée au paiement final pour libérer la retenue (art. 316 LATMP).",
+            },
+          ],
+        },
+        extraction: {
+          auto_audit_status: "SUGGEST_EXPIRING_CHASE",
+          human_signoff_required: true,
+          earliest_expiry_date: "2027-01-05",
+          days_to_expiry: 9,
+          citations_total: 5,
+          citations_verified: 5,
+          citation_accuracy_pct: 100.0,
+          audit_summary: "Auto-Audit Suggestion: EXPIRING CHASE — CNESST Attestation de conformité expires in 9 days (2027-01-05). Human sign-off required before holdback release.",
+          structured_fields: {
+            doc_type: "CNESST_CLEARANCE",
+            insured_name: "Mécanique Laurentienne Inc.",
+            certificate_holder: "Construction Boréal Inc.",
+            insurers: [],
+            policies: [],
+            clearance: {
+              authority: "CNESST",
+              certificate_number: "CNESST-ATT-2026-884192",
+              account_number: "8942105-01",
+              neq: "1174829301",
+              rbq_license: "5742-1908-01",
+              cnesst_stage: "ATTESTATION_CONFORMITE",
+              account_status: "EN RÈGLE / IN GOOD STANDING",
+              in_good_standing: true,
+              valid_from: "2026-10-07",
+              valid_to: "2027-01-05",
+            },
+            evidence_citations: [
+              { field: "cnesst_stage", value: "ATTESTATION_CONFORMITE", page_number: 1, verbatim_quote: "Attestation de conformité (paiement final / libération de la retenue — art. 316 LATMP)", quote_verified: true },
+              { field: "account_status", value: "EN RÈGLE", page_number: 1, verbatim_quote: "L'employeur Mécanique Laurentienne Inc. est en règle avec la CNESST à la date de délivrance.", quote_verified: true },
+              { field: "valid_to", value: "2027-01-05", page_number: 1, verbatim_quote: "Valide jusqu'au : 2027-01-05 (5 janvier 2027)", quote_verified: true },
+              { field: "certificate_number", value: "CNESST-ATT-2026-884192", page_number: 1, verbatim_quote: "Numéro d'attestation : CNESST-ATT-2026-884192", quote_verified: true },
+            ],
+          },
+          gaps: [
+            {
+              gap_code: "EXPIRING_WITHIN_14D",
+              severity: "HIGH",
+              category: "EXPIRY",
+              title: "CNESST expiring in 9 day(s) (2027-01-05)",
+              expected: "> 30 days remaining validity",
+              found: "Expires 2027-01-05 (9 days left)",
+              page_number: 1,
+              verbatim_quote: "Valide jusqu'au : 2027-01-05 (5 janvier 2027)",
+              quote_verified: true,
+              source_stage: "BOTH_VERIFIED",
+              auto_audit_recommendation: "Request renewed CNESST Attestation de conformité before 2027-01-05 prior to releasing final payment holdback.",
+            },
+          ],
+        },
+      },
+      {
+        id: "demo-on-wsib",
+        name: "Trillium Commercial Electrical Ltd.",
+        trade: "Electrical",
+        contact_name: "David Patel",
+        email: "safety@trilliumelectrical-example.ca",
+        preferred_lang: "en",
+        country: "CA",
+        province_state: "ON",
+        wsib_account_number: "4829104",
+        project_code: "PRJ-ON-001",
+        project_name: "Ottawa Transit Operations Facility",
+        gc_name: "Maple Ridge Constructors Inc.",
+        project_currency: "CAD",
+        req_cgl_each_occurrence: 5000000,
+        req_cgl_aggregate: 5000000,
+        req_auto_limit: 2000000,
+        req_umbrella_limit: 0,
+        req_workers_comp: 0,
+        req_additional_insured: true,
+        req_waiver_of_subrogation: false,
+        req_statutory_clearance: "WSIB",
+        cnesst_required_stage: null,
+        status: "ACTIVE",
+        payment_hold: false,
+        decision: "PENDING_HUMAN_SIGNOFF",
+        reviewer_name: null,
+        decision_notes: "",
+        decided_at: null,
+        document: {
+          filename: "on_wsib_clearance_trillium.pdf",
+          doc_type: "WSIB_CLEARANCE",
+          cnesst_stage: null,
+          wsib_quarter_cycle: "2026-11-20_to_2027-02-20",
+          pages: [
+            {
+              page_number: 1,
+              text: "WORKPLACE SAFETY AND INSURANCE BOARD (WSIB) — ONTARIO\nCLEARANCE CERTIFICATE | Issued under Section 141, Workplace Safety and Insurance Act, 1997\nClearance Certificate Number: WSIB-CLR-2026Q4-77319\nContractor: Trillium Commercial Electrical Ltd.\nContractor Address: 1850 Matheson Blvd East, Mississauga, ON L4W 0B3\nPrincipal: Maple Ridge Constructors Inc.\nProject: PRJ-ON-001 — Ottawa Transit Operations Facility\nWSIB Account Number: 4829104\nFirm Number: 9182745\nAccount Status: ACTIVE — IN GOOD STANDING (All premiums paid and reporting up to date)\nValid from: 2026-11-20 (November 20, 2026)\nValid until: 2027-02-20 (February 20, 2027)\n\nQUARTERLY CLEARANCE VALIDITY CADENCE (ONTARIO WSIB)\nWSIB Clearance Certificates are valid for up to 90 days and follow the quarterly renewal\ncadence expiring on the 20th of February, May, August, and November.\nCurrent Cycle: 2026-11-20 through 2027-02-20. Principal liability waived during validity window.",
+            },
+          ],
+        },
+        extraction: {
+          auto_audit_status: "SUGGEST_APPROVE",
+          human_signoff_required: true,
+          earliest_expiry_date: "2027-02-20",
+          days_to_expiry: 55,
+          citations_total: 4,
+          citations_verified: 4,
+          citation_accuracy_pct: 100.0,
+          audit_summary: "Auto-Audit Suggestion: APPROVE — Ontario WSIB Clearance meets all checked project requirements (valid until 2027-02-20, 55d remaining, quarterly cadence valid). Human sign-off required.",
+          structured_fields: {
+            doc_type: "WSIB_CLEARANCE",
+            insured_name: "Trillium Commercial Electrical Ltd.",
+            certificate_holder: "Maple Ridge Constructors Inc.",
+            insurers: [],
+            policies: [],
+            clearance: {
+              authority: "WSIB",
+              certificate_number: "WSIB-CLR-2026Q4-77319",
+              account_number: "4829104",
+              firm_number: "9182745",
+              account_status: "ACTIVE — IN GOOD STANDING",
+              in_good_standing: true,
+              valid_from: "2026-11-20",
+              valid_to: "2027-02-20",
+              wsib_quarterly_cadence_valid: true,
+              wsib_quarter_cycle: "2026-11-20_to_2027-02-20",
+            },
+            evidence_citations: [
+              { field: "certificate_number", value: "WSIB-CLR-2026Q4-77319", page_number: 1, verbatim_quote: "Clearance Certificate Number: WSIB-CLR-2026Q4-77319", quote_verified: true },
+              { field: "account_status", value: "ACTIVE — IN GOOD STANDING", page_number: 1, verbatim_quote: "Account Status: ACTIVE — IN GOOD STANDING (All premiums paid and reporting up to date)", quote_verified: true },
+              { field: "valid_from", value: "2026-11-20", page_number: 1, verbatim_quote: "Valid from: 2026-11-20 (November 20, 2026)", quote_verified: true },
+              { field: "valid_to", value: "2027-02-20", page_number: 1, verbatim_quote: "Valid until: 2027-02-20 (February 20, 2027)", quote_verified: true },
+            ],
+          },
+          gaps: [],
+        },
+      },
+    ];
+
+    const clState = {
+      vendors: JSON.parse(JSON.stringify(DEMO_VENDORS)),
+      statusFilter: "ALL",
+      chaseLang: "en",
+      activeVendorId: null,
+      reviewPage: 1,
+      highlightQuote: "",
+      pollTimer: null,
+    };
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function fmtMoney(val, currency = "USD") {
+      if (val === null || val === undefined || val === "") return "—";
+      const prefix = currency === "CAD" ? "CA$" : "$";
+      return prefix + Number(val).toLocaleString("en-US");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("cl-toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function getSavedKey() {
+      try { return (localStorage.getItem(KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+    }
+
+    function saveClKey() {
+      const val = (document.getElementById("cl-api-key").value || "").trim();
+      if (!val) return;
+      try { localStorage.setItem(KEY_STORAGE, val); } catch (e) {}
+      refreshAccountPill();
+      showToast(lang === "fr" ? "Clé API enregistrée." : "API key saved.");
+    }
+
+    function clearClKey() {
+      try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
+      document.getElementById("cl-api-key").value = "";
+      refreshAccountPill();
+    }
+
+    async function refreshAccountPill() {
+      const k = getSavedKey();
+      const pill = document.getElementById("cl-account-pill");
+      const inp = document.getElementById("cl-api-key");
+      if (!k) {
+        if (pill) pill.classList.add("hidden");
+        return;
+      }
+      if (inp) inp.value = k;
+      try {
+        const r = await fetch(API_BASE + "/v1/account", { headers: { Authorization: "Bearer " + k } });
+        if (r.ok) {
+          const acc = await r.json();
+          pill.textContent = acc.plan_label + " · $" + Number(acc.balance_usd || 0).toFixed(2) + " USD";
+          pill.classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key && dict[key]) el.textContent = dict[key];
+      });
+      const enBtn = document.getElementById("btn-lang-en");
+      const frBtn = document.getElementById("btn-lang-fr");
+      enBtn.className = "px-2.5 py-1 rounded-md font-medium transition-all " + (lang === "en" ? "bg-[#2E8B57] text-white" : "text-secondary");
+      frBtn.className = "px-2.5 py-1 rounded-md font-medium transition-all " + (lang === "fr" ? "bg-[#2E8B57] text-white" : "text-secondary");
+    }
+
+    function setLang(l) {
+      lang = l === "fr" ? "fr" : "en";
+      try { localStorage.setItem("basho-lang", lang); } catch (e) {}
+      applyLang();
+      renderMatrix();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("basho-theme", isDark ? "dark" : "light"); } catch (e) {}
+    }
+
+    function switchClTab(id) {
+      document.querySelectorAll(".cl-panel").forEach((el) => el.classList.add("hidden"));
+      document.querySelectorAll(".cl-tab").forEach((btn) => {
+        btn.className = "cl-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors";
+      });
+      const panel = document.getElementById("cl-panel-" + id);
+      const btn = document.getElementById("cl-tbtn-" + id);
+      if (panel) panel.classList.remove("hidden");
+      if (btn) btn.className = "cl-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors";
+      if (id === "chase") renderChasePreview();
+    }
+
+    function setClStatusFilter(st) {
+      clState.statusFilter = st;
+      document.querySelectorAll(".cl-sf").forEach((b) => {
+        const active = b.getAttribute("data-status") === st;
+        b.className = "cl-sf px-3 py-1.5 rounded-lg text-xs " + (active ? "font-semibold bg-[#2E8B57] text-white" : "font-medium bg-subtle border border-hairline text-secondary");
+      });
+      renderMatrix();
+    }
+
+    function pillHtml(text, tone) {
+      const map = {
+        green: "badge-active",
+        amber: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35",
+        red: "bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/35",
+        crimson: "bg-red-600 text-white",
+        neutral: "bg-subtle text-secondary border border-hairline",
+      };
+      return `<span class="inline-block px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${map[tone] || map.neutral}">${esc(text)}</span>`;
+    }
+
+    function statusBadge(st) {
+      const m = {
+        ACTIVE: ["Active / Compliant", "green"],
+        EXPIRING_SOON: ["Expiring <30d", "amber"],
+        NON_COMPLIANT: ["Non-Compliant", "red"],
+        PAYMENT_HOLD: ["Payment Hold", "crimson"],
+      };
+      const [lbl, tone] = m[st] || [st, "neutral"];
+      return pillHtml(lbl, tone);
+    }
+
+    function autoBadge(st) {
+      const m = {
+        SUGGEST_APPROVE: ["Auto: Suggest Approve", "green"],
+        SUGGEST_EXPIRING_CHASE: ["Auto: Suggest Chase", "amber"],
+        SUGGEST_CORRECTION: ["Auto: Suggest Correction", "red"],
+        SUGGEST_PAYMENT_HOLD: ["Auto: Suggest Hold", "red"],
+      };
+      const [lbl, tone] = m[st] || [st, "neutral"];
+      return pillHtml(lbl, tone);
+    }
+
+    function signoffBadge(dec) {
+      const m = {
+        PENDING_HUMAN_SIGNOFF: ["Human Sign-Off Required", "amber"],
+        APPROVED: ["Human Approved ✓", "green"],
+        REQUEST_CORRECTION: ["Correction Requested", "amber"],
+        PAYMENT_HOLD: ["Human Payment Hold", "crimson"],
+      };
+      const [lbl, tone] = m[dec] || [dec, "neutral"];
+      return pillHtml(lbl, tone);
+    }
+
+    function docStageHtml(doc) {
+      const labels = {
+        ACORD_25_COI: "ACORD 25 COI",
+        ENDORSEMENT_PDF: "Endorsement PDF",
+        CNESST_CLEARANCE: "Quebec CNESST",
+        WSIB_CLEARANCE: "Ontario WSIB",
+        WCB_CLEARANCE: "Provincial WCB",
+      };
+      let sub = "";
+      if (doc.cnesst_stage) {
+        const stMap = {
+          VALIDATION_CONFORMITE: "Stage 1: Validation de conformité",
+          SUIVI_CONFORMITE: "Stage 2: Suivi de conformité",
+          ATTESTATION_CONFORMITE: "Stage 3: Attestation de conformité",
+        };
+        sub = `<div class="text-[10px] font-mono text-secondary mt-1">${esc(stMap[doc.cnesst_stage] || doc.cnesst_stage)}</div>`;
+      } else if (doc.wsib_quarter_cycle) {
+        sub = `<div class="text-[10px] font-mono accent-text mt-1">90d Quarterly (20th Feb/May/Aug/Nov)</div>`;
+      }
+      return pillHtml(labels[doc.doc_type] || doc.doc_type, "neutral") + sub;
+    }
+
+    function renderKpis() {
+      const vs = clState.vendors;
+      document.getElementById("cl-kpi-total").textContent = String(vs.length);
+      document.getElementById("cl-kpi-active").textContent = String(vs.filter((v) => v.status === "ACTIVE").length);
+      document.getElementById("cl-kpi-expiring").textContent = String(vs.filter((v) => v.status === "EXPIRING_SOON").length);
+      document.getElementById("cl-kpi-noncomp").textContent = String(vs.filter((v) => v.status === "NON_COMPLIANT").length);
+      document.getElementById("cl-kpi-hold").textContent = String(vs.filter((v) => v.payment_hold || v.status === "PAYMENT_HOLD").length);
+      document.getElementById("cl-kpi-pending").textContent = String(vs.filter((v) => v.decision === "PENDING_HUMAN_SIGNOFF").length);
+    }
+
+    function populateChaseSelect() {
+      const sel = document.getElementById("ch-vendor");
+      const prev = sel.value;
+      sel.innerHTML = clState.vendors.map((v) => `<option value="${esc(v.id)}">${esc(v.name)} (${esc(v.project_code)} · ${esc(v.province_state)})</option>`).join("");
+      if (prev && clState.vendors.some((v) => v.id === prev)) sel.value = prev;
+    }
+
+    function renderMatrix() {
+      renderKpis();
+      populateChaseSelect();
+      const tbody = document.getElementById("cl-matrix-tbody");
+      const country = document.getElementById("cl-country-filter").value;
+      const q = (document.getElementById("cl-search").value || "").trim().toLowerCase();
+
+      const rows = clState.vendors.filter((v) => {
+        if (clState.statusFilter !== "ALL") {
+          if (clState.statusFilter === "PAYMENT_HOLD" && !v.payment_hold && v.status !== "PAYMENT_HOLD") return false;
+          if (clState.statusFilter !== "PAYMENT_HOLD" && v.status !== clState.statusFilter) return false;
+        }
+        if (country !== "ALL" && v.country !== country) return false;
+        if (q) {
+          const hay = `${v.name} ${v.trade} ${v.project_name} ${v.project_code} ${v.rbq_license || ""} ${v.neq || ""} ${v.wsib_account_number || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-secondary">No subcontractors match the active filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((v) => {
+        const ext = v.extraction;
+        const ids = [];
+        if (v.rbq_license) ids.push("RBQ " + v.rbq_license);
+        if (v.neq) ids.push("NEQ " + v.neq);
+        if (v.wsib_account_number) ids.push("WSIB #" + v.wsib_account_number);
+        if (v.cnesst_employer_number) ids.push("CNESST " + v.cnesst_employer_number);
+
+        const cgl = (ext.structured_fields.policies || []).find((p) => p.coverage_type === "CGL");
+        const days = ext.days_to_expiry;
+        const expTone = days == null ? "neutral" : days < 0 ? "crimson" : days <= 14 ? "red" : days <= 30 ? "amber" : "green";
+        const reqLine = v.req_statutory_clearance !== "NONE"
+          ? `Statutory: ${v.req_statutory_clearance}`
+          : `CGL ${fmtMoney(v.req_cgl_each_occurrence, v.project_currency)} · AI+WOS`;
+
+        return `
+          <tr class="hover:bg-subtle/40 transition-colors">
+            <td class="py-3.5 px-4 align-top">
+              <div class="font-bold text-ink dark:text-white">${esc(v.name)}</div>
+              <div class="text-[11px] text-secondary">${esc(v.trade)} · ${esc(v.province_state)}, ${esc(v.country)}</div>
+              <div class="flex flex-wrap gap-1 mt-1">${ids.map((id) => `<span class="px-1.5 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">${esc(id)}</span>`).join("")}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <div class="font-mono font-semibold">${esc(v.project_code)}</div>
+              <div class="text-[11px] text-secondary">${esc(v.project_name)}</div>
+              <div class="text-[10px] font-mono text-tertiary mt-0.5">${esc(reqLine)}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top">${docStageHtml(v.document)}</td>
+            <td class="py-3.5 px-4 align-top font-mono text-[11px] space-y-1">
+              ${cgl && cgl.each_occurrence ? `<div>CGL Occ: ${fmtMoney(cgl.each_occurrence, v.project_currency)}</div>` : ""}
+              <div>Exp: ${esc(ext.earliest_expiry_date || "—")}</div>
+              ${days != null ? pillHtml(days < 0 ? `${Math.abs(days)}d overdue` : `${days}d left`, expTone) : ""}
+            </td>
+            <td class="py-3.5 px-4 align-top space-y-1">
+              <div>${autoBadge(ext.auto_audit_status)}</div>
+              <div class="text-[10px] font-mono text-secondary">${ext.gaps.length} gap(s) · ${ext.citation_accuracy_pct}% cites verified</div>
+            </td>
+            <td class="py-3.5 px-4 align-top space-y-1">
+              <div>${statusBadge(v.status)}</div>
+              <div>${signoffBadge(v.decision)}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top text-right">
+              <div class="flex flex-col items-end gap-1.5">
+                <button type="button" onclick="openReviewModal('${esc(v.id)}')" class="px-3 py-1.5 rounded-lg bg-[#2E8B57] hover:bg-[#257347] text-white font-semibold text-[11px] whitespace-nowrap">Review Side-by-Side</button>
+                <button type="button" onclick="jumpToChase('${esc(v.id)}')" class="px-3 py-1 rounded-lg bg-subtle border border-hairline text-[11px] text-secondary hover:text-ink dark:hover:text-white whitespace-nowrap">Auto-Chase Preview</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    /* ── Side-by-Side Gap Review Modal ─────────────────────────────────── */
+    function openReviewModal(vendorId) {
+      const v = clState.vendors.find((x) => x.id === vendorId);
+      if (!v) return;
+      clState.activeVendorId = vendorId;
+      clState.reviewPage = 1;
+      clState.highlightQuote = "";
+
+      const ext = v.extraction;
+      const sf = ext.structured_fields;
+
+      document.getElementById("rm-title").textContent = `${v.name} — Side-by-Side Compliance Review`;
+      document.getElementById("rm-sub").textContent = `${v.trade} · ${v.project_code} (${v.project_name}) · GC: ${v.gc_name}`;
+
+      const humanText = v.decision === "PENDING_HUMAN_SIGNOFF"
+        ? LIABILITY_NOTICE
+        : `Signed off by ${v.reviewer_name || "Compliance Officer"} (${v.decided_at || "just now"})${v.decision_notes ? " — " + v.decision_notes : ""}`;
+
+      document.getElementById("rm-banner").innerHTML = `
+        <div class="rounded-xl surface-card p-3 space-y-1">
+          <div class="font-mono text-[10px] uppercase text-tertiary">1. Auto-Audit Suggestion</div>
+          <div>${autoBadge(ext.auto_audit_status)}</div>
+          <div class="text-[11px] text-secondary">${esc(ext.audit_summary)}</div>
+        </div>
+        <div class="rounded-xl surface-card p-3 space-y-1">
+          <div class="font-mono text-[10px] uppercase text-tertiary">2. Human Sign-Off Required (Authoritative Decision)</div>
+          <div>${signoffBadge(v.decision)}</div>
+          <div class="text-[11px] text-secondary">${esc(humanText)}</div>
+        </div>`;
+
+      document.getElementById("rm-cite-badge").textContent = `${ext.citations_verified}/${ext.citations_total} citations verified (${ext.citation_accuracy_pct}%)`;
+
+      const gapsEl = document.getElementById("rm-gaps");
+      if (!ext.gaps.length) {
+        gapsEl.innerHTML = `<div class="p-3 rounded-xl badge-active font-medium">✓ Zero compliance gaps detected. Verify extracted certificate text on the right before clicking Approve &amp; Release.</div>`;
+      } else {
+        gapsEl.innerHTML = ext.gaps.map((g, i) => `
+          <div onclick="focusReviewQuote(${g.page_number}, 'gap', ${i})" class="cursor-pointer rounded-xl p-3.5 border ${g.category === "EXPIRY" ? "border-amber-500/40 bg-amber-500/10" : "border-red-500/40 bg-red-500/10"} hover:opacity-95 transition-opacity space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <strong class="text-xs">${esc(g.title)}</strong>
+              <div class="flex items-center gap-1">${pillHtml(g.severity, g.severity === "CRITICAL" ? "crimson" : "amber")} ${pillHtml("p." + g.page_number, "neutral")}</div>
+            </div>
+            <div class="text-[11px] text-secondary"><strong>Required:</strong> ${esc(g.expected)} · <strong>Found:</strong> ${esc(g.found)}</div>
+            <div class="font-mono text-[11px] p-2 rounded-lg surface-card border-l-2 border-[#2E8B57]">"${esc(g.verbatim_quote)}"</div>
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span class="accent-text">${g.quote_verified ? "✓ Verified verbatim in PDF" : "⚠ Unverified"} · ${esc(g.source_stage)}</span>
+              <span class="underline">Highlight on page ${g.page_number} &rarr;</span>
+            </div>
+          </div>`).join("");
+      }
+
+      // CNESST 3-stage stepper or WSIB 90-day quarterly cadence card
+      const regEl = document.getElementById("rm-regulatory");
+      if (sf.clearance && sf.clearance.authority === "CNESST") {
+        const stages = [
+          ["VALIDATION_CONFORMITE", "1. Validation de conformité", "Pre-contract / award"],
+          ["SUIVI_CONFORMITE", "2. Suivi de l'état de conformité", "Mid-contract progress"],
+          ["ATTESTATION_CONFORMITE", "3. Attestation de conformité", "Final payment (Art. 316 LATMP)"],
+        ];
+        regEl.innerHTML = `
+          <h4 class="font-mono text-[11px] uppercase font-bold text-secondary">Quebec CNESST 3-Stage Compliance Lifecycle</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${stages.map(([code, title, desc]) => `
+              <div class="rounded-xl p-3 border ${sf.clearance.cnesst_stage === code ? "border-2 border-[#2E8B57] bg-[#2E8B57]/10" : "border-hairline bg-subtle/60"}">
+                <div class="font-semibold text-[11px] ${sf.clearance.cnesst_stage === code ? "accent-text" : ""}">${esc(title)}</div>
+                <div class="text-[10px] text-secondary mt-0.5">${esc(desc)}</div>
+              </div>`).join("")}
+          </div>`;
+      } else if (sf.clearance && sf.clearance.authority === "WSIB") {
+        const c = sf.clearance;
+        regEl.innerHTML = `
+          <h4 class="font-mono text-[11px] uppercase font-bold text-secondary">Ontario WSIB 90-Day Quarterly Clearance Cadence</h4>
+          <div class="rounded-xl surface-card p-3.5 space-y-1">
+            <div><strong>Quarterly Schedule:</strong> Renews on the <strong>20th of Feb, May, Aug, and Nov</strong>.</div>
+            <div class="font-mono text-[11px]">Window: ${esc(c.valid_from || "—")} &rarr; ${esc(c.valid_to || "—")} · ${c.wsib_quarterly_cadence_valid ? pillHtml("✓ Matches 90d Quarterly Cadence", "green") : pillHtml("⚠ Non-Standard Expiry", "red")}</div>
+          </div>`;
+      } else {
+        regEl.innerHTML = "";
+      }
+
+      // Extracted Fields vs Project Requirements Table
+      const fRows = [];
+      if (sf.doc_type === "ACORD_25_COI" || sf.doc_type === "ENDORSEMENT_PDF") {
+        const cgl = (sf.policies || []).find((p) => p.coverage_type === "CGL") || {};
+        const auto = (sf.policies || []).find((p) => p.coverage_type === "AUTO") || {};
+        const umb = (sf.policies || []).find((p) => p.coverage_type === "UMBRELLA") || {};
+        const wc = (sf.policies || []).find((p) => p.coverage_type === "WORKERS_COMP") || {};
+        const cur = v.project_currency;
+        fRows.push(["CGL Each Occurrence", fmtMoney(cgl.each_occurrence, cur), fmtMoney(v.req_cgl_each_occurrence, cur), (cgl.each_occurrence || 0) >= v.req_cgl_each_occurrence]);
+        fRows.push(["CGL General Aggregate", fmtMoney(cgl.general_aggregate, cur), fmtMoney(v.req_cgl_aggregate, cur), (cgl.general_aggregate || 0) >= v.req_cgl_aggregate]);
+        if (v.req_auto_limit > 0) fRows.push(["Auto Combined Single Limit", fmtMoney(auto.combined_single_limit, cur), fmtMoney(v.req_auto_limit, cur), (auto.combined_single_limit || 0) >= v.req_auto_limit]);
+        if (v.req_umbrella_limit > 0) fRows.push(["Umbrella / Excess Limit", fmtMoney(umb.each_occurrence, cur), fmtMoney(v.req_umbrella_limit, cur), (umb.each_occurrence || 0) >= v.req_umbrella_limit]);
+        if (v.req_workers_comp > 0) fRows.push(["Workers' Comp EL Accident", fmtMoney(wc.workers_comp_el_each_accident, cur), fmtMoney(v.req_workers_comp, cur), (wc.workers_comp_el_each_accident || 0) >= v.req_workers_comp]);
+        fRows.push(["Additional Insured", sf.additional_insured_included ? `Included (${(sf.additional_insured_forms || []).join(", ") || "Y"})` : "Not Included", v.req_additional_insured ? "Required" : "Optional", !v.req_additional_insured || sf.additional_insured_included === true]);
+        fRows.push(["Waiver of Subrogation", sf.waiver_of_subrogation_included ? "Included (Y)" : "NOT INCLUDED (N)", v.req_waiver_of_subrogation ? "Required (CG 24 04)" : "Optional", !v.req_waiver_of_subrogation || sf.waiver_of_subrogation_included === true]);
+      } else if (sf.clearance) {
+        const c = sf.clearance;
+        fRows.push(["Statutory Authority", c.authority, v.req_statutory_clearance !== "NONE" ? v.req_statutory_clearance : c.authority, true]);
+        fRows.push(["Certificate #", c.certificate_number || "—", "Valid issued cert", Boolean(c.certificate_number)]);
+        fRows.push(["Account / Employer #", c.account_number || "—", "Active account", Boolean(c.account_number)]);
+        if (c.neq) fRows.push(["Quebec NEQ", c.neq, "10-digit NEQ", true]);
+        if (c.rbq_license) fRows.push(["Quebec RBQ Licence", c.rbq_license, "Active RBQ", true]);
+        fRows.push(["Standing Status", c.account_status || "—", "In Good Standing / En règle", c.in_good_standing === true]);
+        fRows.push(["Valid Until", `${c.valid_to || "—"} (${ext.days_to_expiry ?? "?"}d left)`, "> 30 days remaining", (ext.days_to_expiry ?? -1) > 30]);
+      }
+
+      document.getElementById("rm-fields").innerHTML = `
+        <table class="w-full text-left text-[11px] rounded-xl overflow-hidden border border-hairline">
+          <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-2.5">Field</th><th class="py-2 px-2.5">Extracted</th><th class="py-2 px-2.5">Required</th><th class="py-2 px-2.5">Check</th></tr></thead>
+          <tbody class="divide-y divide-[var(--border-hairline)]">
+            ${fRows.map(([k, val, req, ok]) => `<tr><td class="py-2 px-2.5 font-semibold">${esc(k)}</td><td class="py-2 px-2.5 font-mono">${esc(val)}</td><td class="py-2 px-2.5 text-secondary">${esc(req)}</td><td class="py-2 px-2.5">${ok ? pillHtml("PASS", "green") : pillHtml("GAP", "red")}</td></tr>`).join("")}
+          </tbody>
+        </table>`;
+
+      // Evidence Citations
+      const evs = sf.evidence_citations || [];
+      document.getElementById("rm-evidence").innerHTML = evs.length
+        ? evs.map((ev, i) => `
+          <div onclick="focusReviewQuote(${ev.page_number}, 'ev', ${i})" class="cursor-pointer rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] p-2.5 space-y-1">
+            <div class="flex items-center justify-between font-mono text-[10px]"><strong>${esc(ev.field)} = ${esc(ev.value)}</strong><span>p.${ev.page_number} · ${ev.quote_verified ? "✓ Verified" : "⚠ Check"}</span></div>
+            <div class="font-mono text-[11px] text-secondary italic">"${esc(ev.verbatim_quote)}"</div>
+          </div>`).join("")
+        : `<div class="text-tertiary">No separate evidence citations recorded.</div>`;
+
+      document.getElementById("rm-notes").value = v.decision_notes || "";
+      renderReviewDocPane();
+      document.getElementById("cl-review-modal").classList.remove("hidden");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("cl-review-modal").classList.add("hidden");
+    }
+
+    function renderReviewDocPane() {
+      const v = clState.vendors.find((x) => x.id === clState.activeVendorId);
+      if (!v) return;
+      const pages = (v.document && v.document.pages) || [];
+      const total = Math.max(1, pages.length);
+      clState.reviewPage = Math.max(1, Math.min(clState.reviewPage, total));
+      document.getElementById("rm-doc-filename").textContent = v.document.filename || "certificate.pdf";
+      document.getElementById("rm-page-ind").textContent = `Page ${clState.reviewPage} / ${total}`;
+
+      const pg = pages.find((p) => p.page_number === clState.reviewPage) || pages[0] || { text: "" };
+      let html = esc(pg.text || "");
+      if (clState.highlightQuote) {
+        const needle = esc(clState.highlightQuote.trim());
+        if (needle && html.includes(needle)) {
+          html = html.replace(needle, `<mark id="rm-active-mark" class="cite-mark">${needle}</mark>`);
+        }
+      }
+      const pane = document.getElementById("rm-text-pane");
+      pane.innerHTML = html;
+      const mark = document.getElementById("rm-active-mark");
+      if (mark) mark.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function stepReviewPage(delta) {
+      clState.reviewPage += delta;
+      renderReviewDocPane();
+    }
+
+    function focusReviewQuote(pageNum, kind, idx) {
+      const v = clState.vendors.find((x) => x.id === clState.activeVendorId);
+      if (!v) return;
+      const item = kind === "gap" ? v.extraction.gaps[idx] : (v.extraction.structured_fields.evidence_citations || [])[idx];
+      clState.reviewPage = pageNum || 1;
+      clState.highlightQuote = item ? item.verbatim_quote : "";
+      renderReviewDocPane();
+    }
+
+    function recordHumanDecision(decision) {
+      const v = clState.vendors.find((x) => x.id === clState.activeVendorId);
+      if (!v) return;
+      v.decision = decision;
+      v.reviewer_name = (document.getElementById("rm-reviewer").value || "").trim() || "Compliance Officer";
+      v.decision_notes = (document.getElementById("rm-notes").value || "").trim();
+      v.decided_at = new Date().toISOString().slice(0, 19).replace("T", " ") + " UTC";
+      if (decision === "APPROVED") {
+        v.payment_hold = false;
+        v.status = v.extraction.days_to_expiry != null && v.extraction.days_to_expiry <= 30 ? "EXPIRING_SOON" : "ACTIVE";
+      } else if (decision === "PAYMENT_HOLD") {
+        v.payment_hold = true;
+        v.status = "PAYMENT_HOLD";
+      } else {
+        v.payment_hold = false;
+        v.status = "NON_COMPLIANT";
+      }
+      renderMatrix();
+      openReviewModal(v.id);
+      showToast(`Human sign-off recorded: ${decision}`);
+    }
+
+    /* ── EN / FR Auto-Chase Preview ────────────────────────────────────── */
+    function inferTier(v) {
+      const ext = v.extraction;
+      if (ext.days_to_expiry != null && ext.days_to_expiry < 0) return "EXPIRED";
+      if ((ext.gaps || []).some((g) => g.category !== "EXPIRY")) return "GAP_CORRECTION";
+      if (ext.days_to_expiry != null) {
+        if (ext.days_to_expiry <= 7) return "7D";
+        if (ext.days_to_expiry <= 14) return "14D";
+        if (ext.days_to_expiry <= 30) return "30D";
+      }
+      return "30D";
+    }
+
+    function buildChaseDraft(v, tier, draftLang) {
+      const ext = v.extraction;
+      const resolvedTier = tier === "AUTO" ? inferTier(v) : tier;
+      const days = ext.days_to_expiry;
+      const exp = ext.earliest_expiry_date || "N/A";
+      const gaps = ext.gaps || [];
+      const portal = "https://basho.ca/certloop.html#live-verifier";
+      const cnesstLabels = {
+        VALIDATION_CONFORMITE: { fr: "Validation de conformité (avant contrat)", en: "Compliance Validation (pre-contract)" },
+        SUIVI_CONFORMITE: { fr: "Suivi de l'état de conformité (en cours de contrat)", en: "Ongoing Compliance Tracking (mid-contract)" },
+        ATTESTATION_CONFORMITE: { fr: "Attestation de conformité (paiement final / art. 316 LATMP)", en: "Compliance Attestation (final payment / Art. 316 LATMP)" },
+      };
+      const stKey = v.cnesst_required_stage || v.document.cnesst_stage || "ATTESTATION_CONFORMITE";
+
+      if (draftLang === "fr") {
+        const hdrs = {
+          "30D": `Rappel (30 jours) — Renouvellement requis (${v.project_code})`,
+          "14D": `Action requise (expire dans ${days} jours) — ${v.project_code}`,
+          "7D": `URGENT (expire dans ${days} jours) — Renouvellement immédiat (${v.project_code})`,
+          "EXPIRED": `DOCUMENT EXPIRÉ — Retenue de paiement imminente (${v.project_code})`,
+          "GAP_CORRECTION": `Correction requise — Non-conformité détectée (${v.project_code})`,
+        };
+        const gapLines = gaps.length
+          ? gaps.map((g, i) => `  ${i + 1}. [${g.severity}] ${g.title}\n     Exigé : ${g.expected} | Constaté : ${g.found}\n     Citation (p. ${g.page_number}) : « ${g.verbatim_quote} »`).join("\n")
+          : `  - Échéance actuelle : ${exp} (${days} jours restants)`;
+        const note = v.document.doc_type === "CNESST_CLEARANCE" || v.province_state === "QC"
+          ? `\nNote CNESST (Québec) : Veuillez déposer votre « ${cnesstLabels[stKey].fr} » à jour afin d'éviter toute retenue en vertu de l'article 316 de la LATMP.\n`
+          : v.document.doc_type === "WSIB_CLEARANCE"
+            ? `\nNote WSIB (Ontario) : Les certificats de décharge WSIB suivent le cycle trimestriel de 90 jours (20 fév., 20 mai, 20 août, 20 nov.).\n`
+            : "";
+        return {
+          to: v.email || "conformite@sous-traitant.ca",
+          subject: `[CertLoop — APERÇU] ${hdrs[resolvedTier] || hdrs.GAP_CORRECTION} | ${v.name}`,
+          body: `Bonjour ${v.contact_name || v.name},\n\nDans le cadre du projet « ${v.project_name} » (${v.project_code}) pour ${v.gc_name}, notre audit de conformité signale les éléments suivants pour ${v.name} :\n\n${gapLines}\n${note}\nVeuillez téléverser votre certificat mis à jour via notre portail :\n  ${portal}\n\nImportant : Les versements ou la libération de la retenue peuvent demeurer suspendus jusqu'à la validation humaine du document conforme par ${v.gc_name}.\n\nCordialement,\nÉquipe Conformité — ${v.gc_name}\n(CertLoop par Bashō — Aperçu uniquement, aucun courriel transmis)`,
+        };
+      }
+      const hdrs = {
+        "30D": `30-Day Renewal Notice — Compliance Document (${v.project_code})`,
+        "14D": `Action Required (Expires in ${days} days) — ${v.project_code}`,
+        "7D": `URGENT (Expires in ${days} days) — Immediate Renewal Needed (${v.project_code})`,
+        "EXPIRED": `EXPIRED CERTIFICATE — Payment Hold Risk (${v.project_code})`,
+        "GAP_CORRECTION": `Correction Required — Compliance Gap Identified (${v.project_code})`,
+      };
+      const gapLines = gaps.length
+        ? gaps.map((g, i) => `  ${i + 1}. [${g.severity}] ${g.title}\n     Required: ${g.expected} | Found: ${g.found}\n     Citation (p. ${g.page_number}): "${g.verbatim_quote}"`).join("\n")
+        : `  - Current expiration date: ${exp} (${days} days remaining)`;
+      const note = v.document.doc_type === "CNESST_CLEARANCE" || v.province_state === "QC"
+        ? `\nQuebec CNESST Note: Please upload an updated ${cnesstLabels[stKey].en} (${cnesstLabels[stKey].fr}) to prevent statutory holdback delays.\n`
+        : v.document.doc_type === "WSIB_CLEARANCE"
+          ? `\nOntario WSIB Note: WSIB Clearance Certificates follow the 90-day quarterly schedule (20th of Feb, May, Aug, and Nov).\n`
+          : "";
+      return {
+        to: v.email || "compliance@subcontractor.com",
+        subject: `[CertLoop — PREVIEW] ${hdrs[resolvedTier] || hdrs.GAP_CORRECTION} | ${v.name}`,
+        body: `Hello ${v.contact_name || v.name},\n\nFor project "${v.project_name}" (${v.project_code}) with ${v.gc_name}, our compliance audit flagged the following item(s) for ${v.name}:\n\n${gapLines}\n${note}\nPlease upload your updated certificate or endorsement via our portal:\n  ${portal}\n\nPlease note: Progress payments or holdback release may remain on payment hold until ${v.gc_name}'s compliance officer completes human sign-off on the revised documentation.\n\nBest regards,\nCompliance Team — ${v.gc_name}\n(CertLoop by Bashō — Preview Only, zero emails transmitted)`,
+      };
+    }
+
+    function setChaseLang(l) {
+      clState.chaseLang = l === "fr" ? "fr" : "en";
+      document.getElementById("ch-lang-en").className = "py-2 rounded-lg " + (clState.chaseLang === "en" ? "font-semibold bg-[#2E8B57] text-white" : "font-medium bg-subtle border border-hairline text-secondary");
+      document.getElementById("ch-lang-fr").className = "py-2 rounded-lg " + (clState.chaseLang === "fr" ? "font-semibold bg-[#2E8B57] text-white" : "font-medium bg-subtle border border-hairline text-secondary");
+      renderChasePreview();
+    }
+
+    function renderChasePreview() {
+      const vid = document.getElementById("ch-vendor").value;
+      const v = clState.vendors.find((x) => x.id === vid) || clState.vendors[0];
+      if (!v) return;
+      const tier = document.getElementById("ch-tier").value || "AUTO";
+      const draft = buildChaseDraft(v, tier, clState.chaseLang);
+      document.getElementById("ch-to").textContent = draft.to;
+      document.getElementById("ch-subject").textContent = draft.subject;
+      document.getElementById("ch-body").textContent = draft.body;
+    }
+
+    function jumpToChase(vendorId) {
+      const v = clState.vendors.find((x) => x.id === vendorId);
+      switchClTab("chase");
+      if (v) {
+        document.getElementById("ch-vendor").value = v.id;
+        setChaseLang(v.preferred_lang || "en");
+      }
+    }
+
+    function copyChaseDraft() {
+      const subj = document.getElementById("ch-subject").textContent;
+      const body = document.getElementById("ch-body").textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(`Subject: ${subj}\n\n${body}`).then(() => showToast("Draft copied to clipboard."));
+      }
+    }
+
+    /* ── 1-Click Payment-Hold CSV Export ───────────────────────────────── */
+    function downloadPaymentHoldCsv(onlyHolds) {
+      const headers = [
+        "Vendor", "Trade", "Country", "Province/State", "Project Code", "Document Type",
+        "CNESST Stage", "WSIB Cycle", "Earliest Expiry", "Days Left", "Auto-Audit Suggestion",
+        "Human Sign-Off Decision", "Compliance Status", "AP Payment Hold", "Gap Count", "Gap Summary",
+      ];
+      const cell = (v) => {
+        const s = String(v == null ? "" : v);
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const target = onlyHolds
+        ? clState.vendors.filter((v) => v.payment_hold || v.status === "PAYMENT_HOLD" || v.extraction.auto_audit_status === "SUGGEST_PAYMENT_HOLD")
+        : clState.vendors;
+      const lines = [headers.map(cell).join(",")];
+      for (const v of target) {
+        const holdFlag = (v.payment_hold || v.status === "PAYMENT_HOLD" || v.extraction.auto_audit_status === "SUGGEST_PAYMENT_HOLD") ? "HOLD" : "RELEASE_ELIGIBLE";
+        lines.push([
+          v.name, v.trade, v.country, v.province_state, v.project_code, v.document.doc_type,
+          v.document.cnesst_stage || "", v.document.wsib_quarter_cycle || "",
+          v.extraction.earliest_expiry_date || "", v.extraction.days_to_expiry ?? "",
+          v.extraction.auto_audit_status, v.decision, v.status, holdFlag,
+          v.extraction.gaps.length, v.extraction.gaps.map((g) => g.title).join(" | "),
+        ].map(cell).join(","));
+      }
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = onlyHolds ? "certloop-payment-holds.csv" : "certloop-ap-register.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(onlyHolds ? "Payment-Hold CSV downloaded." : "Full AP Register CSV downloaded.");
+    }
+
+    /* ── Live PDF Verifier (POST /v1/certloop/verify + Poll) ───────────── */
+    function applyCertPreset() {
+      const p = document.getElementById("lv-preset").value;
+      if (p === "US_ACORD") {
+        document.getElementById("lv-proj-code").value = "PRJ-US-001";
+        document.getElementById("lv-gc-name").value = "Northstar Commercial Builders LLC";
+        document.getElementById("lv-cgl-occ").value = "2000000";
+        document.getElementById("lv-cgl-agg").value = "4000000";
+        document.getElementById("lv-statutory").value = "NONE";
+        document.getElementById("lv-cnesst-stage").value = "";
+        document.getElementById("lv-ai").checked = true;
+        document.getElementById("lv-wos").checked = true;
+      } else if (p === "QC_CNESST") {
+        document.getElementById("lv-proj-code").value = "PRJ-QC-001";
+        document.getElementById("lv-gc-name").value = "Construction Boréal Inc.";
+        document.getElementById("lv-cgl-occ").value = "5000000";
+        document.getElementById("lv-cgl-agg").value = "5000000";
+        document.getElementById("lv-statutory").value = "CNESST";
+        document.getElementById("lv-cnesst-stage").value = "ATTESTATION_CONFORMITE";
+        document.getElementById("lv-ai").checked = true;
+        document.getElementById("lv-wos").checked = false;
+      } else {
+        document.getElementById("lv-proj-code").value = "PRJ-ON-001";
+        document.getElementById("lv-gc-name").value = "Maple Ridge Constructors Inc.";
+        document.getElementById("lv-cgl-occ").value = "5000000";
+        document.getElementById("lv-cgl-agg").value = "5000000";
+        document.getElementById("lv-statutory").value = "WSIB";
+        document.getElementById("lv-cnesst-stage").value = "";
+        document.getElementById("lv-ai").checked = true;
+        document.getElementById("lv-wos").checked = false;
+      }
+    }
+
+    async function pollCertLoopJob(jobId, key, pollToken, startedMs) {
+      const statusEl = document.getElementById("lv-status");
+      const qs = pollToken ? "?token=" + encodeURIComponent(pollToken) : "";
+      try {
+        const r = await fetch(API_BASE + "/v1/certloop/jobs/" + encodeURIComponent(jobId) + qs, {
+          headers: { Authorization: "Bearer " + key },
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+        const elapsed = ((Date.now() - startedMs) / 1000).toFixed(0);
+
+        if (j.status === "COMPLETED" && j.result && j.result.verification) {
+          const ver = j.result.verification;
+          const req = j.result.requirements || {};
+          const sf = ver.structured_fields || {};
+          const newId = "live-" + jobId;
+          const derivedStatus = ver.auto_audit_status === "SUGGEST_APPROVE"
+            ? "ACTIVE"
+            : ver.auto_audit_status === "SUGGEST_EXPIRING_CHASE"
+              ? "EXPIRING_SOON"
+              : "NON_COMPLIANT";
+
+          clState.vendors.unshift({
+            id: newId,
+            name: sf.insured_name || ver.filename.replace(/\.pdf$/i, ""),
+            trade: ver.doc_type.replace(/_/g, " "),
+            contact_name: sf.insured_name || "Compliance Team",
+            email: "",
+            preferred_lang: sf.language === "fr" ? "fr" : "en",
+            country: req.country || "CA",
+            province_state: req.province_state || "QC",
+            rbq_license: sf.clearance?.rbq_license || null,
+            neq: sf.clearance?.neq || null,
+            wsib_account_number: sf.clearance?.authority === "WSIB" ? sf.clearance.account_number : null,
+            cnesst_employer_number: sf.clearance?.authority === "CNESST" ? sf.clearance.account_number : null,
+            project_code: req.project_code || "LIVE",
+            project_name: req.project_name || "Live Verification",
+            gc_name: req.gc_name || "General Contractor",
+            project_currency: req.currency || "CAD",
+            req_cgl_each_occurrence: req.req_cgl_each_occurrence || 0,
+            req_cgl_aggregate: req.req_cgl_aggregate || 0,
+            req_auto_limit: req.req_auto_limit || 0,
+            req_umbrella_limit: req.req_umbrella_limit || 0,
+            req_workers_comp: req.req_workers_comp || 0,
+            req_additional_insured: Boolean(req.req_additional_insured),
+            req_waiver_of_subrogation: Boolean(req.req_waiver_of_subrogation),
+            req_statutory_clearance: req.req_statutory_clearance || "NONE",
+            cnesst_required_stage: req.cnesst_required_stage || null,
+            status: derivedStatus,
+            payment_hold: false,
+            decision: "PENDING_HUMAN_SIGNOFF",
+            reviewer_name: null,
+            decision_notes: "",
+            decided_at: null,
+            document: {
+              filename: ver.filename,
+              doc_type: ver.doc_type,
+              cnesst_stage: ver.cnesst_stage || null,
+              wsib_quarter_cycle: ver.wsib_quarter_cycle || null,
+              pages: ver.pages_text || [{ page_number: 1, text: "(No text pages returned)" }],
+            },
+            extraction: ver,
+          });
+          statusEl.innerHTML = `<div class="p-3 rounded-xl badge-active font-mono">Verification complete (${elapsed}s) — ${esc(ver.doc_type)} · ${esc(ver.auto_audit_status)} · ${(ver.gaps || []).length} gap(s). Opening Side-by-Side Review...</div>`;
+          renderMatrix();
+          switchClTab("matrix");
+          openReviewModal(newId);
+          return;
+        }
+        if (j.status === "FAILED") {
+          statusEl.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 font-mono">Verification failed: ${esc(j.error || "Unknown error")}</div>`;
+          return;
+        }
+        statusEl.innerHTML = `<div class="p-3 rounded-xl bg-subtle border border-hairline font-mono text-secondary">Verifying ${esc(jobId)} (${esc(j.status || "PENDING")}) · ${elapsed}s elapsed...</div>`;
+        clState.pollTimer = setTimeout(() => pollCertLoopJob(jobId, key, pollToken, startedMs), 3000);
+      } catch (err) {
+        statusEl.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">${esc(err.message)}</div>`;
+      }
+    }
+
+    async function runLiveCertLoopVerify(ev) {
+      ev.preventDefault();
+      if (clState.pollTimer) clearTimeout(clState.pollTimer);
+      const statusEl = document.getElementById("lv-status");
+      const key = getSavedKey();
+      if (!key) {
+        statusEl.innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">Paste your bsh_... API key above to verify a live PDF (or explore the 3 pre-loaded fixtures in Tab 1 without a key).</div>`;
+        return;
+      }
+      const file = document.getElementById("lv-file").files[0];
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) {
+        statusEl.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">PDF exceeds 25 MB limit.</div>`;
+        return;
+      }
+      const preset = document.getElementById("lv-preset").value;
+      const isUs = preset === "US_ACORD";
+      const reqObj = {
+        project_code: document.getElementById("lv-proj-code").value.trim() || "PRJ-LIVE-001",
+        project_name: isUs ? "US Commercial Subcontract" : (preset === "QC_CNESST" ? "Projet Québec (CNESST)" : "Ontario Commercial Project (WSIB)"),
+        country: isUs ? "US" : "CA",
+        province_state: isUs ? "NY" : (preset === "QC_CNESST" ? "QC" : "ON"),
+        gc_name: document.getElementById("lv-gc-name").value.trim() || "General Contractor",
+        currency: isUs ? "USD" : "CAD",
+        req_cgl_each_occurrence: Number(document.getElementById("lv-cgl-occ").value || 0),
+        req_cgl_aggregate: Number(document.getElementById("lv-cgl-agg").value || 0),
+        req_auto_limit: isUs ? 1000000 : 2000000,
+        req_umbrella_limit: isUs ? 5000000 : 0,
+        req_workers_comp: isUs ? 1000000 : 0,
+        req_additional_insured: document.getElementById("lv-ai").checked,
+        req_waiver_of_subrogation: document.getElementById("lv-wos").checked,
+        req_statutory_clearance: document.getElementById("lv-statutory").value,
+        cnesst_required_stage: document.getElementById("lv-cnesst-stage").value || null,
+      };
+
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("requirements", JSON.stringify(reqObj));
+      fd.append("lang", lang);
+
+      statusEl.innerHTML = `<div class="p-3 rounded-xl bg-subtle border border-hairline font-mono">Uploading ${esc(file.name)} to CertLoop verification queue...</div>`;
+      try {
+        const r = await fetch(API_BASE + "/v1/certloop/verify", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + key },
+          body: fd,
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+        refreshAccountPill();
+        statusEl.innerHTML = `<div class="p-3 rounded-xl badge-active font-mono">Queued ${esc(j.job_id)} — polling for verified audit...</div>`;
+        pollCertLoopJob(j.job_id, key, j.poll_token || "", Date.now());
+      } catch (err) {
+        statusEl.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">${esc(err.message)}</div>`;
+      }
+    }
+
+    applyLang();
+    refreshAccountPill();
+    renderMatrix();
+    renderChasePreview();
+  </script>
+</body>
+</html>
