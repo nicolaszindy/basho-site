@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer API &amp; Remote MCP — Bashō</title>
+  <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
+  <meta name="description" content="Bashō REST API (80 paid endpoints) and Remote Streamable HTTP MCP server (12 public tools) on Base Mainnet x402 USDC or prepaid Bearer API keys." />
+  <link rel="canonical" href="https://basho.ca/api.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/shell.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 site-header border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus:outline-none">
+        <svg width="34" height="34" class="w-[34px] h-[34px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
+        <span class="font-bold text-lg tracking-tight">Bashō</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary" aria-label="Primary">
+        <a href="/xray.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
+        <a href="/bid-desk.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/api.html" class="text-[#2E8B57] font-semibold" aria-current="page" data-i18n="nav.api">API &amp; MCP</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
+        </div>
+        <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/xray.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.xray">Vendor X-Ray</a>
+      <a href="/bid-desk.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.biddesk">Bid-Desk</a>
+      <a href="/api.html" class="block py-1.5 text-[#2E8B57] font-semibold" data-i18n="nav.api">API &amp; MCP</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HEADER / DISCOVERY LINKS -->
+    <section class="border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-6">
+        <div class="max-w-3xl space-y-3">
+          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 80 Paid REST Routes · 12 Public MCP Tools · 36 Compliance Checks</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="hero.h1">Developer API &amp; Remote MCP</h1>
+          <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
+            Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).
+          </p>
+        </div>
+
+        <!-- Free Machine Discovery Strip -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <a href="https://api.basho.ca/openapi.json" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/openapi.json &nearr;</a>
+          <a href="https://api.basho.ca/llms.txt" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/llms.txt &nearr;</a>
+          <a href="https://api.basho.ca/v1/catalog" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/v1/catalog &nearr;</a>
+          <a href="https://api.basho.ca/.well-known/x402" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/.well-known/x402 &nearr;</a>
+          <a href="https://api.basho.ca/.well-known/mcp/server-card.json" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/.well-known/mcp/server-card.json &nearr;</a>
+          <a href="https://api.basho.ca/mcp/manifest.json" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/mcp/manifest.json &nearr;</a>
+          <a href="/SKILL.md" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/SKILL.md &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICKSTARTS: REST + MCP + x402 -->
+    <section class="py-12 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold" data-i18n="qs.restTitle">REST &amp; x402 Quickstart</h2>
+            <button type="button" onclick="copySnippet('code-rest')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] text-secondary" data-i18n="btn.copy">Copy</button>
+          </div>
+          <pre id="code-rest" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed"># 1. Free coverage &amp; live row counts
+curl -s https://api.basho.ca/v1/catalog | jq '.paid_endpoints_total'
+
+# 2. Call with prepaid Bearer API key ($1.00 USD)
+curl -s -X POST https://api.basho.ca/v1/compliance/check \
+  -H "Authorization: Bearer $BASHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Pomerleau Inc.","jurisdiction":"QC"}'
+
+# 3. Or inspect x402 v2 challenge (Base Mainnet USDC eip155:8453)
+curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
+  | grep -i '^payment-required:'</pre>
+          <p class="text-xs text-secondary" data-i18n="qs.x402Note">
+            x402 settlement uses exact USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) on Base Mainnet (eip155:8453) via facilitator.payai.network. Invalid requests (400) or transient 503 overloads are never settled.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold" data-i18n="qs.mcpTitle">Remote MCP Server (Streamable HTTP)</h2>
+            <button type="button" onclick="copySnippet('code-mcp')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] text-secondary" data-i18n="btn.copy">Copy</button>
+          </div>
+          <pre id="code-mcp" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed">{
+  "mcpServers": {
+    "basho": {
+      "url": "https://api.basho.ca/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_BASHO_API_KEY"
+      }
+    }
+  }
+}</pre>
+          <p class="text-xs text-secondary" data-i18n="qs.mcpNote">
+            JSON-RPC 2.0 Streamable HTTP (protocol 2025-03-26). initialize and tools/list are free; tools/call settles $0.05–$1.00 USD via Bearer credits or @x402/mcp. Discover tenders with search_procurement(kind="tenders") and check has_brief=1 before calling get_tender_brief. Grid endpoints (/v1/grid/hq, /v1/grid/ieso) are REST-only.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 PUBLIC MCP TOOLS -->
+    <section class="py-12 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="mcp.eyebrow">POST https://api.basho.ca/mcp</p>
+          <h2 class="text-xl font-bold tracking-tight mt-0.5" data-i18n="mcp.title">12 Public MCP Tools</h2>
+        </div>
+        <div class="surface-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+                <tr>
+                  <th class="py-2.5 px-4">Tool</th>
+                  <th class="py-2.5 px-4 whitespace-nowrap">USD / Call</th>
+                  <th class="py-2.5 px-4" data-i18n="tbl.desc">Description</th>
+                </tr>
+              </thead>
+              <tbody id="mcp-tools-tbody" class="divide-y divide-hairline"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC REST ENDPOINT CATALOG (LIVE FROM /v1/catalog) -->
+    <section class="py-12 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="cat.eyebrow">Live Catalog — GET /v1/catalog</p>
+            <h2 class="text-xl font-bold tracking-tight mt-0.5" data-i18n="cat.title">REST Endpoint Directory</h2>
+          </div>
+          <span id="cat-count-badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary">Loading live catalog...</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div id="cat-filters" class="flex flex-wrap gap-1.5 font-mono text-[11px]"></div>
+          <input id="cat-search" type="search" oninput="renderCatalogTable()" data-i18n-placeholder="cat.searchPh" placeholder="Filter endpoints, params, or scope..." class="sm:w-72 rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+        </div>
+
+        <div class="surface-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+                <tr>
+                  <th class="py-2.5 px-4">Endpoint</th>
+                  <th class="py-2.5 px-4 whitespace-nowrap">Tier (USD)</th>
+                  <th class="py-2.5 px-4" data-i18n="tbl.cat">Category</th>
+                  <th class="py-2.5 px-4" data-i18n="tbl.params">Parameters / Scope</th>
+                  <th class="py-2.5 px-4 text-right" data-i18n="tbl.sample">Sample</th>
+                </tr>
+              </thead>
+              <tbody id="cat-tbody" class="divide-y divide-hairline">
+                <tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">Fetching live schema from https://api.basho.ca/v1/catalog ...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOW-PROFILE BOTTOM PRICING STRIP -->
+    <section id="pricing" class="py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <p class="font-mono text-xs uppercase tracking-wider text-tertiary" data-i18n="pr.eyebrow">4-Tier Per-Call Pricing · Prepaid Credits or x402</p>
+            <h2 class="text-xl font-bold tracking-tight" data-i18n="pr.title">Transparent USD tiers across REST &amp; MCP</h2>
+            <p class="text-xs text-secondary" data-i18n="pr.note">Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.</p>
+          </div>
+          <div class="w-full sm:w-72">
+            <label for="checkout-email" class="block font-mono text-[10px] uppercase text-tertiary mb-1" data-i18n="pr.email">Developer / Billing Email (optional)</label>
+            <input id="checkout-email" type="email" placeholder="eng@company.ca" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+          </div>
+        </div>
+
+        <!-- 4-Tier Per-Call Summary -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-lg font-bold accent-text">$0.05</div>
+            <div class="text-secondary mt-1" data-i18n="t.raw">Raw registry lookups (66 REST routes + 3 MCP tools)</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-lg font-bold accent-text">$0.25</div>
+            <div class="text-secondary mt-1" data-i18n="t.comp">Composite entity dossiers, radar, spreads &amp; Bid-Desk</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-lg font-bold accent-text">$1.00</div>
+            <div class="text-secondary mt-1" data-i18n="t.audit">36-check compliance, KYB, CertLoop &amp; RFP extraction</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="text-lg font-bold accent-text">$2.50</div>
+            <div class="text-secondary mt-1" data-i18n="t.diff">SpecGuard cumulative multi-addendum PDF diff</div>
+          </div>
+        </div>
+
+        <div id="checkout-status" class="hidden p-3.5 rounded-xl bg-subtle border border-hairline text-xs"></div>
+
+        <!-- Checkout Row: Starter / Batch / Team & API -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between"><span class="font-bold text-sm" data-i18n="p.starterName">Starter Pack</span><span class="font-mono text-xs accent-text font-semibold">$25 USD</span></div>
+              <p class="text-xs text-secondary" data-i18n="p.starterDesc">$30 non-expiring API credits (600 raw calls or 15 full dossiers).</p>
+            </div>
+            <button type="button" onclick="checkoutApi('starter_25', this)" class="w-full py-2 px-3 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p.starterBtn">Buy Starter ($25)</button>
+          </div>
+
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between"><span class="font-bold text-sm" data-i18n="p.batchName">Batch Pack</span><span class="font-mono text-xs accent-text font-semibold">$79 USD</span></div>
+              <p class="text-xs text-secondary" data-i18n="p.batchDesc">$130 non-expiring API credits (2,600 raw calls or 130 compliance checks).</p>
+            </div>
+            <button type="button" onclick="checkoutApi('batch_79', this)" class="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="p.batchBtn">Buy Batch ($79)</button>
+          </div>
+
+          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between"><span class="font-bold text-sm" data-i18n="p.teamName">Team &amp; API</span><span class="font-mono text-xs accent-text font-semibold">$199 USD/mo</span></div>
+              <p class="text-xs text-secondary" data-i18n="p.teamDesc">250 monitored watchlists, HMAC webhooks &amp; $500/mo API credit allowance.</p>
+            </div>
+            <button type="button" onclick="checkoutApi('team_199', this)" class="w-full py-2 px-3 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p.teamBtn">Subscribe ($199/mo)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-hairline py-8 text-xs text-secondary">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>© 2026–2027 Bashō · Québec City, QC · <a href="mailto:support@basho.ca" class="font-mono hover:text-[#2E8B57] underline">support@basho.ca</a></div>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="/briefs/" class="hover:text-[#2E8B57]" data-i18n="footer.briefs">Regional Briefs</a>
+        <a href="/terms.html" class="hover:text-[#2E8B57]" data-i18n="footer.terms">Terms</a>
+        <a href="/privacy.html" class="hover:text-[#2E8B57]" data-i18n="footer.privacy">Privacy (Law 25)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = "https://api.basho.ca";
+    let catalogItems = [];
+    let activeCat = "ALL";
+
+    const I18N = {
+      en: {
+        "hero.eyebrow": "v2.0.2 · 80 Paid REST Routes · 12 Public MCP Tools · 36 Compliance Checks",
+        "hero.h1": "Developer API & Remote MCP",
+        "hero.sub": "Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).",
+        "qs.restTitle": "REST & x402 Quickstart",
+        "qs.x402Note": "x402 settlement uses exact USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) on Base Mainnet (eip155:8453) via facilitator.payai.network. Invalid requests (400) or transient 503 overloads are never settled.",
+        "qs.mcpTitle": "Remote MCP Server (Streamable HTTP)",
+        "qs.mcpNote": "JSON-RPC 2.0 Streamable HTTP (protocol 2025-03-26). initialize and tools/list are free; tools/call settles $0.05–$1.00 USD via Bearer credits or @x402/mcp. Discover tenders with search_procurement(kind=\"tenders\") and check has_brief=1 before calling get_tender_brief. Grid endpoints (/v1/grid/hq, /v1/grid/ieso) are REST-only.",
+        "btn.copy": "Copy",
+        "mcp.eyebrow": "POST https://api.basho.ca/mcp",
+        "mcp.title": "12 Public MCP Tools",
+        "tbl.desc": "Description",
+        "cat.eyebrow": "Live Catalog — GET /v1/catalog",
+        "cat.title": "REST Endpoint Directory",
+        "cat.searchPh": "Filter endpoints, params, or scope...",
+        "tbl.cat": "Category",
+        "tbl.params": "Parameters / Scope",
+        "tbl.sample": "Sample",
+        "pr.eyebrow": "4-Tier Per-Call Pricing · Prepaid Credits or x402",
+        "pr.title": "Transparent USD tiers across REST & MCP",
+        "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
+        "pr.email": "Developer / Billing Email (optional)",
+        "t.raw": "Raw registry lookups (66 REST routes + 3 MCP tools)",
+        "t.comp": "Composite entity dossiers, radar, spreads & Bid-Desk",
+        "t.audit": "36-check compliance, KYB, CertLoop & RFP extraction",
+        "t.diff": "SpecGuard cumulative multi-addendum PDF diff",
+        "p.starterName": "Starter Pack",
+        "p.starterDesc": "$30 non-expiring API credits (600 raw calls or 15 full dossiers).",
+        "p.starterBtn": "Buy Starter ($25)",
+        "p.batchName": "Batch Pack",
+        "p.batchDesc": "$130 non-expiring API credits (2,600 raw calls or 130 compliance checks).",
+        "p.batchBtn": "Buy Batch ($79)",
+        "p.teamName": "Team & API",
+        "p.teamDesc": "250 monitored watchlists, HMAC webhooks & $500/mo API credit allowance.",
+        "p.teamBtn": "Subscribe ($199/mo)",
+      },
+      fr: {
+        "hero.eyebrow": "v2.0.2 · 80 routes REST payantes · 12 outils MCP publics · 36 contrôles",
+        "hero.h1": "API Développeurs et serveur MCP distant",
+        "hero.sub": "Flux structurés de marchés publics, KYB, conformité et infrastructures sur api.basho.ca. Authentification par clé Bearer prépayée ou règlement à l'appel x402 USDC sur Base Mainnet (eip155:8453).",
+        "qs.restTitle": "Démarrage rapide REST et x402",
+        "qs.x402Note": "Le règlement x402 utilise USDC exact (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) sur Base Mainnet (eip155:8453) via facilitator.payai.network. Les requêtes invalides (400) ou surcharges (503) ne sont jamais débitées.",
+        "qs.mcpTitle": "Serveur MCP distant (Streamable HTTP)",
+        "qs.mcpNote": "JSON-RPC 2.0 Streamable HTTP (protocole 2025-03-26). initialize et tools/list sont gratuits ; tools/call facture 0,05 $–1,00 $ USD par crédits Bearer ou @x402/mcp. Vérifiez has_brief=1 via search_procurement(kind=\"tenders\") avant get_tender_brief. Les flux réseau (/v1/grid/hq, /v1/grid/ieso) sont REST uniquement.",
+        "btn.copy": "Copier",
+        "mcp.eyebrow": "POST https://api.basho.ca/mcp",
+        "mcp.title": "12 outils MCP publics",
+        "tbl.desc": "Description",
+        "cat.eyebrow": "Catalogue en direct — GET /v1/catalog",
+        "cat.title": "Répertoire dynamique des routes REST",
+        "cat.searchPh": "Filtrer une route, un paramètre ou une source...",
+        "tbl.cat": "Catégorie",
+        "tbl.params": "Paramètres / Portée",
+        "tbl.sample": "Exemple",
+        "pr.eyebrow": "Tarification à 4 paliers · Crédits prépayés ou x402",
+        "pr.title": "Grille transparente en USD (REST et MCP)",
+        "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
+        "pr.email": "Courriel développeur / facturation (optionnel)",
+        "t.raw": "Recherches de registres unitaires (66 routes REST + 3 outils MCP)",
+        "t.comp": "Dossiers d'entité, radar, écarts SEAO et Bid-Desk",
+        "t.audit": "Conformité 36 registres, KYB, CertLoop et extraction RFP",
+        "t.diff": "Comparaison cumulative d'addendas PDF SpecGuard",
+        "p.starterName": "Forfait Démarrage",
+        "p.starterDesc": "30 $ en crédits sans expiration (600 appels unitaires ou 15 dossiers complets).",
+        "p.starterBtn": "Acheter Démarrage (25 $)",
+        "p.batchName": "Forfait Lot",
+        "p.batchDesc": "130 $ en crédits sans expiration (2 600 appels unitaires ou 130 audits).",
+        "p.batchBtn": "Acheter Lot (79 $)",
+        "p.teamName": "Équipe & API",
+        "p.teamDesc": "250 alertes surveillées, webhooks HMAC et 500 $/mois de crédits API.",
+        "p.teamBtn": "S'abonner (199 $/mois)",
+      },
+    };
+
+    const MCP_TOOLS = [
+      { name: "audit_canadian_entity", price: "$1.00", en: "Unified due-diligence audit combining entity resolution, 36 compliance checks, G7 sanctions, SAM.gov, World Bank, CBCA directors/ISCs, US cross-border & Overture footprint.", fr: "Audit complet d'entité : résolution, 36 contrôles de conformité, sanctions G7, SAM.gov, Banque mondiale, administrateurs LCSA et empreinte physique." },
+      { name: "kyb_discrepancy_check", price: "$1.00", en: "Diff declared owners/directors against federal CBCA ISCs/directors, sanctions, FINTRAC MSB/AMPs, OSFI/QC AMF & phoenix-risk links with a SHA-256 audit hash.", fr: "Comparaison des propriétaires/dirigeants déclarés aux registres LCSA, sanctions, CANAFE, BSIF/AMF et liens phénix avec empreinte SHA-256." },
+      { name: "score_tender_opportunity", price: "$0.25", en: "0–100 Bid/No-Bid score joining pre-computed tender briefs, incumbent win share, SEAO bid spreads, buyer overruns & lobbying signals.", fr: "Score Go/No-Go (0–100) combinant synthèses d'appels d'offres, part des titulaires, écarts SEAO, dépassements de coûts et lobbyisme." },
+      { name: "get_tender_brief", price: "$0.25", en: "Pre-computed EN/FR Go/No-Go brief by reference_number (check has_brief=1 first via search_procurement).", fr: "Synthèse Go/No-Go précalculée EN/FR par numéro de référence (vérifier has_brief=1 via search_procurement)." },
+      { name: "map_entity_network", price: "$0.25", en: "Traverse corporate graph across CBCA directors, ISCs, phoenix-risk links, flagged address clusters & contract-splitting clusters.", fr: "Exploration du graphe corporatif : dirigeants LCSA, PCI, liens phénix, adresses partagées et fractionnement de contrats." },
+      { name: "detect_anomalies", price: "$0.25", en: "Query contract splitting, repeat tight-spread winners, lobby-to-award latency, shared-address clusters & SEAO cost overruns.", fr: "Détection de fractionnement de contrats, écarts serrés répétés, latence lobby-octroi et dépassements SEAO." },
+      { name: "lookup_entity", price: "$0.25", en: "Cross-referenced Canadian company dossier across 263K+ entities, contract awards, permits, council signals, risk registries & lobbying.", fr: "Dossier d'entreprise recoupé sur plus de 263 k entités, contrats, permis, signaux municipaux, risques et lobbyisme." },
+      { name: "pre_tender_radar", price: "$0.25", en: "Correlate active lobbying, municipal council signals, capital plans, AI-extracted ATI/IAAC signals, expiring standing offers & open tenders.", fr: "Radar pré-appel d'offres corrélant lobbyisme, signaux municipaux, plans d'immobilisations, signaux AI et offres à commandes." },
+      { name: "analyze_bid_spreads", price: "$0.25", en: "130K+ historical Quebec SEAO bid spreads & bidder counts enriched with StatCan BCPI inflation & CMHC housing starts.", fr: "130 k+ écarts de soumissions SEAO historiques enrichis de l'indice BCPI StatCan et des mises en chantier SCHL." },
+      { name: "lookup_incumbents", price: "$0.05", en: "Federal CanadaBuys incumbent awards with expiry dates plus active PSPC SOSA & Ontario Enterprise VOR standing offers.", fr: "Titulaires fédéraux CanadaBuys avec dates d'échéance et offres à commandes actives SPAC SOSA et Ontario VOR." },
+      { name: "search_federal_signals", price: "$0.05", en: "Unified search across 40 federal & provincial signal datasets (AI register, ATI, IAAC, GHG/NPRI, Health Canada, S-211, grants, LMIAs, mines, water, OQLF, etc.).", fr: "Recherche unifiée dans 40 jeux de signaux fédéraux et provinciaux (IA, ATI, AEIC, GES/INRP, Santé Canada, S-211, subventions, EIMT, mines, OQLF, etc.)." },
+      { name: "search_procurement", price: "$0.05", en: "Unified search across tenders (with has_brief=1), deduplicated contracts, scored/city permits, council signals, CITT/AMP rulings & 4-jurisdiction lobbying.", fr: "Recherche unifiée dans les appels d'offres (avec has_brief=1), contrats dédupliqués, permis, signaux municipaux, décisions TCCE/AMP et lobbyisme." },
+    ];
+
+    const CAT_LABELS = {
+      ALL: { en: "All", fr: "Tous" },
+      compliance: { en: "Compliance & KYB", fr: "Conformité & KYB" },
+      procurement: { en: "Procurement & Bid-Desk", fr: "Marchés & Bid-Desk" },
+      signals: { en: "Signals & Infra", fr: "Signaux & Infra" },
+      regulatory: { en: "Regulatory & ESG", fr: "Réglementaire & ESG" },
+      crossborder: { en: "Cross-Border & Energy", fr: "Transfrontalier & Énergie" },
+      jobs: { en: "Async PDF Jobs", fr: "Tâches PDF" },
+    };
+
+    function classifyEndpoint(path) {
+      const p = String(path || "");
+      if (/\/(rfp|docs|certloop)\//.test(p)) return "jobs";
+      if (/\/(compliance|kyb|enforcement|insolvency|watchlists|entities\/.*\/history|oqlf|financial-regulators|consumer-protection|s211|mergers)/.test(p)) return "compliance";
+      if (/\/(bid-desk|tenders|contracts|pricing|incumbents|rulings|radar|entity$|permits|city-permits|lobbying|grants|provincial-grants)/.test(p)) return "procurement";
+      if (/\/(us-awards|sec-filings|trade-remedies|grid\/|energy-|water-licences|mines)/.test(p)) return "crossborder";
+      if (/\/(signals|extracted-signals|major-projects|major-infra|municipal-capex|council-signals|land-use|housing-starts|places|parliament|regulatory-dockets|federal-property|ai-register|ati|iaac|federal-signals)/.test(p)) return "signals";
+      return "regulatory";
+    }
+
+    function copySnippet(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.BashoShell.copyText(el.textContent || "");
+      window.BashoShell.showToast(window.BashoShell.getLang() === "fr" ? "Copié dans le presse-papiers." : "Copied to clipboard.");
+    }
+
+    function renderMcpTable() {
+      const tbody = document.getElementById("mcp-tools-tbody");
+      if (!tbody) return;
+      const lang = window.BashoShell.getLang();
+      const esc = window.BashoShell.escHtml;
+      tbody.innerHTML = MCP_TOOLS.map((t) => `
+        <tr>
+          <td class="py-2.5 px-4 font-mono font-semibold text-xs whitespace-nowrap">${esc(t.name)}</td>
+          <td class="py-2.5 px-4 font-mono accent-text font-semibold whitespace-nowrap">${esc(t.price)}</td>
+          <td class="py-2.5 px-4 text-secondary leading-snug">${esc(t[lang] || t.en)}</td>
+        </tr>`).join("");
+    }
+
+    function renderCategoryFilters() {
+      const wrap = document.getElementById("cat-filters");
+      if (!wrap) return;
+      const lang = window.BashoShell.getLang();
+      wrap.innerHTML = Object.keys(CAT_LABELS).map((k) => {
+        const active = activeCat === k;
+        const cls = active
+          ? "px-2.5 py-1 rounded-lg bg-[#2E8B57] text-white font-semibold"
+          : "px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary hover:border-[#2E8B57]";
+        return `<button type="button" onclick="setCatFilter('${k}')" class="${cls}">${CAT_LABELS[k][lang]}</button>`;
+      }).join("");
+    }
+
+    function setCatFilter(k) {
+      activeCat = k;
+      renderCategoryFilters();
+      renderCatalogTable();
+    }
+
+    function renderCatalogTable() {
+      const tbody = document.getElementById("cat-tbody");
+      if (!tbody) return;
+      const lang = window.BashoShell.getLang();
+      const esc = window.BashoShell.escHtml;
+      const q = (document.getElementById("cat-search")?.value || "").trim().toLowerCase();
+      const filtered = catalogItems.filter((it) => {
+        if (activeCat !== "ALL" && it.category !== activeCat) return false;
+        if (!q) return true;
+        return `${it.method} ${it.path} ${it.params} ${it.scope}`.toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">${lang === "fr" ? "Aucune route ne correspond au filtre." : "No endpoints match the current filter."}</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((it) => `
+        <tr class="align-top">
+          <td class="py-2.5 px-4 font-mono whitespace-nowrap">
+            <span class="px-1.5 py-0.5 rounded bg-subtle border border-hairline text-[10px] font-bold mr-1.5">${esc(it.method)}</span>
+            <span class="font-semibold">${esc(it.path)}</span>
+          </td>
+          <td class="py-2.5 px-4 font-mono accent-text font-semibold whitespace-nowrap">${esc(it.price)}</td>
+          <td class="py-2.5 px-4 font-mono text-[11px] text-tertiary whitespace-nowrap">${esc(CAT_LABELS[it.category]?.[lang] || it.category)}</td>
+          <td class="py-2.5 px-4 text-secondary">
+            ${it.scope ? `<div class="leading-snug">${esc(it.scope)}</div>` : ""}
+            ${it.params ? `<div class="font-mono text-[10px] text-tertiary mt-0.5">${esc(it.params)}</div>` : ""}
+          </td>
+          <td class="py-2.5 px-4 text-right font-mono whitespace-nowrap">
+            ${it.sampleUrl ? `<a href="${esc(it.sampleUrl)}" target="_blank" rel="noopener" class="accent-text hover:underline text-[11px]">JSON &nearr;</a>` : `<span class="text-tertiary">—</span>`}
+          </td>
+        </tr>`).join("");
+    }
+
+    async function loadLiveCatalog() {
+      const badge = document.getElementById("cat-count-badge");
+      try {
+        const res = await fetch(`${API_BASE}/v1/catalog`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const eps = data.endpoints || {};
+        const seen = new Set();
+        const items = [];
+        for (const [key, ep] of Object.entries(eps)) {
+          if (!ep || !ep.path || ep.path === "/mcp") continue;
+          const sig = `${ep.method || "GET"} ${ep.path}`;
+          if (seen.has(sig)) continue;
+          seen.add(sig);
+          const paramsArr = ep.query_params || ep.params || ep.body_fields || [];
+          items.push({
+            key,
+            method: ep.method || "GET",
+            path: ep.path,
+            price: ep.price_usd || "$0.05",
+            category: classifyEndpoint(ep.path),
+            params: Array.isArray(paramsArr) ? paramsArr.join(", ") : "",
+            scope: ep.scope || (ep.total_rows ? `${Number(ep.total_rows).toLocaleString("en-US")} rows` : ""),
+            sampleUrl: ep.sample_url || "",
+          });
+        }
+        items.sort((a, b) => a.path.localeCompare(b.path));
+        catalogItems = items;
+        if (badge) {
+          const total = data.paid_endpoints_total || items.length;
+          badge.textContent = `${total} paid REST routes + 1 MCP · v${data.version || "2.0.2"}`;
+        }
+        renderCatalogTable();
+      } catch (e) {
+        if (badge) badge.textContent = "Catalog unavailable";
+        const tbody = document.getElementById("cat-tbody");
+        if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-secondary">Unable to reach https://api.basho.ca/v1/catalog — inspect <a href="https://api.basho.ca/openapi.json" class="underline accent-text">/openapi.json</a> directly.</td></tr>`;
+      }
+    }
+
+    function checkoutApi(plan, btn) {
+      window.BashoShell.startCheckout(plan, {
+        btn,
+        returnPath: "/api.html",
+        emailInput: document.getElementById("checkout-email"),
+        statusEl: document.getElementById("checkout-status"),
+      });
+    }
+
+    function bootApi() {
+      window.BashoShell.registerI18n(I18N, () => {
+        renderMcpTable();
+        renderCategoryFilters();
+        renderCatalogTable();
+      });
+      renderMcpTable();
+      renderCategoryFilters();
+      loadLiveCatalog();
+      window.BashoShell.checkPostCheckoutReturn();
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApi);
+    else bootApi();
+  </script>
+</body>
+</html>

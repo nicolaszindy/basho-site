@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Risk X-Ray — 36-Registry Canadian Verification | Bashō</title>
+  <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
+  <meta name="description" content="Run instant public-registry previews, printable 36-registry Canadian vendor compliance &amp; KYB dossiers, and 100-vendor CSV screens covering RBQ, AMP, OQLF Bill 96, OSB CCAA insolvencies, and G7 sanctions." />
+  <link rel="canonical" href="https://basho.ca/xray.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/shell.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 site-header border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus:outline-none">
+        <svg width="34" height="34" class="w-[34px] h-[34px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
+        <span class="font-bold text-lg tracking-tight">Bashō</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary" aria-label="Primary">
+        <a href="/xray.html" class="text-[#2E8B57] font-semibold" aria-current="page" data-i18n="nav.xray">Vendor X-Ray</a>
+        <a href="/bid-desk.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/api.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.api">API &amp; MCP</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
+        </div>
+        <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/xray.html" class="block py-1.5 text-[#2E8B57] font-semibold" data-i18n="nav.xray">Vendor X-Ray</a>
+      <a href="/bid-desk.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.biddesk">Bid-Desk</a>
+      <a href="/api.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.api">API &amp; MCP</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- FREE NEUTRAL REGISTRY PREVIEW -->
+    <section class="border-b border-hairline no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-6">
+        <div class="max-w-3xl space-y-3">
+          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">36 Official Registries · Printable Verification Dossiers</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight" data-i18n="hero.h1">Vendor Risk X-Ray</h1>
+          <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
+            Verify any Canadian supplier, contractor, or counterparty across Québec RBQ, AMP RENA, OQLF Bill 96, federal debarments, OSB CCAA insolvencies, CBCA beneficial ownership, and G7 sanctions.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs uppercase tracking-wider text-secondary font-semibold" data-i18n="prev.label">Free Neutral Registry Preview</span>
+            <span id="preview-cache-badge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline text-tertiary">36 REGISTRIES</span>
+          </div>
+          <form class="flex flex-col sm:flex-row gap-2.5" onsubmit="runPreviewSearch(event)">
+            <input id="preview-input" type="text" autocomplete="off" data-i18n-placeholder="prev.placeholder" placeholder="Company name, 10-digit Quebec NEQ, or 9-digit BN..." class="flex-1 rounded-xl px-4 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors shrink-0" data-i18n="prev.btn">Preview Coverage</button>
+          </form>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <span class="text-tertiary" data-i18n="prev.try">Try:</span>
+            <button type="button" onclick="quickPreview('Pomerleau')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary">Pomerleau</button>
+            <button type="button" onclick="quickPreview('Suncor Energy')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary">Suncor Energy</button>
+            <button type="button" onclick="quickPreview('Hydro-Québec')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary">Hydro-Québec</button>
+          </div>
+          <div id="preview-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL DOSSIER & 100-VENDOR CSV BATCH WORKSPACE -->
+    <section id="xray-workspace" class="py-12 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 no-print-dossier">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="ws.eyebrow">Verification Workspace</p>
+            <h2 class="text-2xl font-bold tracking-tight mt-0.5" data-i18n="ws.title">Full 36-Registry Dossier &amp; CSV Batch Screen</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="ws-account-pill" class="hidden flex flex-wrap items-center gap-1.5"></div>
+            <button id="ws-key-toggle" type="button" onclick="toggleApiKeyPanel()" class="px-3 py-1.5 rounded-lg font-mono text-xs bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary transition-colors" data-i18n="ws.haveKey">Have an API key?</button>
+          </div>
+        </div>
+
+        <!-- Collapsible API Key Panel -->
+        <div id="ws-key-panel" class="hidden surface-card rounded-2xl p-4 no-print-dossier">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <label for="ws-api-key" class="font-mono text-xs uppercase tracking-wider text-secondary whitespace-nowrap" data-i18n="ws.keyLabel">API Key (bsh_...)</label>
+            <div class="flex-1 flex items-center gap-2">
+              <input id="ws-api-key" type="password" autocomplete="off" placeholder="bsh_..." class="flex-1 rounded-lg px-3.5 py-2 text-xs font-mono bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+              <button type="button" onclick="toggleKeyVis()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs font-mono text-secondary" data-i18n="ws.showKey">Show</button>
+              <button type="button" onclick="saveXrayKey()" class="px-3.5 py-2 rounded-lg bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold" data-i18n="ws.saveKey">Save</button>
+              <button type="button" onclick="clearXrayKey()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs text-secondary hover:text-red-600" data-i18n="ws.clearKey">Clear</button>
+            </div>
+            <a href="#pricing" class="font-mono text-xs accent-text hover:underline whitespace-nowrap" data-i18n="ws.needKey">Need credits? &darr;</a>
+          </div>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="flex flex-wrap items-center gap-2 no-print-dossier" role="tablist">
+          <button id="tab-btn-single" type="button" role="tab" aria-selected="true" onclick="switchWorkspaceTab('single')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors" data-i18n="ws.tabSingle">Single Printable Dossier</button>
+          <button id="tab-btn-batch" type="button" role="tab" aria-selected="false" onclick="switchWorkspaceTab('batch')" class="px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="ws.tabBatch">100-Vendor CSV Batch</button>
+        </div>
+
+        <!-- TAB 1: SINGLE PRINTABLE DOSSIER -->
+        <div id="ws-panel-single" class="space-y-5">
+          <form id="ws-single-form" class="surface-card rounded-2xl p-5 space-y-4 no-print-dossier" onsubmit="runSingleDossier(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-5 relative">
+                <label for="ws-entity-name" class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="ws.entityName">Company Legal Name *</label>
+                <input id="ws-entity-name" type="text" required autocomplete="off" oninput="scheduleEntitySuggest()" onfocus="scheduleEntitySuggest()" placeholder="e.g. Pomerleau Inc." class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+                <div id="ws-entity-suggest" class="hidden absolute left-0 right-0 top-full mt-1 z-30 surface-card rounded-xl shadow-lg max-h-60 overflow-y-auto divide-y divide-hairline"></div>
+              </div>
+              <div class="sm:col-span-3">
+                <label for="ws-entity-neq" class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="ws.neq">Quebec NEQ (optional)</label>
+                <input id="ws-entity-neq" type="text" maxlength="14" placeholder="1142862997" class="w-full rounded-lg px-3.5 py-2.5 text-sm font-mono bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="ws-entity-jur" class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="ws.jur">Jurisdiction</label>
+                <select id="ws-entity-jur" class="w-full rounded-lg px-3 py-2.5 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]">
+                  <option value="ALL">ALL Canada</option>
+                  <option value="QC">QC</option>
+                  <option value="ON">ON</option>
+                  <option value="BC">BC</option>
+                  <option value="AB">AB</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <button id="ws-single-run" type="submit" class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="ws.runDossierBtn">Run Dossier ($2.00)</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-secondary">
+                <input id="ws-include-kyb" type="checkbox" checked onchange="syncSingleRunButton()" class="accent-[#2E8B57]" />
+                <span data-i18n="ws.includeKyb">Include KYB Discrepancy &amp; Beneficial Ownership Check (+$1.00 USD)</span>
+              </label>
+              <span id="ws-single-endpoints" class="font-mono text-[10px] text-tertiary">36-Registry Compliance ($1.00 USD) + KYB Check ($1.00 USD)</span>
+            </div>
+            <div id="ws-single-err" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs"></div>
+          </form>
+
+          <div id="dossier-printable" class="hidden surface-card rounded-2xl p-6 sm:p-8 space-y-6"></div>
+        </div>
+
+        <!-- TAB 2: 100-VENDOR CSV BATCH RUNNER -->
+        <div id="ws-panel-batch" class="hidden space-y-5 no-print-dossier">
+          <div class="surface-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold" data-i18n="batch.title">Upload Vendor Roster CSV (Up to 100 Rows)</h3>
+                <p class="text-xs text-secondary mt-0.5" data-i18n="batch.sub">Columns: company_name (required), neq (optional), province (optional). Runs 36-registry compliance audit ($1.00 USD/row).</p>
+              </div>
+              <button type="button" onclick="downloadSampleCsv()" class="px-3 py-1.5 rounded-lg font-mono text-xs bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary shrink-0" data-i18n="batch.sample">Sample CSV &darr;</button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <input id="ws-csv-file" type="file" accept=".csv,text/csv" onchange="handleCsvFileSelect(event)" class="flex-1 text-xs font-mono bg-subtle border border-hairline rounded-lg p-2" />
+              <button id="ws-batch-start" type="button" onclick="runCsvBatch()" disabled class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] disabled:opacity-40 text-white" data-i18n="batch.start">Run Batch</button>
+              <button id="ws-batch-stop" type="button" onclick="stopCsvBatch()" class="hidden px-4 py-2.5 rounded-lg text-xs font-semibold bg-red-600 text-white" data-i18n="batch.stop">Stop</button>
+              <button id="ws-batch-export" type="button" onclick="downloadBatchResultsCsv()" disabled class="px-4 py-2.5 rounded-lg text-xs font-mono surface-card hover:border-[#2E8B57] disabled:opacity-40" data-i18n="batch.export">Export CSV &darr;</button>
+            </div>
+            <div id="ws-batch-meta" class="text-xs font-mono text-secondary"></div>
+            <div id="ws-batch-err" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs"></div>
+            <div id="ws-batch-progress-wrap" class="hidden space-y-1.5">
+              <div class="flex items-center justify-between font-mono text-[11px] text-secondary">
+                <span id="ws-batch-progress-label">0 / 0</span>
+                <span id="ws-batch-counts">FAIL: 0 · WARN: 0 · PASS: 0</span>
+              </div>
+              <div class="h-2 rounded-full bg-subtle overflow-hidden border border-hairline">
+                <div id="ws-batch-progress-bar" class="h-full bg-[#2E8B57] transition-all duration-200" style="width:0%"></div>
+              </div>
+            </div>
+            <div id="ws-batch-results-wrap" class="hidden space-y-3 pt-2">
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                <button type="button" data-bfilter="ALL" onclick="setBatchFilter('ALL')" class="bfilter-btn px-2.5 py-1 rounded-lg bg-[#2E8B57] text-white">ALL</button>
+                <button type="button" data-bfilter="FAIL" onclick="setBatchFilter('FAIL')" class="bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary">FAIL</button>
+                <button type="button" data-bfilter="REVIEW" onclick="setBatchFilter('REVIEW')" class="bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary">REVIEW</button>
+                <button type="button" data-bfilter="PASS" onclick="setBatchFilter('PASS')" class="bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary">PASS</button>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-hairline">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+                    <tr>
+                      <th class="py-2 px-3">Company</th>
+                      <th class="py-2 px-3">NEQ</th>
+                      <th class="py-2 px-3">Prov</th>
+                      <th class="py-2 px-3">Verdict</th>
+                      <th class="py-2 px-3">Checks</th>
+                      <th class="py-2 px-3">Flagged Registries</th>
+                      <th class="py-2 px-3">As Of</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ws-batch-tbody" class="divide-y divide-hairline"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOW-PROFILE BOTTOM PRICING STRIP -->
+    <section id="pricing" class="py-14 no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <p class="font-mono text-xs uppercase tracking-wider text-tertiary" data-i18n="pr.eyebrow">Prepaid Credit Packs · USD Base</p>
+            <h2 class="text-xl font-bold tracking-tight" data-i18n="pr.title">Pay as you verify — no subscription required</h2>
+            <p class="text-xs text-secondary" data-i18n="pr.note">Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.</p>
+          </div>
+          <div class="w-full sm:w-72">
+            <label for="checkout-email" class="block font-mono text-[10px] uppercase text-tertiary mb-1" data-i18n="pr.email">Work Email (optional)</label>
+            <input id="checkout-email" type="email" placeholder="compliance@company.ca" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+          </div>
+        </div>
+
+        <div id="checkout-status" class="hidden p-3.5 rounded-xl bg-subtle border border-hairline text-xs"></div>
+
+        <!-- Primary: Pay-As-You-Go Credit Packs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="surface-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-base" data-i18n="p.starterName">Starter Pack</span>
+                <span class="font-mono text-xs accent-text font-semibold">$25 USD</span>
+              </div>
+              <p class="text-xs text-secondary" data-i18n="p.starterDesc">$30 in non-expiring credits — 15 full compliance + KYB dossiers or 30 compliance-only checks.</p>
+            </div>
+            <button type="button" onclick="checkoutXray('starter_25', this)" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white shrink-0" data-i18n="p.starterBtn">Buy Starter ($25)</button>
+          </div>
+
+          <div class="surface-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-base" data-i18n="p.batchName">Batch Pack</span>
+                <span class="font-mono text-xs accent-text font-semibold">$79 USD</span>
+              </div>
+              <p class="text-xs text-secondary" data-i18n="p.batchDesc">$130 in non-expiring credits — 65 full dossiers or 130 compliance-only CSV screens.</p>
+            </div>
+            <button type="button" onclick="checkoutXray('batch_79', this)" class="px-4 py-2 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57] shrink-0" data-i18n="p.batchBtn">Buy Batch ($79)</button>
+          </div>
+        </div>
+
+        <!-- Secondary Quiet Row: Recurring Monitoring Plans -->
+        <details class="surface-card rounded-xl p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-mono text-secondary hover:text-[#2E8B57]">
+            <span data-i18n="pr.teamsToggle">Monitoring ongoing vendor rosters? View monthly team plans ($59 / $199 USD/mo)</span>
+            <span>&#9662;</span>
+          </summary>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 mt-3 border-t border-hairline">
+            <div class="p-4 rounded-lg bg-subtle border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm" data-i18n="p.monName">Monitor</span>
+                  <span class="font-mono text-xs accent-text">$59 USD/mo</span>
+                </div>
+                <p class="text-xs text-secondary" data-i18n="p.monDesc">50 monitored vendors + 50 monthly dossiers + email alerts.</p>
+              </div>
+              <button type="button" onclick="checkoutXray('monitor_59', this)" class="px-3.5 py-2 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57] shrink-0" data-i18n="p.monBtn">Subscribe ($59/mo)</button>
+            </div>
+
+            <div class="p-4 rounded-lg bg-subtle border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm" data-i18n="p.teamName">Team &amp; API</span>
+                  <span class="font-mono text-xs accent-text">$199 USD/mo</span>
+                </div>
+                <p class="text-xs text-secondary" data-i18n="p.teamDesc">250 monitored vendors + 250 monthly dossiers + HTTPS webhooks.</p>
+              </div>
+              <button type="button" onclick="checkoutXray('team_199', this)" class="px-3.5 py-2 rounded-lg text-xs font-semibold surface-card hover:border-[#2E8B57] shrink-0" data-i18n="p.teamBtn">Subscribe ($199/mo)</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-hairline py-8 text-xs text-secondary">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>© 2026–2027 Bashō · Québec City, QC · <a href="mailto:support@basho.ca" class="font-mono hover:text-[#2E8B57] underline">support@basho.ca</a></div>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="/briefs/" class="hover:text-[#2E8B57]" data-i18n="footer.briefs">Regional Briefs</a>
+        <a href="/terms.html" class="hover:text-[#2E8B57]" data-i18n="footer.terms">Terms</a>
+        <a href="/privacy.html" class="hover:text-[#2E8B57]" data-i18n="footer.privacy">Privacy (Law 25)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = "https://api.basho.ca";
+    let lastDossierPayload = null;
+    let parsedBatchRows = [];
+    let batchResults = [];
+    let batchFilter = "ALL";
+    let batchAbort = false;
+    let currentAccountProfile = null;
+    let accountPillError = null;
+    let accountLoading = false;
+    let suggestTimer = null;
+    let suggestCache = {};
+    let suggestItems = [];
+
+    const I18N = {
+      en: {
+        "hero.eyebrow": "36 Official Registries · Printable Verification Dossiers",
+        "hero.h1": "Vendor Risk X-Ray",
+        "hero.sub": "Verify any Canadian supplier, contractor, or counterparty across Québec RBQ, AMP RENA, OQLF Bill 96, federal debarments, OSB CCAA insolvencies, CBCA beneficial ownership, and G7 sanctions.",
+        "prev.label": "Free Neutral Registry Preview",
+        "prev.placeholder": "Company name, 10-digit Quebec NEQ, or 9-digit BN...",
+        "prev.btn": "Preview Coverage",
+        "prev.try": "Try:",
+        "ws.eyebrow": "Verification Workspace",
+        "ws.title": "Full 36-Registry Dossier & CSV Batch Screen",
+        "ws.haveKey": "Have an API key?",
+        "ws.keyLabel": "API Key (bsh_...)",
+        "ws.showKey": "Show",
+        "ws.saveKey": "Save",
+        "ws.clearKey": "Clear",
+        "ws.needKey": "Need credits? ↓",
+        "ws.tabSingle": "Single Printable Dossier",
+        "ws.tabBatch": "100-Vendor CSV Batch",
+        "ws.entityName": "Company Legal Name *",
+        "ws.neq": "Quebec NEQ (optional)",
+        "ws.jur": "Jurisdiction",
+        "ws.runDossierBtn": "Run Dossier ($2.00)",
+        "ws.runComplianceBtn": "Compliance Only ($1.00)",
+        "ws.includeKyb": "Include KYB Discrepancy & Beneficial Ownership Check (+$1.00 USD)",
+        "batch.title": "Upload Vendor Roster CSV (Up to 100 Rows)",
+        "batch.sub": "Columns: company_name (required), neq (optional), province (optional). Runs 36-registry compliance audit ($1.00 USD/row).",
+        "batch.sample": "Sample CSV ↓",
+        "batch.start": "Run Batch",
+        "batch.stop": "Stop",
+        "batch.export": "Export CSV ↓",
+        "pr.eyebrow": "Prepaid Credit Packs · USD Base",
+        "pr.title": "Pay as you verify — no subscription required",
+        "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
+        "pr.email": "Work Email (optional)",
+        "p.starterName": "Starter Pack",
+        "p.starterDesc": "$30 in non-expiring credits — 15 full compliance + KYB dossiers or 30 compliance-only checks.",
+        "p.starterBtn": "Buy Starter ($25)",
+        "p.batchName": "Batch Pack",
+        "p.batchDesc": "$130 in non-expiring credits — 65 full dossiers or 130 compliance-only CSV screens.",
+        "p.batchBtn": "Buy Batch ($79)",
+        "pr.teamsToggle": "Monitoring ongoing vendor rosters? View monthly team plans ($59 / $199 USD/mo)",
+        "p.monName": "Monitor",
+        "p.monDesc": "50 monitored vendors + 50 monthly dossiers + email alerts.",
+        "p.monBtn": "Subscribe ($59/mo)",
+        "p.teamName": "Team & API",
+        "p.teamDesc": "250 monitored vendors + 250 monthly dossiers + HTTPS webhooks.",
+        "p.teamBtn": "Subscribe ($199/mo)",
+      },
+      fr: {
+        "hero.eyebrow": "36 registres officiels · Dossiers de vérification imprimables",
+        "hero.h1": "Rayon-X Risque Fournisseur",
+        "hero.sub": "Vérifiez tout fournisseur, sous-traitant ou partenaire canadien sur les registres RBQ, AMP RENA, OQLF Loi 96, radiations fédérales, insolvabilités LACC, propriété effective LCSA et sanctions G7.",
+        "prev.label": "Aperçu neutre gratuit de couverture",
+        "prev.placeholder": "Nom d'entreprise, NEQ (10 chiffres) ou NE (9 chiffres)...",
+        "prev.btn": "Vérifier la couverture",
+        "prev.try": "Exemples :",
+        "ws.eyebrow": "Espace de vérification",
+        "ws.title": "Dossier complet 36 registres et filtre CSV par lot",
+        "ws.haveKey": "Déjà une clé API ?",
+        "ws.keyLabel": "Clé API (bsh_...)",
+        "ws.showKey": "Afficher",
+        "ws.saveKey": "Enregistrer",
+        "ws.clearKey": "Effacer",
+        "ws.needKey": "Besoin de crédits ? ↓",
+        "ws.tabSingle": "Dossier individuel imprimable",
+        "ws.tabBatch": "Lot CSV (100 fournisseurs)",
+        "ws.entityName": "Dénomination sociale *",
+        "ws.neq": "NEQ Québec (optionnel)",
+        "ws.jur": "Juridiction",
+        "ws.runDossierBtn": "Lancer le dossier (2,00 $)",
+        "ws.runComplianceBtn": "Conformité seule (1,00 $)",
+        "ws.includeKyb": "Inclure la vérification KYB et propriété effective (+1,00 $ USD)",
+        "batch.title": "Importer une liste CSV de fournisseurs (jusqu'à 100 lignes)",
+        "batch.sub": "Colonnes : company_name (requis), neq (optionnel), province (optionnel). Exécute l'audit sur 36 registres (1,00 $ USD/ligne).",
+        "batch.sample": "CSV exemple ↓",
+        "batch.start": "Lancer le lot",
+        "batch.stop": "Arrêter",
+        "batch.export": "Exporter CSV ↓",
+        "pr.eyebrow": "Crédits prépayés · Base USD",
+        "pr.title": "Payez à l'usage — sans abonnement requis",
+        "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
+        "pr.email": "Courriel professionnel (optionnel)",
+        "p.starterName": "Forfait Démarrage",
+        "p.starterDesc": "30 $ en crédits sans expiration — 15 dossiers complets conformité + KYB ou 30 audits conformité.",
+        "p.starterBtn": "Acheter Démarrage (25 $)",
+        "p.batchName": "Forfait Lot",
+        "p.batchDesc": "130 $ en crédits sans expiration — 65 dossiers complets ou 130 vérifications CSV conformité.",
+        "p.batchBtn": "Acheter Lot (79 $)",
+        "pr.teamsToggle": "Surveillance continue de fournisseurs ? Voir les forfaits mensuels (59 $ / 199 $ USD/mois)",
+        "p.monName": "Veille (Monitor)",
+        "p.monDesc": "50 fournisseurs surveillés + 50 dossiers mensuels + alertes courriel.",
+        "p.monBtn": "S'abonner (59 $/mois)",
+        "p.teamName": "Équipe & API",
+        "p.teamDesc": "250 fournisseurs surveillés + 250 dossiers mensuels + webhooks HTTPS.",
+        "p.teamBtn": "S'abonner (199 $/mois)",
+      },
+    };
+
+    const LOCKED_LABELS = {
+      rbq_restrictions: { en: "RBQ Restrictions", fr: "Restrictions RBQ" },
+      oqlf_s152_1: { en: "OQLF Bill 96 s. 152.1", fr: "Loi 96 OQLF art. 152.1" },
+      insolvency_ccaa: { en: "OSB CCAA Insolvency", fr: "Insolvabilité LACC" },
+      citt_bid_protests: { en: "CITT Bid Protests", fr: "Décisions TCCE" },
+      us_cross_border: { en: "US Cross-Border & SEC", fr: "Contrats É.-U. & SEC" },
+      g7_sanctions: { en: "G7 Sanctions & Debarments", fr: "Sanctions G7 et radiations" },
+    };
+
+    const REGISTRY_LABELS = {
+      FED_OSIC: { en: "Federal Debarment & Suspension (PSPC OSIC)", fr: "Fournisseurs inadmissibles fédéraux (SPAC OSIC)" },
+      AMP_RENA: { en: "Quebec Ineligible Contractors (AMP RENA)", fr: "Entreprises non admissibles au Québec (AMP RENA)" },
+      AMP_REA: { en: "Quebec Public Contracts Authorization (AMP REA)", fr: "Entreprises autorisées — marchés publics (AMP REA)" },
+      RBQ_LICENCE: { en: "Quebec Construction Licence (RBQ)", fr: "Licence d'entrepreneur en construction (RBQ)" },
+      TRIBUNAL_RULINGS: { en: "Procurement Rulings (CITT & Quebec AMP)", fr: "Décisions en marchés publics (TCCE et AMP)" },
+      QC_REQ: { en: "Quebec Enterprise Register (REQ)", fr: "Registre des entreprises du Québec (REQ)" },
+      QC_CNESST: { en: "Quebec Workplace Safety Convictions (CNESST)", fr: "Condamnations SST et travail (CNESST)" },
+      ON_MLITSD: { en: "Ontario Workplace Safety Convictions (MLITSD)", fr: "Condamnations SST Ontario (MLITSD)" },
+      FINTRAC_AMP: { en: "FINTRAC AML Monetary Penalties", fr: "Sanctions pécuniaires anti-blanchiment (CANAFE)" },
+      QC_MELCCFP_SAP: { en: "Quebec Environmental Penalties (MELCCFP SAP)", fr: "Sanctions administratives environnementales (MELCCFP)" },
+      QC_MELCCFP_CONV: { en: "Quebec Environmental Convictions (MELCCFP)", fr: "Condamnations environnementales (MELCCFP)" },
+      CER_NONCOMPLIANCE: { en: "Federal Pipeline Non-Compliance (CER)", fr: "Non-conformités pipelines fédéraux (REC)" },
+      ON_PCC_ENF: { en: "Ontario Career College Enforcement", fr: "Avis d'exécution collèges privés Ontario" },
+      ESDC_TFWP_NONCOMP: { en: "Temporary Foreign Worker Non-Compliance (ESDC)", fr: "Employeurs non conformes PTET/PMI (EDSC)" },
+      QC_OQLF_NONCOMP: { en: "Quebec Bill 96 Francisation (OQLF s. 152.1)", fr: "Francisation Loi 96 Québec (OQLF art. 152.1)" },
+      HC_CANNABIS_INSP: { en: "Health Canada Cannabis Inspections", fr: "Inspections cannabis Santé Canada" },
+      AB_ENV_ENF: { en: "Alberta Environmental Enforcement Orders", fr: "Ordonnances environnementales Alberta" },
+      CFIA_LICENCE_SUSP: { en: "CFIA Licence Suspensions (2013–2017)", fr: "Suspensions de licences ACIA (2013–2017)" },
+      HC_PMRA_INSP: { en: "Health Canada Pest-Control Inspections (PMRA)", fr: "Inspections antiparasitaires (ARLA Santé Canada)" },
+      HC_VAPING_ENF: { en: "Health Canada Vaping Enforcement", fr: "Mesures d'application vapotage Santé Canada" },
+      ON_ENV_PENALTY: { en: "Ontario Environmental Penalties (MECP)", fr: "Pénalités environnementales Ontario (MECP)" },
+      ON_OINP_ENF: { en: "Ontario Immigration Act Enforcement (OINP)", fr: "Contraventions Loi sur l'immigration ON (POCI)" },
+      CNSC_AMP: { en: "Nuclear Safety Penalties (CNSC AMP)", fr: "Sanctions sûreté nucléaire (CCSN)" },
+      FED_ENV_OFFENDERS: { en: "Federal Environmental Offenders Registry", fr: "Registre fédéral des contrevenants environnementaux" },
+      CER_INCIDENT: { en: "Federal Pipeline Incidents (CER)", fr: "Incidents de pipelines fédéraux (REC)" },
+      REQ_INSOLVENCY: { en: "Quebec REQ Insolvency & Bankruptcy", fr: "Insolvabilité et faillite (REQ Québec)" },
+      ON_ENV_ECR: { en: "Ontario Environmental Compliance Exceedances", fr: "Dépassements environnementaux Ontario (ECR)" },
+      BC_ORGBOOK: { en: "BC Corporate Registry (OrgBook BC v4)", fr: "Registre des sociétés C.-B. (OrgBook BC v4)" },
+      DB2_QC_MAPAQ: { en: "Quebec Food Safety Convictions (MAPAQ)", fr: "Condamnations salubrité alimentaire (MAPAQ)" },
+      DB2_HC_RECALL: { en: "Health Canada Safety Recalls", fr: "Rappels et avis de sécurité Santé Canada" },
+      DB2_OSB_CCAA: { en: "OSB Corporate Insolvency (CCAA)", fr: "Insolvabilité corporative BSF (LACC)" },
+      DB2_COMPETITION_TRIBUNAL: { en: "Competition Tribunal Proceedings", fr: "Décisions du Tribunal de la concurrence" },
+      DB2_CITT_PROCUREMENT: { en: "CITT Trade & Procurement Decisions", fr: "Décisions commerciales et marchés (TCCE)" },
+      DB2_GLOBAL_SANCTIONS: { en: "Global Sanctions & Export Controls — US CSL / UK FCDO / EU FSF", fr: "Sanctions mondiales et contrôles d'exportation — US CSL / UK FCDO / EU FSF" },
+      DB2_SAM_EXCLUSIONS: { en: "US Federal Exclusions — SAM.gov", fr: "Exclusions fédérales américaines — SAM.gov" },
+      DB2_MULTILATERAL_DEBARMENTS: { en: "World Bank & Multilateral Debarments", fr: "Radiations Banque mondiale et banques multilatérales" },
+    };
+
+    const KYB_FLAG_LABELS = {
+      SANCTIONS_HIT: { en: "Sanctions List Match", fr: "Correspondance liste de sanctions" },
+      POTENTIAL_NAME_MATCH: { en: "Potential Name Match (Manual Verification Required)", fr: "Correspondance nominative potentielle (vérification manuelle requise)" },
+      GLOBAL_SANCTIONS_HIT: { en: "G7 / Transatlantic Sanctions Hit (US CSL / UK FCDO / EU FSF)", fr: "Sanction G7 / transatlantique confirmée (US CSL / UK FCDO / EU FSF)" },
+      GLOBAL_SANCTIONS_NAME_MATCH_FOREIGN: { en: "Foreign-Jurisdiction Sanctions Name Match (Verify Affiliation)", fr: "Correspondance nominative sanctions étrangères (vérifier affiliation)" },
+      SAM_EXCLUSION_HIT: { en: "Active U.S. SAM.gov Federal Exclusion", fr: "Exclusion fédérale américaine active (SAM.gov)" },
+      SAM_EXCLUSION_NAME_MATCH_FOREIGN: { en: "Foreign-Jurisdiction SAM.gov Name Match (Verify Affiliation)", fr: "Correspondance nominative SAM.gov étrangère (vérifier affiliation)" },
+      MULTILATERAL_DEBARMENT_HIT: { en: "World Bank / Multilateral Debarment", fr: "Radiation Banque mondiale / banque multilatérale" },
+      MULTILATERAL_DEBARMENT_NAME_MATCH_FOREIGN: { en: "Foreign-Jurisdiction World Bank Name Match (Verify Affiliation)", fr: "Correspondance nominative Banque mondiale étrangère (vérifier affiliation)" },
+      PHOENIX_RISK_LINK: { en: "Shared Director / Phoenix Risk Link", fr: "Lien dirigeant partagé / risque phénix" },
+      UNDECLARED_BENEFICIAL_OWNER: { en: "Undeclared CBCA Beneficial Owner", fr: "Propriétaire effectif LCSA non déclaré" },
+      DECLARED_OWNER_MISMATCH: { en: "Declared Owner Not Found in CBCA ISC", fr: "Propriétaire déclaré absent du registre LCSA" },
+      OWNERSHIP_PCT_MISMATCH: { en: "Declared Ownership % Discrepancy", fr: "Écart sur le pourcentage de participation" },
+      UNDECLARED_DIRECTOR: { en: "Undeclared Corporate Director", fr: "Administrateur non déclaré" },
+      FINTRAC_REVOKED: { en: "FINTRAC MSB Registration Revoked", fr: "Inscription ESM CANAFE révoquée" },
+      FINTRAC_AMP_PENALTY: { en: "FINTRAC AML Monetary Penalty", fr: "Sanction pécuniaire CANAFE (AML)" },
+      OSB_CCAA_INSOLVENCY: { en: "OSB CCAA Corporate Insolvency Proceeding", fr: "Procédure d'insolvabilité corporative BSF (LACC)" },
+    };
+
+    const getLang = () => (window.BashoShell ? window.BashoShell.getLang() : "en");
+    const escHtml = (s) => (window.BashoShell ? window.BashoShell.escHtml(s) : String(s ?? ""));
+    const fmtCad = (n) => (window.BashoShell ? window.BashoShell.fmtCad(n) : `$${n} CAD`);
+    const getSavedApiKey = () => (window.BashoShell ? window.BashoShell.getApiKey() : "");
+
+    function toggleApiKeyPanel(forceOpen) {
+      const panel = document.getElementById("ws-key-panel");
+      if (!panel) return;
+      const open = typeof forceOpen === "boolean" ? forceOpen : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      if (open) document.getElementById("ws-api-key")?.focus();
+    }
+
+    function toggleKeyVis() {
+      const inp = document.getElementById("ws-api-key");
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function renderAccountPill() {
+      const pill = document.getElementById("ws-account-pill");
+      const toggleBtn = document.getElementById("ws-key-toggle");
+      if (!pill) return;
+      const lang = getLang();
+      const k = getSavedApiKey();
+      if (!k) {
+        pill.innerHTML = "";
+        pill.classList.add("hidden");
+        if (toggleBtn) toggleBtn.textContent = I18N[lang]["ws.haveKey"];
+        return;
+      }
+      pill.classList.remove("hidden");
+      if (toggleBtn) toggleBtn.textContent = lang === "fr" ? "Clé API" : "API Key";
+      const refreshBtn = `<button type="button" onclick="refreshAccountBalance(true)" title="${lang === "fr" ? "Actualiser le solde" : "Refresh balance"}" class="px-1.5 py-1 rounded-full bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] text-secondary" aria-label="Refresh balance">↻</button>`;
+      if (accountLoading && !currentAccountProfile) {
+        pill.innerHTML = `<span class="px-3 py-1 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary">${lang === "fr" ? "Vérification..." : "Checking..."}</span>`;
+        return;
+      }
+      if (accountPillError) {
+        const errTxt = accountPillError === "invalid_key"
+          ? (lang === "fr" ? "Clé invalide (401)" : "Invalid key (401)")
+          : (lang === "fr" ? "Solde indisponible" : "Balance unavailable");
+        pill.innerHTML = `<span class="px-3 py-1 rounded-full font-mono text-[11px] font-semibold bg-red-500/15 border border-red-500/35 text-red-700 dark:text-red-300">${escHtml(errTxt)}</span>${refreshBtn}`;
+        return;
+      }
+      if (!currentAccountProfile) {
+        pill.innerHTML = refreshBtn;
+        return;
+      }
+      const p = currentAccountProfile;
+      const planShort = window.BashoShell.planDisplayName(p.plan, lang);
+      const balStr = `$${Number(p.balance_usd ?? 0).toFixed(2)} USD`;
+      const lowBal = Number(p.balance_cents ?? 0) < 500;
+      const lowHtml = lowBal
+        ? `<a href="#pricing" class="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200 hover:underline">${lang === "fr" ? "Recharger →" : "Top up →"}</a>`
+        : "";
+      pill.innerHTML = `<span class="px-3 py-1 rounded-full font-mono text-[11px] bg-subtle border border-hairline"><strong>${escHtml(planShort)}</strong> · <span class="accent-text font-semibold">${escHtml(balStr)}</span></span>${lowHtml}${refreshBtn}`;
+    }
+
+    function applyPassiveBalanceHeader(resp) {
+      if (!resp || !resp.headers) return false;
+      const raw = resp.headers.get("X-Basho-Balance-USD");
+      if (!raw) return false;
+      const val = Number(raw);
+      if (!Number.isFinite(val)) return false;
+      const cents = Math.max(0, Math.round(val * 100));
+      accountPillError = null;
+      currentAccountProfile = currentAccountProfile
+        ? { ...currentAccountProfile, balance_cents: cents, balance_usd: Number(val.toFixed(2)) }
+        : { plan: "custom", balance_cents: cents, balance_usd: Number(val.toFixed(2)) };
+      renderAccountPill();
+      return true;
+    }
+
+    async function refreshAccountBalance(showErrors) {
+      const k = getSavedApiKey() || (document.getElementById("ws-api-key")?.value || "").trim();
+      if (!k) {
+        currentAccountProfile = null;
+        accountPillError = null;
+        renderAccountPill();
+        return;
+      }
+      accountLoading = true;
+      renderAccountPill();
+      try {
+        const res = await fetch(`${API_BASE}/v1/account`, { headers: { Authorization: `Bearer ${k}` } });
+        if (res.status === 401) {
+          currentAccountProfile = null;
+          accountPillError = "invalid_key";
+          if (showErrors) showToast(getLang() === "fr" ? "Clé API invalide (401)." : "API key invalid (401).");
+        } else if (res.ok) {
+          currentAccountProfile = await res.json();
+          accountPillError = null;
+        } else {
+          accountPillError = "network";
+        }
+      } catch (e) {
+        accountPillError = "network";
+      } finally {
+        accountLoading = false;
+        renderAccountPill();
+      }
+    }
+
+    function saveXrayKey() {
+      const val = (document.getElementById("ws-api-key")?.value || "").trim();
+      if (!val) {
+        showToast(getLang() === "fr" ? "Saisissez une clé bsh_..." : "Enter a bsh_... API key first.");
+        return;
+      }
+      window.BashoShell.setApiKey(val);
+      currentAccountProfile = null;
+      accountPillError = null;
+      toggleApiKeyPanel(false);
+      refreshAccountBalance(true);
+      showToast(getLang() === "fr" ? "Clé enregistrée." : "API key saved.");
+    }
+
+    function clearXrayKey() {
+      window.BashoShell.clearApiKey();
+      const inp = document.getElementById("ws-api-key");
+      if (inp) inp.value = "";
+      currentAccountProfile = null;
+      accountPillError = null;
+      renderAccountPill();
+      showToast(getLang() === "fr" ? "Clé effacée." : "API key cleared.");
+    }
+
+    function switchWorkspaceTab(tab) {
+      const isSingle = tab === "single";
+      document.getElementById("ws-panel-single")?.classList.toggle("hidden", !isSingle);
+      document.getElementById("ws-panel-batch")?.classList.toggle("hidden", isSingle);
+      const bSingle = document.getElementById("tab-btn-single");
+      const bBatch = document.getElementById("tab-btn-batch");
+      const activeCls = "px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors";
+      const idleCls = "px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors";
+      if (bSingle) { bSingle.className = isSingle ? activeCls : idleCls; bSingle.setAttribute("aria-selected", String(isSingle)); }
+      if (bBatch) { bBatch.className = !isSingle ? activeCls : idleCls; bBatch.setAttribute("aria-selected", String(!isSingle)); }
+    }
+
+    function hideEntitySuggest() {
+      document.getElementById("ws-entity-suggest")?.classList.add("hidden");
+    }
+
+    function pickSuggestedEntity(idx) {
+      const c = suggestItems[idx];
+      if (!c) return;
+      const nameEl = document.getElementById("ws-entity-name");
+      const neqEl = document.getElementById("ws-entity-neq");
+      const jurEl = document.getElementById("ws-entity-jur");
+      if (nameEl) nameEl.value = c.legal_name || "";
+      if (neqEl) neqEl.value = c.neq || "";
+      if (jurEl && ["QC", "ON", "BC", "AB"].includes(String(c.province || "").toUpperCase())) {
+        jurEl.value = String(c.province).toUpperCase();
+      }
+      hideEntitySuggest();
+    }
+
+    function scheduleEntitySuggest() {
+      if (suggestTimer) clearTimeout(suggestTimer);
+      const inp = document.getElementById("ws-entity-name");
+      const box = document.getElementById("ws-entity-suggest");
+      const q = (inp?.value || "").trim();
+      if (!box || q.length < 3) { hideEntitySuggest(); return; }
+      const lang = getLang();
+      suggestTimer = setTimeout(async () => {
+        const key = q.toLowerCase().replace(/\s+/g, " ");
+        try {
+          let data = suggestCache[key];
+          if (!data) {
+            const res = await fetch(`${API_BASE}/v1/xray/preview?q=${encodeURIComponent(q)}`);
+            if (!res.ok) return;
+            data = await res.json();
+            suggestCache[key] = data;
+          }
+          const cands = Array.isArray(data?.candidates) ? data.candidates.slice(0, 5) : [];
+          suggestItems = cands;
+          if (!cands.length) { hideEntitySuggest(); return; }
+          box.innerHTML = cands.map((c, idx) => `
+            <button type="button" onmousedown="event.preventDefault(); pickSuggestedEntity(${idx})" class="w-full text-left px-3.5 py-2.5 hover:bg-subtle transition-colors flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold truncate">${escHtml(c.legal_name || "")}</div>
+                <div class="font-mono text-[10px] text-secondary truncate">
+                  ${escHtml([c.city, c.province].filter(Boolean).join(", ") || "Canada")}
+                  ${c.neq ? ` · NEQ ${escHtml(c.neq)}` : (c.has_neq ? " · NEQ ✓" : "")}
+                  ${c.public_contracts_count ? ` · ${Number(c.public_contracts_count)} ${lang === "fr" ? "contrats" : "contracts"}` : ""}
+                </div>
+              </div>
+              <span class="font-mono text-[10px] accent-text shrink-0">${lang === "fr" ? "Choisir" : "Select"}</span>
+            </button>`).join("");
+          box.classList.remove("hidden");
+        } catch (e) {}
+      }, 300);
+    }
+
+    document.addEventListener("click", (e) => {
+      const box = document.getElementById("ws-entity-suggest");
+      const inp = document.getElementById("ws-entity-name");
+      if (box && !box.contains(e.target) && e.target !== inp) hideEntitySuggest();
+    });
+
+    function jumpToDossier(name, neq) {
+      switchWorkspaceTab("single");
+      const nameEl = document.getElementById("ws-entity-name");
+      const neqEl = document.getElementById("ws-entity-neq");
+      if (nameEl && name) nameEl.value = name;
+      if (neqEl && neq !== undefined) neqEl.value = neq || "";
+      hideEntitySuggest();
+      document.getElementById("xray-workspace")?.scrollIntoView({ behavior: "smooth" });
+      if (getSavedApiKey() && name) {
+        runSingleDossier(null);
+      } else {
+        toggleApiKeyPanel(true);
+      }
+    }
+
+    function quickPreview(q, neq) {
+      const inp = document.getElementById("preview-input");
+      if (inp) inp.value = q;
+      runPreviewSearch(null, q, neq);
+    }
+
+    async function runPreviewSearch(e, overrideQ, overrideNeq) {
+      if (e) e.preventDefault();
+      const lang = getLang();
+      const inp = document.getElementById("preview-input");
+      const out = document.getElementById("preview-output");
+      const badge = document.getElementById("preview-cache-badge");
+      const q = String(overrideQ !== undefined ? overrideQ : (inp?.value || "")).trim();
+      const neqHint = String(overrideNeq || "").replace(/\D/g, "");
+      if (q.length < 2 && !neqHint) {
+        showToast(lang === "fr" ? "Saisissez au moins 2 caractères." : "Enter at least 2 characters.");
+        return;
+      }
+      if (out) {
+        out.innerHTML = `<div class="py-4 font-mono text-xs text-secondary">${lang === "fr" ? "Interrogation des registres indexés..." : "Querying indexed registries..."}</div>`;
+      }
+      try {
+        const lookupParam = neqHint && q.length < 2 ? neqHint : q;
+        const res = await fetch(`${API_BASE}/v1/xray/preview?q=${encodeURIComponent(lookupParam)}`);
+        const xCache = res.headers.get("X-Cache") || "LIVE";
+        if (badge) badge.textContent = `36 REGISTRIES · ${xCache}`;
+        const d = await res.json();
+        if (!res.ok) {
+          out.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-700 dark:text-red-300">${escHtml(d.error || "Preview error")}</div>`;
+          return;
+        }
+        if (!d.found || !d.entity) {
+          out.innerHTML = `
+            <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-1.5">
+              <div class="font-semibold text-sm">${lang === "fr" ? "Aucune entité indexée trouvée pour" : "No indexed entity match for"} “${escHtml(lookupParam)}”</div>
+              <p class="text-xs text-secondary">${lang === "fr" ? "Essayez un nom sans suffixe juridique (ex. Pomerleau) ou lancez une vérification complète ci-dessous." : "Try a shorter legal name without corporate suffixes (e.g. Pomerleau) or run a full 36-registry check below."}</p>
+            </div>`;
+          return;
+        }
+        const ent = d.entity;
+        const ps = d.preview_summary || {};
+        const cid = ps.corporate_identifiers || {};
+        const hasNeq = Boolean(cid.has_neq || ent.has_neq || ent.neq);
+        const hasBn = Boolean(cid.has_federal_bn || ent.has_federal_bn);
+        const rbqCnt = Number(ps.rbq_records_matched || 0);
+        const contractsCnt = Number(ent.public_contracts_count || 0);
+        const lockedPills = (ps.locked_fields || []).map((f) => {
+          const lbl = LOCKED_LABELS[f]?.[lang] || f;
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-subtle border border-hairline font-mono text-[10px] text-secondary">${escHtml(lbl)}</span>`;
+        }).join("");
+        const altCands = (d.candidates || []).slice(1, 5);
+        const candHtml = altCands.length
+          ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="font-mono text-[10px] text-tertiary">${lang === "fr" ? "Autres correspondances :" : "Other matches:"}</span>${altCands.map((c) => `<button type="button" onclick="quickPreview('${escHtml(c.legal_name).replace(/'/g, "\\'")}', '${escHtml(c.neq || "").replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-subtle border border-hairline hover:border-[#2E8B57] text-[10px] font-mono">${escHtml(c.legal_name)}${c.province ? ` (${escHtml(c.province)})` : ""}</button>`).join("")}</div>`
+          : "";
+
+        // Sync single dossier inputs for seamless progression
+        const nameEl = document.getElementById("ws-entity-name");
+        const neqEl = document.getElementById("ws-entity-neq");
+        if (nameEl) nameEl.value = ent.legal_name || q;
+        if (neqEl) neqEl.value = ent.neq || neqHint || "";
+
+        out.innerHTML = `
+          <div class="pt-2 border-t border-hairline space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-base tracking-tight">${escHtml(ent.legal_name)}</div>
+                <div class="font-mono text-[11px] text-secondary mt-0.5">
+                  ${escHtml([ent.city, ent.province].filter(Boolean).join(", ") || "Canada")}
+                  · ${ent.neq ? `NEQ ${escHtml(ent.neq)}` : (hasNeq ? "NEQ ✓" : "NEQ —")}
+                  · ${hasBn ? "BN9 ✓" : "BN9 —"}
+                  ${ps.as_of ? ` · as_of ${escHtml(ps.as_of)}` : ""}
+                </div>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline text-tertiary">${escHtml(ent.entity_id || "")}</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
+              <div class="p-3 rounded-xl bg-subtle border border-hairline">
+                <div class="font-bold accent-text">${Number(ps.registries_checked || 36)}</div>
+                <div class="text-[10px] text-secondary mt-0.5">${lang === "fr" ? "Registres couverts" : "Registries Covered"}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-subtle border border-hairline">
+                <div class="font-bold">${contractsCnt.toLocaleString("en-US")}</div>
+                <div class="text-[10px] text-secondary mt-0.5">${lang === "fr" ? "Contrats publics" : "Public Contracts"} (${fmtCad(ent.public_contracts_cad)})</div>
+              </div>
+              <div class="p-3 rounded-xl bg-subtle border border-hairline">
+                <div class="font-bold">${rbqCnt}</div>
+                <div class="text-[10px] text-secondary mt-0.5">${lang === "fr" ? "Licences RBQ" : "RBQ Records Matched"}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-subtle border border-hairline">
+                <div class="font-bold">${hasNeq || hasBn ? (lang === "fr" ? "Indexés" : "Indexed") : "—"}</div>
+                <div class="text-[10px] text-secondary mt-0.5">${lang === "fr" ? "Identifiants corporatifs" : "Corporate Identifiers"}</div>
+              </div>
+            </div>
+
+            ${lockedPills ? `<div class="space-y-1.5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-tertiary">${lang === "fr" ? "Inclus dans le dossier complet (2,00 $ USD) :" : "Included in full verification dossier ($2.00 USD):"}</div>
+              <div class="flex flex-wrap gap-1.5">${lockedPills}</div>
+            </div>` : ""}
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="jumpToDossier('${escHtml(ent.legal_name).replace(/'/g, "\\'")}', '${escHtml(ent.neq || neqHint || "").replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors">
+                ${getSavedApiKey()
+                  ? (lang === "fr" ? "Exécuter le dossier complet (2,00 $ USD) →" : "Run Full Dossier ($2.00 USD) →")
+                  : (lang === "fr" ? "Utiliser une clé bsh_... →" : "Run with API Key →")}
+              </button>
+              <a href="#pricing" class="px-4 py-2 rounded-lg text-xs font-medium surface-card hover:border-[#2E8B57] transition-colors">
+                ${lang === "fr" ? "Forfait Démarrage — 25 $ USD →" : "Starter Pack — $25 USD →"}
+              </a>
+            </div>
+            ${candHtml}
+          </div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-700 dark:text-red-300">${lang === "fr" ? "Erreur réseau vers api.basho.ca." : "Network error reaching api.basho.ca."}</div>`;
+      }
+    }
+
+    function verdictBadgeHtml(verdict) {
+      const v = String(verdict || "UNKNOWN").toUpperCase();
+      if (v === "FAIL" || v === "HIGH_RISK" || v === "CRITICAL" || v === "DISQUALIFIED") {
+        return `<span class="print-badge px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300">${escHtml(v)}</span>`;
+      }
+      if (v === "WARN" || v === "REVIEW" || v === "CONDITIONAL") {
+        return `<span class="print-badge px-2.5 py-1 rounded-full font-mono text-xs font-bold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200">${escHtml(v)}</span>`;
+      }
+      return `<span class="print-badge px-2.5 py-1 rounded-full font-mono text-xs font-bold badge-active">${escHtml(v)}</span>`;
+    }
+
+    function registryLabel(code) {
+      const m = REGISTRY_LABELS[code];
+      return m ? (m[getLang()] || m.en) : String(code || "");
+    }
+
+    function matchBadgeHtml(mt) {
+      if (!mt) return "";
+      const lang = getLang();
+      if (mt === "id") return `<span class="print-badge px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">${lang === "fr" ? "Match ID" : "ID Match"}</span>`;
+      if (mt === "exact_name") return `<span class="print-badge px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30">${lang === "fr" ? "Nom exact" : "Exact Name"}</span>`;
+      return `<span class="print-badge px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30">${lang === "fr" ? "Nom partiel" : "Partial Name"}</span>`;
+    }
+
+    function safeHttpsUrl(u) {
+      const s = String(u || "").trim();
+      return /^https:\/\//i.test(s) ? s : "";
+    }
+
+    function cleanEvidenceSnippet(raw, existingCitation) {
+      let s = String(raw || "").replace(/\s+/g, " ").trim();
+      if (!s) return "";
+      s = s.replace(/\s*Decision Content\s+There is no document available for this decision\.?\s*$/i, "").trim();
+      s = s.replace(/\s*Decision Content\s*$/i, "").trim();
+      const cittMatch = s.match(/Collection\s+(.+?)\s+Publication Date\s+[\d-]+\s+Case Number\(s\)\s+([A-Z0-9-]+(?:\s*,\s*[A-Z0-9-]+)*)\s+Case Type\s+\S+(?:\s+Notes)?\s*(.*)$/i);
+      if (cittMatch) {
+        const col = cittMatch[1].trim();
+        const caseNo = cittMatch[2].trim();
+        const body = cittMatch[3].trim();
+        const citNorm = String(existingCitation || "").toLowerCase();
+        const prefix = caseNo && !citNorm.includes(caseNo.toLowerCase()) ? `${caseNo} · ` : "";
+        s = `${prefix}${col}${body ? ` — ${body}` : ""}`.trim();
+      } else {
+        s = s.replace(/^.*?\bCase Type\s+Decision(?:\s+Notes)?\s+/i, "").trim();
+      }
+      return s.length > 240 ? s.slice(0, 237).trimEnd() + "…" : s;
+    }
+
+    function parseRecordSummary(r) {
+      const lang = getLang();
+      const parts = [];
+      let d = null;
+      if (r?.details_json) {
+        try { d = typeof r.details_json === "string" ? JSON.parse(r.details_json) : r.details_json; } catch (e) {}
+      }
+      if (r?.licence_no) parts.push(`RBQ ${r.licence_no}`);
+      if (r?.neq || d?.neq) parts.push(`NEQ ${r.neq || d.neq}`);
+      if (r?.status || d?.status_label) parts.push(String(d?.status_label || r.status));
+      if (r?.restriction && String(r.restriction).toLowerCase() !== "non") parts.push(`Restriction: ${r.restriction}`);
+      if (r?.subcategories) {
+        const subs = String(r.subcategories);
+        parts.push(`Subcat: ${subs.length > 50 ? subs.slice(0, 50) + "…" : subs}`);
+      }
+      const pen = r?.penalty_amount ?? d?.penalty_cad ?? d?.penalty;
+      if (pen !== undefined && pen !== null && String(pen).trim() !== "" && Number(pen) !== 0) {
+        const num = Number(pen);
+        parts.push(Number.isFinite(num) ? `Penalty: $${num.toLocaleString("en-US")} CAD` : `Penalty: ${String(pen)}`);
+      }
+      if (d?.violations_count) parts.push(`${d.violations_count} violation(s)`);
+      if (d?.act) parts.push(String(d.act));
+      if (r?.citation) parts.push(String(r.citation));
+      if (r?.monitor_or_trustee) parts.push(`Monitor: ${r.monitor_or_trustee}`);
+      if (r?.source_list) parts.push(String(r.source_list) === "UK_OFSI" ? "UK Sanctions List (FCDO)" : String(r.source_list));
+      if (r?.country) parts.push(`${lang === "fr" ? "Pays" : "Country"}: ${r.country}`);
+      if (r?.programs) parts.push(`${lang === "fr" ? "Programme" : "Programs"}: ${String(r.programs).slice(0, 120)}`);
+      if (r?.agency) parts.push(`${lang === "fr" ? "Agence" : "Agency"}: ${r.agency}`);
+      if (r?.exclusion_type) parts.push(String(r.exclusion_type));
+      if (r?.uei) parts.push(`UEI ${r.uei}`);
+      if (r?.termination_date) parts.push(`${lang === "fr" ? "Fin" : "Ends"}: ${r.termination_date}`);
+      if (r?.debarred_to) parts.push(`${lang === "fr" ? "Jusqu'au" : "Until"}: ${r.debarred_to}`);
+      if (Number(r?.cross_debarred) === 1) parts.push(lang === "fr" ? "Radiation croisée (BMD)" : "Cross-Debarred (MDB)");
+      if (r?.grounds) parts.push(String(r.grounds).slice(0, 140));
+      if (d?.location) parts.push(String(d.location));
+      const cleanSnippet = cleanEvidenceSnippet(r?.key_takeaway || r?.summary || d?.summary || "", r?.citation);
+      if (cleanSnippet) parts.push(cleanSnippet);
+      return parts.filter(Boolean).join(" · ");
+    }
+
+    function renderEvidenceRecordCard(r) {
+      const lang = getLang();
+      const matchedName = r.entity_name || r.company_name || r.supplier_name || r.case_name || r.holder_name || r.legal_name || r.name || r.title || "—";
+      const rawDate = r.event_date || r.filing_date || r.decision_date || r.action_date || r.recall_date || r.listed_date || r.active_date || r.debarred_from || r.certif_date || r.registration_date || "";
+      const dateStr = rawDate ? String(rawDate).slice(0, 10) : "";
+      const url = safeHttpsUrl(r.source_url || r.document_url || r.monitor_url);
+      const detailText = parseRecordSummary(r);
+      return `
+        <div class="evidence-record p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline text-[11px] space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span class="font-semibold">${escHtml(matchedName)}</span>
+              ${matchBadgeHtml(r.match_type)}
+              ${dateStr ? `<span class="font-mono text-[10px] text-tertiary">${escHtml(dateStr)}</span>` : ""}
+            </div>
+            ${url ? `<a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] accent-text hover:underline shrink-0">${lang === "fr" ? "Source officielle ↗" : "Official Source ↗"}</a>` : ""}
+          </div>
+          ${detailText ? `<div class="text-[11px] text-secondary leading-snug">${escHtml(detailText)}</div>` : ""}
+        </div>`;
+    }
+
+    function toggleExtraEvidence(checkIdx, totalCount) {
+      const box = document.getElementById(`ev-extra-${checkIdx}`);
+      const btn = document.getElementById(`ev-btn-${checkIdx}`);
+      if (!box || !btn) return;
+      const opening = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !opening);
+      const lang = getLang();
+      btn.textContent = opening
+        ? (lang === "fr" ? "Afficher moins" : "Show fewer")
+        : (lang === "fr" ? `Afficher les ${totalCount} dossiers` : `Show all ${totalCount} records`);
+    }
+
+    function printDossier() {
+      document.body.classList.add("printing-dossier");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-dossier"), 400);
+    }
+
+    function downloadDossierJson() {
+      if (!lastDossierPayload) return;
+      const blob = new Blob([JSON.stringify(lastDossierPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `basho-verification-dossier-${Date.now()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function syncSingleRunButton() {
+      const lang = getLang();
+      const btn = document.getElementById("ws-single-run");
+      const kybChecked = Boolean(document.getElementById("ws-include-kyb")?.checked);
+      const epNote = document.getElementById("ws-single-endpoints");
+      if (btn && !btn.disabled) {
+        btn.textContent = I18N[lang][kybChecked ? "ws.runDossierBtn" : "ws.runComplianceBtn"];
+      }
+      if (epNote) {
+        epNote.textContent = kybChecked
+          ? (lang === "fr" ? "Conformité 36 registres (1,00 $ USD) + KYB (1,00 $ USD)" : "36-Registry Compliance ($1.00 USD) + KYB Check ($1.00 USD)")
+          : (lang === "fr" ? "Conformité 36 registres (1,00 $ USD)" : "36-Registry Compliance ($1.00 USD)");
+      }
+    }
+
+    async function runSingleDossier(e) {
+      if (e) e.preventDefault();
+      hideEntitySuggest();
+      const lang = getLang();
+      const errBox = document.getElementById("ws-single-err");
+      const outBox = document.getElementById("dossier-printable");
+      const btn = document.getElementById("ws-single-run");
+      if (errBox) errBox.classList.add("hidden");
+
+      const apiKey = getSavedApiKey() || (document.getElementById("ws-api-key")?.value || "").trim();
+      if (!apiKey) {
+        toggleApiKeyPanel(true);
+        if (errBox) {
+          errBox.textContent = lang === "fr"
+            ? "Clé API requise. Saisissez votre clé bsh_... ci-dessus ou procurez-vous un Forfait Démarrage (25 $ USD) au bas de la page."
+            : "API key required. Enter your bsh_... key above or purchase a $25 USD Starter Pack below.";
+          errBox.classList.remove("hidden");
+        }
+        return;
+      }
+      const name = (document.getElementById("ws-entity-name")?.value || "").trim();
+      const rawNeq = (document.getElementById("ws-entity-neq")?.value || "").trim();
+      const neq = rawNeq.replace(/\D/g, "") || rawNeq;
+      const jur = document.getElementById("ws-entity-jur")?.value || "ALL";
+      const includeKyb = Boolean(document.getElementById("ws-include-kyb")?.checked);
+      if (!name) return;
+
+      if (btn) { btn.disabled = true; btn.textContent = lang === "fr" ? "Analyse..." : "Running..."; }
+      try {
+        const headers = { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
+        const compReq = fetch(`${API_BASE}/v1/compliance/check`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ name, ...(neq ? { neq } : {}), jurisdiction: jur }),
+        });
+        const kybReq = includeKyb
+          ? fetch(`${API_BASE}/v1/kyb/discrepancy-check`, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ name, ...(neq ? { neq } : {}) }),
+            })
+          : Promise.resolve(null);
+
+        const [compResp, kybResp] = await Promise.all([compReq, kybReq]);
+        if (compResp.status === 401) {
+          currentAccountProfile = null;
+          accountPillError = "invalid_key";
+          renderAccountPill();
+        }
+        const comp = await compResp.json().catch(() => ({}));
+        if (!compResp.ok) throw new Error(comp.error || `Compliance API returned HTTP ${compResp.status}`);
+        const kyb = kybResp && kybResp.ok ? await kybResp.json().catch(() => null) : null;
+
+        const hdrVals = [compResp, kybResp]
+          .map((r) => r?.headers?.get("X-Basho-Balance-USD"))
+          .map((v) => (v !== null && v !== undefined && v !== "" ? Number(v) : NaN))
+          .filter((n) => Number.isFinite(n));
+        if (hdrVals.length && currentAccountProfile) {
+          const minBal = Math.min(...hdrVals);
+          currentAccountProfile = { ...currentAccountProfile, balance_cents: Math.round(minBal * 100), balance_usd: Number(minBal.toFixed(2)) };
+          accountPillError = null;
+          renderAccountPill();
+        } else {
+          refreshAccountBalance(false);
+        }
+
+        lastDossierPayload = { generated_at: new Date().toISOString(), dossier_type: "Multi-Registry Public Record Verification Dossier", compliance: comp, kyb };
+
+        const checks = Array.isArray(comp.checks) ? [...comp.checks] : [];
+        const order = { FAIL: 0, WARN: 1, PASS: 2, NOT_FOUND: 3, SKIPPED: 4, TIMEOUT: 5, UNAVAILABLE: 6 };
+        checks.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
+        const failCnt = checks.filter((c) => c.status === "FAIL").length;
+        const warnCnt = checks.filter((c) => c.status === "WARN").length;
+        const passCnt = checks.filter((c) => c.status === "PASS").length;
+        const naCnt = checks.length - failCnt - warnCnt - passCnt;
+
+        const checksHtml = checks.map((ck, idx) => {
+          const st = String(ck.status || "");
+          const isForeignWarn = st === "WARN" && (
+            /foreign-jurisdiction name match|potential name match/i.test(String(ck.summary || "")) ||
+            (Number(ck.severity) === 45 && (ck.registry === "DB2_GLOBAL_SANCTIONS" || ck.registry === "DB2_SAM_EXCLUSIONS" || ck.registry === "DB2_MULTILATERAL_DEBARMENTS"))
+          );
+          const badge = st === "FAIL"
+            ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35"
+            : st === "WARN"
+              ? "print-badge-warn bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/45"
+              : st === "PASS"
+                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+                : "bg-subtle text-secondary border-hairline";
+          const recs = Array.isArray(ck.records) ? ck.records : [];
+          const summaryStr = String(ck.summary || "");
+          const rendersEvidence = recs.length > 0 && (st === "FAIL" || st === "WARN" || st === "PASS");
+          const foreignWarnNote = isForeignWarn
+            ? `<div class="print-warn-callout mt-2 px-2.5 py-1.5 rounded-lg bg-amber-500/12 border border-amber-500/40 text-amber-900 dark:text-amber-200 text-[11px] leading-snug">
+                 <span class="font-mono font-bold uppercase text-[10px] mr-1">${lang === "fr" ? "Vérification manuelle requise" : "Manual Verification Required"}:</span>
+                 ${lang === "fr"
+                   ? "Correspondance nominative non confirmée au Canada — vérifiez toute affiliation corporative avant d'escalader."
+                   : "Uncorroborated foreign-jurisdiction name match — verify corporate affiliation before escalating."}
+               </div>`
+            : "";
+
+          let evidenceHtml = "";
+          if (rendersEvidence) {
+            const firstThree = recs.slice(0, 3).map(renderEvidenceRecordCard).join("");
+            const remaining = recs.slice(3);
+            const extraHtml = remaining.length
+              ? `<div id="ev-extra-${idx}" class="hidden space-y-1.5 mt-1.5">${remaining.map(renderEvidenceRecordCard).join("")}</div>
+                 <button id="ev-btn-${idx}" type="button" onclick="toggleExtraEvidence(${idx}, ${recs.length})" class="no-print mt-1.5 font-mono text-[10px] accent-text hover:underline">${lang === "fr" ? `Afficher les ${recs.length} dossiers` : `Show all ${recs.length} records`}</button>`
+              : "";
+            evidenceHtml = `<div class="mt-2.5 space-y-1.5">${firstThree}${extraHtml}</div>`;
+          }
+          return `
+            <tr class="align-top${isForeignWarn ? " bg-amber-500/[0.04]" : ""}">
+              <td class="py-2.5 px-3">
+                <div class="text-xs font-semibold">${escHtml(registryLabel(ck.registry))}</div>
+                <div class="font-mono text-[10px] text-tertiary">${escHtml(ck.registry || "")}</div>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap"><span class="print-badge px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${badge}">${escHtml(st)}</span></td>
+              <td class="py-2.5 px-3 text-xs text-secondary"><div>${escHtml(summaryStr)}</div>${foreignWarnNote}${evidenceHtml}</td>
+            </tr>`;
+        }).join("");
+
+        let kybHtml = "";
+        if (kyb) {
+          const flagsList = Array.isArray(kyb.flags) ? kyb.flags : [];
+          const flagsBadgesHtml = flagsList.length
+            ? `<div class="flex flex-wrap gap-1.5 pt-1">${flagsList.map((fl) => {
+                const lbl = KYB_FLAG_LABELS[fl]?.[lang] || fl;
+                const isWarnFlag = String(fl).endsWith("_NAME_MATCH_FOREIGN") || fl === "POTENTIAL_NAME_MATCH";
+                const flCls = isWarnFlag
+                  ? "print-badge-warn bg-amber-500/15 border-amber-500/45 text-amber-800 dark:text-amber-200"
+                  : "bg-red-500/15 border-red-500/35 text-red-700 dark:text-red-300";
+                return `<span class="print-badge px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold border ${flCls}">${escHtml(lbl)}</span>`;
+              }).join("")}</div>`
+            : `<div class="text-[11px] text-secondary">${lang === "fr" ? "Aucun drapeau KYB détecté (sanctions, G7/SAM/BM, CANAFE, liens phénix, divergence LCSA)." : "No KYB risk flags detected (sanctions, G7/SAM/WB, FINTRAC, phoenix links, CBCA discrepancies)."}</div>`;
+
+          const kybCards = [];
+          for (const r of (kyb.fintrac_amps || [])) kybCards.push(renderEvidenceRecordCard({ ...r, summary: `FINTRAC AML Penalty · ${parseRecordSummary(r)}` }));
+          for (const r of (kyb.sanctions_hits || [])) kybCards.push(renderEvidenceRecordCard({ entity_name: r.name, summary: `Confirmed Sanction (${r.source || "list"}) · ${r.program || ""}` }));
+          for (const r of (kyb.potential_sanctions_matches || []).slice(0, 3)) kybCards.push(renderEvidenceRecordCard({ entity_name: r.name, summary: r.note || "Potential name match — manual verification required." }));
+          for (const r of (kyb.global_sanctions || []).slice(0, 3)) kybCards.push(renderEvidenceRecordCard(r));
+          for (const r of (kyb.sam_exclusions || []).slice(0, 3)) kybCards.push(renderEvidenceRecordCard(r));
+          for (const r of (kyb.multilateral_debarments || []).slice(0, 3)) kybCards.push(renderEvidenceRecordCard(r));
+          for (const r of (kyb.phoenix_risk_links || [])) kybCards.push(renderEvidenceRecordCard({ entity_name: r.source_name, event_date: r.latest_event_date, summary: `Phoenix Link via ${r.person_name || "shared officer"} · ${r.risk_sources || "—"}` }));
+
+          const usAwards = kyb.us_cross_border?.usaspending_awards ?? kyb.us_cross_border?.us_awards_count ?? 0;
+          const secFilings = kyb.us_cross_border?.sec_filings ?? 0;
+          const placesCnt = kyb.physical_footprint?.matched_places ?? kyb.physical_footprint?.places_count ?? 0;
+          const insolvCnt = kyb.insolvency_filings?.count ?? 0;
+
+          kybHtml = `
+            <div class="print-keep-together p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider accent-text">${lang === "fr" ? "Synthèse KYB et transfrontalière" : "KYB Discrepancy & Cross-Border Summary"}</span>
+                ${verdictBadgeHtml(kyb.verdict || "REVIEW")}
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-[11px] pt-1">
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Sanctions: <strong>${(kyb.sanctions_hits || []).length + (kyb.global_sanctions || []).length}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">Flags: <strong>${flagsList.length}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">CCAA: <strong>${insolvCnt}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">US / SEC: <strong>${usAwards} / ${secFilings}</strong></div>
+                <div class="p-2 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">${lang === "fr" ? "Sites" : "Footprint"}: <strong>${placesCnt}</strong></div>
+              </div>
+              ${flagsBadgesHtml}
+              ${kybCards.length ? `<div class="space-y-1.5 pt-1">${kybCards.join("")}</div>` : ""}
+              ${kyb.audit_sha256 ? `<div class="font-mono text-[10px] text-tertiary break-all">SHA-256: ${escHtml(kyb.audit_sha256)}</div>` : ""}
+            </div>`;
+        }
+
+        const resolved = comp.resolved_entity || kyb?.entity || comp.entity || null;
+        const displayLegalName = resolved?.legal_name || name;
+        const resolvedEid = resolved?.entity_id || "—";
+        const resolvedNeq = resolved?.neq || comp.query?.neq || neq || "—";
+        const resolvedBn9 = String(resolved?.federal_bn || "").replace(/\D/g, "").slice(0, 9);
+        const generatedUtc = `${new Date().toISOString().slice(0, 19).replace("T", " ")} UTC`;
+
+        const recentChanges = Array.isArray(comp.recent_changes) ? comp.recent_changes : [];
+        const monitoredSince = String(comp.monitored_since || "2026-12-25").slice(0, 10);
+        const historyHtml = `
+          <div class="print-keep-together p-4 rounded-xl bg-subtle border border-hairline space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-secondary">${lang === "fr" ? "Historique surveillé des registres (12 derniers mois)" : "Monitored Registry History (Last 12 Months)"}</span>
+              <span class="font-mono text-[10px] text-tertiary">${lang === "fr" ? `Référence : ${escHtml(monitoredSince)}` : `Baseline: ${escHtml(monitoredSince)}`}</span>
+            </div>
+            ${recentChanges.length ? `<div class="space-y-1.5">${recentChanges.map((ch) => `<div class="evidence-record p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline text-[11px]"><span class="font-mono text-[10px] text-tertiary">${escHtml(String(ch.detected_at || "").slice(0, 10))}</span> · <strong>${escHtml(ch.source_table || "Registry")}</strong> — ${escHtml(ch.new_value || ch.field_name || "")}</div>`).join("")}</div>` : `<div class="text-xs text-secondary">${lang === "fr" ? "0 changement défavorable détecté depuis la référence (déc. 2026)." : "0 adverse registry changes detected since baseline (Dec 2026)."}</div>`}
+          </div>`;
+
+        const craGstUrl = lang === "fr"
+          ? "https://www.canada.ca/fr/agence-revenu/services/services-electroniques/services-numeriques-entreprises/validation-numero-compte-tps-tvh.html"
+          : "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/confirming-a-gst-hst-account-number.html";
+        const rqQstUrl = lang === "fr"
+          ? "https://www.revenuquebec.ca/fr/services-en-ligne/outils/valider-un-numero-dinscription-au-fichier-de-la-tvq/"
+          : "https://www.revenuquebec.ca/en/online-services/online-services-and-tools/online-services-and-tools-for-businesses/validating-a-qst-registration-number/";
+        const rqAttestUrl = lang === "fr"
+          ? "https://www.revenuquebec.ca/fr/entreprises/taxes/attestation-de-revenu-quebec/"
+          : "https://www.revenuquebec.ca/en/businesses/taxes/attestation-de-revenu-quebec/";
+
+        const taxChecklistHtml = `
+          <div class="print-keep-together p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-secondary">${lang === "fr" ? "Liste fiscale statutaire (portails officiels)" : "Statutory Tax & Pre-Award Checklist (Official Portals)"}</span>
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                ${resolvedNeq && resolvedNeq !== "—" ? `<span class="px-2 py-0.5 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">NEQ: <strong>${escHtml(resolvedNeq)}</strong></span>` : ""}
+                ${resolvedBn9 ? `<span class="px-2 py-0.5 rounded bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline">BN9: <strong>${escHtml(resolvedBn9)}</strong></span>` : ""}
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <a href="${craGstUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline hover:border-[#2E8B57] flex items-center justify-between"><span>${lang === "fr" ? "Registre TPS/TVH (ARC)" : "CRA GST/HST Registry"}</span><span class="accent-text font-mono text-[10px]">↗</span></a>
+              <a href="${rqQstUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline hover:border-[#2E8B57] flex items-center justify-between"><span>${lang === "fr" ? "Fichier TVQ (Revenu Québec)" : "Revenu Québec QST"}</span><span class="accent-text font-mono text-[10px]">↗</span></a>
+              <a href="${rqAttestUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0D0E10] border border-hairline hover:border-[#2E8B57] flex items-center justify-between"><span>${lang === "fr" ? "Attestation Revenu Québec" : "Attestation Revenu Québec"}</span><span class="accent-text font-mono text-[10px]">↗</span></a>
+            </div>
+          </div>`;
+
+        outBox.innerHTML = `
+          <div class="print-keep-together space-y-4">
+            <div class="print-brand-bar flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-[#2E8B57]/35">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-base">Bashō</span>
+                <span class="text-tertiary">|</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider accent-text font-semibold">${lang === "fr" ? "Dossier de vérification publique" : "Multi-Registry Public Record Verification Dossier"}</span>
+              </div>
+              <div class="font-mono text-[10px] text-secondary">basho.ca · ${escHtml(generatedUtc)}</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-hairline">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-bold tracking-tight">${escHtml(displayLegalName)}</h3>
+                  ${resolved?.match_type ? matchBadgeHtml(resolved.match_type) : ""}
+                </div>
+                <div class="font-mono text-xs text-secondary">Entity ID: ${escHtml(resolvedEid)} · NEQ: ${escHtml(resolvedNeq)} · Jurisdiction: ${escHtml(jur)}</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${verdictBadgeHtml(comp.verdict)}
+                <button type="button" onclick="printDossier()" class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white">${lang === "fr" ? "Imprimer / PDF" : "Print / Save PDF"}</button>
+                <button type="button" onclick="downloadDossierJson()" class="no-print px-3 py-1.5 rounded-lg text-xs font-mono surface-card hover:border-[#2E8B57]">JSON</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="print-keep-together grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold">${comp.total_checks || checks.length}</div><div class="text-[10px] text-secondary">${lang === "fr" ? "Contrôles" : "Checks Run"}</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-red-600 dark:text-red-400">${failCnt}</div><div class="text-[10px] text-secondary">FAIL</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-amber-600 dark:text-amber-400">${warnCnt}</div><div class="text-[10px] text-secondary">WARN</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold accent-text">${passCnt}</div><div class="text-[10px] text-secondary">PASS</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-lg font-bold text-secondary">${naCnt}</div><div class="text-[10px] text-secondary">N/A</div></div>
+            <div class="p-3 rounded-xl bg-subtle border border-hairline"><div class="text-xs font-bold">FED: ${comp.eligible_federal === false ? "NO" : "OK"}<br/>QC: ${comp.eligible_quebec_public === false ? "NO" : "OK"}</div><div class="text-[10px] text-secondary mt-0.5">${lang === "fr" ? "Marchés publics" : "Public Bid"}</div></div>
+          </div>
+
+          ${kybHtml}
+
+          <div class="overflow-x-auto rounded-xl border border-hairline">
+            <table class="w-full text-left border-collapse">
+              <colgroup><col style="width:26%" /><col style="width:12%" /><col style="width:62%" /></colgroup>
+              <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+                <tr><th class="py-2 px-3">${lang === "fr" ? "Registre" : "Registry"}</th><th class="py-2 px-3">${lang === "fr" ? "Statut" : "Status"}</th><th class="py-2 px-3">${lang === "fr" ? "Synthèse et preuves" : "Summary & Evidence"}</th></tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">${checksHtml}</tbody>
+            </table>
+          </div>
+
+          ${historyHtml}
+          ${taxChecklistHtml}
+
+          <div class="print-keep-together p-3.5 rounded-xl bg-subtle border border-hairline text-[11px] text-secondary leading-relaxed">
+            <strong>${lang === "fr" ? "Avis juridique :" : "Legal Notice:"}</strong>
+            ${lang === "fr"
+              ? "Dossier informatif compilé à partir de registres gouvernementaux ouverts. Ne constitue pas un avis juridique ni un rapport d'agence d'évaluation du crédit (FCRA / Loi 25). Vérifiez directement auprès des autorités émettrices."
+              : "Informational dossier compiled from open government registries. Not legal advice and not a Consumer Reporting Agency under the U.S. FCRA (15 U.S.C. § 1681 et seq.) or Québec Law 25. Verify directly with issuing authorities."}
+            <a href="/terms.html" class="underline ml-1">basho.ca/terms.html</a> · <a href="/privacy.html" class="underline">basho.ca/privacy.html</a>
+          </div>`;
+        outBox.classList.remove("hidden");
+      } catch (err) {
+        if (errBox) { errBox.textContent = String(err?.message || "Failed to generate dossier"); errBox.classList.remove("hidden"); }
+      } finally {
+        if (btn) btn.disabled = false;
+        syncSingleRunButton();
+      }
+    }
+
+    // --- 100-Row CSV Batch Runner ---
+    function parseCsvText(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(cell.trim()); cell = ""; }
+          else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && text[i + 1] === "\n") i++;
+            row.push(cell.trim());
+            if (row.some((c) => c.length > 0)) rows.push(row);
+            row = []; cell = "";
+          } else cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some((c) => c.length > 0)) rows.push(row);
+      }
+      return rows;
+    }
+
+    function downloadSampleCsv() {
+      const csv = "company_name,neq,province\nPomerleau Inc.,,QC\nSuncor Energy Inc.,,AB\nHydro-Québec,,QC\n";
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "basho-sample-vendors.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function handleCsvFileSelect(event) {
+      const file = event.target.files?.[0];
+      const metaEl = document.getElementById("ws-batch-meta");
+      const errEl = document.getElementById("ws-batch-err");
+      const startBtn = document.getElementById("ws-batch-start");
+      if (errEl) errEl.classList.add("hidden");
+      parsedBatchRows = [];
+      if (!file) { if (startBtn) startBtn.disabled = true; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const rawRows = parseCsvText(String(reader.result || ""));
+        if (rawRows.length < 2) {
+          if (errEl) { errEl.textContent = "CSV must contain a header row and at least 1 company row."; errEl.classList.remove("hidden"); }
+          if (startBtn) startBtn.disabled = true;
+          return;
+        }
+        const headers = rawRows[0].map((h) => h.toLowerCase().replace(/[^a-z0-9_]/g, ""));
+        const nameIdx = headers.findIndex((h) => h === "company_name" || h === "company" || h === "name" || h === "vendor");
+        const neqIdx = headers.findIndex((h) => h === "neq");
+        const provIdx = headers.findIndex((h) => h === "province" || h === "jurisdiction" || h === "prov");
+        if (nameIdx < 0) {
+          if (errEl) { errEl.textContent = "Missing required 'company_name' column in CSV header."; errEl.classList.remove("hidden"); }
+          if (startBtn) startBtn.disabled = true;
+          return;
+        }
+        const items = [];
+        for (let i = 1; i < rawRows.length; i++) {
+          const r = rawRows[i];
+          const cname = (r[nameIdx] || "").trim();
+          if (!cname) continue;
+          items.push({ company_name: cname, neq: neqIdx >= 0 ? (r[neqIdx] || "").trim() : "", province: provIdx >= 0 ? (r[provIdx] || "").trim().toUpperCase() : "ALL" });
+        }
+        if (items.length > 100 && errEl) {
+          errEl.textContent = `CSV contains ${items.length} rows — truncated to first 100 rows.`;
+          errEl.classList.remove("hidden");
+        }
+        parsedBatchRows = items.slice(0, 100);
+        if (metaEl) metaEl.textContent = `Loaded ${parsedBatchRows.length} vendor rows from ${file.name} (est. $${parsedBatchRows.length.toFixed(2)} USD at $1.00/row).`;
+        if (startBtn) startBtn.disabled = parsedBatchRows.length === 0;
+      };
+      reader.readAsText(file);
+    }
+
+    function setBatchFilter(f) {
+      batchFilter = f;
+      document.querySelectorAll(".bfilter-btn").forEach((b) => {
+        const active = b.getAttribute("data-bfilter") === f;
+        b.className = active
+          ? "bfilter-btn px-2.5 py-1 rounded-lg bg-[#2E8B57] text-white"
+          : "bfilter-btn px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary";
+      });
+      renderBatchTable();
+    }
+
+    function renderBatchTable() {
+      const tbody = document.getElementById("ws-batch-tbody");
+      if (!tbody) return;
+      const rows = batchFilter === "ALL" ? batchResults : batchResults.filter((r) => r.verdict === batchFilter);
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td class="py-2 px-3 font-medium">${escHtml(r.company_name)}</td>
+          <td class="py-2 px-3 font-mono text-[11px] text-secondary">${escHtml(r.neq || "—")}</td>
+          <td class="py-2 px-3 font-mono text-[11px]">${escHtml(r.province || "ALL")}</td>
+          <td class="py-2 px-3">${verdictBadgeHtml(r.verdict)}</td>
+          <td class="py-2 px-3 font-mono text-[11px]">${r.total_checks} (${r.fail_count}F / ${r.warn_count}W)</td>
+          <td class="py-2 px-3 text-[11px] text-secondary">${escHtml(r.flagged_registries || "—")}</td>
+          <td class="py-2 px-3 font-mono text-[10px] text-tertiary">${escHtml(r.as_of || "—")}</td>
+        </tr>`).join("");
+    }
+
+    function stopCsvBatch() { batchAbort = true; }
+
+    async function runCsvBatch() {
+      const errEl = document.getElementById("ws-batch-err");
+      const startBtn = document.getElementById("ws-batch-start");
+      const stopBtn = document.getElementById("ws-batch-stop");
+      const exportBtn = document.getElementById("ws-batch-export");
+      const progWrap = document.getElementById("ws-batch-progress-wrap");
+      const progBar = document.getElementById("ws-batch-progress-bar");
+      const progLbl = document.getElementById("ws-batch-progress-label");
+      const countsLbl = document.getElementById("ws-batch-counts");
+      const resWrap = document.getElementById("ws-batch-results-wrap");
+
+      if (errEl) errEl.classList.add("hidden");
+      const apiKey = getSavedApiKey() || (document.getElementById("ws-api-key")?.value || "").trim();
+      if (!apiKey) {
+        toggleApiKeyPanel(true);
+        if (errEl) { errEl.textContent = "API key required before running batch checks."; errEl.classList.remove("hidden"); }
+        return;
+      }
+      if (!parsedBatchRows.length) return;
+      batchAbort = false;
+      batchResults = [];
+      progWrap?.classList.remove("hidden");
+      resWrap?.classList.remove("hidden");
+      if (startBtn) startBtn.disabled = true;
+      stopBtn?.classList.remove("hidden");
+      if (exportBtn) exportBtn.disabled = true;
+
+      const total = parsedBatchRows.length;
+      let done = 0, idx = 0;
+      const updateProgress = () => {
+        const pct = Math.round((done / total) * 100);
+        if (progBar) progBar.style.width = `${pct}%`;
+        if (progLbl) progLbl.textContent = `${done} / ${total} (${pct}%)`;
+        const fc = batchResults.filter((r) => r.verdict === "FAIL").length;
+        const wc = batchResults.filter((r) => r.verdict === "REVIEW" || r.verdict === "WARN").length;
+        const pc = batchResults.filter((r) => r.verdict === "PASS").length;
+        if (countsLbl) countsLbl.textContent = `FAIL: ${fc} · REVIEW: ${wc} · PASS: ${pc}`;
+      };
+
+      const worker = async () => {
+        while (!batchAbort) {
+          const myIdx = idx++;
+          if (myIdx >= total) break;
+          const item = parsedBatchRows[myIdx];
+          const jur = ["QC", "ON", "BC", "AB"].includes(item.province) ? item.province : "ALL";
+          try {
+            const resp = await fetch(`${API_BASE}/v1/compliance/check`, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+              body: JSON.stringify({ name: item.company_name, ...(item.neq ? { neq: item.neq } : {}), jurisdiction: jur }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.status === 401 || resp.status === 402) {
+              batchAbort = true;
+              if (resp.status === 401) { currentAccountProfile = null; accountPillError = "invalid_key"; renderAccountPill(); }
+              if (errEl) { errEl.textContent = data.error || `Stopped on HTTP ${resp.status}.`; errEl.classList.remove("hidden"); }
+              break;
+            }
+            applyPassiveBalanceHeader(resp);
+            if (!resp.ok) {
+              batchResults.push({ company_name: item.company_name, neq: item.neq, province: jur, verdict: "ERROR", total_checks: 0, fail_count: 0, warn_count: 0, flagged_registries: data.error || `HTTP ${resp.status}`, as_of: "" });
+            } else {
+              const cks = Array.isArray(data.checks) ? data.checks : [];
+              const flagged = cks.filter((c) => c.status === "FAIL" || c.status === "WARN").map((c) => `${c.registry}:${c.status}`);
+              const freshVals = Object.values(data.data_freshness || {}).filter(Boolean).map((v) => String(v).slice(0, 10)).sort();
+              batchResults.push({
+                company_name: item.company_name,
+                neq: data.resolved_entity?.neq || item.neq || "",
+                province: jur,
+                verdict: String(data.verdict || "PASS").toUpperCase(),
+                total_checks: Number(data.total_checks || cks.length),
+                fail_count: cks.filter((c) => c.status === "FAIL").length,
+                warn_count: cks.filter((c) => c.status === "WARN").length,
+                flagged_registries: flagged.join("; "),
+                as_of: freshVals.length ? freshVals[freshVals.length - 1] : "",
+              });
+            }
+          } catch (e) {
+            batchResults.push({ company_name: item.company_name, neq: item.neq, province: jur, verdict: "ERROR", total_checks: 0, fail_count: 0, warn_count: 0, flagged_registries: "Network error", as_of: "" });
+          }
+          done++;
+          updateProgress();
+          renderBatchTable();
+          await new Promise((r) => setTimeout(r, 250));
+        }
+      };
+
+      await Promise.all([worker(), worker()]);
+      if (startBtn) startBtn.disabled = false;
+      stopBtn?.classList.add("hidden");
+      if (exportBtn) exportBtn.disabled = batchResults.length === 0;
+      refreshAccountBalance(false);
+    }
+
+    function downloadBatchResultsCsv() {
+      if (!batchResults.length) return;
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const header = ["company_name", "neq", "province", "verdict", "total_checks", "fail_count", "warn_count", "flagged_registries", "as_of"];
+      const lines = [header.join(",")].concat(batchResults.map((r) => header.map((k) => esc(r[k])).join(",")));
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `basho-verification-batch-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function checkoutXray(plan, btn) {
+      window.BashoShell.startCheckout(plan, {
+        btn,
+        returnPath: "/xray.html",
+        emailInput: document.getElementById("checkout-email"),
+        statusEl: document.getElementById("checkout-status"),
+      });
+    }
+
+    function bootXray() {
+      window.BashoShell.registerI18n(I18N, () => {
+        renderAccountPill();
+        syncSingleRunButton();
+      });
+      const savedKey = getSavedApiKey();
+      const keyInp = document.getElementById("ws-api-key");
+      if (keyInp && savedKey) keyInp.value = savedKey;
+      renderAccountPill();
+      syncSingleRunButton();
+      if (savedKey) refreshAccountBalance(false);
+
+      window.BashoShell.checkPostCheckoutReturn((newKey) => {
+        if (keyInp) keyInp.value = newKey;
+        refreshAccountBalance(false);
+      });
+
+      // Deep-linking: read ?q= and &neq= on load and trigger free neutral preview immediately
+      const params = new URLSearchParams(window.location.search);
+      const qParam = (params.get("q") || "").trim();
+      const neqParam = (params.get("neq") || "").trim();
+      if (qParam || neqParam) {
+        const prevInp = document.getElementById("preview-input");
+        const wsName = document.getElementById("ws-entity-name");
+        const wsNeq = document.getElementById("ws-entity-neq");
+        if (prevInp) prevInp.value = qParam || neqParam;
+        if (wsName && qParam) wsName.value = qParam;
+        if (wsNeq && neqParam) wsNeq.value = neqParam;
+        runPreviewSearch(null, qParam || neqParam, neqParam);
+      }
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootXray);
+    else bootXray();
+  </script>
+</body>
+</html>

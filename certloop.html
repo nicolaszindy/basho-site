@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bashō CertLoop — US &amp; Canada COI, CNESST &amp; WSIB Subcontractor Compliance</title>
+  <title>CertLoop — Certificate Verification API (Private Beta) | Bashō</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō CertLoop: Cross-border US ACORD 25 COI & endorsement audit, Quebec CNESST 3-stage compliance (Validation, Suivi, Attestation), Ontario WSIB 90-day quarterly cadence verification, verbatim page citations, human sign-off guardrails, EN/FR auto-chase previews & AP Payment-Hold CSV exports." />
+  <meta name="description" content="Bashō CertLoop (Private Beta): $1.00 USD/PDF verification API for US ACORD 25 COIs, Quebec CNESST 3-stage attestations (Art. 316 LATMP), and Ontario WSIB quarterly clearances with verbatim page citations and mandatory human sign-off." />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://basho.ca/certloop.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -13,104 +14,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            alabaster: '#FAF9F6',
-            paper: '#F3F1EB',
-            ink: '#141413',
-            slateMuted: '#5A5853',
-            hairline: '#E4E0D8',
-            forest: '#2E8B57',
-            obsidian: '#0D0E10',
-            graphite: '#15171A',
-            darkBorder: '#26292E',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    :root {
-      --bg-canvas: #FAF9F6;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F3F1EB;
-      --border-hairline: #E4E0D8;
-      --border-strong: #CFC9BC;
-      --text-primary: #141413;
-      --text-secondary: #5A5853;
-      --text-tertiary: #848078;
-      --accent-primary: #2E8B57;
-      --accent-primary-bg: rgba(46, 139, 87, 0.12);
-      --accent-primary-border: rgba(46, 139, 87, 0.30);
-    }
-    html.dark {
-      --bg-canvas: #0D0E10;
-      --bg-surface: #15171A;
-      --bg-subtle: #1C1F24;
-      --border-hairline: #26292E;
-      --border-strong: #383D45;
-      --text-primary: #F2F0EB;
-      --text-secondary: #A19F99;
-      --text-tertiary: #73726E;
-    }
-    body { background-color: var(--bg-canvas); color: var(--text-primary); font-family: 'Chakra Petch', system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.2s ease, color 0.2s ease; }
-    .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-hairline); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-    .surface-card-hover:hover { border-color: var(--border-strong); box-shadow: 0 12px 30px -16px rgba(20, 20, 19, 0.09); }
-    .bg-subtle { background-color: var(--bg-subtle); }
-    .text-secondary { color: var(--text-secondary); }
-    .text-tertiary { color: var(--text-tertiary); }
-    .border-hairline { border-color: var(--border-hairline); }
-    .accent-text { color: var(--accent-primary); }
-    .badge-active { color: var(--accent-primary); background-color: var(--accent-primary-bg); border: 1px solid var(--accent-primary-border); }
-    mark.cite-mark { background-color: rgba(245, 158, 11, 0.38); color: inherit; padding: 1px 3px; border-radius: 3px; outline: 1px solid rgba(217, 119, 6, 0.65); }
-  </style>
-<!-- basho-mobile-css -->
-<style>
-  @media (max-width: 768px) {
-    html, body { max-width: 100%; overflow-x: hidden; }
-    header > div { height: auto !important; padding: 0.45rem 1rem !important; flex-wrap: wrap !important; }
-    header nav { order: 3; display: flex !important; flex: 0 0 100%; width: 100%; justify-content: center !important; flex-wrap: wrap; gap: 0.5rem 1.25rem !important; margin-top: 0.35rem !important; padding: 0.5rem 0 !important; border-top: 1px solid #e2dfd7; }
-    .dark header nav { border-top-color: #2a2d33; }
-    input, textarea, select { font-size: 16px !important; }
-    .overflow-x-auto { -webkit-overflow-scrolling: touch; max-width: 100%; }
-  }
-</style>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/shell.js"></script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E8B57]/15 selection:text-[#2E8B57]">
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF9F6]/90 dark:bg-[#0D0E10]/90 border-b border-hairline">
+  <header class="site-header sticky top-0 z-40 border-b border-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2.5 focus:outline-none">
-        <svg width="42" height="42" class="w-[42px] h-[42px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
+        <svg width="38" height="38" class="w-[38px] h-[38px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
         <span class="font-bold text-lg tracking-tight">Bashō <span class="accent-text font-mono text-xs uppercase ml-1">CertLoop</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#2E8B57]" aria-label="Primary">
-        <a href="#workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.matrix">Compliance Matrix</a>
-        <a href="#live-verifier" onclick="switchClTab('verifier')" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.verifier">Live Verifier</a>
-        <a href="#pricing" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.pricing">Pricing</a>
-        <a href="/bid-desk.html" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.biddesk">Bid-Desk</a>
-        <a href="/#xray-workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary" aria-label="Primary">
+        <a href="/xray.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
+        <a href="/bid-desk.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/api.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.api">API &amp; MCP</a>
       </nav>
 
       <div class="flex items-center gap-2">
         <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
-          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-medium transition-all">EN</button>
-          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium transition-all">FR</button>
+          <button id="btn-lang-en" type="button" onclick="BashoShell.setLang('en')" class="px-2.5 py-1 rounded-md font-medium transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="BashoShell.setLang('fr')" class="px-2.5 py-1 rounded-md font-medium transition-all">FR</button>
         </div>
-        <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
+        <button id="theme-btn" type="button" onclick="BashoShell.toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
+        <button id="mobile-menu-btn" type="button" onclick="BashoShell.toggleMobileDrawer()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Open menu" aria-expanded="false">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline bg-subtle px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/xray.html" onclick="BashoShell.closeMobileDrawer()" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.xray">Vendor X-Ray</a>
+      <a href="/bid-desk.html" onclick="BashoShell.closeMobileDrawer()" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.biddesk">Bid-Desk</a>
+      <a href="/api.html" onclick="BashoShell.closeMobileDrawer()" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.api">API &amp; MCP</a>
     </div>
   </header>
 
@@ -120,26 +58,26 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-6">
         <div class="max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
-            <span class="w-2 h-2 rounded-full bg-[#2E8B57]"></span>
-            <span data-i18n="hero.eyebrow">US + Canada Subcontractor Compliance · ACORD 25 · Quebec CNESST · Ontario WSIB</span>
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span data-i18n="hero.eyebrow">Private Beta · Certificate Verification API ($1.00 USD / PDF)</span>
           </div>
           <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]" data-i18n="hero.h1">
-            Audit COIs, CNESST attestations &amp; WSIB clearances with verbatim citations.
+            CertLoop — Certificate Verification API (Private Beta)
           </h1>
           <p class="text-base sm:text-lg text-secondary leading-relaxed" data-i18n="hero.subtitle">
-            Catch CGL limit shortfalls, missing Waiver of Subrogation endorsements (CG 24 04), expiring Quebec CNESST 3-stage certificates (Art. 316 LATMP), and Ontario WSIB 90-day quarterly renewals — with mandatory human sign-off and 1-click AP Payment-Hold CSV exports.
+            Automated PDF extraction and gap flagging for US ACORD 25 COIs, Quebec CNESST 3-stage attestations (Art. 316 LATMP), and Ontario WSIB 90-day quarterly clearances — with verbatim page citations and mandatory human sign-off. Available today at $1.00 USD per PDF via prepaid API key or x402 USDC.
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#workspace" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="hero.ctaDemo">Explore Instant Demo &rarr;</a>
-            <a href="#live-verifier" onclick="switchClTab('verifier')" class="px-5 py-2.5 rounded-xl text-xs font-semibold surface-card surface-card-hover transition-colors" data-i18n="hero.ctaLive">Verify Live PDF ($1.00) &rarr;</a>
-            <a href="#pricing" class="px-4 py-2.5 rounded-xl text-xs font-mono surface-card surface-card-hover transition-colors" data-i18n="hero.ctaPricing">Plans from $199/mo &rarr;</a>
+            <a href="#live-verifier" onclick="switchClTab('verifier')" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="hero.ctaLive">Verify Live PDF ($1.00 USD) &rarr;</a>
+            <a href="#certloop-workspace" onclick="switchClTab('matrix')" class="px-5 py-2.5 rounded-xl text-xs font-semibold surface-card surface-card-hover transition-colors" data-i18n="hero.ctaDemo">Interactive Concept Preview &rarr;</a>
+            <a href="/api.html#pricing" class="px-4 py-2.5 rounded-xl text-xs font-mono surface-card surface-card-hover transition-colors" data-i18n="hero.ctaCredits">Prepaid API Credits &rarr;</a>
           </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 font-mono text-xs">
           <div class="surface-card rounded-xl p-4">
-            <div class="text-xl font-bold accent-text">100%</div>
-            <div class="text-secondary mt-1" data-i18n="kpi.cites">Verbatim Page Citation Audit</div>
+            <div class="text-xl font-bold accent-text">$1.00 USD</div>
+            <div class="text-secondary mt-1" data-i18n="kpi.price">Per Verified PDF (API / x402)</div>
           </div>
           <div class="surface-card rounded-xl p-4">
             <div class="text-xl font-bold">3 Stages</div>
@@ -158,12 +96,12 @@
     </section>
 
     <!-- INTERACTIVE CERTLOOP WORKSPACE -->
-    <section id="workspace" class="py-12 sm:py-16 border-b border-hairline">
+    <section id="certloop-workspace" class="py-12 sm:py-16 border-b border-hairline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="ws.eyebrow">Interactive Compliance Workspace</div>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="ws.title">Instant Cross-Border Demo &amp; Live PDF Verifier</h2>
+            <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="ws.eyebrow">CertLoop Private Beta · API Sandbox &amp; Concept Preview</div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="ws.title">Concept Preview &amp; Live PDF Verifier</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="downloadPaymentHoldCsv(true)" class="px-3.5 py-2 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="btn.exportHolds">Export Payment-Hold CSV &darr;</button>
@@ -174,18 +112,22 @@
         <!-- Human-in-the-Loop Guardrail Banner -->
         <div class="rounded-2xl p-4 bg-[#2E8B57]/10 border border-[#2E8B57]/30 text-xs leading-relaxed">
           <strong class="accent-text font-mono uppercase" data-i18n="hitl.badge">HUMAN-IN-THE-LOOP GUARDRAIL:</strong>
-          <span class="text-secondary ml-1" data-i18n="hitl.desc">CertLoop strictly separates automated audit suggestions from final compliance approval (human_signoff_required: true). Every flagged limit shortfall, missing endorsement, or statutory clearance expiry cites an exact verbatim PDF quote and page number for human sign-off prior to payment release or hold.</span>
+          <span class="text-secondary ml-1" data-i18n="hitl.desc">CertLoop strictly separates automated audit suggestions from final compliance approval — mandatory human sign-off by qualified personnel is always required. Every flagged limit shortfall, missing endorsement, or statutory clearance expiry cites an exact verbatim PDF quote and page number prior to payment release or hold.</span>
         </div>
 
         <!-- Workspace Tabs -->
         <div class="flex flex-wrap items-center gap-2" role="tablist">
-          <button id="cl-tbtn-matrix" type="button" onclick="switchClTab('matrix')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors" data-i18n="tab.matrix">1. Compliance Matrix (Instant Demo)</button>
-          <button id="cl-tbtn-chase" type="button" onclick="switchClTab('chase')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.chase">2. EN / FR Auto-Chase Preview</button>
-          <button id="cl-tbtn-verifier" type="button" onclick="switchClTab('verifier')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.verifier">3. Live PDF Verifier (API)</button>
+          <button id="cl-tbtn-matrix" type="button" onclick="switchClTab('matrix')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors" data-i18n="tab.matrix">1. Compliance Matrix — Concept Preview</button>
+          <button id="cl-tbtn-chase" type="button" onclick="switchClTab('chase')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.chase">2. EN / FR Auto-Chase — Concept Preview</button>
+          <button id="cl-tbtn-verifier" type="button" onclick="switchClTab('verifier')" class="cl-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.verifier">3. Live PDF Verifier ($1.00 USD API)</button>
         </div>
 
         <!-- TAB 1: COMPLIANCE MATRIX -->
         <div id="cl-panel-matrix" class="cl-panel space-y-5">
+          <div class="rounded-xl px-4 py-2.5 bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono font-bold uppercase text-amber-800 dark:text-amber-300" data-i18n="sample.badge">Interactive Concept Preview (Static Sample)</span>
+            <span class="text-secondary" data-i18n="sample.note">Pre-loaded sample records below illustrate the verification output format. Upload a real PDF in Tab 3 to call the live API ($1.00 USD/PDF).</span>
+          </div>
           <!-- KPI Strip -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
             <div class="surface-card rounded-xl p-3.5"><div class="text-[10px] uppercase text-tertiary" data-i18n="m.total">Total Vendors</div><div id="cl-kpi-total" class="text-2xl font-bold mt-1">3</div></div>
@@ -238,6 +180,10 @@
 
         <!-- TAB 2: EN / FR AUTO-CHASE PREVIEW -->
         <div id="cl-panel-chase" class="cl-panel hidden space-y-4">
+          <div class="rounded-xl px-4 py-2.5 bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono font-bold uppercase text-amber-800 dark:text-amber-300" data-i18n="sample.badge">Interactive Concept Preview (Static Sample)</span>
+            <span class="text-secondary" data-i18n="sample.chaseNote">Dry-run bilingual draft preview based on sample fixtures — zero live emails are sent.</span>
+          </div>
           <div class="surface-card rounded-2xl p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-4">
               <div>
@@ -370,8 +316,8 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-              <button id="lv-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="lv.submitBtn">Run Live Certificate Verification ($1.00) &rarr;</button>
-              <span class="text-[11px] font-mono text-tertiary" data-i18n="lv.pollNote">Polls GET /v1/certloop/jobs/:id automatically &middot; human_signoff_required: true</span>
+              <button id="lv-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="lv.submitBtn">Run Live Certificate Verification ($1.00 USD) &rarr;</button>
+              <span class="text-[11px] font-mono text-tertiary" data-i18n="lv.pollNote">Polls GET /v1/certloop/jobs/:id automatically &middot; Mandatory human sign-off required</span>
             </div>
             <div id="lv-status" class="text-xs"></div>
           </form>
@@ -379,56 +325,18 @@
       </div>
     </section>
 
-    <!-- PRICING (US + CANADA) -->
-    <section id="pricing" class="py-16 sm:py-20 border-b border-hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="max-w-2xl">
-          <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="price.eyebrow">CertLoop SaaS Plans · US &amp; Canada</div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1" data-i18n="price.title">Flat Cross-Border Compliance Pricing for General Contractors</h2>
-          <p class="text-sm text-secondary mt-2" data-i18n="price.subtitle">One platform covering US ACORD 25 COIs &amp; endorsements alongside Quebec CNESST 3-stage attestations and Ontario WSIB quarterly clearances. No per-certificate surcharges.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
-          <!-- Growth $199/mo -->
-          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs uppercase text-secondary" data-i18n="p1.tag">Growth</span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline" data-i18n="p1.cap">Up to 75 active vendors</span>
-              </div>
-              <div>
-                <div class="text-3xl font-bold">$199 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="p1.sub">For regional GCs &amp; project managers tracking up to 75 active subcontractors across unlimited projects.</p>
-              </div>
-              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f1">US ACORD 25 COI + CG 20 10 / CG 20 37 / CG 24 04 endorsement audit</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f2">Quebec CNESST 3-stage verification (Validation, Suivi, Attestation)</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f3">Ontario WSIB 90-day quarterly expiry tracking (20th Feb/May/Aug/Nov)</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f4">Verbatim page citations, human sign-off trail &amp; AP Payment-Hold CSV</span></li>
-              </ul>
-            </div>
-            <a href="mailto:nicolas@basho.ca?subject=CertLoop%20Growth%20Pilot%20(%24199%2Fmo%20%C2%B7%2075%20vendors)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold text-center surface-card hover:border-[#2E8B57] transition-colors" data-i18n="p1.btn">Start Pilot (Growth — $199/mo) &rarr;</a>
+    <!-- LOW-PROFILE PRIVATE BETA API ACCESS -->
+    <section id="pricing" class="py-12 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="surface-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold" data-i18n="beta.eyebrow">Private Beta Access · Pay-Per-PDF API</div>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight" data-i18n="beta.title">$1.00 USD per verified certificate PDF</h2>
+            <p class="text-xs text-secondary leading-relaxed" data-i18n="beta.sub">Call POST https://api.basho.ca/v1/certloop/verify using any Bashō prepaid API credit pack ($25 Starter / $79 Batch, non-expiring) or x402 USDC on Base Mainnet. Automatic local currency conversion (including CAD) is available at Stripe Checkout.</p>
           </div>
-
-          <!-- Scale $449/mo -->
-          <div class="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-6 border-2 border-[#2E8B57] shadow-md">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs uppercase accent-text font-semibold" data-i18n="p2.tag">Scale</span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded badge-active font-semibold" data-i18n="p2.cap">Up to 300 active vendors</span>
-              </div>
-              <div>
-                <div class="text-3xl font-bold">$449 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="p2.sub">For multi-project commercial GCs managing up to 300 active subcontractors across US &amp; Canadian portfolios.</p>
-              </div>
-              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f1">Everything in Growth + multi-project coverage templates &amp; waivers</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f2">Bilingual EN/FR automated 30d/14d/7d/expired renewal chase workflows</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f3">AP Payment-Hold CSV exports formatted for Procore, Sage &amp; Vista</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f4">Paired 36-registry Bashō Vendor Risk X-Ray &amp; RBQ/AMP escalation</span></li>
-              </ul>
-            </div>
-            <a href="mailto:nicolas@basho.ca?subject=CertLoop%20Scale%20Pilot%20(%24449%2Fmo%20%C2%B7%20300%20vendors)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold text-center bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p2.btn">Start Pilot (Scale — $449/mo) &rarr;</a>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="/api.html#pricing" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="beta.creditsBtn">Get Prepaid API Credits &rarr;</a>
+            <a href="mailto:support@basho.ca?subject=CertLoop%20Private%20Beta%20Access" class="px-4 py-2.5 rounded-xl text-xs font-mono surface-card hover:border-[#2E8B57] transition-colors" data-i18n="beta.contactBtn">Contact support@basho.ca</a>
           </div>
         </div>
       </div>
@@ -437,13 +345,14 @@
 
   <footer class="border-t border-hairline py-8 text-xs text-secondary">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>© 2026–2027 Bashō Intelligence · <a href="mailto:nicolas@basho.ca" class="font-mono hover:underline">nicolas@basho.ca</a></div>
+      <div>© 2026–2027 Bashō Intelligence · <a href="mailto:support@basho.ca" class="font-mono hover:underline">support@basho.ca</a></div>
       <div class="flex flex-wrap gap-5 font-mono">
-        <a href="/" class="hover:text-ink dark:hover:text-white">X-Ray Home</a>
-        <a href="/bid-desk.html" class="hover:text-ink dark:hover:text-white">Bid-Desk</a>
-        <a href="/briefs/" class="hover:text-ink dark:hover:text-white">Regional Briefs</a>
-        <a href="/terms.html" class="hover:text-ink dark:hover:text-white">Terms</a>
-        <a href="/privacy.html" class="hover:text-ink dark:hover:text-white">Privacy (Law 25)</a>
+        <a href="/xray.html" class="hover:text-ink dark:hover:text-white" data-i18n="nav.xray">Vendor X-Ray</a>
+        <a href="/bid-desk.html" class="hover:text-ink dark:hover:text-white" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/api.html" class="hover:text-ink dark:hover:text-white" data-i18n="nav.api">API &amp; MCP</a>
+        <a href="/briefs/" class="hover:text-ink dark:hover:text-white" data-i18n="foot.briefs">Regional Briefs</a>
+        <a href="/terms.html" class="hover:text-ink dark:hover:text-white" data-i18n="foot.terms">Terms</a>
+        <a href="/privacy.html" class="hover:text-ink dark:hover:text-white" data-i18n="foot.privacy">Privacy (Law 25)</a>
       </div>
     </div>
   </footer>
@@ -520,38 +429,38 @@
     const KEY_STORAGE = "basho-api-key";
     const LIABILITY_NOTICE = "AUTO-AUDIT SUGGESTION ONLY — HUMAN SIGN-OFF REQUIRED. CertLoop automated extraction and rule checks assist compliance review and do not constitute legal advice or formal insurance coverage verification. A qualified compliance officer must review the source certificate, endorsements, and statutory clearance before approving payment release.";
 
-    let lang = "en";
-    try {
-      const sl = localStorage.getItem("basho-lang");
-      if (sl === "fr" || (!sl && (navigator.language || "").toLowerCase().startsWith("fr"))) lang = "fr";
-    } catch (e) {}
+    let lang = BashoShell.getLang();
 
     const I18N = {
       en: {
-        "nav.matrix": "Compliance Matrix",
-        "nav.verifier": "Live Verifier",
-        "nav.pricing": "Pricing",
-        "nav.biddesk": "Bid-Desk",
         "nav.xray": "Vendor X-Ray",
-        "hero.eyebrow": "US + Canada Subcontractor Compliance · ACORD 25 · Quebec CNESST · Ontario WSIB",
-        "hero.h1": "Audit COIs, CNESST attestations & WSIB clearances with verbatim citations.",
-        "hero.subtitle": "Catch CGL limit shortfalls, missing Waiver of Subrogation endorsements (CG 24 04), expiring Quebec CNESST 3-stage certificates (Art. 316 LATMP), and Ontario WSIB 90-day quarterly renewals — with mandatory human sign-off and 1-click AP Payment-Hold CSV exports.",
-        "hero.ctaDemo": "Explore Instant Demo →",
-        "hero.ctaLive": "Verify Live PDF ($1.00) →",
-        "hero.ctaPricing": "Plans from $199/mo →",
-        "kpi.cites": "Verbatim Page Citation Audit",
+        "nav.biddesk": "Bid-Desk",
+        "nav.api": "API & MCP",
+        "foot.briefs": "Regional Briefs",
+        "foot.terms": "Terms",
+        "foot.privacy": "Privacy (Law 25)",
+        "hero.eyebrow": "Private Beta · Certificate Verification API ($1.00 USD / PDF)",
+        "hero.h1": "CertLoop — Certificate Verification API (Private Beta)",
+        "hero.subtitle": "Automated PDF extraction and gap flagging for US ACORD 25 COIs, Quebec CNESST 3-stage attestations (Art. 316 LATMP), and Ontario WSIB 90-day quarterly clearances — with verbatim page citations and mandatory human sign-off. Available today at $1.00 USD per PDF via prepaid API key or x402 USDC.",
+        "hero.ctaLive": "Verify Live PDF ($1.00 USD) →",
+        "hero.ctaDemo": "Interactive Concept Preview →",
+        "hero.ctaCredits": "Prepaid API Credits →",
+        "kpi.price": "Per Verified PDF (API / x402)",
         "kpi.cnesst": "Quebec CNESST Lifecycle (Art. 316)",
         "kpi.wsib": "Ontario WSIB Quarterly Cadence",
         "kpi.hitl": "Mandatory Human Sign-Off Guardrail",
-        "ws.eyebrow": "Interactive Compliance Workspace",
-        "ws.title": "Instant Cross-Border Demo & Live PDF Verifier",
+        "ws.eyebrow": "CertLoop Private Beta · API Sandbox & Concept Preview",
+        "ws.title": "Concept Preview & Live PDF Verifier",
         "btn.exportHolds": "Export Payment-Hold CSV ↓",
         "btn.exportAll": "Full AP Register CSV",
         "hitl.badge": "HUMAN-IN-THE-LOOP GUARDRAIL:",
-        "hitl.desc": "CertLoop strictly separates automated audit suggestions from final compliance approval (human_signoff_required: true). Every flagged limit shortfall, missing endorsement, or statutory clearance expiry cites an exact verbatim PDF quote and page number for human sign-off prior to payment release or hold.",
-        "tab.matrix": "1. Compliance Matrix (Instant Demo)",
-        "tab.chase": "2. EN / FR Auto-Chase Preview",
-        "tab.verifier": "3. Live PDF Verifier (API)",
+        "hitl.desc": "CertLoop strictly separates automated audit suggestions from final compliance approval — mandatory human sign-off by qualified personnel is always required. Every flagged limit shortfall, missing endorsement, or statutory clearance expiry cites an exact verbatim PDF quote and page number prior to payment release or hold.",
+        "tab.matrix": "1. Compliance Matrix — Concept Preview",
+        "tab.chase": "2. EN / FR Auto-Chase — Concept Preview",
+        "tab.verifier": "3. Live PDF Verifier ($1.00 USD API)",
+        "sample.badge": "Interactive Concept Preview (Static Sample)",
+        "sample.note": "Pre-loaded sample records below illustrate the verification output format. Upload a real PDF in Tab 3 to call the live API ($1.00 USD/PDF).",
+        "sample.chaseNote": "Dry-run bilingual draft preview based on sample fixtures — zero live emails are sent.",
         "m.total": "Total Vendors",
         "m.active": "Active / Compliant",
         "m.expiring": "Expiring <30d",
@@ -572,7 +481,7 @@
         "th.actions": "Actions",
         "ch.eyebrow": "BILINGUAL AUTO-CHASE DRAFT ENGINE · DRY-RUN PREVIEW",
         "ch.title": "Automated 30d / 14d / 7d / Expired / Gap-Correction Notices",
-        "ch.sub": "Preview exact EN or FR vendor reminders citing verified certificate page quotes and statutory requirements (CNESST Art. 316 LATMP / WSIB 90-day cadence). Zero live emails are sent from this demo.",
+        "ch.sub": "Preview exact EN or FR vendor reminders citing verified certificate page quotes and statutory requirements (CNESST Art. 316 LATMP / WSIB 90-day cadence). Zero live emails are sent from this preview.",
         "ch.copy": "Copy Draft Text",
         "ch.vendor": "Subcontractor",
         "ch.tier": "Chase Tier",
@@ -590,53 +499,43 @@
         "lv.reqAi": "Require Additional Insured (CG 20 10 / CG 20 37)",
         "lv.reqWos": "Require Waiver of Subrogation (CG 24 04)",
         "lv.pdfLabel": "Certificate PDF (ACORD 25 / Endorsement / CNESST / WSIB, <=25 MB) *",
-        "lv.submitBtn": "Run Live Certificate Verification ($1.00) →",
-        "lv.pollNote": "Polls GET /v1/certloop/jobs/:id automatically · human_signoff_required: true",
-        "price.eyebrow": "CertLoop SaaS Plans · US & Canada",
-        "price.title": "Flat Cross-Border Compliance Pricing for General Contractors",
-        "price.subtitle": "One platform covering US ACORD 25 COIs & endorsements alongside Quebec CNESST 3-stage attestations and Ontario WSIB quarterly clearances. No per-certificate surcharges.",
-        "p1.tag": "Growth",
-        "p1.cap": "Up to 75 active vendors",
-        "p1.sub": "For regional GCs & project managers tracking up to 75 active subcontractors across unlimited projects.",
-        "p1.f1": "US ACORD 25 COI + CG 20 10 / CG 20 37 / CG 24 04 endorsement audit",
-        "p1.f2": "Quebec CNESST 3-stage verification (Validation, Suivi, Attestation)",
-        "p1.f3": "Ontario WSIB 90-day quarterly expiry tracking (20th Feb/May/Aug/Nov)",
-        "p1.f4": "Verbatim page citations, human sign-off trail & AP Payment-Hold CSV",
-        "p1.btn": "Start Pilot (Growth — $199/mo) →",
-        "p2.tag": "Scale",
-        "p2.cap": "Up to 300 active vendors",
-        "p2.sub": "For multi-project commercial GCs managing up to 300 active subcontractors across US & Canadian portfolios.",
-        "p2.f1": "Everything in Growth + multi-project coverage templates & waivers",
-        "p2.f2": "Bilingual EN/FR automated 30d/14d/7d/expired renewal chase workflows",
-        "p2.f3": "AP Payment-Hold CSV exports formatted for Procore, Sage & Vista",
-        "p2.f4": "Paired 36-registry Bashō Vendor Risk X-Ray & RBQ/AMP escalation",
-        "p2.btn": "Start Pilot (Scale — $449/mo) →",
+        "lv.submitBtn": "Run Live Certificate Verification ($1.00 USD) →",
+        "lv.pollNote": "Polls GET /v1/certloop/jobs/:id automatically · Mandatory human sign-off required",
+        "beta.eyebrow": "Private Beta Access · Pay-Per-PDF API",
+        "beta.title": "$1.00 USD per verified certificate PDF",
+        "beta.sub": "Call POST https://api.basho.ca/v1/certloop/verify using any Bashō prepaid API credit pack ($25 Starter / $79 Batch, non-expiring) or x402 USDC on Base Mainnet. Automatic local currency conversion (including CAD) is available at Stripe Checkout.",
+        "beta.creditsBtn": "Get Prepaid API Credits →",
+        "beta.contactBtn": "Contact support@basho.ca",
       },
       fr: {
-        "nav.matrix": "Matrice de conformité",
-        "nav.verifier": "Vérificateur PDF",
-        "nav.pricing": "Tarifs",
-        "nav.biddesk": "Bid-Desk",
         "nav.xray": "Rayon-X Fournisseurs",
-        "hero.eyebrow": "Conformité sous-traitants É.-U. + Canada · ACORD 25 · CNESST Québec · WSIB Ontario",
-        "hero.h1": "Vérifiez vos COI, attestations CNESST et certificats WSIB avec citations mot à mot.",
-        "hero.subtitle": "Détectez les insuffisances CGL, les avenants manquants (CG 24 04), les attestations CNESST à 3 étapes expirant bientôt (art. 316 LATMP) et le cycle trimestriel WSIB de 90 jours — avec validation humaine obligatoire et export CSV Retenue de paiement.",
-        "hero.ctaDemo": "Explorer la démo instantanée →",
-        "hero.ctaLive": "Vérifier un PDF en direct (1,00 $) →",
-        "hero.ctaPricing": "Forfaits dès 199 $/mois →",
-        "kpi.cites": "Citations mot à mot vérifiées",
+        "nav.biddesk": "Bid-Desk",
+        "nav.api": "API & MCP",
+        "foot.briefs": "Bulletins régionaux",
+        "foot.terms": "Conditions",
+        "foot.privacy": "Confidentialité (Loi 25)",
+        "hero.eyebrow": "Bêta privée · API de vérification de certificats (1,00 $ USD / PDF)",
+        "hero.h1": "CertLoop — API de vérification de certificats (Bêta privée)",
+        "hero.subtitle": "Extraction PDF automatisée et détection d'écarts pour les COI ACORD 25 (É.-U.), les attestations CNESST à 3 étapes (art. 316 LATMP) et les certificats trimestriels WSIB de 90 jours — avec citations mot à mot et validation humaine obligatoire. Disponible dès maintenant à 1,00 $ USD par PDF via clé API prépayée ou x402 USDC.",
+        "hero.ctaLive": "Vérifier un PDF en direct (1,00 $ USD) →",
+        "hero.ctaDemo": "Aperçu conceptuel interactif →",
+        "hero.ctaCredits": "Crédits API prépayés →",
+        "kpi.price": "Par PDF vérifié (API / x402)",
         "kpi.cnesst": "Cycle CNESST en 3 étapes (art. 316)",
         "kpi.wsib": "Cadence trimestrielle WSIB (90 j)",
         "kpi.hitl": "Validation humaine obligatoire",
-        "ws.eyebrow": "Espace de conformité interactif",
-        "ws.title": "Démo transfrontalière instantanée & Vérificateur PDF en direct",
+        "ws.eyebrow": "CertLoop Bêta privée · Banc d'essai API et aperçu conceptuel",
+        "ws.title": "Aperçu conceptuel et vérificateur PDF en direct",
         "btn.exportHolds": "Exporter CSV Retenues de paiement ↓",
         "btn.exportAll": "Registre AP complet (CSV)",
         "hitl.badge": "GARDE-FOU VALIDATION HUMAINE :",
-        "hitl.desc": "CertLoop sépare strictement les suggestions automatisées de l'approbation finale (human_signoff_required: true). Chaque écart de couverture, avenant manquant ou échéance cite exactement la page et le texte verbatim du PDF avant toute libération ou retenue de paiement.",
-        "tab.matrix": "1. Matrice de conformité (Démo)",
-        "tab.chase": "2. Aperçu relances FR / EN",
-        "tab.verifier": "3. Vérificateur PDF en direct (API)",
+        "hitl.desc": "CertLoop sépare strictement les suggestions automatisées de l'approbation finale — une validation humaine par du personnel qualifié est toujours obligatoire. Chaque écart de couverture, avenant manquant ou échéance cite exactement la page et le texte verbatim du PDF avant toute libération ou retenue de paiement.",
+        "tab.matrix": "1. Matrice de conformité — Aperçu conceptuel",
+        "tab.chase": "2. Relances FR / EN — Aperçu conceptuel",
+        "tab.verifier": "3. Vérificateur PDF en direct (API 1,00 $ USD)",
+        "sample.badge": "Aperçu conceptuel interactif (échantillon statique)",
+        "sample.note": "Les dossiers préchargés ci-dessous illustrent le format de sortie. Téléversez un vrai PDF dans l'onglet 3 pour appeler l'API en direct (1,00 $ USD/PDF).",
+        "sample.chaseNote": "Aperçu bilingue simulé basé sur des exemples statiques — aucun courriel réel n'est transmis.",
         "m.total": "Sous-traitants",
         "m.active": "Conformes / Actifs",
         "m.expiring": "Expire <30 j",
@@ -657,7 +556,7 @@
         "th.actions": "Actions",
         "ch.eyebrow": "MOTEUR DE RELANCE BILINGUE · APERÇU SIMULÉ",
         "ch.title": "Avis automatisés 30 j / 14 j / 7 j / Expiré / Correction d'écart",
-        "ch.sub": "Prévisualisez les courriels FR ou EN citant les extraits vérifiés du certificat et les obligations CNESST (art. 316 LATMP) / WSIB. Aucun courriel réel n'est transmis depuis cette démo.",
+        "ch.sub": "Prévisualisez les courriels FR ou EN citant les extraits vérifiés du certificat et les obligations CNESST (art. 316 LATMP) / WSIB. Aucun courriel réel n'est transmis depuis cet aperçu.",
         "ch.copy": "Copier le brouillon",
         "ch.vendor": "Sous-traitant",
         "ch.tier": "Niveau de relance",
@@ -675,27 +574,13 @@
         "lv.reqAi": "Exiger Assuré additionnel (CG 20 10 / CG 20 37)",
         "lv.reqWos": "Exiger Renonciation à la subrogation (CG 24 04)",
         "lv.pdfLabel": "Certificat PDF (ACORD 25 / Avenant / CNESST / WSIB, <=25 Mo) *",
-        "lv.submitBtn": "Lancer la vérification en direct (1,00 $) →",
-        "lv.pollNote": "Interroge GET /v1/certloop/jobs/:id automatiquement · human_signoff_required: true",
-        "price.eyebrow": "Forfaits SaaS CertLoop · É.-U. et Canada",
-        "price.title": "Tarification transfrontalière fixe pour entrepreneurs généraux",
-        "price.subtitle": "Une seule plateforme couvrant les COI ACORD 25 américains, les 3 étapes CNESST au Québec et les décharges trimestrielles WSIB en Ontario. Aucun frais par certificat.",
-        "p1.tag": "Croissance",
-        "p1.cap": "Jusqu'à 75 sous-traitants actifs",
-        "p1.sub": "Pour les entrepreneurs généraux gérant jusqu'à 75 sous-traitants actifs sur projets illimités.",
-        "p1.f1": "Audit COI ACORD 25 + avenants CG 20 10 / CG 20 37 / CG 24 04",
-        "p1.f2": "Vérification CNESST Québec en 3 étapes (Validation, Suivi, Attestation)",
-        "p1.f3": "Suivi trimestriel WSIB Ontario de 90 jours (20 fév./mai/août/nov.)",
-        "p1.f4": "Citations mot à mot, piste de validation humaine et CSV Retenues AP",
-        "p1.btn": "Démarrer un pilote (Croissance — 199 $/mois) →",
-        "p2.tag": "Échelle",
-        "p2.cap": "Jusqu'à 300 sous-traitants actifs",
-        "p2.sub": "Pour les entrepreneurs généraux multi-projets gérant jusqu'à 300 sous-traitants (É.-U. et Canada).",
-        "p2.f1": "Tout Croissance + modèles multi-projets et gestion des dérogations",
-        "p2.f2": "Relances bilingues FR/EN automatisées (30 j / 14 j / 7 j / expiré)",
-        "p2.f3": "Exports CSV Retenues AP prêts pour Procore, Sage et Vista",
-        "p2.f4": "Escalade Rayon-X Bashō 36 registres (RBQ, AMP, CNESST, sanctions)",
-        "p2.btn": "Démarrer un pilote (Échelle — 449 $/mois) →",
+        "lv.submitBtn": "Lancer la vérification en direct (1,00 $ USD) →",
+        "lv.pollNote": "Interroge GET /v1/certloop/jobs/:id automatiquement · Validation humaine obligatoire",
+        "beta.eyebrow": "Accès bêta privée · API au PDF",
+        "beta.title": "1,00 $ USD par certificat PDF vérifié",
+        "beta.sub": "Appelez POST https://api.basho.ca/v1/certloop/verify avec tout forfait prépayé Bashō (Démarrage 25 $ / Lot 79 $, sans expiration) ou x402 USDC sur Base Mainnet. La conversion automatique en devise locale (incluant CAD) est offerte au paiement Stripe.",
+        "beta.creditsBtn": "Obtenir des crédits API prépayés →",
+        "beta.contactBtn": "Contacter support@basho.ca",
       },
     };
 
@@ -1063,30 +948,11 @@
       } catch (e) {}
     }
 
-    function applyLang() {
-      document.documentElement.lang = lang;
-      const dict = I18N[lang] || I18N.en;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (key && dict[key]) el.textContent = dict[key];
-      });
-      const enBtn = document.getElementById("btn-lang-en");
-      const frBtn = document.getElementById("btn-lang-fr");
-      enBtn.className = "px-2.5 py-1 rounded-md font-medium transition-all " + (lang === "en" ? "bg-[#2E8B57] text-white" : "text-secondary");
-      frBtn.className = "px-2.5 py-1 rounded-md font-medium transition-all " + (lang === "fr" ? "bg-[#2E8B57] text-white" : "text-secondary");
-    }
-
-    function setLang(l) {
-      lang = l === "fr" ? "fr" : "en";
-      try { localStorage.setItem("basho-lang", lang); } catch (e) {}
-      applyLang();
+    BashoShell.registerI18n(I18N, (nextLang) => {
+      lang = nextLang;
       renderMatrix();
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle("dark");
-      try { localStorage.setItem("basho-theme", isDark ? "dark" : "light"); } catch (e) {}
-    }
+      renderChasePreview();
+    });
 
     function switchClTab(id) {
       document.querySelectorAll(".cl-panel").forEach((el) => el.classList.add("hidden"));
@@ -1773,7 +1639,7 @@
       }
     }
 
-    applyLang();
+    BashoShell.applyLang();
     refreshAccountPill();
     renderMatrix();
     renderChasePreview();

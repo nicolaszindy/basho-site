@@ -14,43 +14,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            alabaster: '#FAF9F6',
-            paper: '#F3F1EB',
-            ink: '#141413',
-            slateMuted: '#5A5853',
-            hairline: '#E4E0D8',
-            forest: '#2E8B57',
-            obsidian: '#0D0E10',
-            graphite: '#15171A',
-            darkBorder: '#26292E',
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/shell.js" defer></script>
 </head>
-<body class="bg-alabaster dark:bg-obsidian text-ink dark:text-gray-100 font-sans antialiased min-h-screen flex flex-col">
-  <header class="border-b border-hairline dark:border-darkBorder bg-alabaster/90 dark:bg-obsidian/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 font-bold tracking-tight text-lg hover:opacity-80 transition-opacity">
-        <img src="/favicon-96x96.png" alt="Bashō" class="w-7 h-7 rounded" />
-        <span>Bashō</span>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 site-header border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus:outline-none">
+        <svg width="34" height="34" class="w-[34px] h-[34px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
+        <span class="font-bold text-lg tracking-tight">Bashō</span>
       </a>
-      <div class="flex items-center gap-3 text-xs font-mono">
-        <a href="/privacy.html" class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder hover:border-forest transition-colors" id="nav-privacy">Privacy Policy (Law 25)</a>
-        <button type="button" onclick="toggleLang()" id="lang-btn" class="px-3 py-1.5 rounded bg-ink text-white dark:bg-white dark:text-ink font-semibold">FR</button>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary" aria-label="Primary">
+        <a href="/xray.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
+        <a href="/bid-desk.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/api.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.api">API &amp; MCP</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
+        </div>
+        <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/xray.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.xray">Vendor X-Ray</a>
+      <a href="/bid-desk.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.biddesk">Bid-Desk</a>
+      <a href="/api.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.api">API &amp; MCP</a>
     </div>
   </header>
 
@@ -211,36 +207,30 @@
     </article>
   </main>
 
-  <footer class="border-t border-hairline dark:border-darkBorder py-8 text-xs text-slateMuted dark:text-gray-400">
-    <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>© 2026–2027 Bashō · 124-524 rue Bourdages, Québec, QC, Canada · <a href="mailto:support@basho.ca" class="hover:text-forest underline">support@basho.ca</a></div>
-      <div class="flex gap-4 font-mono">
-        <a href="/" class="hover:text-forest">Home</a>
-        <a href="/privacy.html" class="hover:text-forest">Privacy (Law 25)</a>
-        <a href="/terms.html" class="text-forest font-semibold">Terms of Service</a>
+  <footer class="border-t border-hairline py-8 text-xs text-secondary">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>© 2026–2027 Bashō · Québec City, QC · <a href="mailto:support@basho.ca" class="font-mono hover:text-[#2E8B57] underline">support@basho.ca</a></div>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="/briefs/" class="hover:text-[#2E8B57]" data-i18n="footer.briefs">Regional Briefs</a>
+        <a href="/terms.html" class="text-[#2E8B57] font-semibold" data-i18n="footer.terms">Terms</a>
+        <a href="/privacy.html" class="hover:text-[#2E8B57]" data-i18n="footer.privacy">Privacy (Law 25)</a>
       </div>
     </div>
   </footer>
 
   <script>
-    let lang = "en";
-    try {
-      const saved = localStorage.getItem("basho-lang");
-      if (saved === "fr" || (!saved && (navigator.language || "").toLowerCase().startsWith("fr"))) lang = "fr";
-    } catch (e) {}
-    function renderLang() {
-      document.documentElement.lang = lang;
-      document.getElementById("doc-en").classList.toggle("hidden", lang !== "en");
-      document.getElementById("doc-fr").classList.toggle("hidden", lang !== "fr");
-      document.getElementById("lang-btn").textContent = lang === "en" ? "FR" : "EN";
-      document.getElementById("nav-privacy").textContent = lang === "en" ? "Privacy Policy (Law 25)" : "Confidentialité (Loi 25)";
+    function syncLegalLang(l) {
+      document.getElementById("doc-en")?.classList.toggle("hidden", l !== "en");
+      document.getElementById("doc-fr")?.classList.toggle("hidden", l !== "fr");
     }
-    function toggleLang() {
-      lang = lang === "en" ? "fr" : "en";
-      try { localStorage.setItem("basho-lang", lang); } catch (e) {}
-      renderLang();
+    function bootLegal() {
+      if (window.BashoShell) {
+        window.BashoShell.registerI18n({ en: {}, fr: {} }, syncLegalLang);
+        syncLegalLang(window.BashoShell.getLang());
+      }
     }
-    renderLang();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootLegal);
+    else bootLegal();
   </script>
 </body>
 </html>

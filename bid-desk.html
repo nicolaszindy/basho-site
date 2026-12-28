@@ -3,261 +3,181 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bashō Bid-Desk — Canadian Pre-RFP Pipeline, Incumbent Radar &amp; Addendum Copilot</title>
+  <title>Bashō Bid-Desk — Pre-RFP Pipeline, SEAO Spreads &amp; SpecGuard Diff</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō Bid-Desk: Canadian pre-tender municipal capex ($35.3B+), borrowing bylaws, expiring CanadaBuys & PSPC SOSA/VOR incumbents, SEAO #1 vs #2 bid spreads, buyer overruns, SEAO addendum watch & SpecGuard PDF diffing, plus 5-check subcontractor vetting." />
+  <meta name="description" content="Canadian public-procurement capture desk: municipal capital plans, 90–270d expiring federal incumbents, historical SEAO bid spreads and cost overruns, and SpecGuard cumulative PDF addendum redlines." />
   <link rel="canonical" href="https://basho.ca/bid-desk.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            alabaster: '#FAF9F6',
-            paper: '#F3F1EB',
-            ink: '#141413',
-            slateMuted: '#5A5853',
-            hairline: '#E4E0D8',
-            forest: '#2E8B57',
-            obsidian: '#0D0E10',
-            graphite: '#15171A',
-            darkBorder: '#26292E',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    :root {
-      --bg-canvas: #FAF9F6;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F3F1EB;
-      --border-hairline: #E4E0D8;
-      --border-strong: #CFC9BC;
-      --text-primary: #141413;
-      --text-secondary: #5A5853;
-      --text-tertiary: #848078;
-      --accent-primary: #2E8B57;
-      --accent-primary-bg: rgba(46, 139, 87, 0.12);
-      --accent-primary-border: rgba(46, 139, 87, 0.30);
-    }
-    html.dark {
-      --bg-canvas: #0D0E10;
-      --bg-surface: #15171A;
-      --bg-subtle: #1C1F24;
-      --border-hairline: #26292E;
-      --border-strong: #383D45;
-      --text-primary: #F2F0EB;
-      --text-secondary: #A19F99;
-      --text-tertiary: #73726E;
-    }
-    body { background-color: var(--bg-canvas); color: var(--text-primary); font-family: 'Chakra Petch', system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.2s ease, color 0.2s ease; }
-    .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-hairline); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-    .surface-card-hover:hover { border-color: var(--border-strong); box-shadow: 0 12px 30px -16px rgba(20, 20, 19, 0.09); }
-    .bg-subtle { background-color: var(--bg-subtle); }
-    .text-secondary { color: var(--text-secondary); }
-    .text-tertiary { color: var(--text-tertiary); }
-    .border-hairline { border-color: var(--border-hairline); }
-    .accent-text { color: var(--accent-primary); }
-    .badge-active { color: var(--accent-primary); background-color: var(--accent-primary-bg); border: 1px solid var(--accent-primary-border); }
-  </style>
-<!-- basho-mobile-css -->
-<style>
-  @media (max-width: 768px) {
-    html, body { max-width: 100%; overflow-x: hidden; }
-    header > div { height: auto !important; padding: 0.45rem 1rem !important; flex-wrap: wrap !important; }
-    header nav { order: 3; display: flex !important; flex: 0 0 100%; width: 100%; justify-content: center !important; flex-wrap: wrap; gap: 0.5rem 1.25rem !important; margin-top: 0.35rem !important; padding: 0.5rem 0 !important; border-top: 1px solid #e2dfd7; }
-    .dark header nav { border-top-color: #2a2d33; }
-    input, textarea, select { font-size: 16px !important; }
-    .overflow-x-auto { -webkit-overflow-scrolling: touch; max-width: 100%; }
-  }
-</style>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/shell.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#2E8B57]/15 selection:text-[#2E8B57]">
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF9F6]/90 dark:bg-[#0D0E10]/90 border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 site-header border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2.5 focus:outline-none">
-        <svg width="42" height="42" class="w-[42px] h-[42px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
-        <span class="font-bold text-lg tracking-tight">Bashō <span class="accent-text font-mono text-xs uppercase ml-1">Bid-Desk</span></span>
+        <svg width="34" height="34" class="w-[34px] h-[34px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
+        <span class="font-bold text-lg tracking-tight">Bashō</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#2E8B57]" aria-label="Primary">
-        <a href="#workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.workspace">Workspace</a>
-        <a href="#pricing" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.pricing">Pricing</a>
-        <a href="/certloop.html" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.certloop">CertLoop</a>
-        <a href="/#xray-workspace" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
-        <a href="/briefs/" class="hover:text-ink dark:hover:text-white transition-colors" data-i18n="nav.briefs">Briefs</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary" aria-label="Primary">
+        <a href="/xray.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
+        <a href="/bid-desk.html" class="text-[#2E8B57] font-semibold" aria-current="page" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/api.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.api">API &amp; MCP</a>
       </nav>
 
       <div class="flex items-center gap-2">
         <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
-          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-medium transition-all">EN</button>
-          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium transition-all">FR</button>
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
         </div>
         <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/xray.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.xray">Vendor X-Ray</a>
+      <a href="/bid-desk.html" class="block py-1.5 text-[#2E8B57] font-semibold" data-i18n="nav.biddesk">Bid-Desk</a>
+      <a href="/api.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.api">API &amp; MCP</a>
     </div>
   </header>
 
   <main class="flex-1">
-    <!-- HERO -->
+    <!-- CALM HERO -->
     <section class="border-b border-hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-6">
-        <div class="max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full surface-card font-mono text-xs text-secondary">
-            <span class="w-2 h-2 rounded-full bg-[#2E8B57]"></span>
-            <span data-i18n="hero.eyebrow">Canadian Pre-Tender Intelligence · Bid Spreads · SpecGuard Addendum Copilot</span>
-          </div>
-          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]" data-i18n="hero.h1">
-            Win Canadian public contracts 6–18 months before the RFP drops.
-          </h1>
-          <p class="text-base sm:text-lg text-secondary leading-relaxed" data-i18n="hero.subtitle">
-            Track $35.3B+ in municipal capital plans &amp; borrowing bylaws, 90–270d expiring federal/Ontario incumbents with active lobbying convergence, 130K+ SEAO #1 vs #2 bid spreads, cumulative PDF addendum redlines, and 5-check subcontractor screening in one bilingual Bid-Desk.
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 space-y-5">
+        <div class="max-w-3xl space-y-3">
+          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">Canadian Public-Procurement Capture &amp; Estimating</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight" data-i18n="hero.h1">Bashō Bid-Desk</h1>
+          <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
+            Municipal capital plans, 90–270d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.
           </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#workspace" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="hero.ctaOpen">Open Bid-Desk Workspace &rarr;</a>
-            <a href="#pricing" class="px-5 py-2.5 rounded-xl text-xs font-semibold surface-card surface-card-hover transition-colors" data-i18n="hero.ctaPricing">Plans from $399 USD/mo &rarr;</a>
-            <a href="/#xray-workspace" class="px-4 py-2.5 rounded-xl text-xs font-mono surface-card surface-card-hover transition-colors" data-i18n="hero.ctaXray">Full 36-Registry X-Ray &rarr;</a>
-          </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 font-mono text-xs">
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-xl font-bold accent-text">$35.31B+</div>
-            <div class="text-secondary mt-1" data-i18n="kpi.capex">Municipal Capex &amp; $9.40B MTL Bylaws</div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+          <div class="flex flex-wrap items-center gap-2 font-mono">
+            <span class="text-tertiary" data-i18n="hero.samplesLbl">Public Radar Brief Samples:</span>
+            <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] accent-text font-semibold">EN &nearr;</a>
+            <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] accent-text font-semibold">FR &nearr;</a>
           </div>
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-xl font-bold">$9.77B</div>
-            <div class="text-secondary mt-1" data-i18n="kpi.incumbents">Expiring 90–270d Federal Contracts</div>
-          </div>
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-xl font-bold">130,603</div>
-            <div class="text-secondary mt-1" data-i18n="kpi.spreads">SEAO #1 vs #2 Bid Spreads &amp; Overruns</div>
-          </div>
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-xl font-bold">Feb 2026</div>
-            <div class="text-secondary mt-1" data-i18n="kpi.seao">SEAO Addendum Watch + SpecGuard Diff</div>
+          <div class="text-secondary">
+            <span data-i18n="hero.subPrompt">Vetting a subcontractor across 36 registries?</span>
+            <a href="/xray.html" class="font-mono accent-text hover:underline ml-1" data-i18n="hero.subLink">Open Vendor Risk X-Ray &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE 5-TAB BID-DESK WORKSPACE -->
-    <section id="workspace" class="py-12 sm:py-16 border-b border-hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div>
-            <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="ws.eyebrow">Interactive Bid-Desk Workspace</div>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="ws.title">5 Live Procurement &amp; Bid-Win Modules</h2>
+    <!-- 3-TAB BID-DESK WORKSPACE -->
+    <section id="workspace" class="py-12 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="tablist">
+            <button id="tbtn-pipeline" type="button" onclick="switchTab('pipeline')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors" data-i18n="tab.pipeline">1. Pre-RFP &amp; Expiring Incumbents</button>
+            <button id="tbtn-benchmarks" type="button" onclick="switchTab('benchmarks')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.benchmarks">2. SEAO Bid-Spreads &amp; Overruns</button>
+            <button id="tbtn-specguard" type="button" onclick="switchTab('specguard')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.specguard">3. SpecGuard Addendum Diff</button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="bd-key-badge" class="px-3 py-1.5 rounded-full font-mono text-[11px] bg-subtle border border-hairline text-secondary">Preview mode (verified local snapshot)</span>
             <span id="bd-account-pill" class="hidden px-3 py-1.5 rounded-full font-mono text-[11px] badge-active"></span>
+            <button id="bd-key-toggle" type="button" onclick="toggleBidKeyPanel()" class="px-3 py-1.5 rounded-lg font-mono text-xs bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary" data-i18n="ws.haveKey">Have an API key?</button>
           </div>
         </div>
 
-        <!-- Shared API Key Bar -->
-        <div class="surface-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
-          <label for="bd-api-key" class="font-mono text-xs uppercase tracking-wider text-secondary whitespace-nowrap" data-i18n="ws.keyLabel">API Key (bsh_...)</label>
-          <div class="flex-1 flex items-center gap-2">
-            <input id="bd-api-key" type="password" autocomplete="off" placeholder="bsh_... (shared with basho.ca X-Ray)" class="flex-1 rounded-lg px-3.5 py-2 text-xs font-mono bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
-            <button type="button" onclick="saveBidKey()" class="px-3.5 py-2 rounded-lg bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold" data-i18n="ws.saveKey">Save Key</button>
-            <button type="button" onclick="clearBidKey()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs text-secondary hover:text-red-600" data-i18n="ws.clearKey">Clear</button>
+        <!-- Collapsible API Key Bar -->
+        <div id="bd-key-panel" class="hidden surface-card rounded-2xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <label for="bd-api-key" class="font-mono text-xs uppercase tracking-wider text-secondary whitespace-nowrap" data-i18n="ws.keyLabel">API Key (bsh_...)</label>
+            <div class="flex-1 flex items-center gap-2">
+              <input id="bd-api-key" type="password" autocomplete="off" placeholder="bsh_..." class="flex-1 rounded-lg px-3.5 py-2 text-xs font-mono bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+              <button type="button" onclick="saveBidKey()" class="px-3.5 py-2 rounded-lg bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold" data-i18n="ws.saveKey">Save</button>
+              <button type="button" onclick="clearBidKey()" class="px-2.5 py-2 rounded-lg bg-subtle border border-hairline text-xs text-secondary hover:text-red-600" data-i18n="ws.clearKey">Clear</button>
+            </div>
+            <a href="#pricing" class="font-mono text-xs accent-text hover:underline whitespace-nowrap" data-i18n="ws.needKey">Bid-Desk plan &darr;</a>
           </div>
-          <a href="#pricing" class="font-mono text-xs accent-text hover:underline whitespace-nowrap" data-i18n="ws.getKey">Get Capture / Bid-Desk key &rarr;</a>
         </div>
 
-        <!-- 5 Module Tabs -->
-        <div class="flex flex-wrap items-center gap-2" role="tablist">
-          <button id="tbtn-prerfp" type="button" onclick="switchTab('prerfp')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors" data-i18n="tab.prerfp">1. Pre-RFP Pipeline</button>
-          <button id="tbtn-incumbents" type="button" onclick="switchTab('incumbents')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.incumbents">2. Expiring Incumbents</button>
-          <button id="tbtn-benchmarks" type="button" onclick="switchTab('benchmarks')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.benchmarks">3. Bid Spread &amp; Overrun Intel</button>
-          <button id="tbtn-addendum" type="button" onclick="switchTab('addendum')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.addendum">4. Addendum Monitor &amp; Diff</button>
-          <button id="tbtn-subcheck" type="button" onclick="switchTab('subcheck')" class="bd-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="tab.subcheck">5. Subcontractor Quick-Check</button>
-        </div>
-
-        <!-- TAB 1: PRE-RFP PIPELINE -->
-        <div id="panel-prerfp" class="bd-panel space-y-4">
-          <div class="surface-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="text-xs text-secondary" data-i18n="pr.sampleIntro">Want this full Pre-RFP digest in your inbox every Monday with a deduplicated CSV? Inspect a live published edition first:</div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0 font-mono text-xs">
-              <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg badge-active font-semibold hover:opacity-90 transition-opacity" data-i18n="pr.sampleEn">View Live Sample Brief (EN) &nearr;</a>
-              <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-semibold transition-colors" data-i18n="pr.sampleFr">Sample (FR) &nearr;</a>
+        <!-- TAB 1: PRE-RFP & EXPIRING INCUMBENTS -->
+        <div id="panel-pipeline" class="bd-panel space-y-6">
+          <!-- Sub-section A: Pre-RFP Pipeline -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold" data-i18n="p1.preTitle">Pre-RFP Municipal Capital Plans, Bylaws &amp; Crown Infra</h2>
+              <span class="font-mono text-[11px] text-tertiary">GET /v1/bid-desk/pre-rfp ($0.25 USD)</span>
             </div>
+            <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runPreRfp(event)">
+              <div class="sm:col-span-2">
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.province">Province</label>
+                <select id="pr-prov" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="QC">QC (Québec)</option>
+                  <option value="ON">ON (Ontario)</option>
+                  <option value="AB">AB (Alberta)</option>
+                  <option value="BC">BC</option>
+                  <option value="ALL">ALL Canada</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.sector">Sector</label>
+                <select id="pr-sector" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="">All Sectors</option>
+                  <option value="CIVIL_ROADS_WATER">Civil / Roads / Water</option>
+                  <option value="TRANSIT_FLEET">Transit &amp; Fleet</option>
+                  <option value="ENERGY">Energy &amp; Grid</option>
+                  <option value="WATER">Water &amp; Wastewater</option>
+                </select>
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.keyword">Keyword / City</label>
+                <input id="pr-q" type="text" placeholder="aqueduc, tramway, hospital, HVAC..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+              </div>
+              <div class="sm:col-span-3">
+                <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryPreRfp">Query Pre-RFP ($0.25)</button>
+              </div>
+            </form>
+            <div id="out-prerfp" class="space-y-4"></div>
           </div>
-          <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runPreRfp(event)">
-            <div class="sm:col-span-2">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.province">Province</label>
-              <select id="pr-prov" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
-                <option value="QC">QC (Québec)</option>
-                <option value="ON">ON (Ontario)</option>
-                <option value="AB">AB (Alberta)</option>
-                <option value="BC">BC</option>
-                <option value="ALL">ALL Canada</option>
-              </select>
+
+          <!-- Sub-section B: Expiring Federal & Standing-Offer Incumbents -->
+          <div class="space-y-4 pt-4 border-t border-hairline">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold" data-i18n="p1.incTitle">Expiring Federal Contracts &amp; Standing Offers (90–270d)</h2>
+              <span class="font-mono text-[11px] text-tertiary">GET /v1/bid-desk/incumbents ($0.25 USD)</span>
             </div>
-            <div class="sm:col-span-3">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.sector">Sector</label>
-              <select id="pr-sector" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
-                <option value="">All Sectors</option>
-                <option value="CIVIL_ROADS_WATER">Civil / Roads / Water</option>
-                <option value="TRANSIT_FLEET">Transit &amp; Fleet</option>
-                <option value="ENERGY">Energy &amp; Grid</option>
-                <option value="WATER">Water &amp; Wastewater</option>
-              </select>
-            </div>
-            <div class="sm:col-span-4">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.keyword">Keyword / City</label>
-              <input id="pr-q" type="text" placeholder="aqueduc, tramway, hospital, HVAC..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
-            </div>
-            <div class="sm:col-span-3">
-              <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryPreRfp">Query Pre-RFP ($0.25)</button>
-            </div>
-          </form>
-          <div id="out-prerfp" class="space-y-4"></div>
+            <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runIncumbents(event)">
+              <div class="sm:col-span-3">
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.window">Expiry Window</label>
+                <select id="inc-window" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="90:270">90–270 days</option>
+                  <option value="30:180">30–180 days</option>
+                  <option value="180:365">180–365 days</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.region">Region</label>
+                <input id="inc-region" type="text" placeholder="Ontario, Quebec, NCR, Canada..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.vendorScope">Vendor / Scope</label>
+                <input id="inc-q" type="text" placeholder="Oracle, AECOM, cloud, HVAC..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+              </div>
+              <div class="sm:col-span-3">
+                <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryInc">Scan Incumbents ($0.25)</button>
+              </div>
+            </form>
+            <div id="out-incumbents" class="space-y-4"></div>
+          </div>
         </div>
 
-        <!-- TAB 2: EXPIRING INCUMBENTS -->
-        <div id="panel-incumbents" class="bd-panel hidden space-y-4">
-          <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runIncumbents(event)">
-            <div class="sm:col-span-3">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.window">Expiry Window</label>
-              <select id="inc-window" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
-                <option value="90:270">90–270 days (Sweet Spot)</option>
-                <option value="30:180">30–180 days (Urgent)</option>
-                <option value="180:365">180–365 days (Early Capture)</option>
-              </select>
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.region">Region</label>
-              <input id="inc-region" type="text" placeholder="Ontario, Quebec, NCR, Canada..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.keyword">Vendor / Scope</label>
-              <input id="inc-q" type="text" placeholder="Oracle, AECOM, cloud, HVAC..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
-            </div>
-            <div class="sm:col-span-3">
-              <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryInc">Scan Incumbents ($0.25)</button>
-            </div>
-          </form>
-          <div id="out-incumbents" class="space-y-4"></div>
-        </div>
-
-        <!-- TAB 3: BID SPREAD & OVERRUN INTEL -->
+        <!-- TAB 2: SEAO BID-SPREADS & COST OVERRUNS -->
         <div id="panel-benchmarks" class="bd-panel hidden space-y-4">
           <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runBenchmarks(event)">
             <div class="sm:col-span-3">
@@ -283,210 +203,86 @@
           <div id="out-benchmarks" class="space-y-4"></div>
         </div>
 
-        <!-- TAB 4: ADDENDUM MONITOR & SPECGUARD DIFF -->
-        <div id="panel-addendum" class="bd-panel hidden space-y-5">
-          <!-- SEAO Feb 2026 Alert Callout -->
-          <div class="rounded-2xl p-5 bg-amber-500/10 border border-amber-500/35 space-y-1.5">
-            <div class="font-mono text-[11px] uppercase font-bold text-amber-800 dark:text-amber-300" data-i18n="add.seaoBadge">QUEBEC PROCUREMENT ALERT · SEAO FEB 2026 CHANGE</div>
-            <p class="text-sm font-semibold" data-i18n="add.seaoTitle">SEAO removed native email addendum alerts in February 2026 — one missed addendum can disqualify your bid or hide $250K+ in liquidated damages.</p>
-            <p class="text-xs text-secondary" data-i18n="add.seaoDesc">Register any SEAO, CanadaBuys, MERX, or bids&amp;tenders solicitation below for automated change monitoring, then drop the base RFP + 1–5 addenda into SpecGuard v0.2 for a cumulative, source-verified redline with superseding clause tracking and scanned-page OCR warnings.</p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Left: Addendum Watch Subscription -->
-            <form class="surface-card rounded-2xl p-5 space-y-4" onsubmit="submitAddendumWatch(event)">
+        <!-- TAB 3: SPECGUARD ADDENDUM DIFF -->
+        <div id="panel-specguard" class="bd-panel hidden space-y-5">
+          <form class="surface-card rounded-2xl p-5 sm:p-6 space-y-4" onsubmit="runSpecGuardDiff(event)">
+            <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <div class="font-mono text-[11px] uppercase accent-text font-semibold">POST /v1/bid-desk/addendum-watch ($0.05)</div>
-                <h3 class="text-base font-bold mt-1" data-i18n="add.watchTitle">Subscribe to Solicitation Addendum Alerts</h3>
+                <div class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD · POST /v1/rfp/diff ($2.50 USD / Included in Bid-Desk)</div>
+                <h2 class="text-lg font-bold mt-1" data-i18n="sg.title">Cumulative Base RFP vs. 1–5 Addenda Redline</h2>
+                <p class="text-xs text-secondary mt-1" data-i18n="sg.ocrNotice">Supports digital-text PDFs; scanned/image-only pages flagged automatically. Independent estimator verification against official portal documents is required prior to bid submission.</p>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.portal">Portal</label>
-                  <select id="aw-portal" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
-                    <option value="SEAO">SEAO (Québec)</option>
-                    <option value="CANADABUYS">CanadaBuys (Federal)</option>
-                    <option value="MERX">MERX</option>
-                    <option value="BIDSANDTENDERS">bids&amp;tenders</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.solNo">Solicitation / Ref # *</label>
-                  <input id="aw-sol" type="text" required placeholder="e.g. AOP2026-73002" class="w-full rounded-lg px-3 py-2 text-xs font-mono bg-subtle border border-hairline" />
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.email">Alert Email</label>
-                  <input id="aw-email" type="email" placeholder="estimating@company.ca" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
-                </div>
-                <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.webhook">HTTPS Webhook (optional)</label>
-                  <input id="aw-webhook" type="url" placeholder="https://hooks.company.ca/seao" class="w-full rounded-lg px-3 py-2 text-xs font-mono bg-subtle border border-hairline" />
-                </div>
-              </div>
-              <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="add.watchBtn">Activate Addendum Watch &rarr;</button>
-              <div id="out-watch" class="text-xs"></div>
-            </form>
-
-            <!-- Right: Embedded SpecGuard v0.2 Cumulative Redline Workflow -->
-            <form class="surface-card rounded-2xl p-5 space-y-4" onsubmit="runSpecGuardDiff(event)">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <div class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD v0.2 · POST /v1/rfp/diff ($2.50 / Included)</div>
-                  <h3 class="text-base font-bold mt-1" data-i18n="add.diffTitle">Cumulative Base RFP vs. 1–5 Addenda Redline</h3>
-                </div>
-                <span id="sg-size-meter" class="px-2.5 py-1 rounded-full font-mono text-[10px] bg-subtle border border-hairline text-secondary">0.0 / 45 MB</span>
-              </div>
-
-              <div class="space-y-3">
-                <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.basePdf">Base RFP / Spec PDF (1 file) *</label>
-                  <div id="sg-base-drop" class="rounded-xl border-2 border-dashed border-hairline hover:border-[#2E8B57] bg-subtle/60 p-3 text-center cursor-pointer transition-colors">
-                    <input id="sg-base" type="file" accept=".pdf,application/pdf" class="hidden" />
-                    <div id="sg-base-label" class="text-xs text-secondary" data-i18n="add.baseDrop">Drop Base Tender PDF here or click to browse</div>
-                  </div>
-                </div>
-                <div>
-                  <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="add.addendaPdf">Addenda PDFs (1–5 files, combined &le;45 MB, auto-sorted chronologically) *</label>
-                  <div id="sg-addenda-drop" class="rounded-xl border-2 border-dashed border-hairline hover:border-[#2E8B57] bg-subtle/60 p-3 text-center cursor-pointer transition-colors">
-                    <input id="sg-addenda" type="file" accept=".pdf,application/pdf" multiple class="hidden" />
-                    <div id="sg-addenda-empty" class="text-xs text-secondary" data-i18n="add.addendaDrop">Drop Addendum 1–5 PDFs here or click to add multiple</div>
-                    <div id="sg-addenda-list" class="hidden space-y-1.5 text-left"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <button id="sg-submit-btn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10]" data-i18n="add.diffBtn">Run SpecGuard v0.2 Redline &rarr;</button>
-                <button type="button" onclick="loadSpecGuardSample()" class="py-2.5 px-3.5 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="add.sampleBtn">Load Verified Sample</button>
-              </div>
-              <div id="out-diff" class="text-xs"></div>
-            </form>
-          </div>
-
-          <!-- Full-Width SpecGuard v0.2 Cumulative Redline Report -->
-          <div id="sg-report-container" class="hidden space-y-4"></div>
-        </div>
-
-        <!-- TAB 5: SUBCONTRACTOR QUICK-CHECK -->
-        <div id="panel-subcheck" class="bd-panel hidden space-y-4">
-          <form class="surface-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runSubCheck(event)">
-            <div class="sm:col-span-4">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.subName">Subcontractor Name *</label>
-              <input id="sc-name" type="text" required placeholder="e.g. Mofax Électrique Ltée, Pomerleau..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+              <span id="sg-size-meter" class="px-2.5 py-1 rounded-full font-mono text-[10px] bg-subtle border border-hairline text-secondary">0.0 / 45.0 MB</span>
             </div>
-            <div class="sm:col-span-3">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.neq">NEQ (10 digits, optional)</label>
-              <input id="sc-neq" type="text" maxlength="14" placeholder="1142921973" class="w-full rounded-lg px-3 py-2 text-xs font-mono bg-subtle border border-hairline" />
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="sg.basePdf">Base RFP / Spec PDF (1 file) *</label>
+                <div id="sg-base-drop" class="rounded-xl border-2 border-dashed border-hairline hover:border-[#2E8B57] bg-subtle/60 p-4 text-center cursor-pointer transition-colors">
+                  <input id="sg-base" type="file" accept=".pdf,application/pdf" class="hidden" />
+                  <div id="sg-base-label" class="text-xs text-secondary" data-i18n="sg.baseDrop">Drop Base Tender PDF here or click to browse</div>
+                </div>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="sg.addendaPdf">Addenda PDFs (1–5 files, combined &le;45 MB, chronological) *</label>
+                <div id="sg-addenda-drop" class="rounded-xl border-2 border-dashed border-hairline hover:border-[#2E8B57] bg-subtle/60 p-4 text-center cursor-pointer transition-colors">
+                  <input id="sg-addenda" type="file" accept=".pdf,application/pdf" multiple class="hidden" />
+                  <div id="sg-addenda-empty" class="text-xs text-secondary" data-i18n="sg.addendaDrop">Drop Addendum 1–5 PDFs here or click to add multiple</div>
+                  <div id="sg-addenda-list" class="hidden space-y-1.5 text-left"></div>
+                </div>
+              </div>
             </div>
-            <div class="sm:col-span-2">
-              <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.province">Jurisdiction</label>
-              <select id="sc-jur" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
-                <option value="QC">QC</option>
-                <option value="ALL">ALL Canada</option>
-                <option value="ON">ON</option>
-                <option value="BC">BC</option>
-                <option value="AB">AB</option>
-              </select>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="sg-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="sg.diffBtn">Run SpecGuard Redline &rarr;</button>
+              <button type="button" onclick="loadSpecGuardSample()" class="px-4 py-2.5 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="sg.sampleBtn">Load Verified Sample</button>
             </div>
-            <div class="sm:col-span-3">
-              <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.runSubCheck">Run 5-Check Screen ($0.25)</button>
-            </div>
+            <div id="out-diff" class="text-xs"></div>
           </form>
-          <div id="out-subcheck" class="space-y-4"></div>
+
+          <div id="sg-report-container" class="hidden space-y-4"></div>
         </div>
       </div>
     </section>
 
-    <!-- BID-DESK PRICING -->
-    <section id="pricing" class="py-16 sm:py-20 border-b border-hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="price.eyebrow">Bid-Desk Plans · USD Billing</div>
-            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1" data-i18n="price.title">Built for AEC, Construction &amp; GovTech Capture Teams</h2>
-            <p class="text-sm text-secondary mt-2" data-i18n="price.subtitle">One extra $1.5M public contract pays for 15+ years of Bid-Desk. Self-serve Stripe checkout mints your live bsh_... API key immediately.</p>
+    <!-- LOW-PROFILE BOTTOM PRICING STRIP -->
+    <section id="pricing" class="py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <p class="font-mono text-xs uppercase tracking-wider text-tertiary" data-i18n="pr.eyebrow">Bid-Desk Subscription · USD Base</p>
+            <h2 class="text-xl font-bold tracking-tight" data-i18n="pr.title">Simple access for estimating &amp; capture teams</h2>
+            <p class="text-xs text-secondary" data-i18n="pr.note">Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.</p>
           </div>
-          <div class="w-full lg:w-80">
-            <label for="bd-checkout-email" class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="price.email">Work Email (optional)</label>
-            <input id="bd-checkout-email" type="email" placeholder="estimating@company.ca" class="w-full rounded-xl px-3.5 py-2.5 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+          <div class="w-full sm:w-72">
+            <label for="checkout-email" class="block font-mono text-[10px] uppercase text-tertiary mb-1" data-i18n="pr.email">Work Email (optional)</label>
+            <input id="checkout-email" type="email" placeholder="estimating@company.ca" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
           </div>
         </div>
 
-        <div id="bd-checkout-status" class="hidden p-4 rounded-xl bg-subtle border border-hairline text-xs leading-relaxed"></div>
+        <div id="checkout-status" class="hidden p-3.5 rounded-xl bg-subtle border border-hairline text-xs"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Radar Briefs $399/mo -->
-          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs uppercase text-secondary" data-i18n="p1.tag">Radar Briefs</span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline">Monday Digest + CSV</span>
-              </div>
-              <div>
-                <div class="text-3xl font-bold">$399 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="p1.sub">Weekly bilingual Pre-RFP &amp; Expiring Incumbent Radar email + full CSV attachment + $400/mo API credits.</p>
-              </div>
-              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f1">Quebec Infrastructure &amp; Municipal Capex Radar (EN &amp; FR)</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f2">Federal &amp; Ontario 90–270d Expiring Incumbent Radar</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f3">1-click X-Ray links on every competitor &amp; buyer</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p1.f4">$400/mo prepaid API &amp; X-Ray credit allowance</span></li>
-              </ul>
+        <div class="surface-card rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-bold text-lg" data-i18n="p.bdName">Bid-Desk</span>
+              <span class="font-mono text-sm accent-text font-bold">$149 USD/mo</span>
             </div>
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-subtle border border-hairline font-mono text-[11px]">
-                <span class="text-secondary" data-i18n="p1.sampleLabel">View Live Sample Brief:</span>
-                <span class="flex items-center gap-2">
-                  <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="accent-text font-semibold underline hover:opacity-80">EN &nearr;</a>
-                  <span class="text-tertiary">/</span>
-                  <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="accent-text font-semibold underline hover:opacity-80">FR &nearr;</a>
-                </span>
-              </div>
-              <button type="button" onclick="startBidCheckout('radar_399', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p1.btn">Start Radar Briefs ($399/mo) &rarr;</button>
-            </div>
+            <p class="text-xs text-secondary leading-relaxed" data-i18n="p.bdDesc">
+              Live filtered access to Pre-RFP municipal capex, expiring incumbents, SEAO bid spreads &amp; buyer overruns, plus 15 digital-PDF SpecGuard addendum diffs/month ($2.50 USD overage) and $150/mo API credit allowance.
+            </p>
           </div>
+          <button type="button" onclick="checkoutBidDesk('biddesk_149', this)" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white shrink-0" data-i18n="p.bdBtn">Subscribe to Bid-Desk ($149/mo)</button>
+        </div>
 
-          <!-- Capture $499/mo -->
-          <div class="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-6 border-2 border-[#2E8B57] shadow-md">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs uppercase accent-text font-semibold" data-i18n="p2.tag">Capture</span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded badge-active font-semibold" data-i18n="p2.badge">MOST POPULAR</span>
-              </div>
-              <div>
-                <div class="text-3xl font-bold">$499 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="p2.sub">Regional Pre-RFP pipeline, SEAO addendum watches, 20 SpecGuard PDF diffs/mo &amp; $600/mo credit allowance.</p>
-              </div>
-              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f1">Everything in Radar Briefs + Live 5-tab Bid-Desk access</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f2">SEAO / CanadaBuys / MERX Addendum Watch alerts</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f3">20 SpecGuard cumulative RFP &amp; addendum PDF diffs/mo</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p2.f4">5-check Subcontractor Quick-Checks + $600/mo credits</span></li>
-              </ul>
-            </div>
-            <button type="button" onclick="startBidCheckout('capture_499', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="p2.btn">Start Capture ($499/mo) &rarr;</button>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-secondary px-1">
+          <div>
+            <span data-i18n="pr.paygLead">Occasional bidder?</span>
+            <a href="/xray.html#pricing" class="font-mono accent-text hover:underline ml-1" data-i18n="pr.paygLink">Use non-expiring Pay-As-You-Go credit packs ($25 / $79 USD) &rarr;</a>
           </div>
-
-          <!-- Bid Desk $1,199/mo -->
-          <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs uppercase text-secondary" data-i18n="p3.tag">Bid Desk</span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle border border-hairline">Pan-Canadian</span>
-              </div>
-              <div>
-                <div class="text-3xl font-bold">$1,199 <span class="text-sm font-mono font-normal text-secondary">USD/mo</span></div>
-                <p class="text-xs text-secondary mt-1.5" data-i18n="p3.sub">Pan-Canadian multi-trade Bid Desk, full competitor bid-spread intel, unlimited SpecGuard diffs &amp; $2,000/mo credits.</p>
-              </div>
-              <ul class="space-y-2 text-xs text-secondary pt-2 border-t border-hairline">
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p3.f1">Full pan-Canadian Pre-RFP + Expiring Incumbent + Lobbying Radar</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p3.f2">Competitor SEAO bid-spread &amp; buyer overrun analytics</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p3.f3">Unlimited SpecGuard PDF extraction &amp; addendum redlines</span></li>
-                <li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span data-i18n="p3.f4">Bundled 36-registry X-Ray escalation + $2,000/mo credits</span></li>
-              </ul>
-            </div>
-            <button type="button" onclick="startBidCheckout('biddesk_1199', this)" class="w-full py-3 px-4 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="p3.btn">Start Bid Desk ($1,199/mo) &rarr;</button>
+          <div>
+            <span data-i18n="pr.waitLead">Want automated Monday Radar Briefs by email?</span>
+            <a href="mailto:support@basho.ca?subject=Weekly%20Radar%20Briefs%20Waitlist" class="font-mono accent-text hover:underline ml-1" data-i18n="pr.waitLink">Join the waitlist (support@basho.ca) &rarr;</a>
           </div>
         </div>
       </div>
@@ -494,228 +290,143 @@
   </main>
 
   <footer class="border-t border-hairline py-8 text-xs text-secondary">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>© 2026–2027 Bashō Intelligence · <a href="mailto:nicolas@basho.ca" class="font-mono hover:underline">nicolas@basho.ca</a></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>© 2026–2027 Bashō · Québec City, QC · <a href="mailto:support@basho.ca" class="font-mono hover:text-[#2E8B57] underline">support@basho.ca</a></div>
       <div class="flex flex-wrap gap-5 font-mono">
-        <a href="/" class="hover:text-ink dark:hover:text-white">X-Ray Home</a>
-        <a href="/certloop.html" class="hover:text-ink dark:hover:text-white">CertLoop</a>
-        <a href="/briefs/" class="hover:text-ink dark:hover:text-white">Regional Briefs</a>
-        <a href="/terms.html" class="hover:text-ink dark:hover:text-white">Terms</a>
-        <a href="/privacy.html" class="hover:text-ink dark:hover:text-white">Privacy (Law 25)</a>
+        <a href="/briefs/" class="hover:text-[#2E8B57]" data-i18n="footer.briefs">Regional Briefs</a>
+        <a href="/terms.html" class="hover:text-[#2E8B57]" data-i18n="footer.terms">Terms</a>
+        <a href="/privacy.html" class="hover:text-[#2E8B57]" data-i18n="footer.privacy">Privacy (Law 25)</a>
       </div>
     </div>
   </footer>
 
-  <!-- Post-Checkout One-Time Key Reveal Modal -->
-  <div id="bd-key-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-      <div class="font-mono text-xs uppercase accent-text font-semibold">Bashō Bid-Desk · API Key Provisioned</div>
-      <h3 class="text-lg font-bold" id="bd-modal-title">Your live API key is ready</h3>
-      <div id="bd-modal-body" class="text-xs text-secondary space-y-2"></div>
-      <button type="button" onclick="document.getElementById('bd-key-modal').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-[#2E8B57] text-white text-xs font-semibold">Continue to Bid-Desk</button>
-    </div>
-  </div>
-
   <script>
     const API_BASE = "https://api.basho.ca";
-    const KEY_STORAGE = "basho-api-key";
-    let lang = "en";
-    try {
-      const sl = localStorage.getItem("basho-lang");
-      if (sl === "fr" || (!sl && (navigator.language || "").toLowerCase().startsWith("fr"))) lang = "fr";
-    } catch (e) {}
+    const SPECGUARD_MAX_TOTAL = 45 * 1024 * 1024;
+    const sgState = {
+      baseFile: null,
+      addendaFiles: [],
+      report: null,
+      csvSummary: "",
+      sevFilter: "ALL",
+      supersededOnly: false,
+      searchText: "",
+      pollTimer: null,
+    };
 
     const I18N = {
       en: {
-        "nav.workspace": "Workspace",
-        "nav.pricing": "Pricing",
-        "nav.certloop": "CertLoop",
-        "nav.xray": "Vendor X-Ray",
-        "nav.briefs": "Briefs",
-        "pr.sampleIntro": "Want this full Pre-RFP digest in your inbox every Monday with a deduplicated CSV? Inspect a live published edition first:",
-        "pr.sampleEn": "View Live Sample Brief (EN) ↗",
-        "pr.sampleFr": "Sample (FR) ↗",
-        "hero.eyebrow": "Canadian Pre-Tender Intelligence · Bid Spreads · SpecGuard Addendum Copilot",
-        "hero.h1": "Win Canadian public contracts 6–18 months before the RFP drops.",
-        "hero.subtitle": "Track $35.3B+ in municipal capital plans and borrowing bylaws, 90–270d expiring federal/Ontario incumbents with active lobbying convergence, 130K+ SEAO #1 vs #2 bid spreads, cumulative PDF addendum redlines, and 5-check subcontractor screening in one bilingual Bid-Desk.",
-        "hero.ctaOpen": "Open Bid-Desk Workspace →",
-        "hero.ctaPricing": "Plans from $399 USD/mo →",
-        "hero.ctaXray": "Full 36-Registry X-Ray →",
-        "kpi.capex": "Municipal Capex & $9.40B MTL Bylaws",
-        "kpi.incumbents": "Expiring 90–270d Federal Contracts",
-        "kpi.spreads": "SEAO #1 vs #2 Bid Spreads & Overruns",
-        "kpi.seao": "SEAO Addendum Watch + SpecGuard Diff",
-        "ws.eyebrow": "Interactive Bid-Desk Workspace",
-        "ws.title": "5 Live Procurement & Bid-Win Modules",
+        "hero.eyebrow": "Canadian Public-Procurement Capture & Estimating",
+        "hero.h1": "Bashō Bid-Desk",
+        "hero.sub": "Municipal capital plans, 90–270d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.",
+        "hero.samplesLbl": "Public Radar Brief Samples:",
+        "hero.subPrompt": "Vetting a subcontractor across 36 registries?",
+        "hero.subLink": "Open Vendor Risk X-Ray →",
+        "tab.pipeline": "1. Pre-RFP & Expiring Incumbents",
+        "tab.benchmarks": "2. SEAO Bid-Spreads & Overruns",
+        "tab.specguard": "3. SpecGuard Addendum Diff",
+        "ws.haveKey": "Have an API key?",
         "ws.keyLabel": "API Key (bsh_...)",
-        "ws.saveKey": "Save Key",
+        "ws.saveKey": "Save",
         "ws.clearKey": "Clear",
-        "ws.getKey": "Get Capture / Bid-Desk key →",
-        "tab.prerfp": "1. Pre-RFP Pipeline",
-        "tab.incumbents": "2. Expiring Incumbents",
-        "tab.benchmarks": "3. Bid Spread & Overrun Intel",
-        "tab.addendum": "4. Addendum Monitor & Diff",
-        "tab.subcheck": "5. Subcontractor Quick-Check",
+        "ws.needKey": "Bid-Desk plan ↓",
+        "p1.preTitle": "Pre-RFP Municipal Capital Plans, Bylaws & Crown Infra",
+        "p1.incTitle": "Expiring Federal Contracts & Standing Offers (90–270d)",
         "f.province": "Province",
         "f.sector": "Sector",
         "f.keyword": "Keyword / City",
         "f.window": "Expiry Window",
         "f.region": "Region",
+        "f.vendorScope": "Vendor / Scope",
         "f.buyer": "Procuring Buyer",
         "f.contractor": "Competitor / Winner",
         "f.minAward": "Min Award (CAD)",
-        "f.subName": "Subcontractor Name *",
-        "f.neq": "NEQ (10 digits, optional)",
         "btn.queryPreRfp": "Query Pre-RFP ($0.25)",
         "btn.queryInc": "Scan Incumbents ($0.25)",
         "btn.queryBench": "Run Spread Intel ($0.25)",
-        "btn.runSubCheck": "Run 5-Check Screen ($0.25)",
-        "add.seaoBadge": "QUEBEC PROCUREMENT ALERT · SEAO FEB 2026 CHANGE",
-        "add.seaoTitle": "SEAO removed native email addendum alerts in February 2026 — one missed addendum can disqualify your bid or hide $250K+ in liquidated damages.",
-        "add.seaoDesc": "Register any SEAO, CanadaBuys, MERX, or bids&tenders solicitation below for automated change monitoring, then drop the base RFP + 1–5 addenda into SpecGuard v0.2 for a cumulative, source-verified redline with superseding clause tracking and scanned-page OCR warnings.",
-        "add.watchTitle": "Subscribe to Solicitation Addendum Alerts",
-        "add.portal": "Portal",
-        "add.solNo": "Solicitation / Ref # *",
-        "add.email": "Alert Email",
-        "add.webhook": "HTTPS Webhook (optional)",
-        "add.watchBtn": "Activate Addendum Watch →",
-        "add.diffTitle": "Cumulative Base RFP vs. 1–5 Addenda Redline",
-        "add.basePdf": "Base RFP / Spec PDF (1 file) *",
-        "add.baseDrop": "Drop Base Tender PDF here or click to browse",
-        "add.addendaPdf": "Addenda PDFs (1–5 files, combined <=45 MB, auto-sorted chronologically) *",
-        "add.addendaDrop": "Drop Addendum 1–5 PDFs here or click to add multiple",
-        "add.diffBtn": "Run SpecGuard v0.2 Redline →",
-        "add.sampleBtn": "Load Verified Sample",
-        "p1.sampleLabel": "View Live Sample Brief:",
-        "price.eyebrow": "Bid-Desk Plans · USD Billing",
-        "price.title": "Built for AEC, Construction & GovTech Capture Teams",
-        "price.subtitle": "One extra $1.5M public contract pays for 15+ years of Bid-Desk. Self-serve Stripe checkout mints your live bsh_... API key immediately.",
-        "price.email": "Work Email (optional)",
-        "p1.tag": "Radar Briefs",
-        "p1.sub": "Weekly bilingual Pre-RFP & Expiring Incumbent Radar email + full CSV attachment + $400/mo API credits.",
-        "p1.f1": "Quebec Infrastructure & Municipal Capex Radar (EN & FR)",
-        "p1.f2": "Federal & Ontario 90–270d Expiring Incumbent Radar",
-        "p1.f3": "1-click X-Ray links on every competitor & buyer",
-        "p1.f4": "$400/mo prepaid API & X-Ray credit allowance",
-        "p1.btn": "Start Radar Briefs ($399/mo) →",
-        "p2.tag": "Capture",
-        "p2.badge": "MOST POPULAR",
-        "p2.sub": "Regional Pre-RFP pipeline, SEAO addendum watches, 20 SpecGuard PDF diffs/mo & $600/mo credit allowance.",
-        "p2.f1": "Everything in Radar Briefs + Live 5-tab Bid-Desk access",
-        "p2.f2": "SEAO / CanadaBuys / MERX Addendum Watch alerts",
-        "p2.f3": "20 SpecGuard cumulative RFP & addendum PDF diffs/mo",
-        "p2.f4": "5-check Subcontractor Quick-Checks + $600/mo credits",
-        "p2.btn": "Start Capture ($499/mo) →",
-        "p3.tag": "Bid Desk",
-        "p3.sub": "Pan-Canadian multi-trade Bid Desk, full competitor bid-spread intel, unlimited SpecGuard diffs & $2,000/mo credits.",
-        "p3.f1": "Full pan-Canadian Pre-RFP + Expiring Incumbent + Lobbying Radar",
-        "p3.f2": "Competitor SEAO bid-spread & buyer overrun analytics",
-        "p3.f3": "Unlimited SpecGuard PDF extraction & addendum redlines",
-        "p3.f4": "Bundled 36-registry X-Ray escalation + $2,000/mo credits",
-        "p3.btn": "Start Bid Desk ($1,199/mo) →",
+        "sg.title": "Cumulative Base RFP vs. 1–5 Addenda Redline",
+        "sg.ocrNotice": "Supports digital-text PDFs; scanned/image-only pages flagged automatically. Independent estimator verification against official portal documents is required prior to bid submission.",
+        "sg.basePdf": "Base RFP / Spec PDF (1 file) *",
+        "sg.baseDrop": "Drop Base Tender PDF here or click to browse",
+        "sg.addendaPdf": "Addenda PDFs (1–5 files, combined ≤45 MB, chronological) *",
+        "sg.addendaDrop": "Drop Addendum 1–5 PDFs here or click to add multiple",
+        "sg.diffBtn": "Run SpecGuard Redline →",
+        "sg.sampleBtn": "Load Verified Sample",
+        "pr.eyebrow": "Bid-Desk Subscription · USD Base",
+        "pr.title": "Simple access for estimating & capture teams",
+        "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
+        "pr.email": "Work Email (optional)",
+        "p.bdName": "Bid-Desk",
+        "p.bdDesc": "Live filtered access to Pre-RFP municipal capex, expiring incumbents, SEAO bid spreads & buyer overruns, plus 15 digital-PDF SpecGuard addendum diffs/month ($2.50 USD overage) and $150/mo API credit allowance.",
+        "p.bdBtn": "Subscribe to Bid-Desk ($149/mo)",
+        "pr.paygLead": "Occasional bidder?",
+        "pr.paygLink": "Use non-expiring Pay-As-You-Go credit packs ($25 / $79 USD) →",
+        "pr.waitLead": "Want automated Monday Radar Briefs by email?",
+        "pr.waitLink": "Join the waitlist (support@basho.ca) →",
       },
       fr: {
-        "nav.workspace": "Espace Bid-Desk",
-        "nav.pricing": "Tarifs",
-        "nav.certloop": "CertLoop",
-        "nav.xray": "Rayon-X Fournisseurs",
-        "nav.briefs": "Bulletins",
-        "pr.sampleIntro": "Recevez ce bulletin Pré-AO complet chaque lundi avec son fichier CSV dédupliqué — consultez un exemplaire en direct :",
-        "pr.sampleEn": "Voir l'exemple (EN) ↗",
-        "pr.sampleFr": "Exemple (FR) ↗",
-        "hero.eyebrow": "Veille pré-AO canadienne · Écarts de soumissions · Copilote addenda SpecGuard",
-        "hero.h1": "Remportez vos contrats publics 6 à 18 mois avant la publication de l'appel d'offres.",
-        "hero.subtitle": "Suivez 35,3 G$+ de PDI municipaux et règlements d'emprunt, les titulaires fédéraux/ontariens expirant dans 90–270 jours avec convergence lobby, 130 603 écarts SEAO (#1 vs #2), la surveillance d'addenda SEAO + comparateur SpecGuard et la vérification rapide 5 registres des sous-traitants.",
-        "hero.ctaOpen": "Ouvrir l'espace Bid-Desk →",
-        "hero.ctaPricing": "Forfaits dès 399 $ USD/mois →",
-        "hero.ctaXray": "Rayon-X complet (36 registres) →",
-        "kpi.capex": "PDI municipaux et 9,40 G$ règlements MTL",
-        "kpi.incumbents": "Contrats fédéraux expirant (90–270 j)",
-        "kpi.spreads": "Écarts SEAO #1 vs #2 et dépassements",
-        "kpi.seao": "Veille addenda SEAO + SpecGuard Diff",
-        "ws.eyebrow": "Espace Bid-Desk interactif",
-        "ws.title": "5 modules de veille et de gain d'appels d'offres",
+        "hero.eyebrow": "Veille et estimation des marchés publics canadiens",
+        "hero.h1": "Bashō Bid-Desk",
+        "hero.sub": "Plans d'immobilisations municipaux, contrats fédéraux arrivant à échéance (90–270 jours), écarts de soumissions SEAO, dépassements de coûts et comparaison cumulative d'addendas PDF.",
+        "hero.samplesLbl": "Exemples publics de bulletins Radar :",
+        "hero.subPrompt": "Vérifier un sous-traitant sur 36 registres ?",
+        "hero.subLink": "Ouvrir Rayon-X Fournisseur →",
+        "tab.pipeline": "1. Pré-AO et titulaires à échéance",
+        "tab.benchmarks": "2. Écarts SEAO et dépassements",
+        "tab.specguard": "3. Comparatif d'addendas SpecGuard",
+        "ws.haveKey": "Déjà une clé API ?",
         "ws.keyLabel": "Clé API (bsh_...)",
         "ws.saveKey": "Enregistrer",
         "ws.clearKey": "Effacer",
-        "ws.getKey": "Obtenir une clé Capture / Bid-Desk →",
-        "tab.prerfp": "1. Pipeline Pré-AO",
-        "tab.incumbents": "2. Titulaires expirants",
-        "tab.benchmarks": "3. Écarts et dépassements",
-        "tab.addendum": "4. Veille addenda et Diff",
-        "tab.subcheck": "5. Vérif. sous-traitant",
+        "ws.needKey": "Forfait Bid-Desk ↓",
+        "p1.preTitle": "Plans d'immobilisations municipaux, règlements et infrastructures",
+        "p1.incTitle": "Contrats fédéraux et offres à commandes arrivant à échéance (90–270 j)",
         "f.province": "Province",
         "f.sector": "Secteur",
         "f.keyword": "Mot-clé / Ville",
-        "f.window": "Fenêtre d'expiration",
+        "f.window": "Fenêtre d'échéance",
         "f.region": "Région",
+        "f.vendorScope": "Titulaire / Portée",
         "f.buyer": "Donneur d'ouvrage",
-        "f.contractor": "Concurrent / Adjudicataire",
-        "f.minAward": "Contrat min. (CAD)",
-        "f.subName": "Nom du sous-traitant *",
-        "f.neq": "NEQ (10 chiffres, optionnel)",
+        "f.contractor": "Concurrent / Gagnant",
+        "f.minAward": "Montant min. (CAD)",
         "btn.queryPreRfp": "Interroger Pré-AO (0,25 $)",
         "btn.queryInc": "Analyser titulaires (0,25 $)",
-        "btn.queryBench": "Analyser écarts (0,25 $)",
-        "btn.runSubCheck": "Vérifier 5 registres (0,25 $)",
-        "add.seaoBadge": "ALERTE MARCHÉS PUBLICS QUÉBEC · CHANGEMENT SEAO FÉV. 2026",
-        "add.seaoTitle": "Le SEAO a retiré ses alertes courriel natives d'addenda en février 2026 — un seul addenda manqué peut entraîner un rejet ou 250 k$+ de pénalités cachées.",
-        "add.seaoDesc": "Inscrivez un numéro SEAO, AchatsCanada, MERX ou bids&tenders ci-dessous pour la veille automatisée, puis déposez l'appel d'offres de base + 1 à 5 addenda dans SpecGuard v0.2 pour un comparatif cumulatif avec suivi des clauses remplacées et alertes OCR.",
-        "add.watchTitle": "Activer la veille d'addenda sur un appel d'offres",
-        "add.portal": "Portail",
-        "add.solNo": "Numéro d'appel d'offres *",
-        "add.email": "Courriel d'alerte",
-        "add.webhook": "Webhook HTTPS (optionnel)",
-        "add.watchBtn": "Activer la veille d'addenda →",
-        "add.diffTitle": "Comparatif cumulatif devis de base vs 1–5 addenda",
-        "add.basePdf": "Devis de base PDF (1 fichier) *",
-        "add.baseDrop": "Glissez le devis de base PDF ici ou cliquez pour choisir",
-        "add.addendaPdf": "Addenda PDF (1–5 fichiers, total <=45 Mo, tri chronologique auto) *",
-        "add.addendaDrop": "Glissez les addenda 1–5 PDF ici ou cliquez pour ajouter",
-        "add.diffBtn": "Lancer SpecGuard v0.2 →",
-        "add.sampleBtn": "Charger l'exemple vérifié",
-        "p1.sampleLabel": "Voir l'exemple en direct :",
-        "price.eyebrow": "Forfaits Bid-Desk · Facturation USD",
-        "price.title": "Conçu pour les équipes d'estimation, génie et GovTech",
-        "price.subtitle": "Un seul contrat public supplémentaire de 1,5 M$ paie plus de 15 ans de Bid-Desk. Paiement Stripe autonome avec clé bsh_... instantanée.",
-        "price.email": "Courriel professionnel (optionnel)",
-        "p1.tag": "Radar Hebdo",
-        "p1.sub": "Bulletin bilingue hebdomadaire Pré-AO et Titulaires expirants + CSV complet + 400 $/mois de crédits API.",
-        "p1.f1": "Radar Infrastructure et Capex municipal Québec (FR et EN)",
-        "p1.f2": "Radar Fédéral et Ontario titulaires expirants 90–270 jours",
-        "p1.f3": "Liens Rayon-X en 1 clic sur chaque concurrent et donneur d'ouvrage",
-        "p1.f4": "400 $/mois en crédits API et Rayon-X inclus",
-        "p1.btn": "Démarrer Radar Hebdo (399 $/mois) →",
-        "p2.tag": "Capture",
-        "p2.badge": "PLUS POPULAIRE",
-        "p2.sub": "Pipeline Pré-AO régional, veille addenda SEAO, 20 diffs PDF SpecGuard/mois et 600 $/mois de crédits.",
-        "p2.f1": "Tout Radar Hebdo + accès complet aux 5 onglets Bid-Desk",
-        "p2.f2": "Alertes d'addenda SEAO / AchatsCanada / MERX",
-        "p2.f3": "20 analyses cumulatives SpecGuard (base + addenda)/mois",
-        "p2.f4": "Vérifications rapides sous-traitants (5 registres) + 600 $/mois",
-        "p2.btn": "Démarrer Capture (499 $/mois) →",
-        "p3.tag": "Bid Desk",
-        "p3.sub": "Bid-Desk pancanadien multi-métiers, écarts concurrentiels SEAO complets, diffs SpecGuard illimités et 2 000 $/mois de crédits.",
-        "p3.f1": "Pipeline Pré-AO + Titulaires expirants + Lobbying pancanadien",
-        "p3.f2": "Écarts #1 vs #2 SEAO et dépassements par donneur d'ouvrage",
-        "p3.f3": "Extractions PDF et comparatifs d'addenda SpecGuard illimités",
-        "p3.f4": "Escalade Rayon-X 36 registres incluse + 2 000 $/mois de crédits",
-        "p3.btn": "Démarrer Bid Desk (1 199 $/mois) →",
+        "btn.queryBench": "Analyser écarts SEAO (0,25 $)",
+        "sg.title": "Comparatif cumulatif Devis de base vs 1–5 addendas",
+        "sg.ocrNotice": "Prend en charge les PDF texte numérique ; les pages numérisées ou graphiques sont signalées automatiquement. Une vérification humaine par un estimateur qualifié demeure obligatoire avant le dépôt.",
+        "sg.basePdf": "Devis / Appel d'offres de base (1 PDF) *",
+        "sg.baseDrop": "Déposez le PDF de base ici ou cliquez pour parcourir",
+        "sg.addendaPdf": "Addendas PDF (1 à 5 fichiers, total ≤45 Mo, chronologique) *",
+        "sg.addendaDrop": "Déposez les addendas 1 à 5 ici ou cliquez pour ajouter",
+        "sg.diffBtn": "Lancer SpecGuard →",
+        "sg.sampleBtn": "Charger l'exemple vérifié",
+        "pr.eyebrow": "Abonnement Bid-Desk · Base USD",
+        "pr.title": "Accès simple pour équipes d'estimation et de soumission",
+        "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
+        "pr.email": "Courriel professionnel (optionnel)",
+        "p.bdName": "Bid-Desk",
+        "p.bdDesc": "Accès filtré en direct aux plans Pré-AO, titulaires à échéance, écarts SEAO et dépassements, plus 15 comparatifs SpecGuard PDF/mois (2,50 $ USD au-delà) et 150 $/mois de crédits API.",
+        "p.bdBtn": "S'abonner à Bid-Desk (149 $/mois)",
+        "pr.paygLead": "Soumissionnaire occasionnel ?",
+        "pr.paygLink": "Utilisez les lots prépayés sans expiration (25 $ / 79 $ USD) →",
+        "pr.waitLead": "Intéressé par les bulletins Radar automatisés du lundi ?",
+        "pr.waitLink": "Liste d'attente (support@basho.ca) →",
       },
     };
 
     const PREVIEW_DATA = {
       prerfp: {
-        summary: { municipal_capex_cad: 24030702000, council_bylaws_cad: 9398443718, major_infra_cad: 14099500000, regulatory_dockets_count: 52 },
+        summary: { municipal_capex_cad: 24030702000, council_bylaws_cad: 9398443718, major_infra_cad: 14099500000 },
         municipal_capex: [
-          { city: "Montreal", province: "QC", plan_window: "2026-2035", sector: "CIVIL_ROADS_WATER", project_title: "Réseaux secondaires d'aqueduc et d'égouts", total_budget_cad: 2106480000, near_term_budget_cad: 598125000, xray_url: "https://basho.ca/?q=Ville+de+Montr%C3%A9al#xray-workspace" },
-          { city: "Montreal", province: "QC", plan_window: "2026-2035", sector: "CIVIL_ROADS_WATER", project_title: "Usine de traitement et de valorisation des boues (UTVB)", total_budget_cad: 1240879000, near_term_budget_cad: 143217000, xray_url: "https://basho.ca/?q=Ville+de+Montr%C3%A9al#xray-workspace" },
-          { city: "Montreal", province: "QC", plan_window: "2026-2035", sector: "TRANSIT_FLEET", project_title: "Programme d'aménagement des rues - Artériel", total_budget_cad: 1168875000, near_term_budget_cad: 199351000, xray_url: "https://basho.ca/?q=Ville+de+Montr%C3%A9al#xray-workspace" },
+          { city: "Montreal", province: "QC", sector: "CIVIL_ROADS_WATER", project_title: "Réseaux secondaires d'aqueduc et d'égouts", total_budget_cad: 2106480000 },
+          { city: "Montreal", province: "QC", sector: "CIVIL_ROADS_WATER", project_title: "Usine de traitement et de valorisation des boues (UTVB)", total_budget_cad: 1240879000 },
+          { city: "Montreal", province: "QC", sector: "TRANSIT_FLEET", project_title: "Programme d'aménagement des rues - Artériel", total_budget_cad: 1168875000 },
         ],
         council_signals_db3: [
-          { decision_date: "2026-09-21", city: "Montreal", signal_type: "BORROWING_BYLAW", title: "Règlement d'emprunt 26-024 — renouvellement des réseaux secondaires d'aqueduc et d'égouts", amount_cad: 951000000 },
-          { decision_date: "2025-09-22", city: "Montreal", signal_type: "BORROWING_BYLAW", title: "Règlement d'emprunt 19-023-2 — programme d'aménagement des rues du réseau artériel", amount_cad: 712500000 },
-          { decision_date: "2026-11-19", city: "Montreal", signal_type: "BORROWING_BYLAW", title: "Règlement autorisant un emprunt de 313 M$ pour travaux de construction municipaux", amount_cad: 313000000 },
+          { decision_date: "2026-09-21", signal_type: "BORROWING_BYLAW", title: "Règlement d'emprunt 26-024 — renouvellement des réseaux secondaires d'aqueduc et d'égouts", amount_cad: 951000000 },
+          { decision_date: "2025-09-22", signal_type: "BORROWING_BYLAW", title: "Règlement d'emprunt 19-023-2 — programme d'aménagement des rues du réseau artériel", amount_cad: 712500000 },
+          { decision_date: "2026-11-19", signal_type: "BORROWING_BYLAW", title: "Règlement autorisant un emprunt de 313 M$ pour travaux de construction municipaux", amount_cad: 313000000 },
         ],
         regulatory_dockets: [
           { docket_number: "400", report_date: "2026-11-01", sector: "ENERGY", proponent: "Énergie éolienne PPAW 2 inc.", project_title: "Parc éolien Pohénégamook–Picard–Saint-Antonin–Wolastokuk 2", recommendation: "CONDITIONAL" },
@@ -723,50 +434,139 @@
         ],
       },
       incumbents: {
-        window: { start_date: "2027-03-27", end_date: "2027-09-23" },
-        summary: { dedup_incumbent_contracts: 3471, dedup_incumbent_value_cad: 9768955416, dedup_standing_offers: 981, lobbying_convergent_returned: 124 },
+        summary: { dedup_incumbent_contracts: 3471, dedup_incumbent_value_cad: 9768955416, dedup_standing_offers: 981 },
         incumbent_contracts: [
-          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "Cascade Aerospace Inc", buyer_name: "Department of National Defence (DND)", title: "CC130 OWSS In-Service Support", amount_cad: 1245163550, active_lobby_files: 0, xray_url: "https://basho.ca/?q=Cascade+Aerospace+Inc#xray-workspace" },
-          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "Oracle Canada ULC", buyer_name: "PSPC", title: "ORACLE M&S Master Contract", amount_cad: 738956685, active_lobby_files: 3, xray_url: "https://basho.ca/?q=Oracle+Canada+ULC#xray-workspace" },
-          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "DXC TECHNOLOGY CANADA CO.", buyer_name: "PSPC", title: "Pension Modernization Services", amount_cad: 614271172, active_lobby_files: 4, xray_url: "https://basho.ca/?q=DXC+TECHNOLOGY+CANADA#xray-workspace" },
-          { end_date: "2027-09-18", days_to_expiry: 265, supplier_name: "Accenture Inc.", buyer_name: "PSPC / IRCC", title: "Case Management Platform (CMP) Prime SI", amount_cad: 114316865, active_lobby_files: 4, xray_url: "https://basho.ca/?q=Accenture+Inc.#xray-workspace" },
+          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "Cascade Aerospace Inc", buyer_name: "Department of National Defence (DND)", title: "CC130 OWSS In-Service Support", amount_cad: 1245163550, active_lobby_files: 0, xray_url: "/xray.html?q=Cascade+Aerospace+Inc" },
+          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "Oracle Canada ULC", buyer_name: "PSPC", title: "ORACLE M&S Master Contract", amount_cad: 738956685, active_lobby_files: 3, xray_url: "/xray.html?q=Oracle+Canada+ULC" },
+          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "DXC TECHNOLOGY CANADA CO.", buyer_name: "PSPC", title: "Pension Modernization Services", amount_cad: 614271172, active_lobby_files: 4, xray_url: "/xray.html?q=DXC+TECHNOLOGY+CANADA" },
+          { end_date: "2027-09-18", days_to_expiry: 265, supplier_name: "Accenture Inc.", buyer_name: "PSPC / IRCC", title: "Case Management Platform (CMP) Prime SI", amount_cad: 114316865, active_lobby_files: 4, xray_url: "/xray.html?q=Accenture+Inc." },
         ],
         standing_offers: [
-          { expiry_date: "2027-03-31", agreement_nbr: "CW2254663", agreement_type: "RISO", supplier_name: "AECOM Canada ULC", title: "Sustainability & Climate Mitigation", active_lobby_files: 4, xray_url: "https://basho.ca/?q=AECOM+Canada+ULC#xray-workspace" },
-          { expiry_date: "2027-03-31", agreement_nbr: "CW2254693", agreement_type: "RISO", supplier_name: "WSP Canada Inc.", title: "Sustainability & Climate Mitigation", active_lobby_files: 3, xray_url: "https://basho.ca/?q=WSP+Canada+Inc.#xray-workspace" },
+          { expiry_date: "2027-03-31", agreement_nbr: "CW2254663", agreement_type: "RISO", supplier_name: "AECOM Canada ULC", title: "Sustainability & Climate Mitigation", active_lobby_files: 4, xray_url: "/xray.html?q=AECOM+Canada+ULC" },
+          { expiry_date: "2027-03-31", agreement_nbr: "CW2254693", agreement_type: "RISO", supplier_name: "WSP Canada Inc.", title: "Sustainability & Climate Mitigation", active_lobby_files: 3, xray_url: "/xray.html?q=WSP+Canada+Inc." },
         ],
       },
       benchmarks: {
-        summary: { bid_spreads_returned: 12, total_money_left_cad: 1192338928, avg_bidder_count: 3.1, avg_spread_pct: 52.8 },
+        summary: { total_money_left_cad: 1192338928, avg_bidder_count: 3.1 },
         bid_spreads: [
-          { award_date: "2024-04-02", winning_supplier: "Groupe Héritage Île-d'Orléans S.E.N.C.", buyer_name: "MTMD (Québec)", title: "Reconstruction du pont de l'Île-d'Orléans", winning_amount_cad: 1856330782, second_lowest_cad: 2579700815, money_left_cad: 723370033, spread_pct: 38.97, bidder_count: 3, winner_xray_url: "https://basho.ca/?q=Groupe+H%C3%A9ritage#xray-workspace" },
-          { award_date: "2026-03-25", winning_supplier: "Alliance Ligne Bleue S.E.P.", buyer_name: "STM Montréal", title: "Prolongement de la ligne bleue du métro", winning_amount_cad: 169862744, second_lowest_cad: 258634537, money_left_cad: 88771793, spread_pct: 52.26, bidder_count: 4, winner_xray_url: "https://basho.ca/?q=Alliance+Ligne+Bleue#xray-workspace" },
-          { award_date: "2024-10-25", winning_supplier: "POMERLEAU INC.", buyer_name: "SQI Québec", title: "Travaux majeurs de construction institutionnelle", winning_amount_cad: 91268121, second_lowest_cad: 150981698, money_left_cad: 59713578, spread_pct: 65.43, bidder_count: 2, winner_xray_url: "https://basho.ca/?q=POMERLEAU+INC.#xray-workspace" },
+          { award_date: "2024-04-02", winning_supplier: "Groupe Héritage Île-d'Orléans S.E.N.C.", buyer_name: "MTMD (Québec)", winning_amount_cad: 1856330782, money_left_cad: 723370033, spread_pct: 38.97, bidder_count: 3, winner_xray_url: "/xray.html?q=Groupe+H%C3%A9ritage" },
+          { award_date: "2026-03-25", winning_supplier: "Alliance Ligne Bleue S.E.P.", buyer_name: "STM Montréal", winning_amount_cad: 169862744, money_left_cad: 88771793, spread_pct: 52.26, bidder_count: 4, winner_xray_url: "/xray.html?q=Alliance+Ligne+Bleue" },
+          { award_date: "2024-10-25", winning_supplier: "POMERLEAU INC.", buyer_name: "SQI Québec", winning_amount_cad: 91268121, money_left_cad: 59713578, spread_pct: 65.43, bidder_count: 2, winner_xray_url: "/xray.html?q=POMERLEAU+INC." },
         ],
         buyer_overruns: [
-          { buyer_name: "Ministère des Transports et de la Mobilité durable (Appels d'offres publics)", n_contracts: 13130, n_overruns: 3768, overrun_rate_pct: 28.7, avg_overrun_pct: 13.1, total_overrun_cad: 2200504229, xray_url: "https://basho.ca/?q=Minist%C3%A8re+des+Transports#xray-workspace" },
-          { buyer_name: "Centre d'acquisitions gouvernementales", n_contracts: 5780, n_overruns: 867, overrun_rate_pct: 15.0, avg_overrun_pct: 10.5, total_overrun_cad: 1443518341, xray_url: "https://basho.ca/?q=Centre+d%27acquisitions+gouvernementales#xray-workspace" },
+          { buyer_name: "Ministère des Transports et de la Mobilité durable (Appels d'offres publics)", n_contracts: 13130, n_overruns: 3768, overrun_rate_pct: 28.7, total_overrun_cad: 2200504229 },
+          { buyer_name: "Centre d'acquisitions gouvernementales", n_contracts: 5780, n_overruns: 867, overrun_rate_pct: 15.0, total_overrun_cad: 1443518341 },
         ],
-      },
-      subcheck: {
-        verdict: "PASS",
-        eligible_quebec_subcontract: true,
-        eligible_federal_subcontract: true,
-        resolved_entity: { legal_name: "MOFAX ÉLECTRIQUE LTÉE", neq: "1142921973", province: "QC", wins_count: 110, total_award_value: 28450000 },
-        checks: [
-          { registry: "RBQ_LICENCE", status: "PASS", summary: "Active unrestricted RBQ licence verified." },
-          { registry: "AMP_RENA_REA", status: "PASS", summary: "Active AMP REA public-contract authorization verified." },
-          { registry: "FED_OSIC", status: "PASS", summary: "No federal PSPC OSIC debarment or suspension found." },
-          { registry: "OHS_CNESST_MLITSD", status: "PASS", summary: "No Quebec CNESST or Ontario MLITSD OHS conviction found." },
-          { registry: "OSB_CCAA", status: "PASS", summary: "No federal OSB CCAA insolvency proceeding found." },
-        ],
-        escalate_full_xray: { registries: 36, price_usd: "$2.00", url: "https://basho.ca/?q=MOFAX+%C3%89LECTRIQUE+LT%C3%89E&neq=1142921973#xray-workspace" },
       },
     };
 
-    function esc(s) {
-      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
+    const SPECGUARD_SAMPLE_REPORT = {
+      job_id: "sample_northgate_v02",
+      project_title: "Northgate Regional Medical Pavilion — Central Utility Plant & Core Shell Expansion (NMC-2027-0418)",
+      overall_risk_level: "CRITICAL",
+      executive_summary: "Cumulative audit across Base Tender + Addendum 01 + Addendum 02: Addendum 02 supersedes Addendum 01 on both Liquidated Damages ($2,500 -> $5,000 -> $3,500/day, 7.5% cap) and Bid Closing Date (Feb 18 -> Feb 13 -> Feb 25, 2027), while retaining Addendum 01's 100% Performance/Payment Bonds, 500-ton magnetic-bearing chiller substitution, 100 kAIC switchboard upgrade, and 600 m3 contaminated soil scope. Addendum 02 also adds a UL-2085 48-hour generator fuel tank and 40 MPa concrete containment berm.",
+      base_filename: "Base_Spec_Northgate_Medical_Center.pdf",
+      addenda_filenames: ["Addendum_01_Northgate_Medical_Center.pdf", "Addendum_02_Northgate_Medical_Center.pdf"],
+      warnings: [],
+      metrics: { total_citations_checked: 21, post_guardrail_verified_citations: 21, post_guardrail_accuracy_pct: 100.0 },
+      changes: [
+        {
+          id: "CHG-001", title: "Liquidated Damages Rate & Cap — Three-Way Revision", risk_severity: "CRITICAL_COST",
+          impacted_trades: ["General Conditions"], csi_division: "Div 00", csi_section: "00 72 00", category: "LIQUIDATED_DAMAGES",
+          was_summary: "Base Tender: $2,500/day LD, capped at 5% of Contract Price",
+          now_summary: "Controlling (Add. 02): $3,500/day LD, capped at 7.5% of Contract Price",
+          cost_schedule_impact: "Net increase of $1,000/day over Base; cap rises from 5% to 7.5% (~$2.14M max exposure on $28.5M budget).",
+          base_page: 4, base_quote: "the Contractor shall pay to the Owner Liquidated Damages of $2,500 per calendar day for each and every calendar day",
+          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf", addendum_page: 1,
+          addendum_quote: "The Contractor shall pay to the Owner Liquidated Damages of $3,500 per calendar day for each calendar day Substantial Completion is delayed",
+          supersedes_addendum: "Addendum_01_Northgate_Medical_Center.pdf", supersedes_page: 1,
+          supersedes_quote: "The Contractor shall pay to the Owner Liquidated Damages of $5,000 per calendar day for each and every calendar day",
+          revision_history: ["Base p.4: $2,500/day, 5% cap", "Addendum 01 p.1: $5,000/day, 10% cap", "Addendum 02 p.1: $3,500/day, 7.5% cap"],
+          citation_verified: true,
+        },
+        {
+          id: "CHG-002", title: "Bid Closing Date — Three-Way Revision", risk_severity: "SCHEDULE_TRAP",
+          impacted_trades: ["General Conditions"], csi_division: "Div 00", csi_section: "00 21 13", category: "SCHEDULE_DEADLINE",
+          was_summary: "Base Tender: Bid Closing February 18, 2027 at 2:00 PM EST",
+          now_summary: "Controlling (Add. 02): Bid Closing February 25, 2027 at 2:00 PM EST",
+          cost_schedule_impact: "Net 7-day extension from Base after Add. 01 had compressed deadline to Feb 13.",
+          base_page: 2, base_quote: "Bid Closing Date & Time February 18, 2027 at 2:00 PM EST",
+          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf", addendum_page: 1,
+          addendum_quote: "DELETE the revised closing deadline of February 13, 2027 at 2:00 PM EST and REPLACE with the final Bid Closing Date of February 25, 2027 at 2:00 PM EST",
+          supersedes_addendum: "Addendum_01_Northgate_Medical_Center.pdf", supersedes_page: 1,
+          supersedes_quote: "DELETE the Base Tender Bid Closing Date of February 18, 2027 at 2:00 PM EST in Section 00 21 13 Article 1.1",
+          revision_history: ["Base p.2: Feb 18, 2027", "Addendum 01 p.1: Feb 13, 2027", "Addendum 02 p.1: Feb 25, 2027"],
+          citation_verified: true,
+        },
+        {
+          id: "CHG-003", title: "Performance & Payment Bonding Doubled to 100%", risk_severity: "CRITICAL_COST",
+          impacted_trades: ["General Conditions"], csi_division: "Div 00", csi_section: "00 61 13", category: "BONDING_INSURANCE",
+          was_summary: "Base Tender: 50% Performance Bond and 50% Labour & Material Payment Bond",
+          now_summary: "Controlling (Add. 01): 100% Performance Bond and 100% Labour & Material Payment Bond",
+          cost_schedule_impact: "Surety premium increase; total bond exposure doubles from ~$14.25M to ~$28.5M.",
+          base_page: 3, base_quote: "the successful General Contractor shall furnish a 50% Performance Bond and a 50% Labour and Material Payment Bond",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf", addendum_page: 1,
+          addendum_quote: "The successful General Contractor shall furnish a 100% Performance Bond and a 100% Labour and Material Payment Bond",
+          supersedes_addendum: null, supersedes_page: null, supersedes_quote: null, revision_history: [], citation_verified: true,
+        },
+        {
+          id: "CHG-004", title: "Mandatory Chiller Substitution — 450-ton Oil-Lubricated to 500-ton Magnetic-Bearing", risk_severity: "CRITICAL_COST",
+          impacted_trades: ["Mechanical/HVAC"], csi_division: "Div 23", csi_section: "23 64 16", category: "MATERIAL_SUBSTITUTION",
+          was_summary: "Base Tender: Two 450-ton Trane CVHF450 oil-lubricated centrifugal chillers, R-514A, 350A feeders",
+          now_summary: "Controlling (Add. 01): Two 500-ton oil-free magnetic-bearing chillers (York YMC2-S0500AA or Carrier 19MV-500), R-1234ze(E), 400A feeders",
+          cost_schedule_impact: "Major HVAC equipment cost jump + long-lead procurement risk + structural slab and electrical feeder upgrades.",
+          base_page: 7, base_quote: "Furnish and install two (2) factory-packaged 450-ton water-cooled centrifugal chillers (CH-1 and CH-2)",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf", addendum_page: 2,
+          addendum_quote: "SUBSTITUTE two (2) 500-ton oil-free magnetic-bearing centrifugal chillers, Basis of Design York Model YMC2-S0500AA",
+          supersedes_addendum: null, supersedes_page: null, supersedes_quote: null, revision_history: [], citation_verified: true,
+        },
+        {
+          id: "CHG-005", title: "Electrical Switchboard Upgrade to 100 kAIC & Active Harmonic Filters", risk_severity: "CRITICAL_COST",
+          impacted_trades: ["Electrical"], csi_division: "Div 26", csi_section: "26 24 13", category: "MATERIAL_SUBSTITUTION",
+          was_summary: "Base Tender: 65 kAIC switchboard, 350A chiller feeders",
+          now_summary: "Controlling (Add. 01): 100 kAIC switchboard, 400A feeders, active harmonic filters (<5% THDi)",
+          cost_schedule_impact: "Higher interrupting rating switchgear + dedicated harmonic filtration + larger feeders.",
+          base_page: 9, base_quote: "minimum short-circuit interrupting rating of 65 kAIC symmetrical at 600V AC",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf", addendum_page: 2,
+          addendum_quote: "REVISE Section 26 24 13 Main Switchboard MSB-CUP short-circuit interrupting rating from 65 kAIC to 100 kAIC",
+          supersedes_addendum: null, supersedes_page: null, supersedes_quote: null, revision_history: [], citation_verified: true,
+        },
+        {
+          id: "CHG-006", title: "Contaminated Soil Disposal Scope — 150 m3 to 600 m3", risk_severity: "CRITICAL_COST",
+          impacted_trades: ["Civil"], csi_division: "Div 31", csi_section: "31 23 16", category: "SCOPE_CHANGE",
+          was_summary: "Base Tender: Base Bid includes disposal of up to 150 m3 impacted soil",
+          now_summary: "Controlling (Add. 01): Base Bid includes disposal of up to 600 m3 impacted soil",
+          cost_schedule_impact: "4x Base Bid soil disposal volume increase for excavation, manifests, and licensed tipping.",
+          base_page: 10, base_quote: "The Contractor's Base Bid shall include excavation, stockpiling, and licensed off-site disposal of up to 150 cubic meters",
+          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf", addendum_page: 3,
+          addendum_quote: "DELETE the Base Bid threshold of 150 cubic meters and REPLACE with 600 cubic meters",
+          supersedes_addendum: null, supersedes_page: null, supersedes_quote: null, revision_history: [], citation_verified: true,
+        },
+        {
+          id: "CHG-007", title: "Standby Generator 48-Hour Fuel Storage & Concrete Containment Berm (New Scope)", risk_severity: "SCOPE_SHIFT",
+          impacted_trades: ["Electrical", "Structural"], csi_division: "Div 26", csi_section: "26 32 13", category: "SCOPE_CHANGE",
+          was_summary: "No standby generator fuel storage or concrete berm in Base Tender",
+          now_summary: "Controlling (Add. 02): UL-2085 double-wall sub-base diesel tank (48h) + 150mm 40 MPa reinforced concrete spill berm",
+          cost_schedule_impact: "Net-new electrical/structural scope added directly to Base Bid.",
+          base_page: null, base_quote: null, source_addendum: "Addendum_02_Northgate_Medical_Center.pdf", addendum_page: 2,
+          addendum_quote: "ADD to the Base Bid under Section 26 32 13 a UL-2085 listed double-wall sub-base diesel fuel tank",
+          supersedes_addendum: null, supersedes_page: null, supersedes_quote: null, revision_history: [], citation_verified: true,
+        },
+      ],
+      mandatory_acknowledgments: [
+        "Sign and attach Addendum No. 01 acknowledgment to Form of Tender Appendix A (Addendum 01 p.3).",
+        "Acknowledge BOTH Addendum No. 01 and Addendum No. 02 prior to February 25, 2027 at 2:00 PM EST or bid is disqualified (Addendum 02 p.2).",
+      ],
+      estimator_checklist: [
+        "Confirm surety capacity for 100% Performance + 100% Payment Bond (doubled from 50%).",
+        "Re-quote two 500-ton magnetic-bearing chillers + 100 kAIC switchboard + 400A feeders.",
+        "Increase Base Bid contaminated soil disposal from 150 m3 to 600 m3 and price UL-2085 48h fuel tank + concrete berm.",
+      ],
+    };
+
+    const esc = (s) => (window.BashoShell ? window.BashoShell.escHtml(s) : String(s ?? ""));
+    const getLang = () => (window.BashoShell ? window.BashoShell.getLang() : "en");
+    const getSavedKey = () => (window.BashoShell ? window.BashoShell.getApiKey() : "");
 
     function fmtCad(n) {
       const v = Number(n || 0);
@@ -776,67 +576,54 @@
       return "$" + Math.round(v).toLocaleString("en-CA");
     }
 
-    function getSavedKey() {
-      try { return (localStorage.getItem(KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+    function fmtBytesMb(bytes) { return (bytes / (1024 * 1024)).toFixed(1) + " MB"; }
+
+    function toggleBidKeyPanel(force) {
+      const panel = document.getElementById("bd-key-panel");
+      if (!panel) return;
+      const open = typeof force === "boolean" ? force : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      if (open) document.getElementById("bd-api-key")?.focus();
     }
 
     function saveBidKey() {
-      const val = (document.getElementById("bd-api-key").value || "").trim();
+      const val = (document.getElementById("bd-api-key")?.value || "").trim();
       if (!val) return;
-      try { localStorage.setItem(KEY_STORAGE, val); } catch (e) {}
+      window.BashoShell.setApiKey(val);
+      toggleBidKeyPanel(false);
       refreshAccountPill();
+      showToast(getLang() === "fr" ? "Clé enregistrée." : "API key saved.");
     }
 
     function clearBidKey() {
-      try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
-      document.getElementById("bd-api-key").value = "";
+      window.BashoShell.clearApiKey();
+      const inp = document.getElementById("bd-api-key");
+      if (inp) inp.value = "";
       refreshAccountPill();
+      showToast(getLang() === "fr" ? "Clé effacée." : "API key cleared.");
     }
 
     async function refreshAccountPill() {
       const k = getSavedKey();
-      const badge = document.getElementById("bd-key-badge");
       const pill = document.getElementById("bd-account-pill");
+      const toggleBtn = document.getElementById("bd-key-toggle");
+      const lang = getLang();
       if (!k) {
-        badge.textContent = lang === "fr" ? "Mode aperçu (instantané vérifié)" : "Preview mode (verified snapshot)";
-        pill.classList.add("hidden");
+        pill?.classList.add("hidden");
+        if (toggleBtn) toggleBtn.textContent = I18N[lang]["ws.haveKey"];
         return;
       }
-      document.getElementById("bd-api-key").value = k;
-      badge.textContent = k.slice(0, 10) + "...";
+      const inp = document.getElementById("bd-api-key");
+      if (inp) inp.value = k;
+      if (toggleBtn) toggleBtn.textContent = lang === "fr" ? "Clé API" : "API Key";
       try {
         const r = await fetch(API_BASE + "/v1/account", { headers: { Authorization: "Bearer " + k } });
-        if (r.ok) {
+        if (r.ok && pill) {
           const acc = await r.json();
-          pill.textContent = acc.plan_label + " · $" + Number(acc.balance_usd || 0).toFixed(2) + " USD";
+          pill.textContent = `${window.BashoShell.planDisplayName(acc.plan, lang)} · $${Number(acc.balance_usd || 0).toFixed(2)} USD`;
           pill.classList.remove("hidden");
         }
       } catch (e) {}
-    }
-
-    function applyLang() {
-      document.documentElement.lang = lang;
-      const dict = I18N[lang] || I18N.en;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (key && dict[key]) el.textContent = dict[key];
-      });
-      const enBtn = document.getElementById("btn-lang-en");
-      const frBtn = document.getElementById("btn-lang-fr");
-      enBtn.className = "px-2.5 py-1 rounded-md font-medium transition-all " + (lang === "en" ? "bg-[#2E8B57] text-white" : "text-secondary");
-      frBtn.className = "px-2.5 py-1 rounded-md font-medium transition-all " + (lang === "fr" ? "bg-[#2E8B57] text-white" : "text-secondary");
-      refreshAccountPill();
-    }
-
-    function setLang(l) {
-      lang = l === "fr" ? "fr" : "en";
-      try { localStorage.setItem("basho-lang", lang); } catch (e) {}
-      applyLang();
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle("dark");
-      try { localStorage.setItem("basho-theme", isDark ? "dark" : "light"); } catch (e) {}
     }
 
     function switchTab(id) {
@@ -844,9 +631,8 @@
       document.querySelectorAll(".bd-tab").forEach((btn) => {
         btn.className = "bd-tab px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-ink dark:hover:text-white transition-colors";
       });
-      const panel = document.getElementById("panel-" + id);
+      document.getElementById("panel-" + id)?.classList.remove("hidden");
       const btn = document.getElementById("tbtn-" + id);
-      if (panel) panel.classList.remove("hidden");
       if (btn) btn.className = "bd-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors";
     }
 
@@ -857,83 +643,59 @@
       const byRows = (data.council_signals_db3 || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.decision_date)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono">${esc(r.signal_type)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`
       ).join("");
-      const infraRows = (data.major_infra_pipeline || []).map((r) =>
-        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.source)} (${esc(r.province)})</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.phase || r.sector)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${r.estimated_cost_cad ? fmtCad(r.estimated_cost_cad) : esc(r.cost_band_label || "—")}</td></tr>`
-      ).join("");
       const dockRows = (data.regulatory_dockets || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">#${esc(r.docket_number)} · ${esc(r.report_date)}</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3">${esc(r.proponent || "—")}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.recommendation || r.sector)}</td></tr>`
       ).join("");
-      const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED PREVIEW · Paste API key above for live filtered queries</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
+      const tag = isPreview
+        ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SNAPSHOT · Enter API key for live filters</span>'
+        : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
       document.getElementById("out-prerfp").innerHTML = `
-        <div class="flex items-center justify-between">${tag}<span class="font-mono text-xs text-secondary">Capex: ${fmtCad(data.summary?.municipal_capex_cad)} · Bylaws: ${fmtCad(data.summary?.council_bylaws_cad)} · Crown Infra: ${fmtCad(data.summary?.major_infra_cad)}</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">Capex: ${fmtCad(data.summary?.municipal_capex_cad)} · Bylaws: ${fmtCad(data.summary?.council_bylaws_cad)} · Crown Infra: ${fmtCad(data.summary?.major_infra_cad)}</span></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Municipal Multi-Year Capital Plans</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">City</th><th class="py-2 px-3">Capital Project</th><th class="py-2 px-3">Sector</th><th class="py-2 px-3">Budget</th></tr></thead><tbody>${capRows}</tbody></table></div></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Borrowing Bylaws &amp; Pre-RFP Council Approvals</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">Council Item / Bylaw</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Amount</th></tr></thead><tbody>${byRows}</tbody></table></div></div>
-        ${infraRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Crown Infrastructure Pipeline (HQ / IO / BC Hydro)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Source</th><th class="py-2 px-3">Project / Grid Zone</th><th class="py-2 px-3">Phase</th><th class="py-2 px-3">Est. Capex</th></tr></thead><tbody>${infraRows}</tbody></table></div></div>` : ""}
         ${dockRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">BAPE Regulatory &amp; Environmental Dockets</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Docket</th><th class="py-2 px-3">Project</th><th class="py-2 px-3">Proponent</th><th class="py-2 px-3">Outcome</th></tr></thead><tbody>${dockRows}</tbody></table></div></div>` : ""}`;
     }
 
     function renderIncumbents(data, isPreview) {
       const rows = (data.incumbent_contracts || []).map((r) => {
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
-        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.end_date)}<div class="text-[10px] text-tertiary">in ${esc(r.days_to_expiry)}d</div></td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || '/#xray-workspace')}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`;
+        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.end_date)}<div class="text-[10px] text-tertiary">in ${esc(r.days_to_expiry)}d</div></td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`;
       }).join("");
       const soRows = (data.standing_offers || []).map((r) => {
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
-        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.expiry_date)}</td><td class="py-2.5 px-3 font-mono">${esc(r.agreement_nbr)} (${esc(r.agreement_type)})</td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || '/#xray-workspace')}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.title)}</td></tr>`;
+        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.expiry_date)}</td><td class="py-2.5 px-3 font-mono">${esc(r.agreement_nbr)} (${esc(r.agreement_type)})</td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.title)}</td></tr>`;
       }).join("");
-      const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED PREVIEW (90–270d WINDOW)</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
+      const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SNAPSHOT (90–270d WINDOW)</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
       document.getElementById("out-incumbents").innerHTML = `
-        <div class="flex items-center justify-between">${tag}<span class="font-mono text-xs text-secondary">${esc(data.summary?.dedup_incumbent_contracts)} contracts · ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · ${esc(data.summary?.dedup_standing_offers)} standing offers</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${esc(data.summary?.dedup_incumbent_contracts)} contracts · ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · ${esc(data.summary?.dedup_standing_offers)} standing offers</span></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring Federal / CanadaBuys Incumbent Contracts</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Authority</th><th class="py-2 px-3">Scope</th><th class="py-2 px-3">Value</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-        ${soRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring PSPC SOSA &amp; Standing Offers</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Agreement</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Category / Scope</th></tr></thead><tbody>${soRows}</tbody></table></div></div>` : ""}`;
+        ${soRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring PSPC SOSA &amp; Standing Offers</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Agreement</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Scope</th></tr></thead><tbody>${soRows}</tbody></table></div></div>` : ""}`;
     }
 
     function renderBenchmarks(data, isPreview) {
       const spRows = (data.bid_spreads || []).map((r) =>
-        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.award_date)}<div class="text-[10px] text-tertiary">${esc(r.bidder_count)} bids</div></td><td class="py-2.5 px-3 font-medium">${esc(r.winning_supplier)} <a href="${esc(r.winner_xray_url || '/#xray-workspace')}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${fmtCad(r.winning_amount_cad)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">+${fmtCad(r.money_left_cad)} (${Number(r.spread_pct || 0).toFixed(1)}%)</td></tr>`
+        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.award_date)}<div class="text-[10px] text-tertiary">${esc(r.bidder_count)} bids</div></td><td class="py-2.5 px-3 font-medium">${esc(r.winning_supplier)} <a href="${esc(r.winner_xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${fmtCad(r.winning_amount_cad)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">+${fmtCad(r.money_left_cad)} (${Number(r.spread_pct || 0).toFixed(1)}%)</td></tr>`
       ).join("");
       const ovRows = (data.buyer_overruns || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
       const coRows = (data.contractor_overruns || []).map((r) =>
-        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.contractor_name)} <a href="${esc(r.xray_url || '/#xray-workspace')}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
+        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.contractor_name)} <a href="${esc(r.xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
-      const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SEAO BENCHMARK PREVIEW</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
+      const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SEAO SNAPSHOT</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
       document.getElementById("out-benchmarks").innerHTML = `
-        <div class="flex items-center justify-between">${tag}<span class="font-mono text-xs text-secondary">Spread left: ${fmtCad(data.summary?.total_money_left_cad)} · Avg bidders: ${esc(data.summary?.avg_bidder_count)}</span></div>
-        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads (Money Left on Table)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody>${spRows}</tbody></table></div></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">Spread left: ${fmtCad(data.summary?.total_money_left_cad)} · Avg bidders: ${esc(data.summary?.avg_bidder_count)}</span></div>
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody>${spRows}</tbody></table></div></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${ovRows}</tbody></table></div></div>
         ${coRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Contractor Cost-Overrun History</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Contractor</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${coRows}</tbody></table></div></div>` : ""}`;
     }
 
-    function renderSubCheck(data, isPreview) {
-      const vCls = data.verdict === "FAIL" ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35" : data.verdict === "REVIEW" ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35" : "badge-active";
-      const rows = (data.checks || []).map((ck) => {
-        const cls = ck.status === "FAIL" ? "text-red-600 dark:text-red-400 font-bold" : ck.status === "WARN" ? "text-amber-600 dark:text-amber-300 font-bold" : "accent-text font-bold";
-        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono font-semibold">${esc(ck.registry)}</td><td class="py-2.5 px-3 font-mono ${cls}">${esc(ck.status)}</td><td class="py-2.5 px-3 text-secondary">${esc(ck.summary)}</td></tr>`;
-      }).join("");
-      const ent = data.resolved_entity || {};
-      const escUrl = data.escalate_full_xray?.url || "/#xray-workspace";
-      document.getElementById("out-subcheck").innerHTML = `
-        <div class="surface-card rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="font-mono text-[10px] uppercase text-tertiary">${isPreview ? "VERIFIED 5-CHECK PREVIEW" : "LIVE 5-CHECK RESULT"}</div>
-              <div class="text-lg font-bold mt-0.5">${esc(ent.legal_name || "Subcontractor")} ${ent.neq ? '<span class="font-mono text-xs text-secondary">NEQ ' + esc(ent.neq) + "</span>" : ""}</div>
-            </div>
-            <span class="px-3 py-1 rounded-full font-mono text-xs font-bold border ${vCls}">${esc(data.verdict)}</span>
-          </div>
-          <div class="overflow-x-auto rounded-xl border border-hairline"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Registry (5-Check)</th><th class="py-2 px-3">Status</th><th class="py-2 px-3">Summary</th></tr></thead><tbody>${rows}</tbody></table></div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span class="text-xs text-secondary">Need OQLF Bill 96, G7 sanctions, SAM.gov, World Bank &amp; CBCA UBOs?</span>
-            <a href="${esc(escUrl)}" class="px-4 py-2 rounded-xl bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10] text-xs font-semibold">Escalate to Full 36-Registry X-Ray ($2.00) &rarr;</a>
-          </div>
-        </div>`;
-    }
-
     async function authedGet(pathWithQuery) {
       const key = getSavedKey();
-      if (!key) throw new Error(lang === "fr" ? "Entrez votre clé API bsh_... ci-dessus pour exécuter une requête en direct." : "Paste your bsh_... API key above to run a live filtered query.");
+      if (!key) {
+        toggleBidKeyPanel(true);
+        throw new Error(getLang() === "fr" ? "Saisissez votre clé API bsh_... ci-dessus pour exécuter une requête filtrée en direct." : "Enter your bsh_... API key above to run a live filtered query.");
+      }
       const resp = await fetch(API_BASE + pathWithQuery, { headers: { Authorization: "Bearer " + key } });
       const json = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(json.error || ("HTTP " + resp.status));
@@ -943,18 +705,13 @@
 
     async function runPreRfp(ev) {
       ev.preventDefault();
-      const params = new URLSearchParams();
-      params.set("province", document.getElementById("pr-prov").value);
+      const params = new URLSearchParams({ province: document.getElementById("pr-prov").value });
       const sec = document.getElementById("pr-sector").value;
       const q = document.getElementById("pr-q").value.trim();
       if (sec) params.set("sector", sec);
       if (q) params.set("q", q);
-      try {
-        const data = await authedGet("/v1/bid-desk/pre-rfp?" + params.toString());
-        renderPreRfp(data, false);
-      } catch (err) {
-        document.getElementById("out-prerfp").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
-      }
+      try { renderPreRfp(await authedGet("/v1/bid-desk/pre-rfp?" + params.toString()), false); }
+      catch (err) { document.getElementById("out-prerfp").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`; }
     }
 
     async function runIncumbents(ev) {
@@ -965,12 +722,8 @@
       const q = document.getElementById("inc-q").value.trim();
       if (reg) params.set("region", reg);
       if (q) params.set("q", q);
-      try {
-        const data = await authedGet("/v1/bid-desk/incumbents?" + params.toString());
-        renderIncumbents(data, false);
-      } catch (err) {
-        document.getElementById("out-incumbents").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
-      }
+      try { renderIncumbents(await authedGet("/v1/bid-desk/incumbents?" + params.toString()), false); }
+      catch (err) { document.getElementById("out-incumbents").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`; }
     }
 
     async function runBenchmarks(ev) {
@@ -980,279 +733,8 @@
       const cont = document.getElementById("bm-contractor").value.trim();
       if (buyer) params.set("buyer", buyer);
       if (cont) params.set("contractor", cont);
-      try {
-        const data = await authedGet("/v1/bid-desk/benchmarks?" + params.toString());
-        renderBenchmarks(data, false);
-      } catch (err) {
-        document.getElementById("out-benchmarks").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
-      }
-    }
-
-    async function runSubCheck(ev) {
-      ev.preventDefault();
-      const params = new URLSearchParams({
-        name: document.getElementById("sc-name").value.trim(),
-        jurisdiction: document.getElementById("sc-jur").value,
-      });
-      const neq = document.getElementById("sc-neq").value.replace(/\D/g, "");
-      if (neq) params.set("neq", neq);
-      try {
-        const data = await authedGet("/v1/bid-desk/sub-check?" + params.toString());
-        renderSubCheck(data, false);
-      } catch (err) {
-        document.getElementById("out-subcheck").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
-      }
-    }
-
-    async function submitAddendumWatch(ev) {
-      ev.preventDefault();
-      const out = document.getElementById("out-watch");
-      const key = getSavedKey();
-      if (!key) {
-        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">Paste your bsh_... API key above to activate a live solicitation watch.</div>`;
-        return;
-      }
-      const payload = {
-        portal: document.getElementById("aw-portal").value,
-        solicitation_number: document.getElementById("aw-sol").value.trim(),
-        alert_email: document.getElementById("aw-email").value.trim() || undefined,
-        webhook_url: document.getElementById("aw-webhook").value.trim() || undefined,
-        auto_diff_specguard: true,
-      };
-      try {
-        const r = await fetch(API_BASE + "/v1/bid-desk/addendum-watch", {
-          method: "POST",
-          headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
-        out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">Watch active: ${esc(j.watch?.id)} (${esc(j.watch?.entity_query)})</div>`;
-        refreshAccountPill();
-      } catch (err) {
-        out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">${esc(err.message)}</div>`;
-      }
-    }
-
-    const SPECGUARD_MAX_TOTAL = 45 * 1024 * 1024;
-    const sgState = {
-      baseFile: null,
-      addendaFiles: [],
-      report: null,
-      csvSummary: "",
-      sevFilter: "ALL",
-      tradeFilter: "ALL",
-      supersededOnly: false,
-      searchText: "",
-      pollTimer: null,
-    };
-
-    const SPECGUARD_SAMPLE_REPORT = {
-      job_id: "sample_northgate_v02",
-      project_title: "Northgate Regional Medical Pavilion — Central Utility Plant & Core Shell Expansion (NMC-2027-0418)",
-      overall_risk_level: "CRITICAL",
-      executive_summary: "Cumulative audit across Base Tender + Addendum 01 + Addendum 02: Addendum 02 supersedes Addendum 01 on both Liquidated Damages ($2,500 -> $5,000 -> $3,500/day, 7.5% cap) and Bid Closing Date (Feb 18 -> Feb 13 -> Feb 25, 2027), while retaining Addendum 01's 100% Performance/Payment Bonds, 495-day Substantial Completion compression, 500-ton magnetic-bearing chiller substitution, 100 kAIC switchboard upgrade, and 600 m3 contaminated soil scope. Addendum 02 also adds a UL-2085 48-hour generator fuel tank and 40 MPa concrete containment berm.",
-      base_filename: "Base_Spec_Northgate_Medical_Center.pdf",
-      addenda_filenames: ["Addendum_01_Northgate_Medical_Center.pdf", "Addendum_02_Northgate_Medical_Center.pdf"],
-      warnings: [],
-      metrics: {
-        wall_clock_seconds: 18.4,
-        total_citations_checked: 21,
-        post_guardrail_verified_citations: 21,
-        post_guardrail_accuracy_pct: 100.0,
-        superseded_changes_count: 2,
-        scanned_ocr_pages_flagged: 0,
-      },
-      changes: [
-        {
-          id: "CHG-001",
-          title: "Liquidated Damages Rate & Cap — Three-Way Revision",
-          risk_severity: "CRITICAL_COST",
-          impacted_trades: ["General Conditions"],
-          csi_division: "Div 00 - Procurement and Contracting Requirements",
-          csi_section: "00 72 00",
-          category: "LIQUIDATED_DAMAGES",
-          was_summary: "Base Tender: $2,500/day LD, capped at 5% of Contract Price",
-          now_summary: "Controlling (Add. 02): $3,500/day LD, capped at 7.5% of Contract Price",
-          cost_schedule_impact: "Net increase of $1,000/day over Base; cap rises from 5% to 7.5% (~$2.14M max exposure on $28.5M budget).",
-          base_page: 4,
-          base_quote: "the Contractor shall pay to the Owner Liquidated Damages of $2,500 per calendar day for each and every calendar day",
-          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf",
-          addendum_page: 1,
-          addendum_quote: "The Contractor shall pay to the Owner Liquidated Damages of $3,500 per calendar day for each calendar day Substantial Completion is delayed",
-          supersedes_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
-          supersedes_page: 1,
-          supersedes_quote: "The Contractor shall pay to the Owner Liquidated Damages of $5,000 per calendar day for each and every calendar day",
-          revision_history: ["Base p.4: $2,500/day, 5% cap", "Addendum 01 p.1: $5,000/day, 10% cap", "Addendum 02 p.1: $3,500/day, 7.5% cap"],
-          base_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          supersedes_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          citation_verified: true,
-        },
-        {
-          id: "CHG-002",
-          title: "Bid Closing Date — Three-Way Revision",
-          risk_severity: "SCHEDULE_TRAP",
-          impacted_trades: ["General Conditions"],
-          csi_division: "Div 00 - Procurement and Contracting Requirements",
-          csi_section: "00 21 13",
-          category: "SCHEDULE_DEADLINE",
-          was_summary: "Base Tender: Bid Closing February 18, 2027 at 2:00 PM EST",
-          now_summary: "Controlling (Add. 02): Bid Closing February 25, 2027 at 2:00 PM EST",
-          cost_schedule_impact: "Net 7-day extension from Base after Add. 01 had compressed deadline to Feb 13.",
-          base_page: 2,
-          base_quote: "Bid Closing Date & Time February 18, 2027 at 2:00 PM EST",
-          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf",
-          addendum_page: 1,
-          addendum_quote: "DELETE the revised closing deadline of February 13, 2027 at 2:00 PM EST and REPLACE with the final Bid Closing Date of February 25, 2027 at 2:00 PM EST",
-          supersedes_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
-          supersedes_page: 1,
-          supersedes_quote: "DELETE the Base Tender Bid Closing Date of February 18, 2027 at 2:00 PM EST in Section 00 21 13 Article 1.1",
-          revision_history: ["Base p.2: Feb 18, 2027 2:00 PM", "Addendum 01 p.1: Feb 13, 2027 2:00 PM", "Addendum 02 p.1: Feb 25, 2027 2:00 PM"],
-          base_citation_check: { verified: true, match_type: "VERIFIED_EXACT" },
-          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          supersedes_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          citation_verified: true,
-        },
-        {
-          id: "CHG-003",
-          title: "Performance & Payment Bonding Doubled to 100%",
-          risk_severity: "CRITICAL_COST",
-          impacted_trades: ["General Conditions"],
-          csi_division: "Div 00 - Procurement and Contracting Requirements",
-          csi_section: "00 61 13",
-          category: "BONDING_INSURANCE",
-          was_summary: "Base Tender: 50% Performance Bond and 50% Labour & Material Payment Bond",
-          now_summary: "Controlling (Add. 01): 100% Performance Bond and 100% Labour & Material Payment Bond",
-          cost_schedule_impact: "Surety premium increase; total bond exposure doubles from ~$14.25M to ~$28.5M.",
-          base_page: 3,
-          base_quote: "the successful General Contractor shall furnish a 50% Performance Bond and a 50% Labour and Material Payment Bond",
-          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
-          addendum_page: 1,
-          addendum_quote: "The successful General Contractor shall furnish a 100% Performance Bond and a 100% Labour and Material Payment Bond",
-          supersedes_addendum: null,
-          supersedes_page: null,
-          supersedes_quote: null,
-          revision_history: [],
-          base_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          supersedes_citation_check: null,
-          citation_verified: true,
-        },
-        {
-          id: "CHG-004",
-          title: "Mandatory Chiller Substitution — 450-ton Oil-Lubricated to 500-ton Magnetic-Bearing",
-          risk_severity: "CRITICAL_COST",
-          impacted_trades: ["Mechanical/HVAC"],
-          csi_division: "Div 23 - Heating, Ventilating, and Air Conditioning (HVAC)",
-          csi_section: "23 64 16",
-          category: "MATERIAL_SUBSTITUTION",
-          was_summary: "Base Tender: Two 450-ton Trane CVHF450 oil-lubricated centrifugal chillers, R-514A, 350A feeders",
-          now_summary: "Controlling (Add. 01): Two 500-ton oil-free magnetic-bearing chillers (York YMC2-S0500AA or Carrier 19MV-500), R-1234ze(E), 400A feeders",
-          cost_schedule_impact: "Major HVAC equipment cost jump + long-lead procurement risk + structural slab and electrical feeder upgrades.",
-          base_page: 7,
-          base_quote: "Furnish and install two (2) factory-packaged 450-ton water-cooled centrifugal chillers (CH-1 and CH-2)",
-          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
-          addendum_page: 2,
-          addendum_quote: "SUBSTITUTE two (2) 500-ton oil-free magnetic-bearing centrifugal chillers, Basis of Design York Model YMC2-S0500AA",
-          supersedes_addendum: null,
-          supersedes_page: null,
-          supersedes_quote: null,
-          revision_history: [],
-          base_citation_check: { verified: true, match_type: "VERIFIED_EXACT" },
-          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          supersedes_citation_check: null,
-          citation_verified: true,
-        },
-        {
-          id: "CHG-005",
-          title: "Electrical Switchboard Upgrade to 100 kAIC & Active Harmonic Filters",
-          risk_severity: "CRITICAL_COST",
-          impacted_trades: ["Electrical"],
-          csi_division: "Div 26 - Electrical",
-          csi_section: "26 24 13",
-          category: "MATERIAL_SUBSTITUTION",
-          was_summary: "Base Tender: 65 kAIC switchboard, 350A chiller feeders",
-          now_summary: "Controlling (Add. 01): 100 kAIC switchboard, 400A feeders, active harmonic filters (<5% THDi)",
-          cost_schedule_impact: "Higher interrupting rating switchgear + dedicated harmonic filtration + larger feeders.",
-          base_page: 9,
-          base_quote: "minimum short-circuit interrupting rating of 65 kAIC symmetrical at 600V AC",
-          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
-          addendum_page: 2,
-          addendum_quote: "REVISE Section 26 24 13 Main Switchboard MSB-CUP short-circuit interrupting rating from 65 kAIC to 100 kAIC",
-          supersedes_addendum: null,
-          supersedes_page: null,
-          supersedes_quote: null,
-          revision_history: [],
-          base_citation_check: { verified: true, match_type: "VERIFIED_EXACT" },
-          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          supersedes_citation_check: null,
-          citation_verified: true,
-        },
-        {
-          id: "CHG-006",
-          title: "Contaminated Soil Disposal Scope — 150 m3 to 600 m3",
-          risk_severity: "CRITICAL_COST",
-          impacted_trades: ["Civil"],
-          csi_division: "Div 31 - Earthwork",
-          csi_section: "31 23 16",
-          category: "SCOPE_CHANGE",
-          was_summary: "Base Tender: Base Bid includes disposal of up to 150 m3 impacted soil",
-          now_summary: "Controlling (Add. 01): Base Bid includes disposal of up to 600 m3 impacted soil",
-          cost_schedule_impact: "4x Base Bid soil disposal volume increase for excavation, manifests, and licensed tipping.",
-          base_page: 10,
-          base_quote: "The Contractor's Base Bid shall include excavation, stockpiling, and licensed off-site disposal of up to 150 cubic meters",
-          source_addendum: "Addendum_01_Northgate_Medical_Center.pdf",
-          addendum_page: 3,
-          addendum_quote: "DELETE the Base Bid threshold of 150 cubic meters and REPLACE with 600 cubic meters",
-          supersedes_addendum: null,
-          supersedes_page: null,
-          supersedes_quote: null,
-          revision_history: [],
-          base_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          supersedes_citation_check: null,
-          citation_verified: true,
-        },
-        {
-          id: "CHG-007",
-          title: "Standby Generator 48-Hour Fuel Storage & Concrete Containment Berm (New Scope)",
-          risk_severity: "SCOPE_SHIFT",
-          impacted_trades: ["Electrical", "Structural"],
-          csi_division: "Div 26 - Electrical",
-          csi_section: "26 32 13",
-          category: "SCOPE_CHANGE",
-          was_summary: "No standby generator fuel storage or concrete berm in Base Tender",
-          now_summary: "Controlling (Add. 02): UL-2085 double-wall sub-base diesel tank (48h) + 150mm 40 MPa reinforced concrete spill berm",
-          cost_schedule_impact: "Net-new electrical/structural scope added directly to Base Bid.",
-          base_page: null,
-          base_quote: null,
-          source_addendum: "Addendum_02_Northgate_Medical_Center.pdf",
-          addendum_page: 2,
-          addendum_quote: "ADD to the Base Bid under Section 26 32 13 a UL-2085 listed double-wall sub-base diesel fuel tank",
-          supersedes_addendum: null,
-          supersedes_page: null,
-          supersedes_quote: null,
-          revision_history: [],
-          base_citation_check: { verified: true, match_type: "NOT_APPLICABLE" },
-          addendum_citation_check: { verified: true, match_type: "VERIFIED_NORMALIZED" },
-          supersedes_citation_check: null,
-          citation_verified: true,
-        },
-      ],
-      mandatory_acknowledgments: [
-        "Sign and attach Addendum No. 01 acknowledgment to Form of Tender Appendix A (Addendum 01 p.3).",
-        "Acknowledge BOTH Addendum No. 01 and Addendum No. 02 prior to February 25, 2027 at 2:00 PM EST or bid is disqualified (Addendum 02 p.2).",
-      ],
-      estimator_checklist: [
-        "Confirm surety capacity for 100% Performance + 100% Payment Bond (doubled from 50%).",
-        "Re-quote two 500-ton magnetic-bearing chillers (5-yr OEM warranty) + 100 kAIC switchboard + 400A feeders.",
-        "Increase Base Bid contaminated soil disposal from 150 m3 to 600 m3 and price UL-2085 48h fuel tank + concrete berm.",
-      ],
-    };
-
-    function fmtBytesMb(bytes) {
-      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      try { renderBenchmarks(await authedGet("/v1/bid-desk/benchmarks?" + params.toString()), false); }
+      catch (err) { document.getElementById("out-benchmarks").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`; }
     }
 
     function refreshSpecGuardFilesUI() {
@@ -1261,7 +743,6 @@
       const addList = document.getElementById("sg-addenda-list");
       const meter = document.getElementById("sg-size-meter");
       if (!baseLbl || !addEmpty || !addList || !meter) return;
-
       let total = sgState.baseFile ? sgState.baseFile.size : 0;
       sgState.addendaFiles.forEach((f) => { total += f.size; });
       const over = total > SPECGUARD_MAX_TOTAL;
@@ -1269,9 +750,9 @@
       meter.className = "px-2.5 py-1 rounded-full font-mono text-[10px] border " + (over ? "bg-red-500/15 border-red-500/40 text-red-700 dark:text-red-300 font-bold" : "bg-subtle border-hairline text-secondary");
 
       if (sgState.baseFile) {
-        baseLbl.innerHTML = `<div class="flex items-center justify-between gap-2 text-left"><span class="font-mono text-xs font-semibold truncate text-ink dark:text-white">BASE: ${esc(sgState.baseFile.name)} (${fmtBytesMb(sgState.baseFile.size)})</span><button type="button" onclick="event.stopPropagation(); sgState.baseFile=null; refreshSpecGuardFilesUI();" class="px-2 py-0.5 rounded bg-subtle border border-hairline text-[10px] hover:text-red-600">✕</button></div>`;
+        baseLbl.innerHTML = `<div class="flex items-center justify-between gap-2 text-left"><span class="font-mono text-xs font-semibold truncate">BASE: ${esc(sgState.baseFile.name)} (${fmtBytesMb(sgState.baseFile.size)})</span><button type="button" onclick="event.stopPropagation(); sgState.baseFile=null; refreshSpecGuardFilesUI();" class="px-2 py-0.5 rounded bg-subtle border border-hairline text-[10px] hover:text-red-600">✕</button></div>`;
       } else {
-        baseLbl.textContent = (I18N[lang] || I18N.en)["add.baseDrop"];
+        baseLbl.textContent = I18N[getLang()]["sg.baseDrop"];
       }
 
       if (sgState.addendaFiles.length) {
@@ -1281,8 +762,7 @@
           <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg surface-card">
             <span class="font-mono text-[11px] truncate">#${i + 1} ${esc(f.name)} <span class="text-tertiary">(${fmtBytesMb(f.size)})</span></span>
             <button type="button" onclick="event.stopPropagation(); sgState.addendaFiles.splice(${i},1); refreshSpecGuardFilesUI();" class="text-[11px] text-secondary hover:text-red-600 px-1">✕</button>
-          </div>
-        `).join("") + (sgState.addendaFiles.length < 5 ? `<div class="text-[10px] text-center text-tertiary pt-0.5">+ Click or drop to add more (${sgState.addendaFiles.length}/5)</div>` : "");
+          </div>`).join("") + (sgState.addendaFiles.length < 5 ? `<div class="text-[10px] text-center text-tertiary pt-0.5">+ Click or drop to add more (${sgState.addendaFiles.length}/5)</div>` : "");
       } else {
         addEmpty.classList.remove("hidden");
         addList.classList.add("hidden");
@@ -1295,59 +775,31 @@
       const aZone = document.getElementById("sg-addenda-drop");
       const aIn = document.getElementById("sg-addenda");
       if (!bZone || !bIn || !aZone || !aIn) return;
-
       bZone.addEventListener("click", (e) => { if (!e.target.closest("button")) bIn.click(); });
-      bIn.addEventListener("change", () => {
-        if (bIn.files && bIn.files[0]) { sgState.baseFile = bIn.files[0]; refreshSpecGuardFilesUI(); }
-        bIn.value = "";
-      });
+      bIn.addEventListener("change", () => { if (bIn.files?.[0]) { sgState.baseFile = bIn.files[0]; refreshSpecGuardFilesUI(); } bIn.value = ""; });
       ["dragenter", "dragover"].forEach((ev) => bZone.addEventListener(ev, (e) => { e.preventDefault(); bZone.classList.add("border-[#2E8B57]"); }));
       ["dragleave", "drop"].forEach((ev) => bZone.addEventListener(ev, (e) => { e.preventDefault(); bZone.classList.remove("border-[#2E8B57]"); }));
-      bZone.addEventListener("drop", (e) => {
-        const f = Array.from(e.dataTransfer?.files || []).find((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf");
-        if (f) { sgState.baseFile = f; refreshSpecGuardFilesUI(); }
-      });
-
+      bZone.addEventListener("drop", (e) => { const f = Array.from(e.dataTransfer?.files || []).find((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf"); if (f) { sgState.baseFile = f; refreshSpecGuardFilesUI(); } });
       const addMany = (files) => {
-        const pdfs = files.filter((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf");
-        for (const f of pdfs) {
+        for (const f of files.filter((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf")) {
           if (sgState.addendaFiles.length >= 5) break;
           sgState.addendaFiles.push(f);
         }
         refreshSpecGuardFilesUI();
       };
       aZone.addEventListener("click", (e) => { if (!e.target.closest("button")) aIn.click(); });
-      aIn.addEventListener("change", () => {
-        if (aIn.files && aIn.files.length) addMany(Array.from(aIn.files));
-        aIn.value = "";
-      });
+      aIn.addEventListener("change", () => { if (aIn.files?.length) addMany(Array.from(aIn.files)); aIn.value = ""; });
       ["dragenter", "dragover"].forEach((ev) => aZone.addEventListener(ev, (e) => { e.preventDefault(); aZone.classList.add("border-[#2E8B57]"); }));
       ["dragleave", "drop"].forEach((ev) => aZone.addEventListener(ev, (e) => { e.preventDefault(); aZone.classList.remove("border-[#2E8B57]"); }));
       aZone.addEventListener("drop", (e) => addMany(Array.from(e.dataTransfer?.files || [])));
     }
 
     function buildSpecGuardCsv(report) {
-      const headers = [
-        "Change ID", "Risk Severity", "Category", "Impacted Trades", "CSI Division", "CSI Section",
-        "Title", "Was (Base / Prior)", "Now (Controlling Addendum)", "Cost / Schedule Impact",
-        "Source Addendum", "Supersedes Addendum", "Supersedes Page", "Supersedes Quote",
-        "Base Page", "Base Verbatim Quote", "Addendum Page", "Addendum Verbatim Quote",
-        "Revision History", "Citation Verified",
-      ];
-      const cell = (v) => {
-        const s = String(v == null ? "" : v);
-        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-      };
+      const headers = ["Change ID", "Risk Severity", "Category", "Impacted Trades", "CSI Division", "CSI Section", "Title", "Was", "Now", "Impact", "Source Addendum", "Supersedes Addendum", "Base Page", "Base Quote", "Addendum Page", "Addendum Quote", "Citation Verified"];
+      const cell = (v) => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
       const lines = [headers.map(cell).join(",")];
       for (const c of (report.changes || [])) {
-        lines.push([
-          c.id, c.risk_severity, c.category, (c.impacted_trades || []).join("; "),
-          c.csi_division || "", c.csi_section || "", c.title, c.was_summary, c.now_summary,
-          c.cost_schedule_impact, c.source_addendum || c.addendum_doc || "",
-          c.supersedes_addendum || "", c.supersedes_page ?? "", c.supersedes_quote || "",
-          c.base_page ?? "", c.base_quote || "", c.addendum_page ?? "", c.addendum_quote || "",
-          (c.revision_history || []).join(" | "), c.citation_verified ? "YES" : "FLAGGED",
-        ].map(cell).join(","));
+        lines.push([c.id, c.risk_severity, c.category, (c.impacted_trades || []).join("; "), c.csi_division || "", c.csi_section || "", c.title, c.was_summary, c.now_summary, c.cost_schedule_impact, c.source_addendum || "", c.supersedes_addendum || "", c.base_page ?? "", c.base_quote || "", c.addendum_page ?? "", c.addendum_quote || "", c.citation_verified ? "YES" : "FLAGGED"].map(cell).join(","));
       }
       return lines.join("\r\n");
     }
@@ -1370,16 +822,14 @@
       sgState.report = SPECGUARD_SAMPLE_REPORT;
       sgState.csvSummary = "";
       sgState.sevFilter = "ALL";
-      sgState.tradeFilter = "ALL";
       sgState.supersededOnly = false;
       sgState.searchText = "";
-      document.getElementById("out-diff").innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono text-secondary">${lang === "fr" ? "Exemple cumulatif vérifié chargé (Devis de base + Addenda 01 et 02) — cliquez sur Exporter CSV ou filtrez ci-dessous." : "Loaded verified cumulative sample (Base + Addenda 01 & 02) — filter by trade/severity or export CSV below."}</div>`;
+      document.getElementById("out-diff").innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono text-secondary">${getLang() === "fr" ? "Exemple cumulatif vérifié chargé (Devis de base + Addendas 01 et 02)." : "Loaded verified cumulative sample (Base + Addenda 01 & 02)."}</div>`;
       renderSpecGuardReport();
     }
 
     function setSgFilter(kind, val) {
       if (kind === "sev") sgState.sevFilter = val;
-      if (kind === "trade") sgState.tradeFilter = val;
       if (kind === "sup") sgState.supersededOnly = Boolean(val);
       if (kind === "q") sgState.searchText = String(val || "").toLowerCase();
       renderSpecGuardChanges();
@@ -1398,33 +848,9 @@
       const verifiedCites = metrics.post_guardrail_verified_citations ?? changes.filter((c) => c.citation_verified).length;
       const totalCites = metrics.total_citations_checked ?? changes.length;
       const citePct = metrics.post_guardrail_accuracy_pct != null ? Number(metrics.post_guardrail_accuracy_pct).toFixed(1) : (totalCites ? ((verifiedCites / totalCites) * 100).toFixed(1) : "100.0");
-
-      const riskCls = r.overall_risk_level === "CRITICAL"
-        ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35"
-        : r.overall_risk_level === "HIGH"
-          ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35"
-          : "badge-active";
-
-      const ocrBanner = warnings.length ? `
-        <div class="rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 p-5 space-y-2">
-          <div class="font-mono text-xs font-bold uppercase text-amber-800 dark:text-amber-300">SCANNED_PAGE_OCR_REQUIRED — ${warnings.length} Image-Only / Low-Text Page(s) Detected (&lt;40 chars)</div>
-          <p class="text-xs text-secondary">The following page(s) yielded fewer than 40 extractable characters and were preserved with explicit OCR warnings so scanned clauses or drawing notes are never silently dropped:</p>
-          <ul class="space-y-1 font-mono text-[11px] text-amber-900 dark:text-amber-200">
-            ${warnings.map((w) => `<li>• [${esc(w.code || "SCANNED_PAGE_OCR_REQUIRED")}] ${esc(w.filename)} p.${esc(w.page_number)} (${esc(w.char_count)} chars)</li>`).join("")}
-          </ul>
-        </div>` : "";
-
-      const chainPills = [
-        `<span class="px-2 py-0.5 rounded bg-subtle border border-hairline">BASE: ${esc(r.base_filename || "base.pdf")}</span>`,
-        ...(r.addenda_filenames || []).map((fn, i) => `<span class="text-tertiary">&rarr;</span><span class="px-2 py-0.5 rounded badge-active">#${i + 1} ${esc(fn)}</span>`),
-      ].join(" ");
-
-      const ackHtml = (r.mandatory_acknowledgments || []).length
-        ? (r.mandatory_acknowledgments || []).map((x) => `<li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 font-mono">!</span><span>${esc(x)}</span></li>`).join("")
-        : `<li class="text-tertiary">No specific acknowledgment clauses extracted.</li>`;
-      const chkHtml = (r.estimator_checklist || []).length
-        ? (r.estimator_checklist || []).map((x) => `<li class="flex items-start gap-2"><span class="accent-text font-mono">✓</span><span>${esc(x)}</span></li>`).join("")
-        : `<li class="text-tertiary">Review each controlling clause above before bid submission.</li>`;
+      const riskCls = r.overall_risk_level === "CRITICAL" ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35" : "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35";
+      const ocrBanner = warnings.length ? `<div class="rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 p-4 space-y-1.5"><div class="font-mono text-xs font-bold uppercase text-amber-800 dark:text-amber-300">SCANNED / IMAGE-ONLY PAGES DETECTED (${warnings.length})</div><ul class="space-y-0.5 font-mono text-[11px] text-amber-900 dark:text-amber-200">${warnings.map((w) => `<li>• ${esc(w.filename)} p.${esc(w.page_number)} (${esc(w.char_count)} chars — review scanned page manually)</li>`).join("")}</ul></div>` : "";
+      const chainPills = [`<span class="px-2 py-0.5 rounded bg-subtle border border-hairline">BASE: ${esc(r.base_filename || "base.pdf")}</span>`, ...(r.addenda_filenames || []).map((fn, i) => `<span class="text-tertiary">&rarr;</span><span class="px-2 py-0.5 rounded badge-active">#${i + 1} ${esc(fn)}</span>`)].join(" ");
 
       box.innerHTML = `
         ${ocrBanner}
@@ -1432,7 +858,7 @@
           <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-hairline pb-4">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD v0.2 SOURCE-VERIFIED CUMULATIVE REDLINE</span>
+                <span class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD CUMULATIVE REDLINE</span>
                 <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${riskCls}">${esc(r.overall_risk_level || "HIGH")} RISK</span>
               </div>
               <h3 class="text-lg font-bold">${esc(r.project_title || "Cumulative Addendum Redline")}</h3>
@@ -1440,41 +866,29 @@
             </div>
             <button type="button" onclick="exportSpecGuardCsv()" class="shrink-0 px-4 py-2 rounded-xl bg-[#2E8B57] hover:bg-[#257347] text-white text-xs font-semibold">Export Redline CSV &darr;</button>
           </div>
-
           <p class="text-xs sm:text-sm text-secondary leading-relaxed">${esc(r.executive_summary || "")}</p>
-
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
             <div class="rounded-xl bg-subtle border border-hairline p-3.5"><div class="text-[10px] uppercase text-tertiary">Governing Changes</div><div class="text-xl font-bold mt-1">${changes.length}</div></div>
             <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3.5"><div class="text-[10px] uppercase text-amber-800 dark:text-amber-300">Superseded Clauses</div><div class="text-xl font-bold text-amber-800 dark:text-amber-300 mt-1">${supCount}</div></div>
             <div class="rounded-xl bg-red-500/10 border border-red-500/30 p-3.5"><div class="text-[10px] uppercase text-red-700 dark:text-red-300">Cost &amp; Schedule Traps</div><div class="text-xl font-bold text-red-700 dark:text-red-300 mt-1">${trapsCount}</div></div>
             <div class="rounded-xl badge-active p-3.5"><div class="text-[10px] uppercase">Verified Citations</div><div class="text-xl font-bold mt-1">${citePct}% <span class="text-[11px] font-normal">(${verifiedCites}/${totalCites})</span></div></div>
           </div>
-
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-hairline">
-            <div class="flex flex-wrap items-center gap-1.5" id="sg-sev-filters">
-              ${["ALL", "CRITICAL_COST", "SCHEDULE_TRAP", "SCOPE_SHIFT", "CLARIFICATION"].map((sv) =>
-                `<button type="button" data-sg-sev="${sv}" onclick="setSgFilter('sev','${sv}')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] border transition-colors ${sgState.sevFilter === sv ? "bg-[#2E8B57] text-white border-[#2E8B57]" : "bg-subtle border-hairline text-secondary"}">${sv === "ALL" ? "All" : sv.replace("_", " ")}</button>`
-              ).join("")}
-            </div>
+            <div class="flex flex-wrap items-center gap-1.5">${["ALL", "CRITICAL_COST", "SCHEDULE_TRAP", "SCOPE_SHIFT", "CLARIFICATION"].map((sv) => `<button type="button" data-sg-sev="${sv}" onclick="setSgFilter('sev','${sv}')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] border ${sgState.sevFilter === sv ? "bg-[#2E8B57] text-white border-[#2E8B57]" : "bg-subtle border-hairline text-secondary"}">${sv === "ALL" ? "All" : sv.replace("_", " ")}</button>`).join("")}</div>
             <div class="flex flex-wrap items-center gap-2">
-              <label class="inline-flex items-center gap-1.5 text-xs font-mono text-amber-800 dark:text-amber-300 cursor-pointer">
-                <input type="checkbox" ${sgState.supersededOnly ? "checked" : ""} onchange="setSgFilter('sup', this.checked)" />
-                SUPERSEDES only
-              </label>
-              <input type="search" oninput="setSgFilter('q', this.value)" placeholder="Filter CSI, trade, clause..." class="rounded-lg px-3 py-1.5 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+              <label class="inline-flex items-center gap-1.5 text-xs font-mono text-amber-800 dark:text-amber-300 cursor-pointer"><input type="checkbox" ${sgState.supersededOnly ? "checked" : ""} onchange="setSgFilter('sup', this.checked)" /> SUPERSEDES only</label>
+              <input type="search" oninput="setSgFilter('q', this.value)" placeholder="Filter CSI, trade, clause..." class="rounded-lg px-3 py-1.5 text-xs bg-subtle border border-hairline" />
             </div>
           </div>
-
           <div id="sg-changes-list" class="space-y-3"></div>
-
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-hairline text-xs">
             <div class="rounded-xl bg-subtle border border-hairline p-4 space-y-2">
               <div class="font-mono text-[11px] uppercase font-bold text-amber-800 dark:text-amber-300">Mandatory Addendum Acknowledgments</div>
-              <ul class="space-y-1.5 text-secondary">${ackHtml}</ul>
+              <ul class="space-y-1.5 text-secondary">${(r.mandatory_acknowledgments || []).map((x) => `<li>• ${esc(x)}</li>`).join("") || "<li>None extracted.</li>"}</ul>
             </div>
             <div class="rounded-xl bg-subtle border border-hairline p-4 space-y-2">
               <div class="font-mono text-[11px] uppercase font-bold accent-text">Pre-Bid Estimator Checklist</div>
-              <ul class="space-y-1.5 text-secondary">${chkHtml}</ul>
+              <ul class="space-y-1.5 text-secondary">${(r.estimator_checklist || []).map((x) => `<li>✓ ${esc(x)}</li>`).join("") || "<li>Verify against official portal documents.</li>"}</ul>
             </div>
           </div>
         </div>`;
@@ -1485,85 +899,58 @@
       const container = document.getElementById("sg-changes-list");
       const r = sgState.report;
       if (!container || !r) return;
-
       document.querySelectorAll("[data-sg-sev]").forEach((btn) => {
         const active = btn.getAttribute("data-sg-sev") === sgState.sevFilter;
-        btn.className = "px-2.5 py-1 rounded-lg font-mono text-[11px] border transition-colors " + (active ? "bg-[#2E8B57] text-white border-[#2E8B57]" : "bg-subtle border-hairline text-secondary");
+        btn.className = "px-2.5 py-1 rounded-lg font-mono text-[11px] border " + (active ? "bg-[#2E8B57] text-white border-[#2E8B57]" : "bg-subtle border-hairline text-secondary");
       });
-
       const filtered = (r.changes || []).filter((c) => {
         if (sgState.sevFilter !== "ALL" && c.risk_severity !== sgState.sevFilter) return false;
         if (sgState.supersededOnly && !c.supersedes_addendum) return false;
         if (sgState.searchText) {
-          const hay = `${c.id} ${c.title} ${c.csi_division || ""} ${c.csi_section || ""} ${(c.impacted_trades || []).join(" ")} ${c.was_summary} ${c.now_summary} ${c.addendum_quote || ""} ${c.base_quote || ""}`.toLowerCase();
+          const hay = `${c.id} ${c.title} ${c.csi_section || ""} ${(c.impacted_trades || []).join(" ")} ${c.was_summary} ${c.now_summary}`.toLowerCase();
           if (!hay.includes(sgState.searchText)) return false;
         }
         return true;
       });
-
       if (!filtered.length) {
         container.innerHTML = `<div class="p-4 rounded-xl bg-subtle border border-hairline text-xs text-secondary text-center">No changes match the active filter.</div>`;
         return;
       }
-
-      const sevStyle = {
-        CRITICAL_COST: "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35",
-        SCHEDULE_TRAP: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35",
-        SCOPE_SHIFT: "bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/35",
-        CLARIFICATION: "bg-subtle text-secondary border-hairline",
-      };
-
+      const sevStyle = { CRITICAL_COST: "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/35", SCHEDULE_TRAP: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35", SCOPE_SHIFT: "bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/35", CLARIFICATION: "bg-subtle text-secondary border-hairline" };
       container.innerHTML = filtered.map((c) => {
         const sCls = sevStyle[c.risk_severity] || sevStyle.CLARIFICATION;
-        const supBadge = c.supersedes_addendum
-          ? `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40">SUPERSEDES ${esc(c.supersedes_addendum)}${c.supersedes_page ? " p." + esc(c.supersedes_page) : ""}</span>`
-          : "";
-        const citeBadge = c.citation_verified
-          ? `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold badge-active">✓ VERIFIED CITATIONS</span>`
-          : `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/35">⚠ CHECK SOURCE PAGE</span>`;
-        const revTimeline = c.supersedes_addendum ? `
-          <div class="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3 space-y-1.5 text-xs">
-            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Superseding Clause History (${esc(c.supersedes_addendum)} p.${esc(c.supersedes_page || "?")} &rarr; ${esc(c.source_addendum)} p.${esc(c.addendum_page)})</div>
-            ${(c.revision_history || []).length ? `<div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">${c.revision_history.map((h) => `<span class="px-2 py-0.5 rounded surface-card">${esc(h)}</span>`).join('<span class="text-tertiary">&rarr;</span>')}</div>` : ""}
-            ${c.supersedes_quote ? `<blockquote class="font-mono text-[11px] text-secondary border-l-2 border-amber-500 pl-2.5 italic">Superseded (${esc(c.supersedes_addendum)} p.${esc(c.supersedes_page || "?")}): "${esc(c.supersedes_quote)}"</blockquote>` : ""}
-          </div>` : "";
+        const supBadge = c.supersedes_addendum ? `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40">SUPERSEDES ${esc(c.supersedes_addendum)}</span>` : "";
+        const citeBadge = c.citation_verified ? `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold badge-active">✓ VERIFIED</span>` : `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/35">CHECK SOURCE PAGE</span>`;
         return `
           <article class="rounded-xl surface-card p-4 space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-mono text-xs font-bold">${esc(c.id)}</span>
-                  <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${sCls}">${esc(c.risk_severity)}</span>
-                  ${supBadge}
-                  ${citeBadge}
-                </div>
-                <h4 class="text-sm font-bold">${esc(c.title)}</h4>
-                <div class="font-mono text-[10px] text-tertiary">${esc((c.impacted_trades || []).join(" · "))}${c.csi_division ? " · " + esc(c.csi_division) : ""}${c.csi_section ? " (Sec " + esc(c.csi_section) + ")" : ""}</div>
-              </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs font-bold">${esc(c.id)}</span><span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${sCls}">${esc(c.risk_severity)}</span>${supBadge}${citeBadge}</div>
+              <h4 class="text-sm font-bold">${esc(c.title)}</h4>
+              <div class="font-mono text-[10px] text-tertiary">${esc((c.impacted_trades || []).join(" · "))}${c.csi_section ? " · Sec " + esc(c.csi_section) : ""}</div>
             </div>
-            ${revTimeline}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="rounded-lg bg-subtle border border-hairline p-3 space-y-1.5">
-                <div class="font-mono text-[10px] uppercase font-bold text-secondary">WAS — ${c.base_page ? `Base p.${esc(c.base_page)}` : "Net-New in Addendum"}</div>
-                <p class="text-xs">${esc(c.was_summary)}</p>
+              <div class="rounded-lg bg-subtle border border-hairline p-3 space-y-1">
+                <div class="font-mono text-[10px] uppercase font-bold text-secondary">WAS — ${c.base_page ? `Base p.${esc(c.base_page)}` : "Net-New"}</div>
+                <p>${esc(c.was_summary)}</p>
                 ${c.base_quote ? `<blockquote class="font-mono text-[11px] text-secondary border-l-2 border-hairline pl-2.5 italic">"${esc(c.base_quote)}"</blockquote>` : ""}
               </div>
-              <div class="rounded-lg bg-subtle border border-[#2E8B57]/40 p-3 space-y-1.5">
-                <div class="font-mono text-[10px] uppercase font-bold accent-text">NOW (CONTROLLING) — ${esc(c.source_addendum || c.addendum_doc)} p.${esc(c.addendum_page)}</div>
-                <p class="text-xs font-medium">${esc(c.now_summary)}</p>
+              <div class="rounded-lg bg-subtle border border-[#2E8B57]/40 p-3 space-y-1">
+                <div class="font-mono text-[10px] uppercase font-bold accent-text">NOW — ${esc(c.source_addendum || "")} p.${esc(c.addendum_page)}</div>
+                <p class="font-medium">${esc(c.now_summary)}</p>
                 ${c.addendum_quote ? `<blockquote class="font-mono text-[11px] text-secondary border-l-2 border-[#2E8B57] pl-2.5 italic">"${esc(c.addendum_quote)}"</blockquote>` : ""}
               </div>
             </div>
-            <div class="text-xs text-secondary"><strong class="text-ink dark:text-white">Estimator Impact:</strong> ${esc(c.cost_schedule_impact)}</div>
+            <div class="text-xs text-secondary"><strong>Estimator Impact:</strong> ${esc(c.cost_schedule_impact)}</div>
           </article>`;
       }).join("");
     }
 
-    async function pollSpecGuardJob(jobId, key, startedMs) {
+    async function pollSpecGuardJob(jobId, key, pollToken, startedMs) {
       const out = document.getElementById("out-diff");
       try {
-        const r = await fetch(API_BASE + "/v1/rfp/jobs/" + encodeURIComponent(jobId), {
-          headers: { Authorization: "Bearer " + key },
+        const tokQ = pollToken ? "?token=" + encodeURIComponent(pollToken) : "";
+        const r = await fetch(API_BASE + "/v1/rfp/jobs/" + encodeURIComponent(jobId) + tokQ, {
+          headers: key ? { Authorization: "Bearer " + key } : {},
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
@@ -1571,16 +958,16 @@
         if (j.status === "COMPLETED" && j.result) {
           sgState.report = j.result.report || j.result;
           sgState.csvSummary = j.result.csv_summary || "";
-          out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">SpecGuard v0.2 complete (${elapsed}s) — ${esc((sgState.report.changes || []).length)} verified change(s).</div>`;
+          out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">SpecGuard complete (${elapsed}s) — ${esc((sgState.report.changes || []).length)} verified change(s).</div>`;
           renderSpecGuardReport();
           return;
         }
         if (j.status === "FAILED") {
-          out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 font-mono">Job failed: ${esc(j.error || "Unknown error")}</div>`;
+          out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 font-mono">Job failed (credits auto-refunded): ${esc(j.failure_reason || j.error || "Unknown error")}</div>`;
           return;
         }
         out.innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono text-secondary">Processing ${esc(jobId)} (${esc(j.status || "PENDING")}) · ${elapsed}s elapsed...</div>`;
-        sgState.pollTimer = setTimeout(() => pollSpecGuardJob(jobId, key, startedMs), 3000);
+        sgState.pollTimer = setTimeout(() => pollSpecGuardJob(jobId, key, pollToken, startedMs), 3000);
       } catch (err) {
         out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">${esc(err.message)}</div>`;
       }
@@ -1592,7 +979,8 @@
       const out = document.getElementById("out-diff");
       const key = getSavedKey();
       if (!key) {
-        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">Paste your bsh_... API key above to run live PDFs through SpecGuard v0.2 (POST /v1/rfp/diff), or click "Load Verified Sample" to inspect an example immediately.</div>`;
+        toggleBidKeyPanel(true);
+        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">Enter your bsh_... API key above to run live PDFs through SpecGuard, or click "Load Verified Sample" to inspect an example immediately.</div>`;
         return;
       }
       if (!sgState.baseFile || !sgState.addendaFiles.length) {
@@ -1607,75 +995,45 @@
       const fd = new FormData();
       fd.append("base", sgState.baseFile);
       sgState.addendaFiles.slice(0, 5).forEach((f) => fd.append("addenda", f));
-      fd.append("lang", lang);
-      out.innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono">Uploading ${1 + sgState.addendaFiles.length} PDF(s) (${fmtBytesMb(totalBytes)}) to SpecGuard v0.2...</div>`;
+      fd.append("lang", getLang());
+      out.innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono">Uploading ${1 + sgState.addendaFiles.length} PDF(s) (${fmtBytesMb(totalBytes)})...</div>`;
       try {
         const r = await fetch(API_BASE + "/v1/rfp/diff", { method: "POST", headers: { Authorization: "Bearer " + key }, body: fd });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
         refreshAccountPill();
         out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">Queued ${esc(j.job_id)} — polling for verified redline...</div>`;
-        pollSpecGuardJob(j.job_id, key, Date.now());
+        pollSpecGuardJob(j.job_id, key, j.poll_token || "", Date.now());
       } catch (err) {
         out.innerHTML = `<div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300">${esc(err.message)}</div>`;
       }
     }
 
-    async function startBidCheckout(planId, btn) {
-      const box = document.getElementById("bd-checkout-status");
-      const email = (document.getElementById("bd-checkout-email").value || "").trim();
-      const orig = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = lang === "fr" ? "Redirection Stripe..." : "Redirecting to Stripe...";
-      box.classList.add("hidden");
-      try {
-        const r = await fetch(API_BASE + "/v1/billing/checkout", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ plan: planId, email: email || undefined, return_path: "/bid-desk.html" }),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j.checkout_url) {
-          window.location.href = j.checkout_url;
-          return;
-        }
-        box.innerHTML = `<strong>${esc(j.error || "Checkout unavailable")}</strong> — contact <a href="mailto:nicolas@basho.ca" class="underline accent-text font-mono">nicolas@basho.ca</a> for direct onboarding (${esc(planId)}).`;
-        box.classList.remove("hidden");
-      } catch (err) {
-        box.textContent = "Network error: " + String(err.message || err);
-        box.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = orig;
-      }
+    function checkoutBidDesk(plan, btn) {
+      window.BashoShell.startCheckout(plan, {
+        btn,
+        returnPath: "/bid-desk.html",
+        emailInput: document.getElementById("checkout-email"),
+        statusEl: document.getElementById("checkout-status"),
+      });
     }
 
-    async function checkPostCheckoutReveal() {
-      const sp = new URLSearchParams(window.location.search);
-      const sid = sp.get("session_id");
-      if (sp.get("checkout") !== "success" || !sid) return;
-      try {
-        const r = await fetch(API_BASE + "/v1/billing/session?session_id=" + encodeURIComponent(sid));
-        const j = await r.json().catch(() => ({}));
-        const modal = document.getElementById("bd-key-modal");
-        const body = document.getElementById("bd-modal-body");
-        if (r.ok && j.api_key) {
-          try { localStorage.setItem(KEY_STORAGE, j.api_key); } catch (e) {}
-          body.innerHTML = `<p>Plan: <strong>${esc(j.plan)}</strong> · Balance: <strong>$${Number(j.credit_balance_usd || 0).toFixed(2)} USD</strong></p><pre class="p-3 rounded-lg bg-subtle border border-hairline font-mono text-xs break-all select-all">${esc(j.api_key)}</pre><p class="text-[11px] text-tertiary">Saved to your browser and shown once. Copy it into your password manager now.</p>`;
-          modal.classList.remove("hidden");
-          refreshAccountPill();
-        }
-      } catch (e) {}
+    function bootBidDesk() {
+      window.BashoShell.registerI18n(I18N, () => {
+        refreshAccountPill();
+        refreshSpecGuardFilesUI();
+      });
+      wireSpecGuardDropzones();
+      refreshSpecGuardFilesUI();
+      renderPreRfp(PREVIEW_DATA.prerfp, true);
+      renderIncumbents(PREVIEW_DATA.incumbents, true);
+      renderBenchmarks(PREVIEW_DATA.benchmarks, true);
+      refreshAccountPill();
+      window.BashoShell.checkPostCheckoutReturn(() => refreshAccountPill());
     }
 
-    applyLang();
-    wireSpecGuardDropzones();
-    refreshSpecGuardFilesUI();
-    renderPreRfp(PREVIEW_DATA.prerfp, true);
-    renderIncumbents(PREVIEW_DATA.incumbents, true);
-    renderBenchmarks(PREVIEW_DATA.benchmarks, true);
-    renderSubCheck(PREVIEW_DATA.subcheck, true);
-    checkPostCheckoutReveal();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootBidDesk);
+    else bootBidDesk();
   </script>
 </body>
 </html>
