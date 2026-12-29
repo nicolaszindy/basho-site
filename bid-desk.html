@@ -300,7 +300,7 @@
                 <span class="font-bold text-base" data-i18n="p.teamName">Business</span>
                 <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.teamPrice">$149 USD/mo</span>
               </div>
-              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$500/mo universal credits (250 dossiers, 200 SpecGuard diffs, or 10,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
             </div>
             <button type="button" onclick="checkoutBidDesk('biddesk_149', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.teamBtn">Subscribe ($149/mo)</button>
           </div>
@@ -391,7 +391,7 @@
         "p.proBtn": "Subscribe ($59/mo)",
         "p.teamName": "Business",
         "p.teamPrice": "$149 USD/mo",
-        "p.teamDesc": "$500/mo universal credits (250 dossiers, 200 SpecGuard diffs, or 10,000 API calls) + 250 monitored vendors & HMAC webhooks.",
+        "p.teamDesc": "$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors & HMAC webhooks.",
         "p.teamBtn": "Subscribe ($149/mo)",
         "pr.waitLead": "Want automated Monday Radar Briefs by email?",
         "pr.waitLink": "Join the waitlist (support@basho.ca) →",
@@ -448,7 +448,7 @@
         "p.proBtn": "S'abonner (59 $/mois)",
         "p.teamName": "Affaires",
         "p.teamPrice": "149 $ USD/mois",
-        "p.teamDesc": "500 $/mois de crédits universels (250 dossiers, 200 diffs SpecGuard ou 10 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
+        "p.teamDesc": "300 $/mois de crédits universels (150 dossiers, 120 diffs SpecGuard ou 6 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
         "p.teamBtn": "S'abonner (149 $/mois)",
         "pr.waitLead": "Intéressé par les bulletins Radar automatisés du lundi ?",
         "pr.waitLink": "Liste d'attente (support@basho.ca) →",
@@ -661,6 +661,8 @@
         if (r.ok && pill) {
           const acc = await r.json();
           pill.textContent = `${window.BashoShell.planDisplayName(acc.plan, lang)} · $${Number(acc.balance_usd || 0).toFixed(2)} USD`;
+          const bd = window.BashoShell.formatAccountBreakdown ? window.BashoShell.formatAccountBreakdown(acc, lang) : "";
+          if (bd) pill.title = bd;
           pill.classList.remove("hidden");
         }
       } catch (e) {}
@@ -720,7 +722,7 @@
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
       const coRows = (data.contractor_overruns || []).map((r) =>
-        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.contractor_name)} <a href="${esc(r.xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
+        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name || r.contractor_name)} <a href="${esc(r.xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
       const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SEAO SNAPSHOT</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
       document.getElementById("out-benchmarks").innerHTML = `

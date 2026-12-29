@@ -94,6 +94,22 @@
     return map[String(plan || "")] || (isFr ? "Crédits API" : "API Credits");
   }
 
+  function formatAccountBreakdown(acc, lang) {
+    if (!acc || typeof acc !== "object") return "";
+    const hasPre = acc.prepaid_balance_usd !== undefined && acc.prepaid_balance_usd !== null;
+    const hasSub = acc.monthly_credits_remaining_usd !== undefined && acc.monthly_credits_remaining_usd !== null;
+    if (!hasPre && !hasSub) return "";
+    const parts = [];
+    const isFr = lang === "fr";
+    if (hasSub) {
+      parts.push(`${isFr ? "Mensuels" : "Monthly"}: $${Number(acc.monthly_credits_remaining_usd || 0).toFixed(2)}`);
+    }
+    if (hasPre) {
+      parts.push(`${isFr ? "Prépayés" : "Prepaid"}: $${Number(acc.prepaid_balance_usd || 0).toFixed(2)}`);
+    }
+    return parts.join(" · ");
+  }
+
   function showToast(msg) {
     let el = document.getElementById("basho-toast");
     if (!el) {
@@ -371,6 +387,7 @@
     setApiKey,
     clearApiKey,
     planDisplayName,
+    formatAccountBreakdown,
     showToast,
     copyText,
     startCheckout,

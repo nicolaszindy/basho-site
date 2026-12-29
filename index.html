@@ -23,7 +23,7 @@
   <meta property="og:description" content="Vendor risk verification across 36 official registries, public-procurement bid intelligence, and structured APIs for Canadian organizations." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Bashō — Canadian Public-Record Intelligence" />
-  <meta name="twitter:description" content="244K+ Canadian entities, 36 official registries, 738K+ public contracts — Québec Law 25 compliant." />
+  <meta name="twitter:description" content="244K+ Canadian entities, 36 official registries, 739K+ public contracts — Québec Law 25 compliant." />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -99,11 +99,15 @@
       <div class="max-w-3xl space-y-5">
         <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="home.eyebrow">Québec City · Canadian Public-Record Intelligence</p>
         <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]" data-i18n="home.h1">
-          Structured Canadian registry intelligence for procurement, compliance, and engineering teams.
+          Vet any Canadian vendor, contractor, or supplier across 36 official registries in 10 seconds.
         </h1>
         <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="home.sub">
           Bashō indexes federal, provincial, and municipal public records into verifiable vendor dossiers, pre-tender bid benchmarks, and developer-ready APIs.
         </p>
+        <form action="/xray.html" method="GET" class="pt-1 flex flex-col sm:flex-row gap-2.5 max-w-2xl" role="search">
+          <input name="q" type="text" required minlength="2" data-i18n-placeholder="home.searchPh" placeholder="Company name, 10-digit Quebec NEQ, or 9-digit BN..." class="flex-1 rounded-xl px-4 py-3 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
+          <button type="submit" class="px-6 py-3 rounded-xl text-sm font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors whitespace-nowrap" data-i18n="home.searchBtn">Run Free X-Ray &rarr;</button>
+        </form>
       </div>
 
       <!-- Quiet Proof Strip -->
@@ -117,12 +121,12 @@
           <div class="text-xs text-secondary mt-1" data-i18n="proof.regLbl">Official registries verified</div>
         </div>
         <div class="surface-card rounded-xl p-4 sm:p-5">
-          <div class="font-mono text-2xl font-bold tracking-tight" data-i18n="proof.contractsVal">738K+</div>
+          <div class="font-mono text-2xl font-bold tracking-tight" data-i18n="proof.contractsVal">739K+</div>
           <div class="text-xs text-secondary mt-1" data-i18n="proof.contractsLbl">Public contracts deduplicated</div>
         </div>
         <div class="surface-card rounded-xl p-4 sm:p-5">
-          <div class="font-mono text-2xl font-bold tracking-tight" data-i18n="proof.covVal">US + CA</div>
-          <div class="text-xs text-secondary mt-1" data-i18n="proof.covLbl">Cross-border coverage</div>
+          <div class="font-mono text-2xl font-bold tracking-tight" data-i18n="proof.covVal">CA + G7/US</div>
+          <div class="text-xs text-secondary mt-1" data-i18n="proof.covLbl">Sanctions &amp; cross-border</div>
         </div>
       </div>
     </section>
@@ -181,15 +185,17 @@
       const I18N = {
         en: {
           "home.eyebrow": "Québec City · Canadian Public-Record Intelligence",
-          "home.h1": "Structured Canadian registry intelligence for procurement, compliance, and engineering teams.",
+          "home.h1": "Vet any Canadian vendor, contractor, or supplier across 36 official registries in 10 seconds.",
           "home.sub": "Bashō indexes federal, provincial, and municipal public records into verifiable vendor dossiers, pre-tender bid benchmarks, and developer-ready APIs.",
+          "home.searchPh": "Company name, 10-digit Quebec NEQ, or 9-digit BN...",
+          "home.searchBtn": "Run Free X-Ray →",
           "proof.entitiesVal": "244K+",
           "proof.entitiesLbl": "Canadian entities indexed",
           "proof.regLbl": "Official registries verified",
-          "proof.contractsVal": "738K+",
+          "proof.contractsVal": "739K+",
           "proof.contractsLbl": "Public contracts deduplicated",
-          "proof.covVal": "US + CA",
-          "proof.covLbl": "Cross-border coverage",
+          "proof.covVal": "CA + G7/US",
+          "proof.covLbl": "Sanctions & cross-border",
           "card.xrayTag": "Due Diligence & KYB",
           "card.xrayTitle": "Vendor Risk X-Ray",
           "card.xrayDesc": "Run printable 36-registry compliance dossiers and 100-vendor CSV screens covering RBQ, AMP, OQLF Bill 96, insolvencies, and G7 sanctions.",
@@ -205,15 +211,17 @@
         },
         fr: {
           "home.eyebrow": "Ville de Québec · Intelligence des registres publics canadiens",
-          "home.h1": "L'intelligence structurée des registres canadiens pour les équipes d'approvisionnement, de conformité et d'ingénierie.",
+          "home.h1": "Vérifiez tout fournisseur, entrepreneur ou sous-traitant canadien sur 36 registres officiels en 10 secondes.",
           "home.sub": "Bashō indexe les registres publics fédéraux, provinciaux et municipaux en dossiers fournisseurs vérifiables, repères d'appels d'offres et API prêtes à intégrer.",
+          "home.searchPh": "Nom d'entreprise, NEQ (10 chiffres) ou NE (9 chiffres)...",
+          "home.searchBtn": "Aperçu Rayon-X →",
           "proof.entitiesVal": "244 k+",
           "proof.entitiesLbl": "Entités canadiennes indexées",
           "proof.regLbl": "Registres officiels vérifiés",
-          "proof.contractsVal": "738 k+",
+          "proof.contractsVal": "739 k+",
           "proof.contractsLbl": "Contrats publics dédupliqués",
-          "proof.covVal": "É.-U. + CA",
-          "proof.covLbl": "Couverture transfrontalière",
+          "proof.covVal": "CA + G7/É.-U.",
+          "proof.covLbl": "Sanctions et transfrontalier",
           "card.xrayTag": "Vérification diligente et KYB",
           "card.xrayTitle": "Rayon-X Risque Fournisseur",
           "card.xrayDesc": "Produisez des dossiers imprimables sur 36 registres et des filtres CSV de 100 fournisseurs (RBQ, AMP, OQLF Loi 96, insolvabilités et sanctions G7).",
@@ -229,7 +237,10 @@
         },
       };
       function boot() {
-        if (window.BashoShell) window.BashoShell.registerI18n(I18N);
+        if (window.BashoShell) {
+          window.BashoShell.registerI18n(I18N);
+          window.BashoShell.checkPostCheckoutReturn();
+        }
       }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
       else boot();

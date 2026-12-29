@@ -261,7 +261,7 @@
                 <span class="font-bold text-base" data-i18n="p.teamName">Business</span>
                 <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.teamPrice">$149 USD/mo</span>
               </div>
-              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$500/mo universal credits (250 dossiers, 200 SpecGuard diffs, or 10,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
             </div>
             <button type="button" onclick="checkoutXray('biddesk_149', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.teamBtn">Subscribe ($149/mo)</button>
           </div>
@@ -339,7 +339,7 @@
         "p.proBtn": "Subscribe ($59/mo)",
         "p.teamName": "Business",
         "p.teamPrice": "$149 USD/mo",
-        "p.teamDesc": "$500/mo universal credits (250 dossiers, 200 SpecGuard diffs, or 10,000 API calls) + 250 monitored vendors & HMAC webhooks.",
+        "p.teamDesc": "$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors & HMAC webhooks.",
         "p.teamBtn": "Subscribe ($149/mo)",
       },
       fr: {
@@ -386,7 +386,7 @@
         "p.proBtn": "S'abonner (59 $/mois)",
         "p.teamName": "Affaires",
         "p.teamPrice": "149 $ USD/mois",
-        "p.teamDesc": "500 $/mois de crédits universels (250 dossiers, 200 diffs SpecGuard ou 10 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
+        "p.teamDesc": "300 $/mois de crédits universels (150 dossiers, 120 diffs SpecGuard ou 6 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
         "p.teamBtn": "S'abonner (149 $/mois)",
       },
     };
@@ -509,11 +509,13 @@
       const p = currentAccountProfile;
       const planShort = window.BashoShell.planDisplayName(p.plan, lang);
       const balStr = `$${Number(p.balance_usd ?? 0).toFixed(2)} USD`;
+      const breakdown = window.BashoShell.formatAccountBreakdown ? window.BashoShell.formatAccountBreakdown(p, lang) : "";
+      const titleAttr = breakdown ? ` title="${escHtml(breakdown)}"` : "";
       const lowBal = Number(p.balance_cents ?? 0) < 500;
       const lowHtml = lowBal
         ? `<a href="#pricing" class="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200 hover:underline">${lang === "fr" ? "Recharger →" : "Top up →"}</a>`
         : "";
-      pill.innerHTML = `<span class="px-3 py-1 rounded-full font-mono text-[11px] bg-subtle border border-hairline"><strong>${escHtml(planShort)}</strong> · <span class="accent-text font-semibold">${escHtml(balStr)}</span></span>${lowHtml}${refreshBtn}`;
+      pill.innerHTML = `<span class="px-3 py-1 rounded-full font-mono text-[11px] bg-subtle border border-hairline"${titleAttr}><strong>${escHtml(planShort)}</strong> · <span class="accent-text font-semibold">${escHtml(balStr)}</span></span>${lowHtml}${refreshBtn}`;
     }
 
     function applyPassiveBalanceHeader(resp) {
@@ -695,7 +697,7 @@
         out.innerHTML = `<div class="py-4 font-mono text-xs text-secondary">${lang === "fr" ? "Interrogation des registres indexés..." : "Querying indexed registries..."}</div>`;
       }
       try {
-        const lookupParam = neqHint && q.length < 2 ? neqHint : q;
+        const lookupParam = neqHint || q;
         const res = await fetch(`${API_BASE}/v1/xray/preview?q=${encodeURIComponent(lookupParam)}`);
         const xCache = res.headers.get("X-Cache") || "LIVE";
         if (badge) badge.textContent = `36 REGISTRIES · ${xCache}`;
@@ -725,14 +727,18 @@
         }).join("");
         const altCands = (d.candidates || []).slice(1, 5);
         const candHtml = altCands.length
-          ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="font-mono text-[10px] text-tertiary">${lang === "fr" ? "Autres correspondances :" : "Other matches:"}</span>${altCands.map((c) => `<button type="button" onclick="quickPreview('${escHtml(c.legal_name).replace(/'/g, "\\'")}', '${escHtml(c.neq || "").replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-subtle border border-hairline hover:border-[#2E8B57] text-[10px] font-mono">${escHtml(c.legal_name)}${c.province ? ` (${escHtml(c.province)})` : ""}</button>`).join("")}</div>`
+          ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="font-mono text-[10px] text-tertiary">${lang === "fr" ? "Autres correspondances :" : "Other matches:"}</span>${altCands.map((c) => `<button type="button" data-action="quick-preview" data-name="${escHtml(c.legal_name)}" data-neq="${escHtml(c.neq || "")}" class="px-2 py-0.5 rounded bg-subtle border border-hairline hover:border-[#2E8B57] text-[10px] font-mono">${escHtml(c.legal_name)}${c.province ? ` (${escHtml(c.province)})` : ""}</button>`).join("")}</div>`
           : "";
 
-        // Sync single dossier inputs for seamless progression
+        // Sync single dossier inputs for seamless progression (never overwrite explicit URL neq on homonym mismatch)
+        const entNeqClean = String(ent.neq || "").replace(/\D/g, "");
+        const neqMismatch = Boolean(neqHint && entNeqClean && entNeqClean !== neqHint);
+        const syncedName = (neqMismatch && q) ? q : (ent.legal_name || q);
+        const syncedNeq = neqHint ? (neqMismatch ? neqHint : (entNeqClean || neqHint)) : (ent.neq || "");
         const nameEl = document.getElementById("ws-entity-name");
         const neqEl = document.getElementById("ws-entity-neq");
-        if (nameEl) nameEl.value = ent.legal_name || q;
-        if (neqEl) neqEl.value = ent.neq || neqHint || "";
+        if (nameEl) nameEl.value = syncedName;
+        if (neqEl) neqEl.value = syncedNeq;
 
         out.innerHTML = `
           <div class="pt-2 border-t border-hairline space-y-3">
@@ -774,7 +780,7 @@
             </div>` : ""}
 
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <button type="button" onclick="jumpToDossier('${escHtml(ent.legal_name).replace(/'/g, "\\'")}', '${escHtml(ent.neq || neqHint || "").replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors">
+              <button type="button" data-action="jump-dossier" data-name="${escHtml(syncedName)}" data-neq="${escHtml(syncedNeq)}" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors">
                 ${getSavedApiKey()
                   ? (lang === "fr" ? "Exécuter le dossier complet (2,00 $ USD) →" : "Run Full Dossier ($2.00 USD) →")
                   : (lang === "fr" ? "Utiliser une clé bsh_... →" : "Run with API Key →")}
@@ -1467,6 +1473,19 @@
         refreshAccountBalance(false);
       });
 
+      // Delegated click handler for preview candidate & jump-to-dossier buttons (XSS/apostrophe safe)
+      const prevOut = document.getElementById("preview-output");
+      if (prevOut && !prevOut.dataset.delegatedBound) {
+        prevOut.dataset.delegatedBound = "1";
+        prevOut.addEventListener("click", (ev) => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest("button[data-action]") : null;
+          if (!btn) return;
+          const act = btn.dataset.action;
+          if (act === "quick-preview") quickPreview(btn.dataset.name || "", btn.dataset.neq || "");
+          else if (act === "jump-dossier") jumpToDossier(btn.dataset.name || "", btn.dataset.neq || "");
+        });
+      }
+
       // Deep-linking: read ?q= and &neq= on load and trigger free neutral preview immediately
       const params = new URLSearchParams(window.location.search);
       const qParam = (params.get("q") || "").trim();
@@ -1478,7 +1497,7 @@
         if (prevInp) prevInp.value = qParam || neqParam;
         if (wsName && qParam) wsName.value = qParam;
         if (wsNeq && neqParam) wsNeq.value = neqParam;
-        runPreviewSearch(null, qParam || neqParam, neqParam);
+        runPreviewSearch(null, qParam, neqParam);
       }
     }
 

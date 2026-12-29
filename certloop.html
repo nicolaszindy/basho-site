@@ -40,15 +40,15 @@
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
-        <button id="mobile-menu-btn" type="button" onclick="BashoShell.toggleMobileDrawer()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Open menu" aria-expanded="false">
+        <button id="mobile-menu-btn" type="button" onclick="BashoShell.toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
       </div>
     </div>
     <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline bg-subtle px-4 py-3 space-y-2 text-sm font-medium">
-      <a href="/xray.html" onclick="BashoShell.closeMobileDrawer()" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.xray">Vendor X-Ray</a>
-      <a href="/bid-desk.html" onclick="BashoShell.closeMobileDrawer()" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.biddesk">Bid-Desk</a>
-      <a href="/api.html" onclick="BashoShell.closeMobileDrawer()" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.api">API &amp; MCP</a>
+      <a href="/xray.html" onclick="BashoShell.toggleMobileMenu(false)" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.xray">Vendor X-Ray</a>
+      <a href="/bid-desk.html" onclick="BashoShell.toggleMobileMenu(false)" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.biddesk">Bid-Desk</a>
+      <a href="/api.html" onclick="BashoShell.toggleMobileMenu(false)" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.api">API &amp; MCP</a>
     </div>
   </header>
 
@@ -247,7 +247,7 @@
               <div>
                 <div class="font-mono text-[11px] uppercase accent-text font-semibold">POST https://api.basho.ca/v1/certloop/verify ($1.00 / Bearer or x402)</div>
                 <h3 class="text-lg font-bold mt-1" data-i18n="lv.title">Upload &amp; Verify Real COI / CNESST / WSIB PDF</h3>
-                <p class="text-xs text-secondary mt-0.5" data-i18n="lv.sub">3-stage deterministic + structured extraction + hard verbatim citation verification. Uploaded PDFs are auto-purged upon completion (max 24h retention).</p>
+                <p class="text-xs text-secondary mt-0.5" data-i18n="lv.sub">3-stage deterministic + structured extraction + hard verbatim citation verification. Uploaded PDFs are auto-purged upon completion (max 3-day R2 retention).</p>
               </div>
             </div>
 
@@ -332,7 +332,7 @@
           <div class="space-y-1.5 max-w-2xl">
             <div class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold" data-i18n="beta.eyebrow">Private Beta Access · Pay-Per-PDF API</div>
             <h2 class="text-lg sm:text-xl font-bold tracking-tight" data-i18n="beta.title">$1.00 USD per verified certificate PDF</h2>
-            <p class="text-xs text-secondary leading-relaxed" data-i18n="beta.sub">Call POST https://api.basho.ca/v1/certloop/verify using any Bashō prepaid API credit pack ($25 Starter / $79 Batch, non-expiring) or x402 USDC on Base Mainnet. Automatic local currency conversion (including CAD) is available at Stripe Checkout.</p>
+            <p class="text-xs text-secondary leading-relaxed" data-i18n="beta.sub">Call POST https://api.basho.ca/v1/certloop/verify using any Bashō universal USD credit plan ($25 Starter, $59/mo Pro, or $149/mo Business) or x402 USDC on Base Mainnet. Automatic local currency conversion (including CAD) is available at Stripe Checkout.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <a href="/api.html#pricing" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="beta.creditsBtn">Get Prepaid API Credits &rarr;</a>
@@ -488,7 +488,7 @@
         "lv.saveKey": "Save Key",
         "lv.clearKey": "Clear",
         "lv.title": "Upload & Verify Real COI / CNESST / WSIB PDF",
-        "lv.sub": "3-stage deterministic + structured extraction + hard verbatim citation verification. Uploaded PDFs are auto-purged upon completion (max 24h retention).",
+        "lv.sub": "3-stage deterministic + structured extraction + hard verbatim citation verification. Uploaded PDFs are auto-purged upon completion (max 3-day R2 retention).",
         "lv.preset": "Jurisdiction Template",
         "lv.projCode": "Project Code",
         "lv.gcName": "General Contractor / Principal",
@@ -501,7 +501,7 @@
         "lv.pollNote": "Polls GET /v1/certloop/jobs/:id automatically · Mandatory human sign-off required",
         "beta.eyebrow": "Private Beta Access · Pay-Per-PDF API",
         "beta.title": "$1.00 USD per verified certificate PDF",
-        "beta.sub": "Call POST https://api.basho.ca/v1/certloop/verify using any Bashō prepaid API credit pack ($25 Starter / $79 Batch, non-expiring) or x402 USDC on Base Mainnet. Automatic local currency conversion (including CAD) is available at Stripe Checkout.",
+        "beta.sub": "Call POST https://api.basho.ca/v1/certloop/verify using any Bashō universal USD credit plan ($25 Starter, $59/mo Pro, or $149/mo Business) or x402 USDC on Base Mainnet. Automatic local currency conversion (including CAD) is available at Stripe Checkout.",
         "beta.creditsBtn": "Get Prepaid API Credits →",
         "beta.contactBtn": "Contact support@basho.ca",
       },
@@ -562,7 +562,7 @@
         "lv.saveKey": "Enregistrer",
         "lv.clearKey": "Effacer",
         "lv.title": "Téléverser et vérifier un PDF COI / CNESST / WSIB",
-        "lv.sub": "Vérification en 3 étapes (extraction déterministe + structurée + citations mot à mot). Les PDF téléversés sont purgés automatiquement après analyse (rétention max. 24 h).",
+        "lv.sub": "Vérification en 3 étapes (extraction déterministe + structurée + citations mot à mot). Les PDF téléversés sont purgés automatiquement après analyse (rétention R2 max. 3 jours).",
         "lv.preset": "Modèle de juridiction",
         "lv.projCode": "Code projet",
         "lv.gcName": "Entrepreneur général / Donneur d'ouvrage",
@@ -575,7 +575,7 @@
         "lv.pollNote": "Interroge GET /v1/certloop/jobs/:id automatiquement · Validation humaine obligatoire",
         "beta.eyebrow": "Accès bêta privée · API au PDF",
         "beta.title": "1,00 $ USD par certificat PDF vérifié",
-        "beta.sub": "Appelez POST https://api.basho.ca/v1/certloop/verify avec tout forfait prépayé Bashō (Démarrage 25 $ / Lot 79 $, sans expiration) ou x402 USDC sur Base Mainnet. La conversion automatique en devise locale (incluant CAD) est offerte au paiement Stripe.",
+        "beta.sub": "Appelez POST https://api.basho.ca/v1/certloop/verify avec tout forfait de crédits universels Bashō (Starter 25 $, Pro 59 $/mois ou Affaires 149 $/mois) ou x402 USDC sur Base Mainnet. La conversion automatique en devise locale (incluant CAD) est offerte au paiement Stripe.",
         "beta.creditsBtn": "Obtenir des crédits API prépayés →",
         "beta.contactBtn": "Contacter support@basho.ca",
       },
@@ -937,9 +937,12 @@
       if (inp) inp.value = k;
       try {
         const r = await fetch(API_BASE + "/v1/account", { headers: { Authorization: "Bearer " + k } });
-        if (r.ok) {
+        if (r.ok && pill) {
           const acc = await r.json();
-          pill.textContent = acc.plan_label + " · $" + Number(acc.balance_usd || 0).toFixed(2) + " USD";
+          const planLbl = acc.plan_label || BashoShell.planDisplayName(acc.plan, lang);
+          pill.textContent = planLbl + " · $" + Number(acc.balance_usd || 0).toFixed(2) + " USD";
+          const bd = BashoShell.formatAccountBreakdown ? BashoShell.formatAccountBreakdown(acc, lang) : "";
+          if (bd) pill.title = bd;
           pill.classList.remove("hidden");
         }
       } catch (e) {}
@@ -1636,7 +1639,14 @@
       }
     }
 
-    BashoShell.applyLang();
+    BashoShell.applyI18n();
+    if (window.BashoShell && typeof window.BashoShell.checkPostCheckoutReturn === "function") {
+      window.BashoShell.checkPostCheckoutReturn((newKey) => {
+        const keyInp = document.getElementById("cl-api-key");
+        if (keyInp && newKey) keyInp.value = newKey;
+        refreshAccountPill();
+      });
+    }
     refreshAccountPill();
     renderMatrix();
     renderChasePreview();

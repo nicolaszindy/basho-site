@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://basho.ca/sitemap.xml
+Sitemap: https://basho.ca/sitemaps/entities.xml
 
 # AI Agent & LLM Discovery
 # https://basho.ca/llms.txt

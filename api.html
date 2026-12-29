@@ -57,7 +57,7 @@
     <section class="border-b border-hairline">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-6">
         <div class="max-w-3xl space-y-3">
-          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 80 Paid REST Routes · 12 Public MCP Tools · 36 Compliance Checks</p>
+          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 80 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks</p>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="hero.h1">Developer API &amp; Remote MCP</h1>
           <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
             Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).
@@ -252,7 +252,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
                 <span class="font-bold text-base" data-i18n="p.teamName">Business</span>
                 <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.teamPrice">$149 USD/mo</span>
               </div>
-              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$500/mo universal credits (250 dossiers, 200 SpecGuard diffs, or 10,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
+              <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
             </div>
             <button type="button" onclick="checkoutApi('biddesk_149', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.teamBtn">Subscribe ($149/mo)</button>
           </div>
@@ -278,7 +278,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
     const I18N = {
       en: {
-        "hero.eyebrow": "v2.0.2 · 80 Paid REST Routes · 12 Public MCP Tools · 36 Compliance Checks",
+        "hero.eyebrow": "v2.0.2 · 80 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks",
         "hero.h1": "Developer API & Remote MCP",
         "hero.sub": "Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).",
         "qs.restTitle": "REST & x402 Quickstart",
@@ -313,11 +313,11 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "p.proBtn": "Subscribe ($59/mo)",
         "p.teamName": "Business",
         "p.teamPrice": "$149 USD/mo",
-        "p.teamDesc": "$500/mo universal credits (250 dossiers, 200 SpecGuard diffs, or 10,000 API calls) + 250 monitored vendors & HMAC webhooks.",
+        "p.teamDesc": "$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors & HMAC webhooks.",
         "p.teamBtn": "Subscribe ($149/mo)",
       },
       fr: {
-        "hero.eyebrow": "v2.0.2 · 80 routes REST payantes · 12 outils MCP publics · 36 contrôles",
+        "hero.eyebrow": "v2.0.2 · 80 routes REST x402 · 2 routes abonnement Bearer · 12 outils MCP · 36 contrôles",
         "hero.h1": "API Développeurs et serveur MCP distant",
         "hero.sub": "Flux structurés de marchés publics, KYB, conformité et infrastructures sur api.basho.ca. Authentification par clé Bearer prépayée ou règlement à l'appel x402 USDC sur Base Mainnet (eip155:8453).",
         "qs.restTitle": "Démarrage rapide REST et x402",
@@ -352,7 +352,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "p.proBtn": "S'abonner (59 $/mois)",
         "p.teamName": "Affaires",
         "p.teamPrice": "149 $ USD/mois",
-        "p.teamDesc": "500 $/mois de crédits universels (250 dossiers, 200 diffs SpecGuard ou 10 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
+        "p.teamDesc": "300 $/mois de crédits universels (150 dossiers, 120 diffs SpecGuard ou 6 000 appels API) + 250 fournisseurs surveillés et webhooks HMAC.",
         "p.teamBtn": "S'abonner (149 $/mois)",
       },
     };
@@ -431,6 +431,22 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       renderCatalogTable();
     }
 
+    let catalogVersion = "2.0.2";
+    let catalogX402Count = 80;
+    let catalogBearerCount = 2;
+
+    function updateCatalogBadge(shownCount) {
+      const badge = document.getElementById("cat-count-badge");
+      if (!badge || !catalogItems.length) return;
+      const lang = window.BashoShell.getLang();
+      const base = lang === "fr"
+        ? `${catalogX402Count} REST x402 + ${catalogBearerCount} Bearer + 1 MCP · v${catalogVersion}`
+        : `${catalogX402Count} x402 REST + ${catalogBearerCount} Bearer + 1 MCP · v${catalogVersion}`;
+      badge.textContent = shownCount < catalogItems.length
+        ? `${shownCount} / ${catalogItems.length} · ${base}`
+        : base;
+    }
+
     function renderCatalogTable() {
       const tbody = document.getElementById("cat-tbody");
       if (!tbody) return;
@@ -442,6 +458,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         if (!q) return true;
         return `${it.method} ${it.path} ${it.params} ${it.scope}`.toLowerCase().includes(q);
       });
+      updateCatalogBadge(filtered.length);
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">${lang === "fr" ? "Aucune route ne correspond au filtre." : "No endpoints match the current filter."}</td></tr>`;
         return;
@@ -474,16 +491,18 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         const seen = new Set();
         const items = [];
         for (const [key, ep] of Object.entries(eps)) {
-          if (!ep || !ep.path || ep.path === "/mcp") continue;
+          if (!ep || !ep.path || ep.path === "/mcp" || ep.path.includes("?")) continue;
           const sig = `${ep.method || "GET"} ${ep.path}`;
           if (seen.has(sig)) continue;
           seen.add(sig);
           const paramsArr = ep.query_params || ep.params || ep.body_fields || [];
+          const isBearerSub = ep.path === "/v1/watchlists" || ep.path === "/v1/bid-desk/addendum-watch";
           items.push({
             key,
             method: ep.method || "GET",
             path: ep.path,
-            price: ep.price_usd || "$0.05",
+            price: isBearerSub ? `${ep.price_usd || "$0.05"} (Bearer)` : (ep.price_usd || "$0.05"),
+            bearerOnly: isBearerSub,
             category: classifyEndpoint(ep.path),
             params: Array.isArray(paramsArr) ? paramsArr.join(", ") : "",
             scope: ep.scope || (ep.total_rows ? `${Number(ep.total_rows).toLocaleString("en-US")} rows` : ""),
@@ -492,10 +511,9 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         }
         items.sort((a, b) => a.path.localeCompare(b.path));
         catalogItems = items;
-        if (badge) {
-          const total = data.paid_endpoints_total || items.length;
-          badge.textContent = `${total} paid REST routes + 1 MCP · v${data.version || "2.0.2"}`;
-        }
+        catalogVersion = data.version || "2.0.2";
+        catalogBearerCount = items.filter((it) => it.bearerOnly).length;
+        catalogX402Count = items.length - catalogBearerCount;
         renderCatalogTable();
       } catch (e) {
         if (badge) badge.textContent = "Catalog unavailable";
