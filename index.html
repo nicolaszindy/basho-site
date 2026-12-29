@@ -61,19 +61,19 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 site-header border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-2.5 focus:outline-none">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 site-header-bar">
+      <a href="/" class="site-header-brand gap-2.5 focus:outline-none">
         <svg width="34" height="34" class="w-[34px] h-[34px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.2 3.2L9.4 6.6H14.6L19.8 3.2L20.8 10.8L21.8 14.5L17.8 19.2L12 21.6L6.2 19.2L2.2 14.5L3.2 10.8ZM5.4 5.4L8.1 7.2L5.1 9.0ZM18.6 5.4L15.9 7.2L18.9 9.0ZM8.9 8.8H10.5V10.0H8.9ZM13.5 8.8H15.1V10.0H13.5ZM3.9 14.3L7.8 13.4L12 15.6L16.2 13.4L20.1 14.3L17.3 18.3L12 20.2L6.7 18.3Z"/><path fill="#2E8B57" d="M6.6 11.4L9.1 12.0L8.8 13.0L6.3 12.4Z"/><path fill="#2E8B57" d="M17.4 11.4L14.9 12.0L15.2 13.0L17.7 12.4Z"/><path fill="currentColor" d="M10.7 16.4H13.3L12 18.1Z"/></svg>
         <span class="font-bold text-lg tracking-tight">Bashō</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary" aria-label="Primary">
-        <a href="/xray.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.xray">Vendor X-Ray</a>
-        <a href="/bid-desk.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.biddesk">Bid-Desk</a>
-        <a href="/api.html" class="hover:text-[#2E8B57] transition-colors" data-i18n="nav.api">API &amp; MCP</a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="/xray.html" data-i18n="nav.xray">Vendor X-Ray</a>
+        <a href="/bid-desk.html" data-i18n="nav.biddesk">Bid-Desk</a>
+        <a href="/api.html" data-i18n="nav.api">API &amp; MCP</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="site-header-actions">
         <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
           <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
           <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
@@ -82,22 +82,14 @@
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
-        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-subtle border border-hairline text-secondary" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-        </button>
       </div>
-    </div>
-    <div id="mobile-drawer" class="hidden md:hidden border-t border-hairline px-4 py-3 space-y-2 text-sm font-medium">
-      <a href="/xray.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.xray">Vendor X-Ray</a>
-      <a href="/bid-desk.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.biddesk">Bid-Desk</a>
-      <a href="/api.html" class="block py-1.5 text-secondary hover:text-[#2E8B57]" data-i18n="nav.api">API &amp; MCP</a>
     </div>
   </header>
 
   <main class="flex-1">
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-14">
       <div class="max-w-3xl space-y-5">
-        <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="home.eyebrow">Québec City · Canadian Public-Record Intelligence</p>
+        <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="home.eyebrow">Canadian Public-Record Intelligence</p>
         <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]" data-i18n="home.h1">
           Vet any Canadian vendor, contractor, or supplier across 36 official registries in 10 seconds.
         </h1>
@@ -184,7 +176,7 @@
     (function () {
       const I18N = {
         en: {
-          "home.eyebrow": "Québec City · Canadian Public-Record Intelligence",
+          "home.eyebrow": "Canadian Public-Record Intelligence",
           "home.h1": "Vet any Canadian vendor, contractor, or supplier across 36 official registries in 10 seconds.",
           "home.sub": "Bashō indexes federal, provincial, and municipal public records into verifiable vendor dossiers, pre-tender bid benchmarks, and developer-ready APIs.",
           "home.searchPh": "Company name, 10-digit Quebec NEQ, or 9-digit BN...",
@@ -210,7 +202,7 @@
           "card.apiCta": "Explore API & MCP →",
         },
         fr: {
-          "home.eyebrow": "Ville de Québec · Intelligence des registres publics canadiens",
+          "home.eyebrow": "Intelligence des registres publics canadiens",
           "home.h1": "Vérifiez tout fournisseur, entrepreneur ou sous-traitant canadien sur 36 registres officiels en 10 secondes.",
           "home.sub": "Bashō indexe les registres publics fédéraux, provinciaux et municipaux en dossiers fournisseurs vérifiables, repères d'appels d'offres et API prêtes à intégrer.",
           "home.searchPh": "Nom d'entreprise, NEQ (10 chiffres) ou NE (9 chiffres)...",
