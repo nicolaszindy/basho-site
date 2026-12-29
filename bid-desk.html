@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bashō Bid-Desk — Pre-RFP Pipeline, SEAO Spreads &amp; SpecGuard Diff</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Canadian public-procurement capture desk: municipal capital plans, 90–270d expiring federal incumbents, historical SEAO bid spreads and cost overruns, and SpecGuard cumulative PDF addendum redlines." />
+  <meta name="description" content="Canadian public-procurement capture desk: municipal capital plans, 0–365d expiring federal incumbents, historical SEAO bid spreads and cost overruns, and SpecGuard cumulative PDF addendum redlines." />
   <link rel="canonical" href="https://basho.ca/bid-desk.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -65,7 +65,7 @@
           <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">Canadian Public-Procurement Capture &amp; Estimating</p>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight" data-i18n="hero.h1">Bashō Bid-Desk</h1>
           <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
-            Municipal capital plans, 90–270d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.
+            Municipal capital plans, 0–365d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.
           </p>
         </div>
 
@@ -147,8 +147,9 @@
                 <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.keyword">Keyword / City</label>
                 <input id="pr-q" type="text" placeholder="aqueduc, tramway, hospital, HVAC..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
               </div>
-              <div class="sm:col-span-3">
-                <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryPreRfp">Query Pre-RFP ($0.25)</button>
+              <div class="sm:col-span-3 space-y-1">
+                <button id="btn-prerfp-submit" type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-opacity" data-i18n="btn.queryPreRfp">Query Pre-RFP ($0.25)</button>
+                <div id="pc-prerfp" class="font-mono text-[10px] text-secondary text-center min-h-[14px]" aria-live="polite"></div>
               </div>
             </form>
             <div id="out-prerfp" class="space-y-4">
@@ -171,21 +172,43 @@
               <div class="sm:col-span-3">
                 <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.window">Expiry Window</label>
                 <select id="inc-window" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
-                  <option value="90:270">90–270 days</option>
-                  <option value="30:180">30–180 days</option>
-                  <option value="180:365">180–365 days</option>
+                  <option value="0:365" selected data-i18n="win.0_365">0–365 days (All upcoming)</option>
+                  <option value="0:90" data-i18n="win.0_90">0–90 days (Imminent / Fiscal YE)</option>
+                  <option value="91:270" data-i18n="win.91_270">91–270 days (Core capture)</option>
+                  <option value="271:365" data-i18n="win.271_365">271–365 days (Early planning)</option>
                 </select>
               </div>
               <div class="sm:col-span-3">
                 <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.region">Region</label>
-                <input id="inc-region" type="text" placeholder="Ontario, Quebec, NCR, Canada..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+                <select id="inc-region" class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline">
+                  <option value="" data-i18n="reg.all">All Regions</option>
+                  <option value="QC" data-i18n="reg.QC">QC</option>
+                  <option value="ON" data-i18n="reg.ON">ON</option>
+                  <option value="NCR" data-i18n="reg.NCR">NCR (Ottawa / Gatineau)</option>
+                  <option value="BC" data-i18n="reg.BC">BC</option>
+                  <option value="AB" data-i18n="reg.AB">AB</option>
+                  <option value="MB" data-i18n="reg.MB">MB</option>
+                  <option value="SK" data-i18n="reg.SK">SK</option>
+                  <option value="NS" data-i18n="reg.NS">NS</option>
+                  <option value="NB" data-i18n="reg.NB">NB</option>
+                  <option value="NL" data-i18n="reg.NL">NL</option>
+                  <option value="PE" data-i18n="reg.PE">PE</option>
+                  <option value="TERRITORIES" data-i18n="reg.TERR">Territories (YT/NT/NU)</option>
+                </select>
               </div>
               <div class="sm:col-span-3">
                 <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.vendorScope">Vendor / Scope</label>
                 <input id="inc-q" type="text" placeholder="cloud, cybersecurity, HVAC, engineering..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
               </div>
-              <div class="sm:col-span-3">
-                <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryInc">Scan Incumbents ($0.25)</button>
+              <div class="sm:col-span-3 space-y-1">
+                <button id="btn-inc-submit" type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-opacity" data-i18n="btn.queryInc">Scan Incumbents ($0.25)</button>
+                <div id="pc-incumbents" class="font-mono text-[10px] text-secondary text-center min-h-[14px]" aria-live="polite"></div>
+              </div>
+              <div id="inc-national-wrap" class="sm:col-span-12 hidden pt-0.5">
+                <label class="inline-flex items-center gap-2 text-xs text-secondary cursor-pointer select-none">
+                  <input id="inc-national" type="checkbox" checked class="rounded border-hairline accent-[#2E8B57]" />
+                  <span data-i18n="f.includeNational">Include Canada-wide (*Canada)</span>
+                </label>
               </div>
             </form>
             <div id="out-incumbents" class="space-y-4">
@@ -218,8 +241,9 @@
                 <option value="5000000">$5M+</option>
               </select>
             </div>
-            <div class="sm:col-span-3">
-              <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryBench">Run Spread Intel ($0.25)</button>
+            <div class="sm:col-span-3 space-y-1">
+              <button id="btn-bm-submit" type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-opacity" data-i18n="btn.queryBench">Run Spread Intel ($0.25)</button>
+              <div id="pc-benchmarks" class="font-mono text-[10px] text-secondary text-center min-h-[14px]" aria-live="polite"></div>
             </div>
           </form>
           <div id="out-benchmarks" class="space-y-4">
@@ -369,7 +393,7 @@
       en: {
         "hero.eyebrow": "Canadian Public-Procurement Capture & Estimating",
         "hero.h1": "Bashō Bid-Desk",
-        "hero.sub": "Municipal capital plans, 90–270d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.",
+        "hero.sub": "Municipal capital plans, 0–365d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.",
         "hero.samplesLbl": "Public Radar Brief Samples:",
         "hero.subPrompt": "Vetting a subcontractor across 36 registries?",
         "hero.subLink": "Open Vendor Risk X-Ray →",
@@ -389,7 +413,25 @@
         "f.keyword": "Keyword / City",
         "f.window": "Expiry Window",
         "f.region": "Region",
+        "f.includeNational": "Include Canada-wide (*Canada)",
         "f.vendorScope": "Vendor / Scope",
+        "win.0_365": "0–365 days (All upcoming)",
+        "win.0_90": "0–90 days (Imminent / Fiscal YE)",
+        "win.91_270": "91–270 days (Core capture)",
+        "win.271_365": "271–365 days (Early planning)",
+        "reg.all": "All Regions",
+        "reg.QC": "QC",
+        "reg.ON": "ON",
+        "reg.NCR": "NCR (Ottawa / Gatineau)",
+        "reg.BC": "BC",
+        "reg.AB": "AB",
+        "reg.MB": "MB",
+        "reg.SK": "SK",
+        "reg.NS": "NS",
+        "reg.NB": "NB",
+        "reg.NL": "NL",
+        "reg.PE": "PE",
+        "reg.TERR": "Territories (YT/NT/NU)",
         "f.buyer": "Procuring Buyer",
         "f.contractor": "Competitor / Winner",
         "f.minAward": "Min Award (CAD)",
@@ -430,7 +472,7 @@
       fr: {
         "hero.eyebrow": "Veille et estimation des marchés publics canadiens",
         "hero.h1": "Bashō Bid-Desk",
-        "hero.sub": "Plans d'immobilisations municipaux, contrats fédéraux arrivant à échéance (90–270 jours), écarts de soumissions SEAO, dépassements de coûts et comparaison cumulative d'addendas PDF.",
+        "hero.sub": "Plans d'immobilisations municipaux, contrats fédéraux arrivant à échéance (0–365 jours), écarts de soumissions SEAO, dépassements de coûts et comparaison cumulative d'addendas PDF.",
         "hero.samplesLbl": "Exemples publics de bulletins Radar :",
         "hero.subPrompt": "Vérifier un sous-traitant sur 36 registres ?",
         "hero.subLink": "Ouvrir Rayon-X Fournisseur →",
@@ -450,7 +492,25 @@
         "f.keyword": "Mot-clé / Ville",
         "f.window": "Fenêtre d'échéance",
         "f.region": "Région",
+        "f.includeNational": "Inclure pancanadien (*Canada)",
         "f.vendorScope": "Titulaire / Portée",
+        "win.0_365": "0–365 j (Tous à venir)",
+        "win.0_90": "0–90 j (Imminent / fin d'exercice)",
+        "win.91_270": "91–270 j (Fenêtre principale)",
+        "win.271_365": "271–365 j (Planification)",
+        "reg.all": "Toutes les régions",
+        "reg.QC": "QC",
+        "reg.ON": "ON",
+        "reg.NCR": "RCN (Ottawa / Gatineau)",
+        "reg.BC": "BC",
+        "reg.AB": "AB",
+        "reg.MB": "MB",
+        "reg.SK": "SK",
+        "reg.NS": "NS",
+        "reg.NB": "NB",
+        "reg.NL": "NL",
+        "reg.PE": "PE",
+        "reg.TERR": "Territoires (YT/NT/NU)",
         "f.buyer": "Donneur d'ouvrage",
         "f.contractor": "Concurrent / Gagnant",
         "f.minAward": "Montant min. (CAD)",
@@ -658,6 +718,165 @@
       } catch (e) {}
     }
 
+    const previewState = {
+      "pre-rfp": { timer: null, seq: 0, count: null, error: false },
+      incumbents: { timer: null, seq: 0, count: null, error: false },
+      benchmarks: { timer: null, seq: 0, count: null, error: false },
+    };
+
+    function syncIncludeNationalToggle() {
+      const reg = (document.getElementById("inc-region")?.value || "").trim();
+      const wrap = document.getElementById("inc-national-wrap");
+      const cb = document.getElementById("inc-national");
+      const hasRegion = Boolean(reg);
+      if (wrap) wrap.classList.toggle("hidden", !hasRegion);
+      if (cb) cb.disabled = !hasRegion;
+    }
+
+    function buildPreRfpParams() {
+      const params = new URLSearchParams({ province: document.getElementById("pr-prov").value });
+      const sec = document.getElementById("pr-sector").value;
+      const q = document.getElementById("pr-q").value.trim();
+      if (sec) params.set("sector", sec);
+      if (q) params.set("q", q);
+      return params;
+    }
+
+    function buildIncumbentsParams() {
+      const [minD, maxD] = document.getElementById("inc-window").value.split(":");
+      const params = new URLSearchParams({ min_days: minD, max_days: maxD });
+      const reg = (document.getElementById("inc-region")?.value || "").trim();
+      const q = document.getElementById("inc-q").value.trim();
+      if (reg) {
+        params.set("region", reg);
+        const incNat = document.getElementById("inc-national")?.checked !== false;
+        params.set("include_national", incNat ? "1" : "0");
+      }
+      if (q) params.set("q", q);
+      return { params, minD, maxD };
+    }
+
+    function buildBenchmarksParams() {
+      const params = new URLSearchParams({ min_amount: document.getElementById("bm-min").value });
+      const buyer = document.getElementById("bm-buyer").value.trim();
+      const cont = document.getElementById("bm-contractor").value.trim();
+      if (buyer) params.set("buyer", buyer);
+      if (cont) params.set("contractor", cont);
+      return params;
+    }
+
+    function renderPreviewBadge(kind) {
+      const map = {
+        "pre-rfp": { readout: "pc-prerfp", btn: "btn-prerfp-submit" },
+        incumbents: { readout: "pc-incumbents", btn: "btn-inc-submit" },
+        benchmarks: { readout: "pc-benchmarks", btn: "btn-bm-submit" },
+      };
+      const cfg = map[kind];
+      const st = previewState[kind];
+      if (!cfg || !st) return;
+      const el = document.getElementById(cfg.readout);
+      const btn = document.getElementById(cfg.btn);
+      const fr = getLang() === "fr";
+
+      if (st.error || st.count === null) {
+        // Fail open on network/API blip so queries are never blocked
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove("opacity-50", "cursor-not-allowed");
+        }
+        if (el) {
+          el.textContent = "";
+          el.className = "font-mono text-[10px] text-secondary text-center min-h-[14px]";
+        }
+        return;
+      }
+
+      const n = Number(st.count || 0);
+      if (n <= 0) {
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add("opacity-50", "cursor-not-allowed");
+        }
+        if (el) {
+          el.textContent = fr ? "0 résultat — élargissez le filtre" : "0 matches — broaden filter";
+          el.className = "font-mono text-[10px] text-amber-700 dark:text-amber-300 text-center min-h-[14px]";
+        }
+      } else {
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove("opacity-50", "cursor-not-allowed");
+        }
+        if (el) {
+          const fmtN = n.toLocaleString(fr ? "fr-CA" : "en-CA");
+          el.textContent = fr
+            ? `${fmtN} ${n === 1 ? "résultat" : "résultats"}`
+            : `${fmtN} ${n === 1 ? "match" : "matches"}`;
+          el.className = "font-mono text-[10px] text-secondary text-center min-h-[14px]";
+        }
+      }
+    }
+
+    async function fetchPreviewCount(kind) {
+      const st = previewState[kind];
+      if (!st) return;
+      const seq = ++st.seq;
+      const params =
+        kind === "pre-rfp" ? buildPreRfpParams() :
+        kind === "incumbents" ? buildIncumbentsParams().params :
+        buildBenchmarksParams();
+      params.set("kind", kind);
+      try {
+        const resp = await fetch(API_BASE + "/v1/bid-desk/preview-counts?" + params.toString());
+        if (seq !== st.seq) return;
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const json = await resp.json();
+        if (seq !== st.seq) return;
+        if (json && json.ok === true && typeof json.total_matches === "number") {
+          st.count = json.total_matches;
+          st.error = false;
+        } else {
+          st.count = null;
+          st.error = true;
+        }
+      } catch (e) {
+        if (seq !== st.seq) return;
+        st.count = null;
+        st.error = true;
+      }
+      renderPreviewBadge(kind);
+    }
+
+    function schedulePreviewCount(kind, delayMs = 400) {
+      const st = previewState[kind];
+      if (!st) return;
+      if (st.timer) clearTimeout(st.timer);
+      if (delayMs <= 0) {
+        fetchPreviewCount(kind);
+      } else {
+        st.timer = setTimeout(() => fetchPreviewCount(kind), delayMs);
+      }
+    }
+
+    function wireFilterPreviews() {
+      ["pr-prov", "pr-sector"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("change", () => schedulePreviewCount("pre-rfp", 400));
+      });
+      document.getElementById("pr-q")?.addEventListener("input", () => schedulePreviewCount("pre-rfp", 400));
+
+      document.getElementById("inc-window")?.addEventListener("change", () => schedulePreviewCount("incumbents", 400));
+      document.getElementById("inc-region")?.addEventListener("change", () => {
+        syncIncludeNationalToggle();
+        schedulePreviewCount("incumbents", 400);
+      });
+      document.getElementById("inc-national")?.addEventListener("change", () => schedulePreviewCount("incumbents", 400));
+      document.getElementById("inc-q")?.addEventListener("input", () => schedulePreviewCount("incumbents", 400));
+
+      document.getElementById("bm-min")?.addEventListener("change", () => schedulePreviewCount("benchmarks", 400));
+      ["bm-buyer", "bm-contractor"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", () => schedulePreviewCount("benchmarks", 400));
+      });
+    }
+
     function switchTab(id) {
       document.querySelectorAll(".bd-panel").forEach((el) => el.classList.add("hidden"));
       document.querySelectorAll(".bd-tab").forEach((btn) => {
@@ -666,6 +885,17 @@
       document.getElementById("panel-" + id)?.classList.remove("hidden");
       const btn = document.getElementById("tbtn-" + id);
       if (btn) btn.className = "bd-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors";
+      if (id === "pipeline") {
+        schedulePreviewCount("pre-rfp", 0);
+        schedulePreviewCount("incumbents", 0);
+      } else if (id === "benchmarks") {
+        schedulePreviewCount("benchmarks", 0);
+      }
+    }
+
+    function zeroChargeBadge(data, fr) {
+      if (!data || !data.zero_match_no_charge) return "";
+      return `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-semibold">${fr ? "0 résultat — 0,00 $ facturé" : "0 matches — $0.00 charged"}</span>`;
     }
 
     function renderPreRfp(data) {
@@ -679,7 +909,7 @@
       const dockRows = (data.regulatory_dockets || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">#${esc(r.docket_number)} · ${esc(r.report_date)}</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3">${esc(r.proponent || "—")}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.recommendation || r.sector)}</td></tr>`
       ).join("");
-      const tag = `<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>`;
+      const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>${zeroChargeBadge(data, fr)}</div>`;
       const sumTxt = fr
         ? `Immobilisations : ${fmtCad(data.summary?.municipal_capex_cad)} · Règlements : ${fmtCad(data.summary?.council_bylaws_cad)} · Grands projets : ${fmtCad(data.summary?.major_infra_cad)}`
         : `Capex: ${fmtCad(data.summary?.municipal_capex_cad)} · Bylaws: ${fmtCad(data.summary?.council_bylaws_cad)} · Crown Infra: ${fmtCad(data.summary?.major_infra_cad)}`;
@@ -700,8 +930,8 @@
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
         return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.expiry_date)}</td><td class="py-2.5 px-3 font-mono">${esc(r.agreement_nbr)} (${esc(r.agreement_type)})</td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.title)}</td></tr>`;
       }).join("");
-      const winSuffix = (minD && maxD) ? ` (${esc(minD)}–${esc(maxD)}${fr ? " j" : "d"})` : "";
-      const tag = `<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}${winSuffix}</span>`;
+      const winSuffix = (minD !== undefined && maxD !== undefined) ? ` (${esc(minD)}–${esc(maxD)}${fr ? " j" : "d"})` : "";
+      const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}${winSuffix}</span>${zeroChargeBadge(data, fr)}</div>`;
       const sumTxt = fr
         ? `Contrats : ${esc(data.summary?.dedup_incumbent_contracts ?? 0)} · Valeur : ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Offres à commandes : ${esc(data.summary?.dedup_standing_offers ?? 0)}`
         : `Contracts: ${esc(data.summary?.dedup_incumbent_contracts ?? 0)} · Value: ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Standing offers: ${esc(data.summary?.dedup_standing_offers ?? 0)}`;
@@ -722,7 +952,7 @@
       const coRows = (data.contractor_overruns || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name || r.contractor_name)} <a href="${esc(r.xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
-      const tag = `<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>`;
+      const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>${zeroChargeBadge(data, fr)}</div>`;
       const avgBid = data.summary?.avg_bidder_count != null ? esc(data.summary.avg_bidder_count) : "—";
       const sumTxt = fr
         ? `Écart laissé : ${fmtCad(data.summary?.total_money_left_cad)} · Soumissionnaires moy. : ${avgBid}`
@@ -743,21 +973,24 @@
       const resp = await fetch(API_BASE + pathWithQuery, { headers: { Authorization: "Bearer " + key } });
       const json = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(json.error || ("HTTP " + resp.status));
-      refreshAccountPill();
+      if (window.BashoShell && typeof window.BashoShell.refreshAccountPill === "function") {
+        window.BashoShell.refreshAccountPill();
+      } else {
+        refreshAccountPill();
+      }
       return json;
     }
 
     async function runPreRfp(ev) {
       ev.preventDefault();
-      const params = new URLSearchParams({ province: document.getElementById("pr-prov").value });
-      const sec = document.getElementById("pr-sector").value;
-      const q = document.getElementById("pr-q").value.trim();
-      if (sec) params.set("sector", sec);
-      if (q) params.set("q", q);
+      const params = buildPreRfpParams();
       try {
         const data = await authedGet("/v1/bid-desk/pre-rfp?" + params.toString());
         bdState.prerfp = { data };
         renderPreRfp(data);
+        if (data && data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
+          window.BashoShell.refreshAccountPill();
+        }
       } catch (err) {
         document.getElementById("out-prerfp").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
       }
@@ -765,16 +998,14 @@
 
     async function runIncumbents(ev) {
       ev.preventDefault();
-      const [minD, maxD] = document.getElementById("inc-window").value.split(":");
-      const params = new URLSearchParams({ min_days: minD, max_days: maxD });
-      const reg = document.getElementById("inc-region").value.trim();
-      const q = document.getElementById("inc-q").value.trim();
-      if (reg) params.set("region", reg);
-      if (q) params.set("q", q);
+      const { params, minD, maxD } = buildIncumbentsParams();
       try {
         const data = await authedGet("/v1/bid-desk/incumbents?" + params.toString());
         bdState.incumbents = { data, minD, maxD };
         renderIncumbents(data, minD, maxD);
+        if (data && data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
+          window.BashoShell.refreshAccountPill();
+        }
       } catch (err) {
         document.getElementById("out-incumbents").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
       }
@@ -782,15 +1013,14 @@
 
     async function runBenchmarks(ev) {
       ev.preventDefault();
-      const params = new URLSearchParams({ min_amount: document.getElementById("bm-min").value });
-      const buyer = document.getElementById("bm-buyer").value.trim();
-      const cont = document.getElementById("bm-contractor").value.trim();
-      if (buyer) params.set("buyer", buyer);
-      if (cont) params.set("contractor", cont);
+      const params = buildBenchmarksParams();
       try {
         const data = await authedGet("/v1/bid-desk/benchmarks?" + params.toString());
         bdState.benchmarks = { data };
         renderBenchmarks(data);
+        if (data && data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
+          window.BashoShell.refreshAccountPill();
+        }
       } catch (err) {
         document.getElementById("out-benchmarks").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
       }
@@ -1078,16 +1308,24 @@
     }
 
     function bootBidDesk() {
+      if (window.BashoShell) window.BashoShell.refreshAccountPill = refreshAccountPill;
       window.BashoShell.registerI18n(I18N, () => {
         refreshAccountPill();
         refreshSpecGuardFilesUI();
+        renderPreviewBadge("pre-rfp");
+        renderPreviewBadge("incumbents");
+        renderPreviewBadge("benchmarks");
         if (bdState.prerfp) renderPreRfp(bdState.prerfp.data);
         if (bdState.incumbents) renderIncumbents(bdState.incumbents.data, bdState.incumbents.minD, bdState.incumbents.maxD);
         if (bdState.benchmarks) renderBenchmarks(bdState.benchmarks.data);
       });
+      syncIncludeNationalToggle();
+      wireFilterPreviews();
       wireSpecGuardDropzones();
       refreshSpecGuardFilesUI();
       refreshAccountPill();
+      schedulePreviewCount("pre-rfp", 0);
+      schedulePreviewCount("incumbents", 0);
       window.BashoShell.checkPostCheckoutReturn(() => refreshAccountPill());
     }
 
