@@ -151,7 +151,14 @@
                 <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryPreRfp">Query Pre-RFP ($0.25)</button>
               </div>
             </form>
-            <div id="out-prerfp" class="space-y-4"></div>
+            <div id="out-prerfp" class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary" data-i18n="bd.awaiting">AWAITING QUERY</span>
+                <span class="font-mono text-xs text-secondary" data-i18n="bd.preIdleSum">Capex: — · Bylaws: — · Crown Infra: —</span>
+              </div>
+              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Municipal Multi-Year Capital Plans</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">City</th><th class="py-2 px-3">Capital Project</th><th class="py-2 px-3">Sector</th><th class="py-2 px-3">Budget</th></tr></thead><tbody></tbody></table></div></div>
+              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Borrowing Bylaws &amp; Pre-RFP Council Approvals</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">Council Item / Bylaw</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Amount</th></tr></thead><tbody></tbody></table></div></div>
+            </div>
           </div>
 
           <!-- Sub-section B: Expiring Federal & Standing-Offer Incumbents -->
@@ -175,13 +182,20 @@
               </div>
               <div class="sm:col-span-3">
                 <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.vendorScope">Vendor / Scope</label>
-                <input id="inc-q" type="text" placeholder="Oracle, AECOM, cloud, HVAC..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+                <input id="inc-q" type="text" placeholder="cloud, cybersecurity, HVAC, engineering..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
               </div>
               <div class="sm:col-span-3">
                 <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryInc">Scan Incumbents ($0.25)</button>
               </div>
             </form>
-            <div id="out-incumbents" class="space-y-4"></div>
+            <div id="out-incumbents" class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary" data-i18n="bd.awaiting">AWAITING QUERY</span>
+                <span class="font-mono text-xs text-secondary" data-i18n="bd.incIdleSum">Contracts: — · Value: — · Standing offers: —</span>
+              </div>
+              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring Federal / CanadaBuys Incumbent Contracts</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Authority</th><th class="py-2 px-3">Scope</th><th class="py-2 px-3">Value</th></tr></thead><tbody></tbody></table></div></div>
+              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring PSPC SOSA &amp; Standing Offers</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Agreement</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Scope</th></tr></thead><tbody></tbody></table></div></div>
+            </div>
           </div>
         </div>
 
@@ -194,7 +208,7 @@
             </div>
             <div class="sm:col-span-3">
               <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.contractor">Competitor / Winner</label>
-              <input id="bm-contractor" type="text" placeholder="Pomerleau, Eurovia, EBC..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
+              <input id="bm-contractor" type="text" placeholder="Contractor or consortium name..." class="w-full rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline" />
             </div>
             <div class="sm:col-span-3">
               <label class="block font-mono text-[10px] uppercase text-secondary mb-1" data-i18n="f.minAward">Min Award (CAD)</label>
@@ -208,7 +222,14 @@
               <button type="submit" class="w-full px-4 py-2 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="btn.queryBench">Run Spread Intel ($0.25)</button>
             </div>
           </form>
-          <div id="out-benchmarks" class="space-y-4"></div>
+          <div id="out-benchmarks" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary" data-i18n="bd.awaiting">AWAITING QUERY</span>
+              <span class="font-mono text-xs text-secondary" data-i18n="bd.bmIdleSum">Spread left: — · Avg bidders: —</span>
+            </div>
+            <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody></tbody></table></div></div>
+            <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody></tbody></table></div></div>
+          </div>
         </div>
 
         <!-- TAB 3: SPECGUARD ADDENDUM DIFF -->
@@ -327,6 +348,12 @@
   <script>
     const API_BASE = "https://api.basho.ca";
     const SPECGUARD_MAX_TOTAL = 45 * 1024 * 1024;
+    const bdState = {
+      prerfp: null,
+      incumbents: null,
+      benchmarks: null,
+    };
+
     const sgState = {
       baseFile: null,
       addendaFiles: [],
@@ -369,6 +396,10 @@
         "btn.queryPreRfp": "Query Pre-RFP ($0.25)",
         "btn.queryInc": "Scan Incumbents ($0.25)",
         "btn.queryBench": "Run Spread Intel ($0.25)",
+        "bd.awaiting": "AWAITING QUERY",
+        "bd.preIdleSum": "Capex: — · Bylaws: — · Crown Infra: —",
+        "bd.incIdleSum": "Contracts: — · Value: — · Standing offers: —",
+        "bd.bmIdleSum": "Spread left: — · Avg bidders: —",
         "sg.title": "Cumulative Base RFP vs. 1–5 Addenda Redline",
         "sg.ocrNotice": "Supports digital-text PDFs; scanned/image-only pages flagged automatically. Independent estimator verification against official portal documents is required prior to bid submission.",
         "sg.basePdf": "Base RFP / Spec PDF (1 file) *",
@@ -426,6 +457,10 @@
         "btn.queryPreRfp": "Interroger Pré-AO (0,25 $)",
         "btn.queryInc": "Analyser titulaires (0,25 $)",
         "btn.queryBench": "Analyser écarts SEAO (0,25 $)",
+        "bd.awaiting": "EN ATTENTE",
+        "bd.preIdleSum": "Immobilisations : — · Règlements : — · Grands projets : —",
+        "bd.incIdleSum": "Contrats : — · Valeur : — · Offres à commandes : —",
+        "bd.bmIdleSum": "Écart laissé : — · Soumissionnaires moy. : —",
         "sg.title": "Comparatif cumulatif Devis de base vs 1–5 addendas",
         "sg.ocrNotice": "Prend en charge les PDF texte numérique ; les pages numérisées ou graphiques sont signalées automatiquement. Une vérification humaine par un estimateur qualifié demeure obligatoire avant le dépôt.",
         "sg.basePdf": "Devis / Appel d'offres de base (1 PDF) *",
@@ -452,51 +487,6 @@
         "p.teamBtn": "S'abonner (149 $/mois)",
         "pr.waitLead": "Intéressé par les bulletins Radar automatisés du lundi ?",
         "pr.waitLink": "Liste d'attente (support@basho.ca) →",
-      },
-    };
-
-    const PREVIEW_DATA = {
-      prerfp: {
-        summary: { municipal_capex_cad: 24030702000, council_bylaws_cad: 9398443718, major_infra_cad: 14099500000 },
-        municipal_capex: [
-          { city: "Montreal", province: "QC", sector: "CIVIL_ROADS_WATER", project_title: "Réseaux secondaires d'aqueduc et d'égouts", total_budget_cad: 2106480000 },
-          { city: "Montreal", province: "QC", sector: "CIVIL_ROADS_WATER", project_title: "Usine de traitement et de valorisation des boues (UTVB)", total_budget_cad: 1240879000 },
-          { city: "Montreal", province: "QC", sector: "TRANSIT_FLEET", project_title: "Programme d'aménagement des rues - Artériel", total_budget_cad: 1168875000 },
-        ],
-        council_signals_db3: [
-          { decision_date: "2026-09-21", signal_type: "BORROWING_BYLAW", title: "Règlement d'emprunt 26-024 — renouvellement des réseaux secondaires d'aqueduc et d'égouts", amount_cad: 951000000 },
-          { decision_date: "2025-09-22", signal_type: "BORROWING_BYLAW", title: "Règlement d'emprunt 19-023-2 — programme d'aménagement des rues du réseau artériel", amount_cad: 712500000 },
-          { decision_date: "2026-11-19", signal_type: "BORROWING_BYLAW", title: "Règlement autorisant un emprunt de 313 M$ pour travaux de construction municipaux", amount_cad: 313000000 },
-        ],
-        regulatory_dockets: [
-          { docket_number: "400", report_date: "2026-11-01", sector: "ENERGY", proponent: "Énergie éolienne PPAW 2 inc.", project_title: "Parc éolien Pohénégamook–Picard–Saint-Antonin–Wolastokuk 2", recommendation: "CONDITIONAL" },
-          { docket_number: "399", report_date: "2026-10-01", sector: "ENERGY", proponent: "Hydro-Québec", project_title: "Réfection du mur de soutènement en amont du barrage Simon-Sicard", recommendation: "CONDITIONAL" },
-        ],
-      },
-      incumbents: {
-        summary: { dedup_incumbent_contracts: 3471, dedup_incumbent_value_cad: 9768955416, dedup_standing_offers: 981 },
-        incumbent_contracts: [
-          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "Cascade Aerospace Inc", buyer_name: "Department of National Defence (DND)", title: "CC130 OWSS In-Service Support", amount_cad: 1245163550, active_lobby_files: 0, xray_url: "/xray.html?q=Cascade+Aerospace+Inc" },
-          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "Oracle Canada ULC", buyer_name: "PSPC", title: "ORACLE M&S Master Contract", amount_cad: 738956685, active_lobby_files: 3, xray_url: "/xray.html?q=Oracle+Canada+ULC" },
-          { end_date: "2027-03-31", days_to_expiry: 94, supplier_name: "DXC TECHNOLOGY CANADA CO.", buyer_name: "PSPC", title: "Pension Modernization Services", amount_cad: 614271172, active_lobby_files: 4, xray_url: "/xray.html?q=DXC+TECHNOLOGY+CANADA" },
-          { end_date: "2027-09-18", days_to_expiry: 265, supplier_name: "Accenture Inc.", buyer_name: "PSPC / IRCC", title: "Case Management Platform (CMP) Prime SI", amount_cad: 114316865, active_lobby_files: 4, xray_url: "/xray.html?q=Accenture+Inc." },
-        ],
-        standing_offers: [
-          { expiry_date: "2027-03-31", agreement_nbr: "CW2254663", agreement_type: "RISO", supplier_name: "AECOM Canada ULC", title: "Sustainability & Climate Mitigation", active_lobby_files: 4, xray_url: "/xray.html?q=AECOM+Canada+ULC" },
-          { expiry_date: "2027-03-31", agreement_nbr: "CW2254693", agreement_type: "RISO", supplier_name: "WSP Canada Inc.", title: "Sustainability & Climate Mitigation", active_lobby_files: 3, xray_url: "/xray.html?q=WSP+Canada+Inc." },
-        ],
-      },
-      benchmarks: {
-        summary: { total_money_left_cad: 1192338928, avg_bidder_count: 3.1 },
-        bid_spreads: [
-          { award_date: "2024-04-02", winning_supplier: "Groupe Héritage Île-d'Orléans S.E.N.C.", buyer_name: "MTMD (Québec)", winning_amount_cad: 1856330782, money_left_cad: 723370033, spread_pct: 38.97, bidder_count: 3, winner_xray_url: "/xray.html?q=Groupe+H%C3%A9ritage" },
-          { award_date: "2026-03-25", winning_supplier: "Alliance Ligne Bleue S.E.P.", buyer_name: "STM Montréal", winning_amount_cad: 169862744, money_left_cad: 88771793, spread_pct: 52.26, bidder_count: 4, winner_xray_url: "/xray.html?q=Alliance+Ligne+Bleue" },
-          { award_date: "2024-10-25", winning_supplier: "POMERLEAU INC.", buyer_name: "SQI Québec", winning_amount_cad: 91268121, money_left_cad: 59713578, spread_pct: 65.43, bidder_count: 2, winner_xray_url: "/xray.html?q=POMERLEAU+INC." },
-        ],
-        buyer_overruns: [
-          { buyer_name: "Ministère des Transports et de la Mobilité durable (Appels d'offres publics)", n_contracts: 13130, n_overruns: 3768, overrun_rate_pct: 28.7, total_overrun_cad: 2200504229 },
-          { buyer_name: "Centre d'acquisitions gouvernementales", n_contracts: 5780, n_overruns: 867, overrun_rate_pct: 15.0, total_overrun_cad: 1443518341 },
-        ],
       },
     };
 
@@ -678,7 +668,8 @@
       if (btn) btn.className = "bd-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white transition-colors";
     }
 
-    function renderPreRfp(data, isPreview) {
+    function renderPreRfp(data) {
+      const fr = getLang() === "fr";
       const capRows = (data.municipal_capex || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.city)} (${esc(r.province)})</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.sector)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.total_budget_cad)}</td></tr>`
       ).join("");
@@ -688,17 +679,19 @@
       const dockRows = (data.regulatory_dockets || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">#${esc(r.docket_number)} · ${esc(r.report_date)}</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3">${esc(r.proponent || "—")}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.recommendation || r.sector)}</td></tr>`
       ).join("");
-      const tag = isPreview
-        ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SNAPSHOT · Enter API key for live filters</span>'
-        : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
+      const tag = `<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>`;
+      const sumTxt = fr
+        ? `Immobilisations : ${fmtCad(data.summary?.municipal_capex_cad)} · Règlements : ${fmtCad(data.summary?.council_bylaws_cad)} · Grands projets : ${fmtCad(data.summary?.major_infra_cad)}`
+        : `Capex: ${fmtCad(data.summary?.municipal_capex_cad)} · Bylaws: ${fmtCad(data.summary?.council_bylaws_cad)} · Crown Infra: ${fmtCad(data.summary?.major_infra_cad)}`;
       document.getElementById("out-prerfp").innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">Capex: ${fmtCad(data.summary?.municipal_capex_cad)} · Bylaws: ${fmtCad(data.summary?.council_bylaws_cad)} · Crown Infra: ${fmtCad(data.summary?.major_infra_cad)}</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Municipal Multi-Year Capital Plans</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">City</th><th class="py-2 px-3">Capital Project</th><th class="py-2 px-3">Sector</th><th class="py-2 px-3">Budget</th></tr></thead><tbody>${capRows}</tbody></table></div></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Borrowing Bylaws &amp; Pre-RFP Council Approvals</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">Council Item / Bylaw</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Amount</th></tr></thead><tbody>${byRows}</tbody></table></div></div>
         ${dockRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">BAPE Regulatory &amp; Environmental Dockets</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Docket</th><th class="py-2 px-3">Project</th><th class="py-2 px-3">Proponent</th><th class="py-2 px-3">Outcome</th></tr></thead><tbody>${dockRows}</tbody></table></div></div>` : ""}`;
     }
 
-    function renderIncumbents(data, isPreview) {
+    function renderIncumbents(data, minD, maxD) {
+      const fr = getLang() === "fr";
       const rows = (data.incumbent_contracts || []).map((r) => {
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
         return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.end_date)}<div class="text-[10px] text-tertiary">in ${esc(r.days_to_expiry)}d</div></td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`;
@@ -707,14 +700,19 @@
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
         return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.expiry_date)}</td><td class="py-2.5 px-3 font-mono">${esc(r.agreement_nbr)} (${esc(r.agreement_type)})</td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.title)}</td></tr>`;
       }).join("");
-      const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SNAPSHOT (90–270d WINDOW)</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
+      const winSuffix = (minD && maxD) ? ` (${esc(minD)}–${esc(maxD)}${fr ? " j" : "d"})` : "";
+      const tag = `<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}${winSuffix}</span>`;
+      const sumTxt = fr
+        ? `Contrats : ${esc(data.summary?.dedup_incumbent_contracts ?? 0)} · Valeur : ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Offres à commandes : ${esc(data.summary?.dedup_standing_offers ?? 0)}`
+        : `Contracts: ${esc(data.summary?.dedup_incumbent_contracts ?? 0)} · Value: ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Standing offers: ${esc(data.summary?.dedup_standing_offers ?? 0)}`;
       document.getElementById("out-incumbents").innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${esc(data.summary?.dedup_incumbent_contracts)} contracts · ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · ${esc(data.summary?.dedup_standing_offers)} standing offers</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring Federal / CanadaBuys Incumbent Contracts</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Authority</th><th class="py-2 px-3">Scope</th><th class="py-2 px-3">Value</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-        ${soRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring PSPC SOSA &amp; Standing Offers</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Agreement</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Scope</th></tr></thead><tbody>${soRows}</tbody></table></div></div>` : ""}`;
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring PSPC SOSA &amp; Standing Offers</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Agreement</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Scope</th></tr></thead><tbody>${soRows}</tbody></table></div></div>`;
     }
 
-    function renderBenchmarks(data, isPreview) {
+    function renderBenchmarks(data) {
+      const fr = getLang() === "fr";
       const spRows = (data.bid_spreads || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.award_date)}<div class="text-[10px] text-tertiary">${esc(r.bidder_count)} bids</div></td><td class="py-2.5 px-3 font-medium">${esc(r.winning_supplier)} <a href="${esc(r.winner_xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${fmtCad(r.winning_amount_cad)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">+${fmtCad(r.money_left_cad)} (${Number(r.spread_pct || 0).toFixed(1)}%)</td></tr>`
       ).join("");
@@ -724,9 +722,13 @@
       const coRows = (data.contractor_overruns || []).map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name || r.contractor_name)} <a href="${esc(r.xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
-      const tag = isPreview ? '<span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px]">VERIFIED SEAO SNAPSHOT</span>' : '<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">LIVE API RESPONSE</span>';
+      const tag = `<span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>`;
+      const avgBid = data.summary?.avg_bidder_count != null ? esc(data.summary.avg_bidder_count) : "—";
+      const sumTxt = fr
+        ? `Écart laissé : ${fmtCad(data.summary?.total_money_left_cad)} · Soumissionnaires moy. : ${avgBid}`
+        : `Spread left: ${fmtCad(data.summary?.total_money_left_cad)} · Avg bidders: ${avgBid}`;
       document.getElementById("out-benchmarks").innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">Spread left: ${fmtCad(data.summary?.total_money_left_cad)} · Avg bidders: ${esc(data.summary?.avg_bidder_count)}</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody>${spRows}</tbody></table></div></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${ovRows}</tbody></table></div></div>
         ${coRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Contractor Cost-Overrun History</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Contractor</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${coRows}</tbody></table></div></div>` : ""}`;
@@ -752,8 +754,13 @@
       const q = document.getElementById("pr-q").value.trim();
       if (sec) params.set("sector", sec);
       if (q) params.set("q", q);
-      try { renderPreRfp(await authedGet("/v1/bid-desk/pre-rfp?" + params.toString()), false); }
-      catch (err) { document.getElementById("out-prerfp").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`; }
+      try {
+        const data = await authedGet("/v1/bid-desk/pre-rfp?" + params.toString());
+        bdState.prerfp = { data };
+        renderPreRfp(data);
+      } catch (err) {
+        document.getElementById("out-prerfp").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
+      }
     }
 
     async function runIncumbents(ev) {
@@ -764,8 +771,13 @@
       const q = document.getElementById("inc-q").value.trim();
       if (reg) params.set("region", reg);
       if (q) params.set("q", q);
-      try { renderIncumbents(await authedGet("/v1/bid-desk/incumbents?" + params.toString()), false); }
-      catch (err) { document.getElementById("out-incumbents").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`; }
+      try {
+        const data = await authedGet("/v1/bid-desk/incumbents?" + params.toString());
+        bdState.incumbents = { data, minD, maxD };
+        renderIncumbents(data, minD, maxD);
+      } catch (err) {
+        document.getElementById("out-incumbents").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
+      }
     }
 
     async function runBenchmarks(ev) {
@@ -775,8 +787,13 @@
       const cont = document.getElementById("bm-contractor").value.trim();
       if (buyer) params.set("buyer", buyer);
       if (cont) params.set("contractor", cont);
-      try { renderBenchmarks(await authedGet("/v1/bid-desk/benchmarks?" + params.toString()), false); }
-      catch (err) { document.getElementById("out-benchmarks").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`; }
+      try {
+        const data = await authedGet("/v1/bid-desk/benchmarks?" + params.toString());
+        bdState.benchmarks = { data };
+        renderBenchmarks(data);
+      } catch (err) {
+        document.getElementById("out-benchmarks").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
+      }
     }
 
     function refreshSpecGuardFilesUI() {
@@ -1064,12 +1081,12 @@
       window.BashoShell.registerI18n(I18N, () => {
         refreshAccountPill();
         refreshSpecGuardFilesUI();
+        if (bdState.prerfp) renderPreRfp(bdState.prerfp.data);
+        if (bdState.incumbents) renderIncumbents(bdState.incumbents.data, bdState.incumbents.minD, bdState.incumbents.maxD);
+        if (bdState.benchmarks) renderBenchmarks(bdState.benchmarks.data);
       });
       wireSpecGuardDropzones();
       refreshSpecGuardFilesUI();
-      renderPreRfp(PREVIEW_DATA.prerfp, true);
-      renderIncumbents(PREVIEW_DATA.incumbents, true);
-      renderBenchmarks(PREVIEW_DATA.benchmarks, true);
       refreshAccountPill();
       window.BashoShell.checkPostCheckoutReturn(() => refreshAccountPill());
     }
