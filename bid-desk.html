@@ -250,10 +250,11 @@
           <div id="out-benchmarks" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary" data-i18n="bd.awaiting">AWAITING QUERY</span>
-              <span class="font-mono text-xs text-secondary" data-i18n="bd.bmIdleSum">Spreads: — · Avg bidders: — · Overruns: —</span>
+              <span class="font-mono text-xs text-secondary" data-i18n="bd.bmIdleSum">Spreads: — · Avg bidders: — · Overruns: — · Benchmarks: —</span>
             </div>
             <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody></tbody></table></div></div>
             <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody></tbody></table></div></div>
+            <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary" data-i18n="bd.tblCatBench">Category / UNSPSC Benchmarks</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">City</th><th class="py-2 px-3">Category</th><th class="py-2 px-3">Tenders</th><th class="py-2 px-3">Median Bidders</th><th class="py-2 px-3">Median Spread</th><th class="py-2 px-3">Median Award</th></tr></thead><tbody></tbody></table></div></div>
           </div>
         </div>
 
@@ -444,8 +445,9 @@
         "bd.tblCapex": "Municipal Multi-Year Capital Plans",
         "bd.tblBylaws": "Borrowing Bylaws & Pre-RFP Council Signals",
         "bd.tblCrown": "Crown Infrastructure Pipeline",
+        "bd.tblCatBench": "Category / UNSPSC Benchmarks",
         "bd.incIdleSum": "Contracts: — · Value: — · Standing offers: —",
-        "bd.bmIdleSum": "Spreads: — · Avg bidders: — · Overruns: —",
+        "bd.bmIdleSum": "Spreads: — · Avg bidders: — · Overruns: — · Benchmarks: —",
         "sg.title": "Cumulative Base RFP vs. 1–5 Addenda Redline",
         "sg.ocrNotice": "Supports digital-text PDFs; scanned/image-only pages flagged automatically. Independent estimator verification against official portal documents is required prior to bid submission.",
         "sg.basePdf": "Base RFP / Spec PDF (1 file) *",
@@ -526,8 +528,9 @@
         "bd.tblCapex": "Plans d'immobilisations municipaux",
         "bd.tblBylaws": "Règlements d'emprunt et signaux municipaux Pré-AO",
         "bd.tblCrown": "Infrastructures des sociétés d'État",
+        "bd.tblCatBench": "Repères par catégorie / UNSPSC",
         "bd.incIdleSum": "Contrats : — · Valeur : — · Offres à commandes : —",
-        "bd.bmIdleSum": "Écarts : — · Soumissionnaires moy. : — · Dépassements : —",
+        "bd.bmIdleSum": "Écarts : — · Soumissionnaires moy. : — · Dépassements : — · Repères : —",
         "sg.title": "Comparatif cumulatif Devis de base vs 1–5 addendas",
         "sg.ocrNotice": "Prend en charge les PDF texte numérique ; les pages numérisées ou graphiques sont signalées automatiquement. Une vérification humaine par un estimateur qualifié demeure obligatoire avant le dépôt.",
         "sg.basePdf": "Devis / Appel d'offres de base (1 PDF) *",
@@ -959,14 +962,14 @@
       }).join("");
 
       const dockRows = dockList.map((r) =>
-        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">#${esc(r.docket_number)} · ${esc(r.report_date)}</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3">${esc(r.proponent || "—")}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.recommendation || r.sector)}</td></tr>`
+        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono whitespace-nowrap"><span class="mr-1.5 px-1.5 py-0.5 rounded bg-subtle border border-hairline text-[10px] font-semibold">BAPE</span>#${esc(r.docket_number || "—")}${r.report_date ? ` · ${esc(r.report_date)}` : ""}</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title || "—")}</td><td class="py-2.5 px-3">${esc(r.proponent || "—")}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.recommendation || r.sector || "—")}</td></tr>`
       ).join("");
 
-      const capCnt = Number(data.summary?.municipal_capex_count ?? capList.length);
-      const byCnt = Number(data.summary?.council_bylaws_count ?? byList.length);
-      const sigCnt = Number(data.summary?.council_signals_db1_count ?? sigList.length);
-      const infCnt = Number(data.summary?.major_infra_count ?? infraList.length);
-      const dockCnt = Number(data.summary?.regulatory_dockets_count ?? dockList.length);
+      const capCnt = capList.length;
+      const byCnt = byList.length;
+      const sigCnt = sigList.length;
+      const infCnt = infraList.length;
+      const dockCnt = dockList.length;
       const capCad = Number(data.summary?.municipal_capex_cad || 0) > 0 ? ` (${fmtCad(data.summary.municipal_capex_cad)})` : "";
       const byCad = Number(data.summary?.council_bylaws_cad || 0) > 0 ? ` (${fmtCad(data.summary.council_bylaws_cad)})` : "";
       const infCad = Number(data.summary?.major_infra_cad || 0) > 0 ? ` (${fmtCad(data.summary.major_infra_cad)})` : "";
@@ -986,19 +989,21 @@
 
     function renderIncumbents(data, minD, maxD) {
       const fr = getLang() === "fr";
-      const rows = (data.incumbent_contracts || []).map((r) => {
+      const incList = Array.isArray(data.incumbent_contracts) ? data.incumbent_contracts : [];
+      const soList = Array.isArray(data.standing_offers) ? data.standing_offers : [];
+      const rows = incList.map((r) => {
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
         return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.end_date)}<div class="text-[10px] text-tertiary">${fr ? "dans" : "in"} ${esc(r.days_to_expiry)}${fr ? " j" : "d"}</div></td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`;
       }).join("");
-      const soRows = (data.standing_offers || []).map((r) => {
+      const soRows = soList.map((r) => {
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
         return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.expiry_date)}</td><td class="py-2.5 px-3 font-mono">${esc(r.agreement_nbr)} (${esc(r.agreement_type)})</td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.title)}</td></tr>`;
       }).join("");
       const winSuffix = (minD !== undefined && maxD !== undefined) ? ` (${esc(minD)}–${esc(maxD)}${fr ? " j" : "d"})` : "";
       const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}${winSuffix}</span>${zeroChargeBadge(data, fr)}</div>`;
       const sumTxt = fr
-        ? `Contrats : ${esc(data.summary?.dedup_incumbent_contracts ?? (data.incumbent_contracts || []).length)} · Valeur : ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Offres à commandes : ${esc(data.summary?.dedup_standing_offers ?? (data.standing_offers || []).length)}`
-        : `Contracts: ${esc(data.summary?.dedup_incumbent_contracts ?? (data.incumbent_contracts || []).length)} · Value: ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Standing offers: ${esc(data.summary?.dedup_standing_offers ?? (data.standing_offers || []).length)}`;
+        ? `Contrats : ${incList.length} · Valeur : ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Offres à commandes : ${soList.length}`
+        : `Contracts: ${incList.length} · Value: ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Standing offers: ${soList.length}`;
       document.getElementById("out-incumbents").innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring Federal / CanadaBuys Incumbent Contracts</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Authority</th><th class="py-2 px-3">Scope</th><th class="py-2 px-3">Value</th></tr></thead><tbody>${rows || emptyTableRow(5, fr)}</tbody></table></div></div>
@@ -1010,6 +1015,7 @@
       const spList = Array.isArray(data.bid_spreads) ? data.bid_spreads : [];
       const ovList = Array.isArray(data.buyer_overruns) ? data.buyer_overruns : [];
       const coList = Array.isArray(data.contractor_overruns) ? data.contractor_overruns : [];
+      const catList = Array.isArray(data.category_benchmarks) ? data.category_benchmarks : [];
       const spRows = spList.map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.award_date)}<div class="text-[10px] text-tertiary">${esc(r.bidder_count)} bids</div></td><td class="py-2.5 px-3 font-medium">${esc(r.winning_supplier)} <a href="${esc(r.winner_xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${fmtCad(r.winning_amount_cad)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">+${fmtCad(r.money_left_cad)} (${Number(r.spread_pct || 0).toFixed(1)}%)</td></tr>`
       ).join("");
@@ -1019,20 +1025,28 @@
       const coRows = coList.map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name || r.contractor_name)} <a href="${esc(r.xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
-      const spCnt = Number(data.summary?.bid_spreads_returned ?? spList.length);
-      const ovCnt = Number(data.summary?.buyer_overrun_profiles ?? ovList.length);
-      const coCnt = Number(data.summary?.contractor_overrun_profiles ?? coList.length);
+      const catRows = catList.map((r) => {
+        const medBid = r.median_bidder_count != null ? Number(r.median_bidder_count).toFixed(1) : "—";
+        const medSp = r.median_spread_pct != null ? `${Number(r.median_spread_pct).toFixed(1)}%` : "—";
+        const lastDt = r.last_award_date ? `<div class="text-[10px] text-tertiary">${esc(String(r.last_award_date).slice(0, 10))}</div>` : "";
+        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.city || "—")}</td><td class="py-2.5 px-3 font-medium">${esc(r.procurement_category || "—")}</td><td class="py-2.5 px-3 font-mono">${esc(r.tender_count ?? 0)}${lastDt}</td><td class="py-2.5 px-3 font-mono">${medBid}</td><td class="py-2.5 px-3 font-mono font-semibold accent-text">${medSp}</td><td class="py-2.5 px-3 font-mono font-bold">${fmtCad(r.median_award_cad)}</td></tr>`;
+      }).join("");
+      const spCnt = spList.length;
+      const ovCnt = ovList.length;
+      const coCnt = coList.length;
+      const catCnt = catList.length;
       const leftCad = Number(data.summary?.total_money_left_cad || 0) > 0 ? ` (${fmtCad(data.summary.total_money_left_cad)})` : "";
       const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>${zeroChargeBadge(data, fr)}</div>`;
       const avgBid = spCnt > 0 && data.summary?.avg_bidder_count != null ? esc(data.summary.avg_bidder_count) : "—";
       const sumTxt = fr
-        ? `Écarts : ${spCnt}${leftCad} · Soumissionnaires moy. : ${avgBid} · Dépassements : ${ovCnt + coCnt}`
-        : `Spreads: ${spCnt}${leftCad} · Avg bidders: ${avgBid} · Overruns: ${ovCnt + coCnt}`;
+        ? `Écarts : ${spCnt}${leftCad} · Soumissionnaires moy. : ${avgBid} · Dépassements : ${ovCnt + coCnt} · Repères : ${catCnt}`
+        : `Spreads: ${spCnt}${leftCad} · Avg bidders: ${avgBid} · Overruns: ${ovCnt + coCnt} · Benchmarks: ${catCnt}`;
       document.getElementById("out-benchmarks").innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody>${spRows || emptyTableRow(5, fr)}</tbody></table></div></div>
         <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${ovRows || emptyTableRow(4, fr)}</tbody></table></div></div>
-        ${coRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Contractor Cost-Overrun History</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Contractor</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${coRows}</tbody></table></div></div>` : ""}`;
+        ${coRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Contractor Cost-Overrun History</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Contractor</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${coRows}</tbody></table></div></div>` : ""}
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">${esc(I18N[fr ? "fr" : "en"]["bd.tblCatBench"])}</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">${fr ? "Ville" : "City"}</th><th class="py-2 px-3">${fr ? "Catégorie" : "Category"}</th><th class="py-2 px-3">${fr ? "Appels d'offres" : "Tenders"}</th><th class="py-2 px-3">${fr ? "Soum. méd." : "Median Bidders"}</th><th class="py-2 px-3">${fr ? "Écart méd." : "Median Spread"}</th><th class="py-2 px-3">${fr ? "Attribution méd." : "Median Award"}</th></tr></thead><tbody>${catRows || emptyTableRow(6, fr)}</tbody></table></div></div>`;
     }
 
     async function authedGet(pathWithQuery) {
@@ -1066,7 +1080,7 @@
       const params = buildPreRfpParams();
       try {
         const data = await authedGet("/v1/bid-desk/pre-rfp?" + params.toString());
-        if (!Array.isArray(data.municipal_capex) && !Array.isArray(data.council_signals_db3) && !Array.isArray(data.council_signals_db1) && !Array.isArray(data.major_infra_pipeline)) {
+        if (!Array.isArray(data.municipal_capex) && !Array.isArray(data.council_signals_db3) && !Array.isArray(data.council_signals_db1) && !Array.isArray(data.major_infra_pipeline) && !Array.isArray(data.regulatory_dockets)) {
           throw new Error(getLang() === "fr" ? "Réponse Pré-AO incomplète." : "Incomplete Pre-RFP response payload.");
         }
         bdState.prerfp = { data };
@@ -1102,7 +1116,7 @@
       const params = buildBenchmarksParams();
       try {
         const data = await authedGet("/v1/bid-desk/benchmarks?" + params.toString());
-        if (!Array.isArray(data.bid_spreads) && !Array.isArray(data.buyer_overruns) && !Array.isArray(data.contractor_overruns)) {
+        if (!Array.isArray(data.bid_spreads) && !Array.isArray(data.buyer_overruns) && !Array.isArray(data.contractor_overruns) && !Array.isArray(data.category_benchmarks)) {
           throw new Error(getLang() === "fr" ? "Réponse écarts SEAO incomplète." : "Incomplete SEAO Benchmarks response payload.");
         }
         bdState.benchmarks = { data };
