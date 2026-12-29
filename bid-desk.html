@@ -155,10 +155,11 @@
             <div id="out-prerfp" class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary" data-i18n="bd.awaiting">AWAITING QUERY</span>
-                <span class="font-mono text-xs text-secondary" data-i18n="bd.preIdleSum">Capex: — · Bylaws: — · Crown Infra: —</span>
+                <span class="font-mono text-xs text-secondary" data-i18n="bd.preIdleSum">Capex: — · Bylaws &amp; Signals: — · Crown Infra: —</span>
               </div>
-              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Municipal Multi-Year Capital Plans</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">City</th><th class="py-2 px-3">Capital Project</th><th class="py-2 px-3">Sector</th><th class="py-2 px-3">Budget</th></tr></thead><tbody></tbody></table></div></div>
-              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Borrowing Bylaws &amp; Pre-RFP Council Approvals</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">Council Item / Bylaw</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Amount</th></tr></thead><tbody></tbody></table></div></div>
+              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary" data-i18n="bd.tblCapex">Municipal Multi-Year Capital Plans</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">City</th><th class="py-2 px-3">Capital Project</th><th class="py-2 px-3">Sector</th><th class="py-2 px-3">Budget</th></tr></thead><tbody></tbody></table></div></div>
+              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary" data-i18n="bd.tblBylaws">Borrowing Bylaws &amp; Pre-RFP Council Signals</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">Municipality / Council Item</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Amount / Value</th></tr></thead><tbody></tbody></table></div></div>
+              <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary" data-i18n="bd.tblCrown">Crown Infrastructure Pipeline</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Authority</th><th class="py-2 px-3">Project</th><th class="py-2 px-3">Sector / Phase</th><th class="py-2 px-3">Est. Cost / Band</th></tr></thead><tbody></tbody></table></div></div>
             </div>
           </div>
 
@@ -249,7 +250,7 @@
           <div id="out-benchmarks" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-subtle border border-hairline font-mono text-[10px] text-secondary" data-i18n="bd.awaiting">AWAITING QUERY</span>
-              <span class="font-mono text-xs text-secondary" data-i18n="bd.bmIdleSum">Spread left: — · Avg bidders: —</span>
+              <span class="font-mono text-xs text-secondary" data-i18n="bd.bmIdleSum">Spreads: — · Avg bidders: — · Overruns: —</span>
             </div>
             <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody></tbody></table></div></div>
             <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody></tbody></table></div></div>
@@ -439,9 +440,12 @@
         "btn.queryInc": "Scan Incumbents ($0.25)",
         "btn.queryBench": "Run Spread Intel ($0.25)",
         "bd.awaiting": "AWAITING QUERY",
-        "bd.preIdleSum": "Capex: — · Bylaws: — · Crown Infra: —",
+        "bd.preIdleSum": "Capex: — · Bylaws & Signals: — · Crown Infra: —",
+        "bd.tblCapex": "Municipal Multi-Year Capital Plans",
+        "bd.tblBylaws": "Borrowing Bylaws & Pre-RFP Council Signals",
+        "bd.tblCrown": "Crown Infrastructure Pipeline",
         "bd.incIdleSum": "Contracts: — · Value: — · Standing offers: —",
-        "bd.bmIdleSum": "Spread left: — · Avg bidders: —",
+        "bd.bmIdleSum": "Spreads: — · Avg bidders: — · Overruns: —",
         "sg.title": "Cumulative Base RFP vs. 1–5 Addenda Redline",
         "sg.ocrNotice": "Supports digital-text PDFs; scanned/image-only pages flagged automatically. Independent estimator verification against official portal documents is required prior to bid submission.",
         "sg.basePdf": "Base RFP / Spec PDF (1 file) *",
@@ -518,9 +522,12 @@
         "btn.queryInc": "Analyser titulaires (0,25 $)",
         "btn.queryBench": "Analyser écarts SEAO (0,25 $)",
         "bd.awaiting": "EN ATTENTE",
-        "bd.preIdleSum": "Immobilisations : — · Règlements : — · Grands projets : —",
+        "bd.preIdleSum": "Immobilisations : — · Règlements et signaux : — · Sociétés d'État : —",
+        "bd.tblCapex": "Plans d'immobilisations municipaux",
+        "bd.tblBylaws": "Règlements d'emprunt et signaux municipaux Pré-AO",
+        "bd.tblCrown": "Infrastructures des sociétés d'État",
         "bd.incIdleSum": "Contrats : — · Valeur : — · Offres à commandes : —",
-        "bd.bmIdleSum": "Écart laissé : — · Soumissionnaires moy. : —",
+        "bd.bmIdleSum": "Écarts : — · Soumissionnaires moy. : — · Dépassements : —",
         "sg.title": "Comparatif cumulatif Devis de base vs 1–5 addendas",
         "sg.ocrNotice": "Prend en charge les PDF texte numérique ; les pages numérisées ou graphiques sont signalées automatiquement. Une vérification humaine par un estimateur qualifié demeure obligatoire avant le dépôt.",
         "sg.basePdf": "Devis / Appel d'offres de base (1 PDF) *",
@@ -898,33 +905,90 @@
       return `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-semibold">${fr ? "0 résultat — 0,00 $ facturé" : "0 matches — $0.00 charged"}</span>`;
     }
 
+    function emptyTableRow(colspan, fr) {
+      return `<tr class="border-t border-hairline"><td colspan="${colspan}" class="py-3 px-3 text-center font-mono text-[11px] text-tertiary">${fr ? "Aucun résultat dans cette section pour ces filtres." : "No matching rows in this section for these filters."}</td></tr>`;
+    }
+
+    function renderPanelError(targetId, errMsg) {
+      const fr = getLang() === "fr";
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-red-500/15 border border-red-500/35 text-red-700 dark:text-red-300 font-mono text-[10px] font-semibold">${fr ? "ERREUR" : "ERROR"}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(errMsg || (fr ? "Erreur inattendue lors de la requête API." : "Unexpected error while querying the API."))}</div>`;
+    }
+
     function renderPreRfp(data) {
       const fr = getLang() === "fr";
-      const capRows = (data.municipal_capex || []).map((r) =>
+      const capList = Array.isArray(data.municipal_capex) ? data.municipal_capex : [];
+      const byList = Array.isArray(data.council_signals_db3) ? data.council_signals_db3 : [];
+      const sigList = Array.isArray(data.council_signals_db1) ? data.council_signals_db1 : [];
+      const infraList = Array.isArray(data.major_infra_pipeline)
+        ? data.major_infra_pipeline
+        : Array.isArray(data.crown_infra)
+          ? data.crown_infra
+          : Array.isArray(data.major_infra)
+            ? data.major_infra
+            : [];
+      const dockList = Array.isArray(data.regulatory_dockets) ? data.regulatory_dockets : [];
+
+      const capRows = capList.map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.city)} (${esc(r.province)})</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.sector)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.total_budget_cad)}</td></tr>`
       ).join("");
-      const byRows = (data.council_signals_db3 || []).map((r) =>
-        `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.decision_date)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono">${esc(r.signal_type)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`
-      ).join("");
-      const dockRows = (data.regulatory_dockets || []).map((r) =>
+
+      const byRows = [
+        ...byList.map((r) =>
+          `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono whitespace-nowrap">${esc(r.decision_date || "—")}</td><td class="py-2.5 px-3"><span class="font-medium">${esc(r.city || "")}${r.province ? ` (${esc(r.province)})` : ""}</span>${r.city ? " — " : ""}${esc(r.title)}</td><td class="py-2.5 px-3 font-mono text-[11px]">${esc(r.signal_type || "BYLAW")}</td><td class="py-2.5 px-3 font-mono font-bold accent-text whitespace-nowrap">${fmtCad(r.amount_cad)}</td></tr>`
+        ),
+        ...sigList.map((r) => {
+          const snippet = fr ? (r.summary_fr || r.summary_en || "") : (r.summary_en || r.summary_fr || "");
+          const scoreBadge = Number(r.score || 0) > 0 ? `<div class="text-[10px] text-tertiary">${esc(r.score)}/10</div>` : "";
+          const xray = r.xray_url ? ` <a href="${esc(r.xray_url)}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a>` : "";
+          return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono whitespace-nowrap">${esc(r.meeting_date || "—")}${scoreBadge}</td><td class="py-2.5 px-3"><div class="font-medium">${esc(r.municipality || "—")} — ${esc(r.project_title)}${xray}</div>${snippet ? `<div class="text-[11px] text-secondary mt-0.5 line-clamp-2">${esc(snippet)}</div>` : ""}</td><td class="py-2.5 px-3 font-mono text-[11px]">${esc(r.signal_type || "SIGNAL")}</td><td class="py-2.5 px-3 font-mono font-semibold accent-text">${esc(r.estimated_value_cad || "—")}</td></tr>`;
+        }),
+      ].join("");
+
+      const infraRows = infraList.map((r) => {
+        const loc = [r.region_or_city, r.province].filter(Boolean).join(", ");
+        const costTxt = Number(r.estimated_cost_cad || 0) > 0 ? fmtCad(r.estimated_cost_cad) : esc(r.cost_band_label || "—");
+        const targetHint = r.target_rfq_or_inservice ? `<div class="text-[10px] text-tertiary mt-0.5">${esc(r.target_rfq_or_inservice)}</div>` : "";
+        const xray = r.xray_url ? ` <a href="${esc(r.xray_url)}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a>` : "";
+        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono"><div class="font-semibold">${esc(r.authority || r.source || "—")}</div>${loc ? `<div class="text-[10px] text-tertiary">${esc(loc)}</div>` : ""}</td><td class="py-2.5 px-3 font-medium">${esc(r.project_name || r.project_title || "—")}${xray}${targetHint}</td><td class="py-2.5 px-3 font-mono text-[11px]">${esc(r.sector || "—")}${r.phase ? `<div class="text-[10px] text-tertiary">${esc(r.phase)}</div>` : ""}</td><td class="py-2.5 px-3 font-mono font-bold accent-text whitespace-nowrap">${costTxt}</td></tr>`;
+      }).join("");
+
+      const dockRows = dockList.map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">#${esc(r.docket_number)} · ${esc(r.report_date)}</td><td class="py-2.5 px-3 font-medium">${esc(r.project_title)}</td><td class="py-2.5 px-3">${esc(r.proponent || "—")}</td><td class="py-2.5 px-3 font-mono text-xs">${esc(r.recommendation || r.sector)}</td></tr>`
       ).join("");
+
+      const capCnt = Number(data.summary?.municipal_capex_count ?? capList.length);
+      const byCnt = Number(data.summary?.council_bylaws_count ?? byList.length);
+      const sigCnt = Number(data.summary?.council_signals_db1_count ?? sigList.length);
+      const infCnt = Number(data.summary?.major_infra_count ?? infraList.length);
+      const dockCnt = Number(data.summary?.regulatory_dockets_count ?? dockList.length);
+      const capCad = Number(data.summary?.municipal_capex_cad || 0) > 0 ? ` (${fmtCad(data.summary.municipal_capex_cad)})` : "";
+      const byCad = Number(data.summary?.council_bylaws_cad || 0) > 0 ? ` (${fmtCad(data.summary.council_bylaws_cad)})` : "";
+      const infCad = Number(data.summary?.major_infra_cad || 0) > 0 ? ` (${fmtCad(data.summary.major_infra_cad)})` : "";
+
       const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>${zeroChargeBadge(data, fr)}</div>`;
       const sumTxt = fr
-        ? `Immobilisations : ${fmtCad(data.summary?.municipal_capex_cad)} · Règlements : ${fmtCad(data.summary?.council_bylaws_cad)} · Grands projets : ${fmtCad(data.summary?.major_infra_cad)}`
-        : `Capex: ${fmtCad(data.summary?.municipal_capex_cad)} · Bylaws: ${fmtCad(data.summary?.council_bylaws_cad)} · Crown Infra: ${fmtCad(data.summary?.major_infra_cad)}`;
+        ? `Immobilisations : ${capCnt}${capCad} · Règlements et signaux : ${byCnt + sigCnt}${byCad} · Sociétés d'État : ${infCnt}${infCad}${dockCnt ? ` · Dossiers : ${dockCnt}` : ""}`
+        : `Capex: ${capCnt}${capCad} · Bylaws & Signals: ${byCnt + sigCnt}${byCad} · Crown Infra: ${infCnt}${infCad}${dockCnt ? ` · Dockets: ${dockCnt}` : ""}`;
+
       document.getElementById("out-prerfp").innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
-        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Municipal Multi-Year Capital Plans</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">City</th><th class="py-2 px-3">Capital Project</th><th class="py-2 px-3">Sector</th><th class="py-2 px-3">Budget</th></tr></thead><tbody>${capRows}</tbody></table></div></div>
-        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Borrowing Bylaws &amp; Pre-RFP Council Approvals</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">Council Item / Bylaw</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Amount</th></tr></thead><tbody>${byRows}</tbody></table></div></div>
-        ${dockRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">BAPE Regulatory &amp; Environmental Dockets</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Docket</th><th class="py-2 px-3">Project</th><th class="py-2 px-3">Proponent</th><th class="py-2 px-3">Outcome</th></tr></thead><tbody>${dockRows}</tbody></table></div></div>` : ""}`;
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">${esc(I18N[fr ? "fr" : "en"]["bd.tblCapex"])}</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">${fr ? "Ville" : "City"}</th><th class="py-2 px-3">${fr ? "Projet d'immobilisation" : "Capital Project"}</th><th class="py-2 px-3">${fr ? "Secteur" : "Sector"}</th><th class="py-2 px-3">${fr ? "Budget" : "Budget"}</th></tr></thead><tbody>${capRows || emptyTableRow(4, fr)}</tbody></table></div></div>
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">${esc(I18N[fr ? "fr" : "en"]["bd.tblBylaws"])}</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">${fr ? "Municipalité / Dossier" : "Municipality / Council Item"}</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">${fr ? "Montant / Valeur" : "Amount / Value"}</th></tr></thead><tbody>${byRows || emptyTableRow(4, fr)}</tbody></table></div></div>
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">${esc(I18N[fr ? "fr" : "en"]["bd.tblCrown"])}</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">${fr ? "Autorité" : "Authority"}</th><th class="py-2 px-3">${fr ? "Projet" : "Project"}</th><th class="py-2 px-3">${fr ? "Secteur / Phase" : "Sector / Phase"}</th><th class="py-2 px-3">${fr ? "Coût est. / Tranche" : "Est. Cost / Band"}</th></tr></thead><tbody>${infraRows || emptyTableRow(4, fr)}</tbody></table></div></div>
+        ${dockRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">${fr ? "Dossiers réglementaires et environnementaux (BAPE)" : "BAPE Regulatory & Environmental Dockets"}</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">${fr ? "Dossier" : "Docket"}</th><th class="py-2 px-3">${fr ? "Projet" : "Project"}</th><th class="py-2 px-3">${fr ? "Promoteur" : "Proponent"}</th><th class="py-2 px-3">${fr ? "Avis" : "Outcome"}</th></tr></thead><tbody>${dockRows}</tbody></table></div></div>` : ""}`;
     }
 
     function renderIncumbents(data, minD, maxD) {
       const fr = getLang() === "fr";
       const rows = (data.incumbent_contracts || []).map((r) => {
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
-        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.end_date)}<div class="text-[10px] text-tertiary">in ${esc(r.days_to_expiry)}d</div></td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`;
+        return `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.end_date)}<div class="text-[10px] text-tertiary">${fr ? "dans" : "in"} ${esc(r.days_to_expiry)}${fr ? " j" : "d"}</div></td><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name)}${lob} <a href="${esc(r.xray_url || "/xray.html")}" class="ml-1 font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3">${esc(r.title)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">${fmtCad(r.amount_cad)}</td></tr>`;
       }).join("");
       const soRows = (data.standing_offers || []).map((r) => {
         const lob = r.active_lobby_files > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${r.active_lobby_files} LOBBY</span>` : "";
@@ -933,34 +997,41 @@
       const winSuffix = (minD !== undefined && maxD !== undefined) ? ` (${esc(minD)}–${esc(maxD)}${fr ? " j" : "d"})` : "";
       const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}${winSuffix}</span>${zeroChargeBadge(data, fr)}</div>`;
       const sumTxt = fr
-        ? `Contrats : ${esc(data.summary?.dedup_incumbent_contracts ?? 0)} · Valeur : ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Offres à commandes : ${esc(data.summary?.dedup_standing_offers ?? 0)}`
-        : `Contracts: ${esc(data.summary?.dedup_incumbent_contracts ?? 0)} · Value: ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Standing offers: ${esc(data.summary?.dedup_standing_offers ?? 0)}`;
+        ? `Contrats : ${esc(data.summary?.dedup_incumbent_contracts ?? (data.incumbent_contracts || []).length)} · Valeur : ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Offres à commandes : ${esc(data.summary?.dedup_standing_offers ?? (data.standing_offers || []).length)}`
+        : `Contracts: ${esc(data.summary?.dedup_incumbent_contracts ?? (data.incumbent_contracts || []).length)} · Value: ${fmtCad(data.summary?.dedup_incumbent_value_cad)} · Standing offers: ${esc(data.summary?.dedup_standing_offers ?? (data.standing_offers || []).length)}`;
       document.getElementById("out-incumbents").innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
-        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring Federal / CanadaBuys Incumbent Contracts</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Authority</th><th class="py-2 px-3">Scope</th><th class="py-2 px-3">Value</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring PSPC SOSA &amp; Standing Offers</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Agreement</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Scope</th></tr></thead><tbody>${soRows}</tbody></table></div></div>`;
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring Federal / CanadaBuys Incumbent Contracts</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Authority</th><th class="py-2 px-3">Scope</th><th class="py-2 px-3">Value</th></tr></thead><tbody>${rows || emptyTableRow(5, fr)}</tbody></table></div></div>
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Expiring PSPC SOSA &amp; Standing Offers</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Expiry</th><th class="py-2 px-3">Agreement</th><th class="py-2 px-3">Incumbent + Lobbying</th><th class="py-2 px-3">Scope</th></tr></thead><tbody>${soRows || emptyTableRow(4, fr)}</tbody></table></div></div>`;
     }
 
     function renderBenchmarks(data) {
       const fr = getLang() === "fr";
-      const spRows = (data.bid_spreads || []).map((r) =>
+      const spList = Array.isArray(data.bid_spreads) ? data.bid_spreads : [];
+      const ovList = Array.isArray(data.buyer_overruns) ? data.buyer_overruns : [];
+      const coList = Array.isArray(data.contractor_overruns) ? data.contractor_overruns : [];
+      const spRows = spList.map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-mono">${esc(r.award_date)}<div class="text-[10px] text-tertiary">${esc(r.bidder_count)} bids</div></td><td class="py-2.5 px-3 font-medium">${esc(r.winning_supplier)} <a href="${esc(r.winner_xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${fmtCad(r.winning_amount_cad)}</td><td class="py-2.5 px-3 font-mono font-bold accent-text">+${fmtCad(r.money_left_cad)} (${Number(r.spread_pct || 0).toFixed(1)}%)</td></tr>`
       ).join("");
-      const ovRows = (data.buyer_overruns || []).map((r) =>
+      const ovRows = ovList.map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.buyer_name)}</td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
-      const coRows = (data.contractor_overruns || []).map((r) =>
+      const coRows = coList.map((r) =>
         `<tr class="border-t border-hairline"><td class="py-2.5 px-3 font-medium">${esc(r.supplier_name || r.contractor_name)} <a href="${esc(r.xray_url || "/xray.html")}" class="font-mono text-[10px] accent-text underline">X-Ray↗</a></td><td class="py-2.5 px-3 font-mono">${esc(r.n_overruns)} / ${esc(r.n_contracts)}</td><td class="py-2.5 px-3 font-mono">${Number(r.overrun_rate_pct || 0).toFixed(1)}%</td><td class="py-2.5 px-3 font-mono font-bold text-amber-700 dark:text-amber-300">${fmtCad(r.total_overrun_cad)}</td></tr>`
       ).join("");
+      const spCnt = Number(data.summary?.bid_spreads_returned ?? spList.length);
+      const ovCnt = Number(data.summary?.buyer_overrun_profiles ?? ovList.length);
+      const coCnt = Number(data.summary?.contractor_overrun_profiles ?? coList.length);
+      const leftCad = Number(data.summary?.total_money_left_cad || 0) > 0 ? ` (${fmtCad(data.summary.total_money_left_cad)})` : "";
       const tag = `<div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded badge-active font-mono text-[10px]">${fr ? "RÉPONSE API EN DIRECT" : "LIVE API RESPONSE"}</span>${zeroChargeBadge(data, fr)}</div>`;
-      const avgBid = data.summary?.avg_bidder_count != null ? esc(data.summary.avg_bidder_count) : "—";
+      const avgBid = spCnt > 0 && data.summary?.avg_bidder_count != null ? esc(data.summary.avg_bidder_count) : "—";
       const sumTxt = fr
-        ? `Écart laissé : ${fmtCad(data.summary?.total_money_left_cad)} · Soumissionnaires moy. : ${avgBid}`
-        : `Spread left: ${fmtCad(data.summary?.total_money_left_cad)} · Avg bidders: ${avgBid}`;
+        ? `Écarts : ${spCnt}${leftCad} · Soumissionnaires moy. : ${avgBid} · Dépassements : ${ovCnt + coCnt}`
+        : `Spreads: ${spCnt}${leftCad} · Avg bidders: ${avgBid} · Overruns: ${ovCnt + coCnt}`;
       document.getElementById("out-benchmarks").innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">${tag}<span class="font-mono text-xs text-secondary">${sumTxt}</span></div>
-        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody>${spRows}</tbody></table></div></div>
-        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${ovRows}</tbody></table></div></div>
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">SEAO #1 vs #2 Bid Spreads</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Award</th><th class="py-2 px-3">Winner</th><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">#1 Bid</th><th class="py-2 px-3">Spread (#2 − #1)</th></tr></thead><tbody>${spRows || emptyTableRow(5, fr)}</tbody></table></div></div>
+        <div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Buyer Cost-Overrun Profiles (Deduplicated)</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Buyer</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${ovRows || emptyTableRow(4, fr)}</tbody></table></div></div>
         ${coRows ? `<div class="surface-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-hairline font-semibold text-xs uppercase font-mono text-secondary">Contractor Cost-Overrun History</div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-subtle font-mono text-[10px] uppercase text-secondary"><tr><th class="py-2 px-3">Contractor</th><th class="py-2 px-3">Overrun / Total</th><th class="py-2 px-3">Rate</th><th class="py-2 px-3">Cumulative Overrun</th></tr></thead><tbody>${coRows}</tbody></table></div></div>` : ""}`;
     }
 
@@ -971,8 +1042,17 @@
         throw new Error(getLang() === "fr" ? "Saisissez votre clé API bsh_... ci-dessus pour exécuter une requête filtrée en direct." : "Enter your bsh_... API key above to run a live filtered query.");
       }
       const resp = await fetch(API_BASE + pathWithQuery, { headers: { Authorization: "Bearer " + key } });
-      const json = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(json.error || ("HTTP " + resp.status));
+      let json = null;
+      try {
+        json = await resp.json();
+      } catch (e) {
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        throw new Error(getLang() === "fr" ? "Réponse JSON invalide de l'API." : "Invalid JSON response from API.");
+      }
+      if (!resp.ok) throw new Error((json && json.error) || ("HTTP " + resp.status));
+      if (!json || typeof json !== "object" || Array.isArray(json)) {
+        throw new Error(getLang() === "fr" ? "Format de réponse API inattendu." : "Unexpected API response format.");
+      }
       if (window.BashoShell && typeof window.BashoShell.refreshAccountPill === "function") {
         window.BashoShell.refreshAccountPill();
       } else {
@@ -986,13 +1066,16 @@
       const params = buildPreRfpParams();
       try {
         const data = await authedGet("/v1/bid-desk/pre-rfp?" + params.toString());
+        if (!Array.isArray(data.municipal_capex) && !Array.isArray(data.council_signals_db3) && !Array.isArray(data.council_signals_db1) && !Array.isArray(data.major_infra_pipeline)) {
+          throw new Error(getLang() === "fr" ? "Réponse Pré-AO incomplète." : "Incomplete Pre-RFP response payload.");
+        }
         bdState.prerfp = { data };
         renderPreRfp(data);
-        if (data && data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
+        if (data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
           window.BashoShell.refreshAccountPill();
         }
       } catch (err) {
-        document.getElementById("out-prerfp").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
+        renderPanelError("out-prerfp", err?.message || String(err));
       }
     }
 
@@ -1001,13 +1084,16 @@
       const { params, minD, maxD } = buildIncumbentsParams();
       try {
         const data = await authedGet("/v1/bid-desk/incumbents?" + params.toString());
+        if (!Array.isArray(data.incumbent_contracts) && !Array.isArray(data.standing_offers)) {
+          throw new Error(getLang() === "fr" ? "Réponse titulaires incomplète." : "Incomplete Incumbents response payload.");
+        }
         bdState.incumbents = { data, minD, maxD };
         renderIncumbents(data, minD, maxD);
-        if (data && data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
+        if (data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
           window.BashoShell.refreshAccountPill();
         }
       } catch (err) {
-        document.getElementById("out-incumbents").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
+        renderPanelError("out-incumbents", err?.message || String(err));
       }
     }
 
@@ -1016,13 +1102,16 @@
       const params = buildBenchmarksParams();
       try {
         const data = await authedGet("/v1/bid-desk/benchmarks?" + params.toString());
+        if (!Array.isArray(data.bid_spreads) && !Array.isArray(data.buyer_overruns) && !Array.isArray(data.contractor_overruns)) {
+          throw new Error(getLang() === "fr" ? "Réponse écarts SEAO incomplète." : "Incomplete SEAO Benchmarks response payload.");
+        }
         bdState.benchmarks = { data };
         renderBenchmarks(data);
-        if (data && data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
+        if (data.zero_match_no_charge && window.BashoShell?.refreshAccountPill) {
           window.BashoShell.refreshAccountPill();
         }
       } catch (err) {
-        document.getElementById("out-benchmarks").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">${esc(err.message)}</div>`;
+        renderPanelError("out-benchmarks", err?.message || String(err));
       }
     }
 
