@@ -56,8 +56,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261229c" />
+  <link rel="stylesheet" href="/assets/site.css?v=2027a" />
   <script src="/assets/shell.js" defer></script>
+  <script src="/assets/motion.js?v=2027a" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 site-header border-b border-hairline">
@@ -87,9 +88,9 @@
       </nav>
 
       <div class="site-header-actions">
-        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
-          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
-          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
+        <div class="lang-switch font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" aria-pressed="true" class="lang-btn is-active px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" aria-pressed="false" class="lang-btn px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
         </div>
         <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -100,77 +101,261 @@
   </header>
 
   <main class="flex-1">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-14">
-      <div class="max-w-3xl space-y-5">
-        <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="home.eyebrow">Canadian Public-Record Intelligence</p>
-        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]" data-i18n="home.h1">
-          Vet any Canadian vendor, contractor, or supplier across 36 official registries in 10 seconds.
-        </h1>
-        <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="home.sub">
-          Bashō indexes federal, provincial, and municipal public records into verifiable vendor dossiers, pre-tender bid benchmarks, and developer-ready APIs.
-        </p>
-        <form action="/xray.html" method="GET" class="pt-1 flex flex-col sm:flex-row gap-2.5 max-w-2xl" role="search">
-          <input name="q" type="text" required minlength="2" data-i18n-placeholder="home.searchPh" placeholder="Company name, 10-digit Quebec NEQ, or 9-digit BN..." class="flex-1 rounded-xl px-4 py-3 text-sm bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
-          <button type="submit" class="px-6 py-3 rounded-xl text-sm font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors whitespace-nowrap" data-i18n="home.searchBtn">Run Free X-Ray &rarr;</button>
-        </form>
-      </div>
+    <!-- HERO + INTERACTIVE ARCHITECTURE PREVIEW -->
+    <section class="hero-atmosphere border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-12 sm:pb-16 space-y-10">
+        <div class="hero-split">
+          <!-- Editorial Left Column -->
+          <div class="space-y-5">
+            <div class="hero-eyebrow-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="home.eyebrow">Canadian Public-Record Intelligence</p>
+            </div>
 
-      <!-- Quiet Proof Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-12">
-        <div class="surface-card rounded-xl p-4 sm:p-5">
-          <div class="font-mono text-2xl font-bold tracking-tight" data-i18n="proof.entitiesVal">244K+</div>
-          <div class="text-xs text-secondary mt-1" data-i18n="proof.entitiesLbl">Canadian entities indexed</div>
+            <h1 class="hero-title-2027" data-i18n="home.h1">
+              Vet any Canadian vendor, contractor, or supplier across 36 official registries in 10 seconds.
+            </h1>
+
+            <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="home.sub">
+              Bashō indexes federal, provincial, and municipal public records into verifiable vendor dossiers, pre-tender bid benchmarks, and developer-ready APIs.
+            </p>
+
+            <form action="/xray.html" method="GET" class="hero-command-form max-w-2xl" role="search">
+              <input name="q" type="text" required minlength="2" data-i18n-placeholder="home.searchPh" placeholder="Company name, 10-digit Quebec NEQ, or 9-digit BN..." class="flex-1 px-3.5 py-2.5 text-sm focus:outline-none" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white whitespace-nowrap" data-i18n="home.searchBtn">Run Free X-Ray &rarr;</button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span class="text-tertiary" data-i18n="home.tryLabel">Instant preview:</span>
+              <a href="/xray.html?q=Pomerleau" class="reg-chip">Pomerleau</a>
+              <a href="/xray.html?q=Suncor%20Energy" class="reg-chip">Suncor Energy</a>
+              <a href="/xray.html?q=Hydro-Qu%C3%A9bec" class="reg-chip">Hydro-Québec</a>
+            </div>
+          </div>
+
+          <!-- Interactive Architecture Preview Right Column -->
+          <div class="arch-panel">
+            <div class="arch-panel-head font-mono text-[10px] uppercase tracking-wider">
+              <div class="flex items-center gap-2">
+                <span class="arch-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="text-secondary font-semibold" data-i18n="arch.head">Verification Pipeline</span>
+              </div>
+              <span class="live-badge px-2 py-0.5 rounded-full badge-active font-semibold text-[10px]">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>api.basho.ca</span>
+              </span>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+              <div class="arch-stage-flow font-mono">
+                <div class="arch-stage">
+                  <div class="text-[10px] accent-text font-bold">01</div>
+                  <div class="text-[11px] font-semibold mt-0.5" data-i18n="arch.s1Title">Resolve ID</div>
+                  <div class="text-[10px] text-tertiary mt-0.5" data-i18n="arch.s1Sub">REQ · NEQ · BN9</div>
+                </div>
+                <div class="arch-stage">
+                  <div class="text-[10px] accent-text font-bold">02</div>
+                  <div class="text-[11px] font-semibold mt-0.5" data-i18n="arch.s2Title">36 Checks</div>
+                  <div class="text-[10px] text-tertiary mt-0.5" data-i18n="arch.s2Sub">Whole-token match</div>
+                </div>
+                <div class="arch-stage">
+                  <div class="text-[10px] accent-text font-bold">03</div>
+                  <div class="text-[11px] font-semibold mt-0.5" data-i18n="arch.s3Title">Audit Output</div>
+                  <div class="text-[10px] text-tertiary mt-0.5" data-i18n="arch.s3Sub">PDF · JSON · MCP</div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="tab-rail w-full font-mono text-[11px]" role="tablist" aria-label="Registry clusters">
+                  <button type="button" role="tab" aria-selected="true" data-arch-tab="quebec" onclick="switchArchTab('quebec')" class="arch-tab flex-1 px-2.5 py-1.5 rounded-lg font-semibold bg-[#2E8B57] text-white" data-i18n="arch.tQc">Québec</button>
+                  <button type="button" role="tab" aria-selected="false" data-arch-tab="federal" onclick="switchArchTab('federal')" class="arch-tab flex-1 px-2.5 py-1.5 rounded-lg font-medium text-secondary" data-i18n="arch.tFed">Federal</button>
+                  <button type="button" role="tab" aria-selected="false" data-arch-tab="prov" onclick="switchArchTab('prov')" class="arch-tab flex-1 px-2.5 py-1.5 rounded-lg font-medium text-secondary" data-i18n="arch.tProv">Provinces</button>
+                  <button type="button" role="tab" aria-selected="false" data-arch-tab="global" onclick="switchArchTab('global')" class="arch-tab flex-1 px-2.5 py-1.5 rounded-lg font-medium text-secondary" data-i18n="arch.tGlobal">G7 / US</button>
+                </div>
+
+                <div id="arch-reg-list" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+              </div>
+
+              <div class="pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-secondary">
+                <span data-i18n="arch.proto">80 x402 REST · 12 MCP Tools · Law 25</span>
+                <a href="/api.html" class="accent-text font-semibold hover:underline" data-i18n="arch.specLink">OpenAPI / Catalog &rarr;</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="surface-card rounded-xl p-4 sm:p-5">
-          <div class="font-mono text-2xl font-bold tracking-tight accent-text">36</div>
-          <div class="text-xs text-secondary mt-1" data-i18n="proof.regLbl">Official registries verified</div>
-        </div>
-        <div class="surface-card rounded-xl p-4 sm:p-5">
-          <div class="font-mono text-2xl font-bold tracking-tight" data-i18n="proof.contractsVal">739K+</div>
-          <div class="text-xs text-secondary mt-1" data-i18n="proof.contractsLbl">Public contracts deduplicated</div>
-        </div>
-        <div class="surface-card rounded-xl p-4 sm:p-5">
-          <div class="font-mono text-2xl font-bold tracking-tight" data-i18n="proof.covVal">CA + G7/US</div>
-          <div class="text-xs text-secondary mt-1" data-i18n="proof.covLbl">Sanctions &amp; cross-border</div>
+
+        <!-- Institutional Proof Telemetry Strip -->
+        <div class="telemetry-strip">
+          <div class="telemetry-cell">
+            <div class="font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums" data-i18n="proof.entitiesVal">244K+</div>
+            <div class="text-xs text-secondary mt-1" data-i18n="proof.entitiesLbl">Canadian entities indexed</div>
+          </div>
+          <div class="telemetry-cell">
+            <div class="font-mono text-2xl sm:text-3xl font-bold tracking-tight accent-text tabular-nums">36</div>
+            <div class="text-xs text-secondary mt-1" data-i18n="proof.regLbl">Official registries verified</div>
+          </div>
+          <div class="telemetry-cell">
+            <div class="font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums" data-i18n="proof.contractsVal">739K+</div>
+            <div class="text-xs text-secondary mt-1" data-i18n="proof.contractsLbl">Public contracts deduplicated</div>
+          </div>
+          <div class="telemetry-cell">
+            <div class="font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums" data-i18n="proof.covVal">CA + G7/US</div>
+            <div class="text-xs text-secondary mt-1" data-i18n="proof.covLbl">Sanctions &amp; cross-border</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3 Vertical Routing Cards -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+    <!-- 3 VERTICAL PILLARS — INTERACTIVE BENTO SHOWCASE -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7" data-reveal>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="pillars.eyebrow">Three Institutional Surfaces · One Unified Index</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="pillars.title">Choose your workflow</h2>
+        </div>
+        <span class="font-mono text-xs text-tertiary" data-i18n="pillars.note">Universal prepaid credits ($25+) or x402 USDC</span>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <a href="/xray.html" class="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 group">
-          <div class="space-y-2.5">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-tertiary" data-i18n="card.xrayTag">Due Diligence &amp; KYB</div>
+        <a href="/xray.html" class="bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 group" data-reveal data-reveal-delay="0">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-tertiary" data-i18n="card.xrayTag">Due Diligence &amp; KYB</div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-md badge-active font-semibold tabular-nums">36 CHECKS</span>
+            </div>
             <h2 class="text-xl font-bold tracking-tight group-hover:text-[#2E8B57] transition-colors" data-i18n="card.xrayTitle">Vendor Risk X-Ray</h2>
             <p class="text-sm text-secondary leading-relaxed" data-i18n="card.xrayDesc">
               Run printable 36-registry compliance dossiers and 100-vendor CSV screens covering RBQ, AMP, OQLF Bill 96, insolvencies, and G7 sanctions.
             </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="reg-chip">Printable PDF</span>
+              <span class="reg-chip">100-Row CSV</span>
+              <span class="reg-chip">CBCA KYB</span>
+            </div>
           </div>
-          <span class="font-mono text-xs font-semibold accent-text" data-i18n="card.xrayCta">Open Vendor Risk X-Ray &rarr;</span>
+          <span class="font-mono text-xs font-semibold accent-text inline-flex items-center gap-1 arrow-glide" data-i18n="card.xrayCta">Open Vendor Risk X-Ray &rarr;</span>
         </a>
 
-        <a href="/bid-desk.html" class="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 group">
-          <div class="space-y-2.5">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-tertiary" data-i18n="card.bdTag">AEC &amp; Public Capture</div>
+        <a href="/bid-desk.html" class="bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 group" data-reveal data-reveal-delay="75">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-tertiary" data-i18n="card.bdTag">AEC &amp; Public Capture</div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-md badge-active font-semibold tabular-nums">SEAO + FED</span>
+            </div>
             <h2 class="text-xl font-bold tracking-tight group-hover:text-[#2E8B57] transition-colors" data-i18n="card.bdTitle">Bashō Bid-Desk</h2>
             <p class="text-sm text-secondary leading-relaxed" data-i18n="card.bdDesc">
               Track municipal capital plans, expiring federal incumbents, historical SEAO bid spreads, and cumulative PDF addendum redlines.
             </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="reg-chip">Pre-RFP Capex</span>
+              <span class="reg-chip">0–365d Expiry</span>
+              <span class="reg-chip">SpecGuard Diff</span>
+            </div>
           </div>
-          <span class="font-mono text-xs font-semibold accent-text" data-i18n="card.bdCta">Open Bid-Desk &rarr;</span>
+          <span class="font-mono text-xs font-semibold accent-text inline-flex items-center gap-1 arrow-glide" data-i18n="card.bdCta">Open Bid-Desk &rarr;</span>
         </a>
 
-        <a href="/api.html" class="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 group">
-          <div class="space-y-2.5">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-tertiary" data-i18n="card.apiTag">Engineering &amp; Agents</div>
+        <a href="/api.html" class="bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 group" data-reveal data-reveal-delay="150">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-tertiary" data-i18n="card.apiTag">Engineering &amp; Agents</div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-md badge-active font-semibold tabular-nums">80 REST · 12 MCP</span>
+            </div>
             <h2 class="text-xl font-bold tracking-tight group-hover:text-[#2E8B57] transition-colors" data-i18n="card.apiTitle">Developer API &amp; MCP</h2>
             <p class="text-sm text-secondary leading-relaxed" data-i18n="card.apiDesc">
               Integrate 80 structured REST endpoints and 12 remote MCP tools with live OpenAPI specs, Bearer keys, or pay-per-call settlement.
             </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="reg-chip">OpenAPI 3.1</span>
+              <span class="reg-chip">Streamable MCP</span>
+              <span class="reg-chip">x402 Base USDC</span>
+            </div>
           </div>
-          <span class="font-mono text-xs font-semibold accent-text" data-i18n="card.apiCta">Explore API &amp; MCP &rarr;</span>
+          <span class="font-mono text-xs font-semibold accent-text inline-flex items-center gap-1 arrow-glide" data-i18n="card.apiCta">Explore API &amp; MCP &rarr;</span>
         </a>
+      </div>
+    </section>
+
+    <!-- 36-REGISTRY LIVE COVERAGE STRIP -->
+    <section class="border-t border-hairline py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
+          <div class="space-y-1 max-w-2xl">
+            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="cov.eyebrow">36-Registry Coverage Matrix</p>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="cov.title">Authoritative federal, provincial, and cross-border public sources</h2>
+          </div>
+          <a href="/xray.html" class="font-mono text-xs accent-text font-semibold hover:underline inline-flex items-center gap-1" data-i18n="cov.cta">Run a free coverage preview &rarr;</a>
+        </div>
+
+        <div class="coverage-grid">
+          <div class="surface-card rounded-2xl p-5 space-y-3" data-reveal data-reveal-delay="0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider font-bold" data-i18n="cov.c1Title">Québec &amp; Construction</span>
+              <span class="font-mono text-[10px] accent-text font-semibold">QC</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="reg-chip"><span class="reg-chip-dot"></span>RBQ Licences</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>AMP RENA &amp; REA</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>REQ &amp; Insolvency</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>OQLF Bill 96</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>CNESST SST</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>MELCCFP &amp; MAPAQ</span>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 space-y-3" data-reveal data-reveal-delay="60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider font-bold" data-i18n="cov.c2Title">Federal Integrity &amp; KYB</span>
+              <span class="font-mono text-[10px] accent-text font-semibold">CA-FED</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="reg-chip"><span class="reg-chip-dot"></span>PSPC OSIC</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>CBCA ISC &amp; Directors</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>OSB CCAA</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>FINTRAC AMPs</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>CITT &amp; Competition</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>ESDC &amp; CER &amp; CNSC</span>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 space-y-3" data-reveal data-reveal-delay="120">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider font-bold" data-i18n="cov.c3Title">Provincial &amp; Regulatory</span>
+              <span class="font-mono text-[10px] accent-text font-semibold">ON · BC · AB</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="reg-chip"><span class="reg-chip-dot"></span>ON MLITSD</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>ON MECP &amp; ECR</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>ON OINP &amp; PCC</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>OrgBook BC v4</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>AB Env Orders</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>Health Canada &amp; CFIA</span>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 space-y-3" data-reveal data-reveal-delay="180">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider font-bold" data-i18n="cov.c4Title">Cross-Border G7 &amp; US</span>
+              <span class="font-mono text-[10px] accent-text font-semibold">G7 / US</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="reg-chip"><span class="reg-chip-dot"></span>US CSL Sanctions</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>UK FCDO Sanctions</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>EU FSF Sanctions</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>US SAM.gov</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>World Bank MDB</span>
+              <span class="reg-chip"><span class="reg-chip-dot"></span>SEC EDGAR &amp; USAspending</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs" data-reveal>
+          <div class="text-secondary leading-relaxed">
+            <strong class="font-mono uppercase text-[11px] accent-text mr-1.5" data-i18n="cov.law25Tag">Law 25 Data Minimization:</strong>
+            <span data-i18n="cov.law25Desc">B2B public-record intelligence only. Residential street addresses scrubbed, director postal codes truncated to 3-character FSA, zero tracking cookies, and verifiable source timestamps on every check.</span>
+          </div>
+          <a href="/privacy.html" class="font-mono text-[11px] accent-text hover:underline whitespace-nowrap shrink-0" data-i18n="cov.law25Link">Governance Notice &rarr;</a>
+        </div>
       </div>
     </section>
   </main>
@@ -187,6 +372,27 @@
 
   <script>
     (function () {
+      const ARCH_CLUSTERS = {
+        quebec: {
+          en: ["RBQ Construction Licence", "AMP RENA Ineligible", "AMP REA Authorized", "Quebec REQ & Insolvency", "OQLF Bill 96 s. 152.1", "CNESST Convictions", "MELCCFP Env Penalties", "MAPAQ Food Safety"],
+          fr: ["Licence RBQ", "AMP RENA non admissibles", "AMP REA autorisées", "REQ et insolvabilité", "OQLF Loi 96 art. 152.1", "Condamnations CNESST", "Sanctions MELCCFP", "Salubrité MAPAQ"],
+        },
+        federal: {
+          en: ["PSPC OSIC Debarment", "OSB CCAA Insolvency", "FINTRAC AML Penalties", "CITT Bid Protests", "Competition Tribunal", "ESDC TFWP Non-Compliance", "CER Pipeline Safety", "CNSC Nuclear AMPs", "Fed Env Offenders"],
+          fr: ["Radiations SPAC OSIC", "Insolvabilité BSF LACC", "Sanctions CANAFE AML", "Décisions TCCE", "Tribunal de la concurrence", "Non-conformité EDSC PTET", "Incidents pipelines REC", "Sanctions nucléaires CCSN", "Contrevenants env. féd."],
+        },
+        prov: {
+          en: ["OrgBook BC v4 Live", "ON MLITSD Safety", "ON MECP Env Penalties", "ON Env Exceedances (ECR)", "ON OINP & Career Colleges", "AB Env Enforcement Orders", "Health Canada Recalls & PMRA", "CFIA Suspensions"],
+          fr: ["OrgBook BC v4 direct", "SST Ontario MLITSD", "Pénalités env. ON MECP", "Dépassements ON ECR", "ON POCI et collèges", "Ordonnances env. Alberta", "Rappels et ARLA Santé CA", "Suspensions ACIA"],
+        },
+        global: {
+          en: ["US CSL Export Controls", "UK FCDO Sanctions List", "EU FSF Sanctions", "US SAM.gov Exclusions", "World Bank Debarments", "SEC EDGAR Cross-Border", "USAspending Awards", "CBCA Beneficial Owners"],
+          fr: ["Contrôles US CSL", "Sanctions UK FCDO", "Sanctions UE FSF", "Exclusions US SAM.gov", "Radiations Banque mondiale", "Dépôts SEC EDGAR", "Contrats USAspending", "Propriétaires effectifs LCSA"],
+        },
+      };
+
+      let activeArchTab = "quebec";
+
       const I18N = {
         en: {
           "home.eyebrow": "Canadian Public-Record Intelligence",
@@ -194,6 +400,20 @@
           "home.sub": "Bashō indexes federal, provincial, and municipal public records into verifiable vendor dossiers, pre-tender bid benchmarks, and developer-ready APIs.",
           "home.searchPh": "Company name, 10-digit Quebec NEQ, or 9-digit BN...",
           "home.searchBtn": "Run Free X-Ray →",
+          "home.tryLabel": "Instant preview:",
+          "arch.head": "Verification Pipeline",
+          "arch.s1Title": "Resolve ID",
+          "arch.s1Sub": "REQ · NEQ · BN9",
+          "arch.s2Title": "36 Checks",
+          "arch.s2Sub": "Whole-token match",
+          "arch.s3Title": "Audit Output",
+          "arch.s3Sub": "PDF · JSON · MCP",
+          "arch.tQc": "Québec",
+          "arch.tFed": "Federal",
+          "arch.tProv": "Provinces",
+          "arch.tGlobal": "G7 / US",
+          "arch.proto": "80 x402 REST · 12 MCP Tools · Law 25",
+          "arch.specLink": "OpenAPI / Catalog →",
           "proof.entitiesVal": "244K+",
           "proof.entitiesLbl": "Canadian entities indexed",
           "proof.regLbl": "Official registries verified",
@@ -201,6 +421,9 @@
           "proof.contractsLbl": "Public contracts deduplicated",
           "proof.covVal": "CA + G7/US",
           "proof.covLbl": "Sanctions & cross-border",
+          "pillars.eyebrow": "Three Institutional Surfaces · One Unified Index",
+          "pillars.title": "Choose your workflow",
+          "pillars.note": "Universal prepaid credits ($25+) or x402 USDC",
           "card.xrayTag": "Due Diligence & KYB",
           "card.xrayTitle": "Vendor Risk X-Ray",
           "card.xrayDesc": "Run printable 36-registry compliance dossiers and 100-vendor CSV screens covering RBQ, AMP, OQLF Bill 96, insolvencies, and G7 sanctions.",
@@ -213,6 +436,16 @@
           "card.apiTitle": "Developer API & MCP",
           "card.apiDesc": "Integrate 80 structured REST endpoints and 12 remote MCP tools with live OpenAPI specs, Bearer keys, or pay-per-call settlement.",
           "card.apiCta": "Explore API & MCP →",
+          "cov.eyebrow": "36-Registry Coverage Matrix",
+          "cov.title": "Authoritative federal, provincial, and cross-border public sources",
+          "cov.cta": "Run a free coverage preview →",
+          "cov.c1Title": "Québec & Construction",
+          "cov.c2Title": "Federal Integrity & KYB",
+          "cov.c3Title": "Provincial & Regulatory",
+          "cov.c4Title": "Cross-Border G7 & US",
+          "cov.law25Tag": "Law 25 Data Minimization:",
+          "cov.law25Desc": "B2B public-record intelligence only. Residential street addresses scrubbed, director postal codes truncated to 3-character FSA, zero tracking cookies, and verifiable source timestamps on every check.",
+          "cov.law25Link": "Governance Notice →",
         },
         fr: {
           "home.eyebrow": "Intelligence des registres publics canadiens",
@@ -220,6 +453,20 @@
           "home.sub": "Bashō indexe les registres publics fédéraux, provinciaux et municipaux en dossiers fournisseurs vérifiables, repères d'appels d'offres et API prêtes à intégrer.",
           "home.searchPh": "Nom d'entreprise, NEQ (10 chiffres) ou NE (9 chiffres)...",
           "home.searchBtn": "Aperçu Rayon-X →",
+          "home.tryLabel": "Aperçu rapide :",
+          "arch.head": "Pipeline de vérification",
+          "arch.s1Title": "Résolution ID",
+          "arch.s1Sub": "REQ · NEQ · NE9",
+          "arch.s2Title": "36 contrôles",
+          "arch.s2Sub": "Appariement exact",
+          "arch.s3Title": "Livrable",
+          "arch.s3Sub": "PDF · JSON · MCP",
+          "arch.tQc": "Québec",
+          "arch.tFed": "Fédéral",
+          "arch.tProv": "Provinces",
+          "arch.tGlobal": "G7 / É.-U.",
+          "arch.proto": "80 REST x402 · 12 outils MCP · Loi 25",
+          "arch.specLink": "OpenAPI / Catalogue →",
           "proof.entitiesVal": "244 k+",
           "proof.entitiesLbl": "Entités canadiennes indexées",
           "proof.regLbl": "Registres officiels vérifiés",
@@ -227,6 +474,9 @@
           "proof.contractsLbl": "Contrats publics dédupliqués",
           "proof.covVal": "CA + G7/É.-U.",
           "proof.covLbl": "Sanctions et transfrontalier",
+          "pillars.eyebrow": "Trois espaces institutionnels · Un index unifié",
+          "pillars.title": "Choisissez votre espace",
+          "pillars.note": "Crédits prépayés universels (25 $+) ou x402 USDC",
           "card.xrayTag": "Vérification diligente et KYB",
           "card.xrayTitle": "Rayon-X Risque Fournisseur",
           "card.xrayDesc": "Produisez des dossiers imprimables sur 36 registres et des filtres CSV de 100 fournisseurs (RBQ, AMP, OQLF Loi 96, insolvabilités et sanctions G7).",
@@ -239,13 +489,47 @@
           "card.apiTitle": "API Développeurs et MCP",
           "card.apiDesc": "Intégrez 80 points de terminaison REST structurés et 12 outils MCP distants avec spécification OpenAPI, clés Bearer ou règlement à l'appel.",
           "card.apiCta": "Explorer l'API et MCP →",
+          "cov.eyebrow": "Matrice de couverture — 36 registres",
+          "cov.title": "Sources publiques officielles fédérales, provinciales et transfrontalières",
+          "cov.cta": "Lancer un aperçu de couverture gratuit →",
+          "cov.c1Title": "Québec et construction",
+          "cov.c2Title": "Intégrité fédérale et KYB",
+          "cov.c3Title": "Provincial et réglementaire",
+          "cov.c4Title": "Transfrontalier G7 et É.-U.",
+          "cov.law25Tag": "Minimisation Loi 25 :",
+          "cov.law25Desc": "Intelligence B2B sur registres publics uniquement. Adresses civiques résidentielles purgées, codes postaux des dirigeants tronqués à la RTA (3 caractères), zéro témoin de pistage et horodatage vérifiable.",
+          "cov.law25Link": "Avis de gouvernance →",
         },
       };
+
+      function renderArchList() {
+        const wrap = document.getElementById("arch-reg-list");
+        if (!wrap) return;
+        const lang = window.BashoShell ? window.BashoShell.getLang() : "en";
+        const esc = window.BashoShell ? window.BashoShell.escHtml : (s) => String(s ?? "");
+        const list = (ARCH_CLUSTERS[activeArchTab] || ARCH_CLUSTERS.quebec)[lang] || [];
+        wrap.innerHTML = list.map((lbl) => `<span class="reg-chip"><span class="reg-chip-dot"></span>${esc(lbl)}</span>`).join("");
+      }
+
+      window.switchArchTab = function (tab) {
+        activeArchTab = tab;
+        document.querySelectorAll(".arch-tab").forEach((btn) => {
+          const isAct = btn.getAttribute("data-arch-tab") === tab;
+          btn.setAttribute("aria-selected", String(isAct));
+          btn.className = isAct
+            ? "arch-tab flex-1 px-2.5 py-1.5 rounded-lg font-semibold bg-[#2E8B57] text-white"
+            : "arch-tab flex-1 px-2.5 py-1.5 rounded-lg font-medium text-secondary hover:text-ink dark:hover:text-white";
+        });
+        renderArchList();
+        if (window.BashoMotion) window.BashoMotion.syncGliders(false);
+      };
+
       function boot() {
         if (window.BashoShell) {
-          window.BashoShell.registerI18n(I18N);
+          window.BashoShell.registerI18n(I18N, renderArchList);
           window.BashoShell.checkPostCheckoutReturn();
         }
+        renderArchList();
       }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
       else boot();

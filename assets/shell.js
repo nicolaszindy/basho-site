@@ -117,13 +117,15 @@
       el.id = "basho-toast";
       el.setAttribute("role", "status");
       el.setAttribute("aria-live", "polite");
-      el.className = "fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10] text-xs font-mono shadow-xl transition-opacity duration-200 opacity-0 pointer-events-none";
+      el.className = "basho-toast fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-ink text-white dark:bg-[#F2F0EB] dark:text-[#0D0E10] text-xs font-mono shadow-xl opacity-0 pointer-events-none";
       document.body.appendChild(el);
     }
     el.textContent = String(msg || "");
     el.classList.remove("opacity-0", "pointer-events-none");
+    el.classList.add("is-shown");
     clearTimeout(el._t);
     el._t = setTimeout(() => {
+      el.classList.remove("is-shown");
       el.classList.add("opacity-0", "pointer-events-none");
     }, 2800);
   }
@@ -154,10 +156,19 @@
   function syncLangButtons() {
     const enBtn = document.getElementById("btn-lang-en");
     const frBtn = document.getElementById("btn-lang-fr");
-    const activeCls = "px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all";
-    const idleCls = "px-2.5 py-1 rounded-md font-medium text-secondary hover:text-ink dark:hover:text-white transition-all";
-    if (enBtn) enBtn.className = currentLang === "en" ? activeCls : idleCls;
-    if (frBtn) frBtn.className = currentLang === "fr" ? activeCls : idleCls;
+    const activeCls = "lang-btn is-active px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all";
+    const idleCls = "lang-btn px-2.5 py-1 rounded-md font-medium text-secondary hover:text-ink dark:hover:text-white transition-all";
+    if (enBtn) {
+      enBtn.className = currentLang === "en" ? activeCls : idleCls;
+      enBtn.setAttribute("aria-pressed", String(currentLang === "en"));
+    }
+    if (frBtn) {
+      frBtn.className = currentLang === "fr" ? activeCls : idleCls;
+      frBtn.setAttribute("aria-pressed", String(currentLang === "fr"));
+    }
+    if (window.BashoMotion && typeof window.BashoMotion.syncGliders === "function") {
+      window.BashoMotion.syncGliders(false);
+    }
   }
 
   function applyI18n() {
@@ -263,11 +274,11 @@
     if (modal) return modal;
     modal = document.createElement("div");
     modal.id = "basho-key-modal";
-    modal.className = "hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4";
+    modal.className = "modal-backdrop hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4";
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
     modal.innerHTML = `
-      <div class="surface-card rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="modal-panel surface-card rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
         <div class="flex items-start justify-between gap-3">
           <div>
             <div class="font-mono text-[11px] uppercase accent-text font-semibold">Bashō · API Key</div>

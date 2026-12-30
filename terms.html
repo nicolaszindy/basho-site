@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261229c" />
+  <link rel="stylesheet" href="/assets/site.css?v=2027a" />
   <script src="/assets/shell.js" defer></script>
+  <script src="/assets/motion.js?v=2027a" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 site-header border-b border-hairline">
@@ -43,9 +44,9 @@
         <a href="/api.html" data-i18n="nav.api">API &amp; MCP</a>
       </nav>
       <div class="site-header-actions">
-        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
-          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
-          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
+        <div class="lang-switch font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" aria-pressed="true" class="lang-btn is-active px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" aria-pressed="false" class="lang-btn px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
         </div>
         <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -58,19 +59,22 @@
   <main class="max-w-4xl mx-auto px-6 py-12 flex-1">
     <!-- ENGLISH -->
     <article id="doc-en" class="space-y-8 leading-relaxed text-sm sm:text-base">
-      <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
-        <p class="font-mono text-xs uppercase tracking-widest text-forest">API, MCP &amp; Web Terms of Service</p>
+      <div class="hero-atmosphere surface-card rounded-2xl p-6 sm:p-8 space-y-2.5">
+        <div class="hero-eyebrow-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold">API, MCP &amp; Web Terms of Service</p>
+        </div>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Terms of Service &amp; Open Data Attribution</h1>
         <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Effective Date &amp; Last Updated: December 28, 2026 · Support: <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a></p>
       </div>
 
-      <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
+      <section class="legal-callout p-5 sm:p-6 rounded-xl space-y-2">
         <h2 class="text-base font-bold">1. Nature of Outputs — Multi-Registry Public Record Verification Dossiers</h2>
         <p>All responses, scores, flags, AI-extracted summaries, watchlists, and JSON/PDF artifacts delivered by Bashō (<code>api.basho.ca</code> and <code>basho.ca</code>) constitute <strong>"Multi-Registry Public Record Verification Dossiers"</strong> compiled from third-party government open-data feeds and public registries as of their recorded ingestion timestamps.</p>
         <p class="font-medium">Bashō is NOT a law firm, insurance broker, surety underwriter, government authority, or consumer credit reporting agency. Our outputs do NOT constitute legal advice, insurance or coverage advice, financial advice, or an official government compliance certificate, attestation, or warranty of eligibility. Before disqualifying a bidder, awarding a contract, releasing a progress holdback, underwriting surety/credit, or making any statutory filing, users MUST verify critical records directly with the authoritative issuing government registries (e.g., REQ, RBQ, AMP/RENA, CNESST, WSIB, OQLF, OSB, PSPC, ISED, OSFI) and insurance carriers.</p>
       </section>
 
-      <section id="fcra" class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2.5">
+      <section id="fcra" class="legal-callout p-5 sm:p-6 rounded-xl space-y-2.5">
         <h2 class="text-base font-bold">2. Not a Consumer Reporting Agency (FCRA Notice)</h2>
         <p>Bashō is strictly a <strong>business-to-business (B2B) corporate intelligence and public-record verification platform</strong>. Bashō is <strong>NOT a "Consumer Reporting Agency"</strong> as defined by the U.S. Fair Credit Reporting Act (<strong>15 U.S.C. § 1681 et seq.</strong>, "FCRA") or equivalent Canadian provincial consumer reporting legislation, and does not assemble, maintain, or furnish "consumer reports" regarding individuals.</p>
         <p class="font-medium">Accordingly, you may NOT use Bashō, its APIs, MCP tools, or Verification Dossiers—in whole or in part—to evaluate natural persons for consumer credit, personal insurance underwriting, employment or background screening, residential tenant screening, or any other purpose governed by the FCRA.</p>
@@ -137,19 +141,22 @@
 
     <!-- FRANÇAIS -->
     <article id="doc-fr" class="hidden space-y-8 leading-relaxed text-sm sm:text-base">
-      <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
-        <p class="font-mono text-xs uppercase tracking-widest text-forest">Conditions d'utilisation API, MCP et Web</p>
+      <div class="hero-atmosphere surface-card rounded-2xl p-6 sm:p-8 space-y-2.5">
+        <div class="hero-eyebrow-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold">Conditions d'utilisation API, MCP et Web</p>
+        </div>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Conditions d'utilisation et attributions</h1>
         <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Entrée en vigueur et dernière mise à jour : 28 décembre 2026 · Soutien : <a href="mailto:support@basho.ca" class="text-forest underline">support@basho.ca</a></p>
       </div>
 
-      <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
+      <section class="legal-callout p-5 sm:p-6 rounded-xl space-y-2">
         <h2 class="text-base font-bold">1. Nature des résultats — Dossiers de vérification multi-registres issus de documents publics</h2>
         <p>L'ensemble des réponses JSON, pointages, indicateurs de risque, synthèses extraites par IA et alertes fournis par Bashō (<code>api.basho.ca</code> et <code>basho.ca</code>) constituent des <strong>« Dossiers de vérification multi-registres issus de documents publics »</strong> compilés à partir de jeux de données ouvertes et de registres publics gouvernementaux à leur date d'ingestion indiquée.</p>
         <p class="font-medium">Bashō N'EST PAS un cabinet d'avocats, un courtier d'assurance, une compagnie de cautionnement, un organisme gouvernemental ni une agence d'évaluation du crédit à la consommation. Nos résultats NE CONSTITUENT PAS un avis juridique, un conseil en assurance, une attestation gouvernementale officielle ni une garantie de conformité ou d'admissibilité contractuelle. Avant d'écarter un soumissionnaire, d'octroyer un contrat, de libérer une retenue contractuelle, d'émettre un cautionnement ou de prendre toute décision juridique ou financière, l'utilisateur DOIT vérifier directement les informations auprès des registres officiels émetteurs (REQ, RBQ, AMP/RENA, CNESST, WSIB, OQLF, BSF, SPAC, ISDE, BSIF) et des assureurs.</p>
       </section>
 
-      <section id="fcra-fr" class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2.5">
+      <section id="fcra-fr" class="legal-callout p-5 sm:p-6 rounded-xl space-y-2.5">
         <h2 class="text-base font-bold">2. Non-agence d'évaluation du crédit (Avis FCRA)</h2>
         <p>Bashō est strictement une <strong>plateforme interentreprises (B2B) d'intelligence corporative et de vérification de registres publics</strong>. Bashō <strong>N'EST PAS une agence d'évaluation du crédit</strong> (« Consumer Reporting Agency ») au sens du <em>U.S. Fair Credit Reporting Act</em> (<strong>15 U.S.C. § 1681 et seq.</strong>, « FCRA ») ni des lois canadiennes équivalentes sur les renseignements de consommation, et ne constitue ni ne fournit de « rapports de consommateur » sur des particuliers.</p>
         <p class="font-medium">Par conséquent, il est strictement interdit d'utiliser Bashō, ses API, ses outils MCP ou ses Dossiers de vérification—en tout ou en partie—pour évaluer des personnes physiques à des fins de crédit à la consommation, d'assurance personnelle, d'embauche ou de vérification d'antécédents, de sélection de locataires résidentiels ou à toute autre fin régie par le FCRA.</p>

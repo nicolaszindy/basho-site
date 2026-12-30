@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261229c" />
+  <link rel="stylesheet" href="/assets/site.css?v=2027a" />
   <script src="/assets/shell.js" defer></script>
+  <script src="/assets/motion.js?v=2027a" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 site-header border-b border-hairline">
@@ -45,9 +46,9 @@
       </nav>
 
       <div class="site-header-actions">
-        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
-          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
-          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
+        <div class="lang-switch font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" aria-pressed="true" class="lang-btn is-active px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" aria-pressed="false" class="lang-btn px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
         </div>
         <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -59,10 +60,13 @@
 
   <main class="flex-1">
     <!-- HEADER / DISCOVERY LINKS -->
-    <section class="border-b border-hairline">
+    <section class="hero-atmosphere border-b border-hairline">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-6">
         <div class="max-w-3xl space-y-3">
-          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 80 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks</p>
+          <div class="hero-eyebrow-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 80 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks</p>
+          </div>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="hero.h1">Developer API &amp; Remote MCP</h1>
           <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
             Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).
@@ -71,13 +75,13 @@
 
         <!-- Free Machine Discovery Strip -->
         <div class="flex flex-wrap gap-2 font-mono text-xs">
-          <a href="https://api.basho.ca/openapi.json" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/openapi.json &nearr;</a>
-          <a href="https://api.basho.ca/llms.txt" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/llms.txt &nearr;</a>
-          <a href="https://api.basho.ca/v1/catalog" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/v1/catalog &nearr;</a>
-          <a href="https://api.basho.ca/.well-known/x402" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/.well-known/x402 &nearr;</a>
-          <a href="https://api.basho.ca/.well-known/mcp/server-card.json" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/.well-known/mcp/server-card.json &nearr;</a>
-          <a href="https://api.basho.ca/mcp/manifest.json" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/mcp/manifest.json &nearr;</a>
-          <a href="/SKILL.md" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg surface-card hover:border-[#2E8B57]">/SKILL.md &nearr;</a>
+          <a href="https://api.basho.ca/openapi.json" target="_blank" rel="noopener" class="btn-tactile px-3 py-1.5 rounded-lg surface-card surface-card-hover hover:border-[#2E8B57]">/openapi.json &nearr;</a>
+          <a href="https://api.basho.ca/llms.txt" target="_blank" rel="noopener" class="btn-tactile px-3 py-1.5 rounded-lg surface-card surface-card-hover hover:border-[#2E8B57]">/llms.txt &nearr;</a>
+          <a href="https://api.basho.ca/v1/catalog" target="_blank" rel="noopener" class="btn-tactile px-3 py-1.5 rounded-lg surface-card surface-card-hover hover:border-[#2E8B57]">/v1/catalog &nearr;</a>
+          <a href="https://api.basho.ca/.well-known/x402" target="_blank" rel="noopener" class="btn-tactile px-3 py-1.5 rounded-lg surface-card surface-card-hover hover:border-[#2E8B57]">/.well-known/x402 &nearr;</a>
+          <a href="https://api.basho.ca/.well-known/mcp/server-card.json" target="_blank" rel="noopener" class="btn-tactile px-3 py-1.5 rounded-lg surface-card surface-card-hover hover:border-[#2E8B57]">/.well-known/mcp/server-card.json &nearr;</a>
+          <a href="https://api.basho.ca/mcp/manifest.json" target="_blank" rel="noopener" class="btn-tactile px-3 py-1.5 rounded-lg surface-card surface-card-hover hover:border-[#2E8B57]">/mcp/manifest.json &nearr;</a>
+          <a href="/SKILL.md" target="_blank" rel="noopener" class="btn-tactile px-3 py-1.5 rounded-lg surface-card surface-card-hover hover:border-[#2E8B57]">/SKILL.md &nearr;</a>
         </div>
       </div>
     </section>
@@ -85,12 +89,20 @@
     <!-- QUICKSTARTS: REST + MCP + x402 -->
     <section class="py-12 border-b border-hairline">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="surface-card rounded-2xl p-5 space-y-3">
+        <div class="surface-card rounded-2xl p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-bold" data-i18n="qs.restTitle">REST &amp; x402 Quickstart</h2>
-            <button type="button" onclick="copySnippet('code-rest')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] text-secondary" data-i18n="btn.copy">Copy</button>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-tertiary">HTTPS · eip155:8453</span>
           </div>
-          <pre id="code-rest" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed"># 1. Free coverage &amp; live row counts
+          <div class="terminal-frame">
+            <div class="terminal-frame-head">
+              <div class="flex items-center gap-2 font-mono text-[10px] text-secondary">
+                <span class="arch-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>bash · curl</span>
+              </div>
+              <button type="button" onclick="copySnippet('code-rest', this)" class="copy-btn" data-i18n="btn.copy">Copy</button>
+            </div>
+            <pre id="code-rest" class="font-mono overflow-x-auto leading-relaxed"># 1. Free coverage &amp; live row counts
 curl -s https://api.basho.ca/v1/catalog | jq '.paid_endpoints_total'
 
 # 2. Call with prepaid Bearer API key ($1.00 USD)
@@ -102,17 +114,26 @@ curl -s -X POST https://api.basho.ca/v1/compliance/check \
 # 3. Or inspect x402 v2 challenge (Base Mainnet USDC eip155:8453)
 curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
   | grep -i '^payment-required:'</pre>
-          <p class="text-xs text-secondary" data-i18n="qs.x402Note">
+          </div>
+          <p class="text-xs text-secondary leading-relaxed" data-i18n="qs.x402Note">
             x402 settlement uses exact USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) on Base Mainnet (eip155:8453) via facilitator.payai.network. Invalid requests (400) or transient 503 overloads are never settled.
           </p>
         </div>
 
-        <div class="surface-card rounded-2xl p-5 space-y-3">
+        <div class="surface-card rounded-2xl p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-bold" data-i18n="qs.mcpTitle">Remote MCP Server (Streamable HTTP)</h2>
-            <button type="button" onclick="copySnippet('code-mcp')" class="px-2.5 py-1 rounded-lg bg-subtle border border-hairline hover:border-[#2E8B57] font-mono text-[11px] text-secondary" data-i18n="btn.copy">Copy</button>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-tertiary">JSON-RPC 2.0</span>
           </div>
-          <pre id="code-mcp" class="p-3.5 rounded-xl bg-subtle border border-hairline font-mono text-[11px] overflow-x-auto leading-relaxed">{
+          <div class="terminal-frame">
+            <div class="terminal-frame-head">
+              <div class="flex items-center gap-2 font-mono text-[10px] text-secondary">
+                <span class="arch-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>mcp.json · api.basho.ca/mcp</span>
+              </div>
+              <button type="button" onclick="copySnippet('code-mcp', this)" class="copy-btn" data-i18n="btn.copy">Copy</button>
+            </div>
+            <pre id="code-mcp" class="font-mono overflow-x-auto leading-relaxed">{
   "mcpServers": {
     "basho": {
       "url": "https://api.basho.ca/mcp",
@@ -122,7 +143,8 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
     }
   }
 }</pre>
-          <p class="text-xs text-secondary" data-i18n="qs.mcpNote">
+          </div>
+          <p class="text-xs text-secondary leading-relaxed" data-i18n="qs.mcpNote">
             JSON-RPC 2.0 Streamable HTTP (protocol 2025-03-26). initialize and tools/list are free; tools/call settles $0.05–$1.00 USD via Bearer credits or @x402/mcp. Discover tenders with search_procurement(kind="tenders") and check has_brief=1 before calling get_tender_brief. Grid endpoints (/v1/grid/hq, /v1/grid/ieso) are REST-only.
           </p>
         </div>
@@ -130,23 +152,23 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
     </section>
 
     <!-- 12 PUBLIC MCP TOOLS -->
-    <section class="py-12 border-b border-hairline">
+    <section class="py-12 border-b border-hairline" data-reveal>
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
         <div>
           <p class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="mcp.eyebrow">POST https://api.basho.ca/mcp</p>
           <h2 class="text-xl font-bold tracking-tight mt-0.5" data-i18n="mcp.title">12 Public MCP Tools</h2>
         </div>
         <div class="surface-card rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+          <div class="table-scroll">
+            <table class="data-table w-full text-left text-xs">
+              <thead class="font-mono text-[10px] uppercase text-secondary">
                 <tr>
                   <th class="py-2.5 px-4">Tool</th>
                   <th class="py-2.5 px-4 whitespace-nowrap">USD / Call</th>
                   <th class="py-2.5 px-4" data-i18n="tbl.desc">Description</th>
                 </tr>
               </thead>
-              <tbody id="mcp-tools-tbody" class="divide-y divide-hairline"></tbody>
+              <tbody id="mcp-tools-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -154,25 +176,25 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
     </section>
 
     <!-- DYNAMIC REST ENDPOINT CATALOG (LIVE FROM /v1/catalog) -->
-    <section class="py-12 border-b border-hairline">
+    <section class="py-12 border-b border-hairline" data-reveal>
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p class="font-mono text-xs uppercase tracking-wider accent-text font-semibold" data-i18n="cat.eyebrow">Live Catalog — GET /v1/catalog</p>
             <h2 class="text-xl font-bold tracking-tight mt-0.5" data-i18n="cat.title">REST Endpoint Directory</h2>
           </div>
-          <span id="cat-count-badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-subtle border border-hairline text-secondary">Loading live catalog...</span>
+          <span id="cat-count-badge" class="live-badge font-mono text-xs px-3 py-1 rounded-lg bg-subtle border border-hairline text-secondary tabular-nums">Loading live catalog...</span>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="command-bar rounded-2xl p-3.5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           <div id="cat-filters" class="flex flex-wrap gap-1.5 font-mono text-[11px]"></div>
           <input id="cat-search" type="search" oninput="renderCatalogTable()" data-i18n-placeholder="cat.searchPh" placeholder="Filter endpoints, params, or scope..." class="sm:w-72 rounded-lg px-3 py-2 text-xs bg-subtle border border-hairline focus:outline-none focus:border-[#2E8B57]" />
         </div>
 
         <div class="surface-card rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-subtle font-mono text-[10px] uppercase text-secondary border-b border-hairline">
+          <div class="table-scroll">
+            <table class="data-table w-full text-left text-xs">
+              <thead class="font-mono text-[10px] uppercase text-secondary">
                 <tr>
                   <th class="py-2.5 px-4">Endpoint</th>
                   <th class="py-2.5 px-4 whitespace-nowrap">Tier (USD)</th>
@@ -181,8 +203,11 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
                   <th class="py-2.5 px-4 text-right" data-i18n="tbl.sample">Sample</th>
                 </tr>
               </thead>
-              <tbody id="cat-tbody" class="divide-y divide-hairline">
-                <tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">Fetching live schema from https://api.basho.ca/v1/catalog ...</td></tr>
+              <tbody id="cat-tbody">
+                <tr class="sk-row"><td class="py-3 px-4"><span class="sk-bar" style="width:170px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:52px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:96px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:220px"></span></td><td class="py-3 px-4 text-right"><span class="sk-bar" style="width:48px;margin-left:auto"></span></td></tr>
+                <tr class="sk-row"><td class="py-3 px-4"><span class="sk-bar" style="width:145px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:52px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:110px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:250px"></span></td><td class="py-3 px-4 text-right"><span class="sk-bar" style="width:48px;margin-left:auto"></span></td></tr>
+                <tr class="sk-row"><td class="py-3 px-4"><span class="sk-bar" style="width:190px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:52px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:88px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:200px"></span></td><td class="py-3 px-4 text-right"><span class="sk-bar" style="width:48px;margin-left:auto"></span></td></tr>
+                <tr class="sk-row"><td class="py-3 px-4"><span class="sk-bar" style="width:160px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:52px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:104px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:235px"></span></td><td class="py-3 px-4 text-right"><span class="sk-bar" style="width:48px;margin-left:auto"></span></td></tr>
               </tbody>
             </table>
           </div>
@@ -191,7 +216,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
     </section>
 
     <!-- LOW-PROFILE BOTTOM PRICING STRIP -->
-    <section id="pricing" class="py-14">
+    <section id="pricing" class="py-14" data-reveal>
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-1">
@@ -207,20 +232,20 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
         <!-- 4-Tier Per-Call Summary -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-lg font-bold accent-text">$0.05</div>
+          <div class="surface-card surface-card-hover rounded-xl p-4">
+            <div class="text-lg font-bold accent-text tabular-nums">$0.05</div>
             <div class="text-secondary mt-1" data-i18n="t.raw">Raw registry lookups (66 REST routes + 3 MCP tools)</div>
           </div>
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-lg font-bold accent-text">$0.25</div>
+          <div class="surface-card surface-card-hover rounded-xl p-4">
+            <div class="text-lg font-bold accent-text tabular-nums">$0.25</div>
             <div class="text-secondary mt-1" data-i18n="t.comp">Composite entity dossiers, radar, spreads &amp; Bid-Desk</div>
           </div>
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-lg font-bold accent-text">$1.00</div>
+          <div class="surface-card surface-card-hover rounded-xl p-4">
+            <div class="text-lg font-bold accent-text tabular-nums">$1.00</div>
             <div class="text-secondary mt-1" data-i18n="t.audit">36-check compliance, KYB, CertLoop &amp; RFP extraction</div>
           </div>
-          <div class="surface-card rounded-xl p-4">
-            <div class="text-lg font-bold accent-text">$2.50</div>
+          <div class="surface-card surface-card-hover rounded-xl p-4">
+            <div class="text-lg font-bold accent-text tabular-nums">$2.50</div>
             <div class="text-secondary mt-1" data-i18n="t.diff">SpecGuard cumulative multi-addendum PDF diff</div>
           </div>
         </div>
@@ -229,33 +254,33 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
         <!-- Uniform 3-Card Horizontal Grid: Starter / Pro / Team -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="surface-card surface-card-hover rounded-xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-base" data-i18n="p.starterName">Starter</span>
-                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.starterPrice">$25 USD</span>
+                <span class="font-mono text-xs accent-text font-semibold tabular-nums" data-i18n="p.starterPrice">$25 USD</span>
               </div>
               <p class="text-xs text-secondary leading-relaxed" data-i18n="p.starterDesc">$30 in non-expiring universal credits (15 dossiers, 12 SpecGuard diffs, or 600 API calls).</p>
             </div>
             <button type="button" onclick="checkoutApi('starter_25', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.starterBtn">Buy Starter ($25)</button>
           </div>
 
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="surface-card surface-card-hover rounded-xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-base" data-i18n="p.proName">Pro</span>
-                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.proPrice">$59 USD/mo</span>
+                <span class="font-mono text-xs accent-text font-semibold tabular-nums" data-i18n="p.proPrice">$59 USD/mo</span>
               </div>
               <p class="text-xs text-secondary leading-relaxed" data-i18n="p.proDesc">$100/mo universal credits (50 dossiers, 40 SpecGuard diffs, or 2,000 API calls) + 50 monitored vendors &amp; email alerts.</p>
             </div>
             <button type="button" onclick="checkoutApi('monitor_59', this)" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p.proBtn">Subscribe ($59/mo)</button>
           </div>
 
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="surface-card surface-card-hover rounded-xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-base" data-i18n="p.teamName">Business</span>
-                <span class="font-mono text-xs accent-text font-semibold" data-i18n="p.teamPrice">$149 USD/mo</span>
+                <span class="font-mono text-xs accent-text font-semibold tabular-nums" data-i18n="p.teamPrice">$149 USD/mo</span>
               </div>
               <p class="text-xs text-secondary leading-relaxed" data-i18n="p.teamDesc">$300/mo universal credits (150 dossiers, 120 SpecGuard diffs, or 6,000 API calls) + 250 monitored vendors &amp; HMAC webhooks.</p>
             </div>
@@ -397,11 +422,15 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       return "regulatory";
     }
 
-    function copySnippet(id) {
+    function copySnippet(id, btn) {
       const el = document.getElementById(id);
       if (!el) return;
+      const lang = window.BashoShell.getLang();
       window.BashoShell.copyText(el.textContent || "");
-      window.BashoShell.showToast(window.BashoShell.getLang() === "fr" ? "Copié dans le presse-papiers." : "Copied to clipboard.");
+      if (btn && window.BashoMotion && typeof window.BashoMotion.flashCopyButton === "function") {
+        window.BashoMotion.flashCopyButton(btn, lang);
+      }
+      window.BashoShell.showToast(lang === "fr" ? "Copié dans le presse-papiers." : "Copied to clipboard.");
     }
 
     function renderMcpTable() {
@@ -412,7 +441,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       tbody.innerHTML = MCP_TOOLS.map((t) => `
         <tr>
           <td class="py-2.5 px-4 font-mono font-semibold text-xs whitespace-nowrap">${esc(t.name)}</td>
-          <td class="py-2.5 px-4 font-mono accent-text font-semibold whitespace-nowrap">${esc(t.price)}</td>
+          <td class="py-2.5 px-4 font-mono accent-text font-semibold whitespace-nowrap tabular-nums">${esc(t.price)}</td>
           <td class="py-2.5 px-4 text-secondary leading-snug">${esc(t[lang] || t.en)}</td>
         </tr>`).join("");
     }
@@ -444,12 +473,15 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       const badge = document.getElementById("cat-count-badge");
       if (!badge || !catalogItems.length) return;
       const lang = window.BashoShell.getLang();
+      const esc = window.BashoShell.escHtml;
       const base = lang === "fr"
         ? `${catalogX402Count} REST x402 + ${catalogBearerCount} Bearer + 1 MCP · v${catalogVersion}`
         : `${catalogX402Count} x402 REST + ${catalogBearerCount} Bearer + 1 MCP · v${catalogVersion}`;
-      badge.textContent = shownCount < catalogItems.length
+      const label = shownCount < catalogItems.length
         ? `${shownCount} / ${catalogItems.length} · ${base}`
         : base;
+      badge.className = "live-badge font-mono text-xs px-3 py-1 rounded-lg badge-active tabular-nums";
+      badge.innerHTML = `<span class="live-dot" aria-hidden="true"></span><span>${esc(label)}</span>`;
     }
 
     function renderCatalogTable() {
@@ -468,22 +500,26 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">${lang === "fr" ? "Aucune route ne correspond au filtre." : "No endpoints match the current filter."}</td></tr>`;
         return;
       }
-      tbody.innerHTML = filtered.map((it) => `
+      tbody.innerHTML = filtered.map((it) => {
+        const mUp = String(it.method || "GET").toUpperCase();
+        const mCls = mUp === "POST" ? "method-pill method-pill-post" : mUp === "DELETE" ? "method-pill method-pill-del" : "method-pill method-pill-get";
+        return `
         <tr class="align-top">
           <td class="py-2.5 px-4 font-mono whitespace-nowrap">
-            <span class="px-1.5 py-0.5 rounded bg-subtle border border-hairline text-[10px] font-bold mr-1.5">${esc(it.method)}</span>
+            <span class="${mCls} mr-1.5">${esc(mUp)}</span>
             <span class="font-semibold">${esc(it.path)}</span>
           </td>
-          <td class="py-2.5 px-4 font-mono accent-text font-semibold whitespace-nowrap">${esc(it.price)}</td>
+          <td class="py-2.5 px-4 font-mono accent-text font-semibold whitespace-nowrap tabular-nums">${esc(it.price)}</td>
           <td class="py-2.5 px-4 font-mono text-[11px] text-tertiary whitespace-nowrap">${esc(CAT_LABELS[it.category]?.[lang] || it.category)}</td>
           <td class="py-2.5 px-4 text-secondary">
             ${it.scope ? `<div class="leading-snug">${esc(it.scope)}</div>` : ""}
             ${it.params ? `<div class="font-mono text-[10px] text-tertiary mt-0.5">${esc(it.params)}</div>` : ""}
           </td>
           <td class="py-2.5 px-4 text-right font-mono whitespace-nowrap">
-            ${it.sampleUrl ? `<a href="${esc(it.sampleUrl)}" target="_blank" rel="noopener" class="accent-text hover:underline text-[11px]">JSON &nearr;</a>` : `<span class="text-tertiary">—</span>`}
+            ${it.sampleUrl ? `<a href="${esc(it.sampleUrl)}" target="_blank" rel="noopener" class="pill-xray">JSON &nearr;</a>` : `<span class="text-tertiary">—</span>`}
           </td>
-        </tr>`).join("");
+        </tr>`;
+      }).join("");
     }
 
     async function loadLiveCatalog() {

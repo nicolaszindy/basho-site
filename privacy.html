@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261229c" />
+  <link rel="stylesheet" href="/assets/site.css?v=2027a" />
   <script src="/assets/shell.js" defer></script>
+  <script src="/assets/motion.js?v=2027a" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 site-header border-b border-hairline">
@@ -43,9 +44,9 @@
         <a href="/api.html" data-i18n="nav.api">API &amp; MCP</a>
       </nav>
       <div class="site-header-actions">
-        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-hairline font-mono text-xs" role="group" aria-label="Language switcher">
-          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
-          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" class="px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
+        <div class="lang-switch font-mono text-xs" role="group" aria-label="Language switcher">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" aria-pressed="true" class="lang-btn is-active px-2.5 py-1 rounded-md font-semibold bg-[#2E8B57] text-white transition-all">EN</button>
+          <button id="btn-lang-fr" type="button" onclick="setLang('fr')" aria-pressed="false" class="lang-btn px-2.5 py-1 rounded-md font-medium text-secondary transition-all">FR</button>
         </div>
         <button id="theme-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-lg bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" aria-label="Toggle color theme">
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -58,13 +59,16 @@
   <main class="max-w-4xl mx-auto px-6 py-12 flex-1">
     <!-- ENGLISH -->
     <article id="doc-en" class="space-y-8 leading-relaxed text-sm sm:text-base">
-      <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
-        <p class="font-mono text-xs uppercase tracking-widest text-forest">Québec Law 25 &amp; PIPEDA Compliance</p>
+      <div class="hero-atmosphere surface-card rounded-2xl p-6 sm:p-8 space-y-2.5">
+        <div class="hero-eyebrow-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold">Québec Law 25 &amp; PIPEDA Compliance</p>
+        </div>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Privacy Policy &amp; Governance Notice</h1>
         <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Effective Date &amp; Last Updated: December 28, 2026</p>
       </div>
 
-      <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
+      <section class="legal-callout p-5 sm:p-6 rounded-xl space-y-2">
         <h2 class="text-base font-bold">1. Person in Charge of the Protection of Personal Information (Québec Law 25 s. 3.1)</h2>
         <p>Bashō operates from Québec City, Québec, Canada. Pursuant to Québec's <em>Act respecting the protection of personal information in the private sector</em> (RLRQ c. P-39.1, as modernized by <strong>Law 25</strong>) and the federal <em>Personal Information Protection and Electronic Documents Act</em> (<strong>PIPEDA</strong>), the Person in Charge of the Protection of Personal Information (Privacy Officer) is:</p>
         <div class="font-mono text-xs sm:text-sm pt-1 space-y-1">
@@ -131,13 +135,16 @@
 
     <!-- FRANÇAIS -->
     <article id="doc-fr" class="hidden space-y-8 leading-relaxed text-sm sm:text-base">
-      <div class="space-y-2 border-b border-hairline dark:border-darkBorder pb-6">
-        <p class="font-mono text-xs uppercase tracking-widest text-forest">Conformité Loi 25 (Québec) et LPRPDE</p>
+      <div class="hero-atmosphere surface-card rounded-2xl p-6 sm:p-8 space-y-2.5">
+        <div class="hero-eyebrow-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold">Conformité Loi 25 (Québec) et LPRPDE</p>
+        </div>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Politique de confidentialité et gouvernance</h1>
         <p class="text-xs font-mono text-slateMuted dark:text-gray-400">Entrée en vigueur et dernière mise à jour : 28 décembre 2026</p>
       </div>
 
-      <section class="p-5 rounded-xl bg-paper dark:bg-graphite border border-hairline dark:border-darkBorder space-y-2">
+      <section class="legal-callout p-5 sm:p-6 rounded-xl space-y-2">
         <h2 class="text-base font-bold">1. Responsable de la protection des renseignements personnels (Loi 25, art. 3.1)</h2>
         <p>Bashō est exploitée depuis la ville de Québec (Québec, Canada). Conformément à la <em>Loi sur la protection des renseignements personnels dans le secteur privé</em> du Québec (RLRQ c. P-39.1, modernisée par la <strong>Loi 25</strong>) et à la <em>Loi sur la protection des renseignements personnels et les documents électroniques</em> (<strong>LPRPDE</strong>), le responsable de la protection des renseignements personnels est :</p>
         <div class="font-mono text-xs sm:text-sm pt-1 space-y-1">
