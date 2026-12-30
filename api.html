@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Developer API &amp; Remote MCP — Bashō</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō REST API (80 paid endpoints) and Remote Streamable HTTP MCP server (12 public tools) on Base Mainnet x402 USDC or prepaid Bearer API keys." />
+  <meta name="description" content="Bashō REST API (82 paid endpoints) and Remote Streamable HTTP MCP server (12 public tools) on Base Mainnet x402 USDC or prepaid Bearer API keys." />
   <link rel="canonical" href="https://basho.ca/api.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -65,7 +65,7 @@
         <div class="max-w-3xl space-y-3">
           <div class="hero-eyebrow-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 80 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks</p>
+            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 82 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks</p>
           </div>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="hero.h1">Developer API &amp; Remote MCP</h1>
           <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
@@ -308,7 +308,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
     const I18N = {
       en: {
-        "hero.eyebrow": "v2.0.2 · 80 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks",
+        "hero.eyebrow": "v2.0.2 · 82 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks",
         "hero.h1": "Developer API & Remote MCP",
         "hero.sub": "Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).",
         "qs.restTitle": "REST & x402 Quickstart",
@@ -347,7 +347,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "p.teamBtn": "Subscribe ($149/mo)",
       },
       fr: {
-        "hero.eyebrow": "v2.0.2 · 80 routes REST x402 · 2 routes abonnement Bearer · 12 outils MCP · 36 contrôles",
+        "hero.eyebrow": "v2.0.2 · 82 routes REST x402 · 2 routes abonnement Bearer · 12 outils MCP · 36 contrôles",
         "hero.h1": "API Développeurs et serveur MCP distant",
         "hero.sub": "Flux structurés de marchés publics, KYB, conformité et infrastructures sur api.basho.ca. Authentification par clé Bearer prépayée ou règlement à l'appel x402 USDC sur Base Mainnet (eip155:8453).",
         "qs.restTitle": "Démarrage rapide REST et x402",
@@ -398,7 +398,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       { name: "pre_tender_radar", price: "$0.25", en: "Correlate active lobbying, municipal council signals, capital plans, AI-extracted ATI/IAAC signals, expiring standing offers & open tenders.", fr: "Radar pré-appel d'offres corrélant lobbyisme, signaux municipaux, plans d'immobilisations, signaux AI et offres à commandes." },
       { name: "analyze_bid_spreads", price: "$0.25", en: "130K+ historical Quebec SEAO bid spreads & bidder counts enriched with StatCan BCPI inflation & CMHC housing starts.", fr: "130 k+ écarts de soumissions SEAO historiques enrichis de l'indice BCPI StatCan et des mises en chantier SCHL." },
       { name: "lookup_incumbents", price: "$0.05", en: "Federal CanadaBuys incumbent awards with expiry dates plus active PSPC SOSA & Ontario Enterprise VOR standing offers.", fr: "Titulaires fédéraux CanadaBuys avec dates d'échéance et offres à commandes actives SPAC SOSA et Ontario VOR." },
-      { name: "search_federal_signals", price: "$0.05", en: "Unified search across 40 federal & provincial signal datasets (AI register, ATI, IAAC, GHG/NPRI, Health Canada, S-211, grants, LMIAs, mines, water, OQLF, etc.).", fr: "Recherche unifiée dans 40 jeux de signaux fédéraux et provinciaux (IA, ATI, AEIC, GES/INRP, Santé Canada, S-211, subventions, EIMT, mines, OQLF, etc.)." },
+      { name: "triage_vendor", price: "$0.05", en: "Fast indexed 8-check Canadian hard-bar compliance triage (PSPC/OSIC, AMP RENA/REA, RBQ, Sanctions/SAM/FINTRAC, OSB CCAA, OQLF Bill 96, Critical Enforcement) with escalation links.", fr: "Triage rapide indexé sur 8 contrôles bloquants (SPAC/OSIC, AMP RENA/REA, RBQ, sanctions/SAM/CANAFE, LACC, OQLF Loi 96, sanctions critiques) avec liens d'escalade." },
       { name: "search_procurement", price: "$0.05", en: "Unified search across tenders (with has_brief=1), deduplicated contracts, scored/city permits, council signals, CITT/AMP rulings & 4-jurisdiction lobbying.", fr: "Recherche unifiée dans les appels d'offres (avec has_brief=1), contrats dédupliqués, permis, signaux municipaux, décisions TCCE/AMP et lobbyisme." },
     ];
 
