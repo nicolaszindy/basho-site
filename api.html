@@ -65,7 +65,7 @@
         <div class="max-w-3xl space-y-3">
           <div class="hero-eyebrow-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.0.2 · 82 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks</p>
+            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.1.0 · 37 Core + 45 Extended x402 REST Routes · 2 Bearer Routes · 12 Public MCP Tools · 36 Checks</p>
           </div>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="hero.h1">Developer API &amp; Remote MCP</h1>
           <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
@@ -192,6 +192,13 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         </div>
 
         <div class="surface-card rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-hairline flex flex-wrap items-center justify-between gap-2 bg-subtle">
+            <div>
+              <h3 class="text-sm font-bold" data-i18n="cat.coreTitle">Core Procurement, KYB &amp; Compliance API</h3>
+              <p class="text-[11px] text-secondary" data-i18n="cat.coreSub">Primary agent &amp; workflow endpoints — daily synced procurement, $0.05 triage, 36-check compliance, KYB, Bid-Desk &amp; async PDF jobs.</p>
+            </div>
+            <span id="cat-core-count" class="font-mono text-[11px] px-2.5 py-0.5 rounded-md badge-active tabular-nums">37 x402 + 2 Bearer</span>
+          </div>
           <div class="table-scroll">
             <table class="data-table w-full text-left text-xs">
               <thead class="font-mono text-[10px] uppercase text-secondary">
@@ -203,7 +210,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
                   <th class="py-2.5 px-4 text-right" data-i18n="tbl.sample">Sample</th>
                 </tr>
               </thead>
-              <tbody id="cat-tbody">
+              <tbody id="cat-core-tbody">
                 <tr class="sk-row"><td class="py-3 px-4"><span class="sk-bar" style="width:170px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:52px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:96px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:220px"></span></td><td class="py-3 px-4 text-right"><span class="sk-bar" style="width:48px;margin-left:auto"></span></td></tr>
                 <tr class="sk-row"><td class="py-3 px-4"><span class="sk-bar" style="width:145px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:52px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:110px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:250px"></span></td><td class="py-3 px-4 text-right"><span class="sk-bar" style="width:48px;margin-left:auto"></span></td></tr>
                 <tr class="sk-row"><td class="py-3 px-4"><span class="sk-bar" style="width:190px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:52px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:88px"></span></td><td class="py-3 px-4"><span class="sk-bar" style="width:200px"></span></td><td class="py-3 px-4 text-right"><span class="sk-bar" style="width:48px;margin-left:auto"></span></td></tr>
@@ -212,6 +219,30 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
             </table>
           </div>
         </div>
+
+        <details id="cat-ext-details" class="surface-card rounded-2xl overflow-hidden">
+          <summary class="px-4 py-3.5 cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 bg-subtle hover:border-[#2E8B57]">
+            <div>
+              <h3 class="text-sm font-bold inline" data-i18n="cat.extTitle">Extended &amp; Historical Sector Registries</h3>
+              <p class="text-[11px] text-secondary mt-0.5" data-i18n="cat.extSub">All 45 horizontal/sector endpoints remain live at $0.05 USD (passive/snapshot cadence, zero 404s). Opt-in via include_extended: true on audit_canadian_entity or query directly.</p>
+            </div>
+            <span id="cat-ext-count" class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-subtle border border-hairline text-secondary tabular-nums">45 live · $0.05</span>
+          </summary>
+          <div class="table-scroll border-t border-hairline">
+            <table class="data-table w-full text-left text-xs">
+              <thead class="font-mono text-[10px] uppercase text-secondary">
+                <tr>
+                  <th class="py-2.5 px-4">Endpoint</th>
+                  <th class="py-2.5 px-4 whitespace-nowrap">Tier (USD)</th>
+                  <th class="py-2.5 px-4" data-i18n="tbl.cat">Category</th>
+                  <th class="py-2.5 px-4" data-i18n="tbl.params">Parameters / Scope</th>
+                  <th class="py-2.5 px-4 text-right" data-i18n="tbl.sample">Sample</th>
+                </tr>
+              </thead>
+              <tbody id="cat-ext-tbody"></tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -234,7 +265,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
           <div class="surface-card surface-card-hover rounded-xl p-4">
             <div class="text-lg font-bold accent-text tabular-nums">$0.05</div>
-            <div class="text-secondary mt-1" data-i18n="t.raw">Raw registry lookups (66 REST routes + 3 MCP tools)</div>
+            <div class="text-secondary mt-1" data-i18n="t.raw">Triage &amp; raw registry lookups (69 REST routes + 3 MCP tools)</div>
           </div>
           <div class="surface-card surface-card-hover rounded-xl p-4">
             <div class="text-lg font-bold accent-text tabular-nums">$0.25</div>
@@ -308,19 +339,23 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
     const I18N = {
       en: {
-        "hero.eyebrow": "v2.0.2 · 82 x402 REST Routes · 2 Bearer Subscription Routes · 12 Public MCP Tools · 36 Checks",
+        "hero.eyebrow": "v2.1.0 · 37 Core + 45 Extended x402 REST Routes · 2 Bearer Routes · 12 Public MCP Tools · 36 Checks",
         "hero.h1": "Developer API & Remote MCP",
         "hero.sub": "Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).",
         "qs.restTitle": "REST & x402 Quickstart",
         "qs.x402Note": "x402 settlement uses exact USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) on Base Mainnet (eip155:8453) via facilitator.payai.network. Invalid requests (400) or transient 503 overloads are never settled.",
         "qs.mcpTitle": "Remote MCP Server (Streamable HTTP)",
-        "qs.mcpNote": "JSON-RPC 2.0 Streamable HTTP (protocol 2025-03-26). initialize and tools/list are free; tools/call settles $0.05–$1.00 USD via Bearer credits or @x402/mcp. Discover tenders with search_procurement(kind=\"tenders\") and check has_brief=1 before calling get_tender_brief. Grid endpoints (/v1/grid/hq, /v1/grid/ieso) are REST-only.",
+        "qs.mcpNote": "JSON-RPC 2.0 Streamable HTTP (protocol 2025-03-26). initialize and tools/list are free; tools/call settles $0.05–$1.00 USD via Bearer credits or @x402/mcp. Start with triage_vendor ($0.05) and escalate to audit_canadian_entity ($1.00; pass include_extended: true for 28 horizontal registries). Grid snapshots (/v1/grid/hq, /v1/grid/ieso) are REST-only.",
         "btn.copy": "Copy",
         "mcp.eyebrow": "POST https://api.basho.ca/mcp",
         "mcp.title": "12 Public MCP Tools",
         "tbl.desc": "Description",
         "cat.eyebrow": "Live Catalog — GET /v1/catalog",
         "cat.title": "REST Endpoint Directory",
+        "cat.coreTitle": "Core Procurement, KYB & Compliance API",
+        "cat.coreSub": "Primary agent & workflow endpoints — daily synced procurement, $0.05 triage, 36-check compliance, KYB, Bid-Desk & async PDF jobs.",
+        "cat.extTitle": "Extended & Historical Sector Registries",
+        "cat.extSub": "All 45 horizontal/sector endpoints remain live at $0.05 USD (passive/snapshot cadence, zero 404s). Opt-in via include_extended: true on audit_canadian_entity or query directly.",
         "cat.searchPh": "Filter endpoints, params, or scope...",
         "tbl.cat": "Category",
         "tbl.params": "Parameters / Scope",
@@ -329,7 +364,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "pr.title": "Transparent USD tiers across REST & MCP",
         "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
         "pr.email": "Work Email (optional)",
-        "t.raw": "Raw registry lookups (66 REST routes + 3 MCP tools)",
+        "t.raw": "Triage & raw registry lookups (69 REST routes + 3 MCP tools)",
         "t.comp": "Composite entity dossiers, radar, spreads & Bid-Desk",
         "t.audit": "36-check compliance, KYB, CertLoop & RFP extraction",
         "t.diff": "SpecGuard cumulative multi-addendum PDF diff",
@@ -347,19 +382,23 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "p.teamBtn": "Subscribe ($149/mo)",
       },
       fr: {
-        "hero.eyebrow": "v2.0.2 · 82 routes REST x402 · 2 routes abonnement Bearer · 12 outils MCP · 36 contrôles",
+        "hero.eyebrow": "v2.1.0 · 37 routes Cœur + 45 routes Étendues REST x402 · 2 routes Bearer · 12 outils MCP · 36 contrôles",
         "hero.h1": "API Développeurs et serveur MCP distant",
         "hero.sub": "Flux structurés de marchés publics, KYB, conformité et infrastructures sur api.basho.ca. Authentification par clé Bearer prépayée ou règlement à l'appel x402 USDC sur Base Mainnet (eip155:8453).",
         "qs.restTitle": "Démarrage rapide REST et x402",
         "qs.x402Note": "Le règlement x402 utilise USDC exact (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) sur Base Mainnet (eip155:8453) via facilitator.payai.network. Les requêtes invalides (400) ou surcharges (503) ne sont jamais débitées.",
         "qs.mcpTitle": "Serveur MCP distant (Streamable HTTP)",
-        "qs.mcpNote": "JSON-RPC 2.0 Streamable HTTP (protocole 2025-03-26). initialize et tools/list sont gratuits ; tools/call facture 0,05 $–1,00 $ USD par crédits Bearer ou @x402/mcp. Vérifiez has_brief=1 via search_procurement(kind=\"tenders\") avant get_tender_brief. Les flux réseau (/v1/grid/hq, /v1/grid/ieso) sont REST uniquement.",
+        "qs.mcpNote": "JSON-RPC 2.0 Streamable HTTP (protocole 2025-03-26). initialize et tools/list sont gratuits ; tools/call facture 0,05 $–1,00 $ USD par crédits Bearer ou @x402/mcp. Démarrez avec triage_vendor (0,05 $) puis escaladez vers audit_canadian_entity (1,00 $ ; ajoutez include_extended: true pour les 28 registres sectoriels). Les archives réseau (/v1/grid/hq, /v1/grid/ieso) sont REST uniquement.",
         "btn.copy": "Copier",
         "mcp.eyebrow": "POST https://api.basho.ca/mcp",
         "mcp.title": "12 outils MCP publics",
         "tbl.desc": "Description",
         "cat.eyebrow": "Catalogue en direct — GET /v1/catalog",
         "cat.title": "Répertoire dynamique des routes REST",
+        "cat.coreTitle": "API Cœur — Marchés publics, KYB et conformité",
+        "cat.coreSub": "Routes principales pour agents et flux de travail — marchés publics synchronisés quotidiennement, triage 0,05 $, conformité 36 contrôles, KYB, Bid-Desk et tâches PDF.",
+        "cat.extTitle": "Registres sectoriels étendus et historiques",
+        "cat.extSub": "Les 45 routes sectorielles demeurent actives à 0,05 $ USD (cadence passive/instantané, aucune erreur 404). Activables via include_extended: true dans audit_canadian_entity ou en REST direct.",
         "cat.searchPh": "Filtrer une route, un paramètre ou une source...",
         "tbl.cat": "Catégorie",
         "tbl.params": "Paramètres / Portée",
@@ -368,7 +407,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "pr.title": "Grille transparente en USD (REST et MCP)",
         "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
         "pr.email": "Courriel professionnel (optionnel)",
-        "t.raw": "Recherches de registres unitaires (66 routes REST + 3 outils MCP)",
+        "t.raw": "Triage et recherches unitaires (69 routes REST + 3 outils MCP)",
         "t.comp": "Dossiers d'entité, radar, écarts SEAO et Bid-Desk",
         "t.audit": "Conformité 36 registres, KYB, CertLoop et extraction RFP",
         "t.diff": "Comparaison cumulative d'addendas PDF SpecGuard",
@@ -388,19 +427,60 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
     };
 
     const MCP_TOOLS = [
-      { name: "audit_canadian_entity", price: "$1.00", en: "Unified due-diligence audit combining entity resolution, 36 compliance checks, G7 sanctions, SAM.gov, World Bank, CBCA directors/ISCs, US cross-border & Overture footprint.", fr: "Audit complet d'entité : résolution, 36 contrôles de conformité, sanctions G7, SAM.gov, Banque mondiale, administrateurs LCSA et empreinte physique." },
+      { name: "triage_vendor", price: "$0.05", en: "Fast indexed 8-check Canadian hard-bar compliance triage (PSPC/OSIC, AMP RENA/REA, RBQ, Sanctions/SAM/FINTRAC, OSB CCAA, OQLF Bill 96, Critical Enforcement) with escalation links.", fr: "Triage rapide indexé sur 8 contrôles bloquants (SPAC/OSIC, AMP RENA/REA, RBQ, sanctions/SAM/CANAFE, LACC, OQLF Loi 96, sanctions critiques) avec liens d'escalade." },
+      { name: "audit_canadian_entity", price: "$1.00", en: "Unified due-diligence audit combining entity resolution, 36 compliance checks, G7 sanctions, SAM.gov, World Bank, CBCA directors/ISCs, US cross-border & Overture footprint. Slim Core mode by default; pass include_extended: true for 28 horizontal/historical sector registries.", fr: "Audit complet d'entité : résolution, 36 contrôles de conformité, sanctions G7, SAM.gov, Banque mondiale, administrateurs LCSA et empreinte physique. Mode Cœur léger par défaut ; ajoutez include_extended: true pour les 28 registres sectoriels." },
       { name: "kyb_discrepancy_check", price: "$1.00", en: "Diff declared owners/directors against federal CBCA ISCs/directors, sanctions, FINTRAC MSB/AMPs, OSFI/QC AMF & phoenix-risk links with a SHA-256 audit hash.", fr: "Comparaison des propriétaires/dirigeants déclarés aux registres LCSA, sanctions, CANAFE, BSIF/AMF et liens phénix avec empreinte SHA-256." },
       { name: "score_tender_opportunity", price: "$0.25", en: "0–100 Bid/No-Bid score joining pre-computed tender briefs, incumbent win share, SEAO bid spreads, buyer overruns & lobbying signals.", fr: "Score Go/No-Go (0–100) combinant synthèses d'appels d'offres, part des titulaires, écarts SEAO, dépassements de coûts et lobbyisme." },
       { name: "get_tender_brief", price: "$0.25", en: "Pre-computed EN/FR Go/No-Go brief by reference_number (check has_brief=1 first via search_procurement).", fr: "Synthèse Go/No-Go précalculée EN/FR par numéro de référence (vérifier has_brief=1 via search_procurement)." },
       { name: "map_entity_network", price: "$0.25", en: "Traverse corporate graph across CBCA directors, ISCs, phoenix-risk links, flagged address clusters & contract-splitting clusters.", fr: "Exploration du graphe corporatif : dirigeants LCSA, PCI, liens phénix, adresses partagées et fractionnement de contrats." },
       { name: "detect_anomalies", price: "$0.25", en: "Query contract splitting, repeat tight-spread winners, lobby-to-award latency, shared-address clusters & SEAO cost overruns.", fr: "Détection de fractionnement de contrats, écarts serrés répétés, latence lobby-octroi et dépassements SEAO." },
-      { name: "lookup_entity", price: "$0.25", en: "Cross-referenced Canadian company dossier across 244K+ deduplicated entities, contract awards, permits, council signals, risk registries & lobbying.", fr: "Dossier d'entreprise recoupé sur plus de 244 k entités dédupliquées, contrats, permis, signaux municipaux, risques et lobbyisme." },
+      { name: "lookup_entity", price: "$0.25", en: "Cross-referenced Canadian company dossier across 238K+ deduplicated entities, contract awards, permits, council signals, risk registries & lobbying.", fr: "Dossier d'entreprise recoupé sur plus de 238 k entités dédupliquées, contrats, permis, signaux municipaux, risques et lobbyisme." },
       { name: "pre_tender_radar", price: "$0.25", en: "Correlate active lobbying, municipal council signals, capital plans, AI-extracted ATI/IAAC signals, expiring standing offers & open tenders.", fr: "Radar pré-appel d'offres corrélant lobbyisme, signaux municipaux, plans d'immobilisations, signaux AI et offres à commandes." },
       { name: "analyze_bid_spreads", price: "$0.25", en: "130K+ historical Quebec SEAO bid spreads & bidder counts enriched with StatCan BCPI inflation & CMHC housing starts.", fr: "130 k+ écarts de soumissions SEAO historiques enrichis de l'indice BCPI StatCan et des mises en chantier SCHL." },
       { name: "lookup_incumbents", price: "$0.05", en: "Federal CanadaBuys incumbent awards with expiry dates plus active PSPC SOSA & Ontario Enterprise VOR standing offers.", fr: "Titulaires fédéraux CanadaBuys avec dates d'échéance et offres à commandes actives SPAC SOSA et Ontario VOR." },
-      { name: "triage_vendor", price: "$0.05", en: "Fast indexed 8-check Canadian hard-bar compliance triage (PSPC/OSIC, AMP RENA/REA, RBQ, Sanctions/SAM/FINTRAC, OSB CCAA, OQLF Bill 96, Critical Enforcement) with escalation links.", fr: "Triage rapide indexé sur 8 contrôles bloquants (SPAC/OSIC, AMP RENA/REA, RBQ, sanctions/SAM/CANAFE, LACC, OQLF Loi 96, sanctions critiques) avec liens d'escalade." },
       { name: "search_procurement", price: "$0.05", en: "Unified search across tenders (with has_brief=1), deduplicated contracts, scored/city permits, council signals, CITT/AMP rulings & 4-jurisdiction lobbying.", fr: "Recherche unifiée dans les appels d'offres (avec has_brief=1), contrats dédupliqués, permis, signaux municipaux, décisions TCCE/AMP et lobbyisme." },
     ];
+
+    const CORE_PATHS = new Set([
+      "/v1/compliance/triage",
+      "/v1/compliance/check",
+      "/v1/kyb/discrepancy-check",
+      "/v1/entities/{id}/history",
+      "/v1/enforcement",
+      "/v1/insolvency",
+      "/v1/tribunals",
+      "/v1/tribunal-insights",
+      "/v1/oqlf",
+      "/v1/financial-regulators",
+      "/v1/safety-recalls",
+      "/v1/entity",
+      "/v1/tenders",
+      "/v1/tenders/{ref}/brief",
+      "/v1/contracts",
+      "/v1/incumbents",
+      "/v1/pricing/spread",
+      "/v1/radar",
+      "/v1/rulings",
+      "/v1/lobbying",
+      "/v1/permits",
+      "/v1/city-permits",
+      "/v1/signals",
+      "/v1/extracted-signals",
+      "/v1/municipal-capex",
+      "/v1/council-signals",
+      "/v1/major-infra",
+      "/v1/regulatory-dockets",
+      "/v1/bid-desk/pre-rfp",
+      "/v1/bid-desk/incumbents",
+      "/v1/bid-desk/benchmarks",
+      "/v1/bid-desk/sub-check",
+      "/v1/rfp/extract",
+      "/v1/rfp/diff",
+      "/v1/docs/verify",
+      "/v1/certloop/verify",
+      "/v1/watchlists",
+      "/v1/bid-desk/addendum-watch",
+    ]);
 
     const CAT_LABELS = {
       ALL: { en: "All", fr: "Tous" },
@@ -465,42 +545,43 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       renderCatalogTable();
     }
 
-    let catalogVersion = "2.0.2";
-    let catalogX402Count = 80;
+    let catalogVersion = "2.1.0";
+    let catalogX402Count = 82;
     let catalogBearerCount = 2;
 
-    function updateCatalogBadge(shownCount) {
+    function updateCatalogBadge(shownCount, coreShown, extShown) {
       const badge = document.getElementById("cat-count-badge");
       if (!badge || !catalogItems.length) return;
       const lang = window.BashoShell.getLang();
       const esc = window.BashoShell.escHtml;
+      const totalCoreX402 = catalogItems.filter((it) => it.tier === "core" && !it.bearerOnly).length;
+      const totalExt = catalogItems.filter((it) => it.tier === "extended").length;
       const base = lang === "fr"
-        ? `${catalogX402Count} REST x402 + ${catalogBearerCount} Bearer + 1 MCP · v${catalogVersion}`
-        : `${catalogX402Count} x402 REST + ${catalogBearerCount} Bearer + 1 MCP · v${catalogVersion}`;
+        ? `${totalCoreX402} Cœur + ${totalExt} Étendues (${catalogX402Count} x402) + ${catalogBearerCount} Bearer · v${catalogVersion}`
+        : `${totalCoreX402} Core + ${totalExt} Extended (${catalogX402Count} x402) + ${catalogBearerCount} Bearer · v${catalogVersion}`;
       const label = shownCount < catalogItems.length
         ? `${shownCount} / ${catalogItems.length} · ${base}`
         : base;
       badge.className = "live-badge font-mono text-xs px-3 py-1 rounded-lg badge-active tabular-nums";
       badge.innerHTML = `<span class="live-dot" aria-hidden="true"></span><span>${esc(label)}</span>`;
+      const coreBadge = document.getElementById("cat-core-count");
+      if (coreBadge) {
+        const coreX402Shown = coreShown.filter((it) => !it.bearerOnly).length;
+        const coreBearerShown = coreShown.filter((it) => it.bearerOnly).length;
+        coreBadge.textContent = coreBearerShown
+          ? `${coreX402Shown} x402 + ${coreBearerShown} Bearer`
+          : `${coreX402Shown} x402`;
+      }
+      const extBadge = document.getElementById("cat-ext-count");
+      if (extBadge) {
+        extBadge.textContent = lang === "fr"
+          ? `${extShown.length} / ${totalExt} actives · 0,05 $`
+          : `${extShown.length} / ${totalExt} live · $0.05`;
+      }
     }
 
-    function renderCatalogTable() {
-      const tbody = document.getElementById("cat-tbody");
-      if (!tbody) return;
-      const lang = window.BashoShell.getLang();
-      const esc = window.BashoShell.escHtml;
-      const q = (document.getElementById("cat-search")?.value || "").trim().toLowerCase();
-      const filtered = catalogItems.filter((it) => {
-        if (activeCat !== "ALL" && it.category !== activeCat) return false;
-        if (!q) return true;
-        return `${it.method} ${it.path} ${it.params} ${it.scope}`.toLowerCase().includes(q);
-      });
-      updateCatalogBadge(filtered.length);
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">${lang === "fr" ? "Aucune route ne correspond au filtre." : "No endpoints match the current filter."}</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = filtered.map((it) => {
+    function renderEndpointRows(items, lang, esc) {
+      return items.map((it) => {
         const mUp = String(it.method || "GET").toUpperCase();
         const mCls = mUp === "POST" ? "method-pill method-pill-post" : mUp === "DELETE" ? "method-pill method-pill-del" : "method-pill method-pill-get";
         return `
@@ -522,6 +603,33 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
       }).join("");
     }
 
+    function renderCatalogTable() {
+      const coreTbody = document.getElementById("cat-core-tbody");
+      const extTbody = document.getElementById("cat-ext-tbody");
+      const extDetails = document.getElementById("cat-ext-details");
+      if (!coreTbody || !extTbody) return;
+      const lang = window.BashoShell.getLang();
+      const esc = window.BashoShell.escHtml;
+      const q = (document.getElementById("cat-search")?.value || "").trim().toLowerCase();
+      const filtered = catalogItems.filter((it) => {
+        if (activeCat !== "ALL" && it.category !== activeCat) return false;
+        if (!q) return true;
+        return `${it.method} ${it.path} ${it.params} ${it.scope} ${it.tier}`.toLowerCase().includes(q);
+      });
+      const coreItems = filtered.filter((it) => it.tier === "core");
+      const extItems = filtered.filter((it) => it.tier === "extended");
+      updateCatalogBadge(filtered.length, coreItems, extItems);
+      coreTbody.innerHTML = coreItems.length
+        ? renderEndpointRows(coreItems, lang, esc)
+        : `<tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">${lang === "fr" ? "Aucune route Cœur ne correspond au filtre." : "No Core endpoints match the current filter."}</td></tr>`;
+      extTbody.innerHTML = extItems.length
+        ? renderEndpointRows(extItems, lang, esc)
+        : `<tr><td colspan="5" class="py-6 px-4 text-center font-mono text-secondary">${lang === "fr" ? "Aucune route Étendue ne correspond au filtre." : "No Extended endpoints match the current filter."}</td></tr>`;
+      if (extDetails && (q || activeCat !== "ALL") && extItems.length > 0 && coreItems.length === 0) {
+        extDetails.open = true;
+      }
+    }
+
     async function loadLiveCatalog() {
       const badge = document.getElementById("cat-count-badge");
       try {
@@ -533,32 +641,38 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         const items = [];
         for (const [key, ep] of Object.entries(eps)) {
           if (!ep || !ep.path || ep.path === "/mcp" || ep.path.includes("?")) continue;
-          const sig = `${ep.method || "GET"} ${ep.path}`;
-          if (seen.has(sig)) continue;
-          seen.add(sig);
+          const methods = Array.isArray(ep.methods) && ep.methods.length ? ep.methods : [ep.method || "GET"];
           const paramsArr = ep.query_params || ep.params || ep.body_fields || [];
           const isBearerSub = ep.path === "/v1/watchlists" || ep.path === "/v1/bid-desk/addendum-watch";
-          items.push({
-            key,
-            method: ep.method || "GET",
-            path: ep.path,
-            price: isBearerSub ? `${ep.price_usd || "$0.05"} (Bearer)` : (ep.price_usd || "$0.05"),
-            bearerOnly: isBearerSub,
-            category: classifyEndpoint(ep.path),
-            params: Array.isArray(paramsArr) ? paramsArr.join(", ") : "",
-            scope: ep.scope || (ep.total_rows ? `${Number(ep.total_rows).toLocaleString("en-US")} rows` : ""),
-            sampleUrl: ep.sample_url || "",
-          });
+          const tier = CORE_PATHS.has(ep.path) ? "core" : "extended";
+          for (const m of methods) {
+            const mNorm = String(m || "GET").toUpperCase();
+            const sig = `${mNorm} ${ep.path}`;
+            if (seen.has(sig)) continue;
+            seen.add(sig);
+            items.push({
+              key,
+              method: mNorm,
+              path: ep.path,
+              tier,
+              price: isBearerSub ? `${ep.price_usd || "$0.05"} (Bearer)` : (ep.price_usd || "$0.05"),
+              bearerOnly: isBearerSub,
+              category: classifyEndpoint(ep.path),
+              params: Array.isArray(paramsArr) ? paramsArr.join(", ") : "",
+              scope: ep.scope || (ep.total_rows ? `${Number(ep.total_rows).toLocaleString("en-US")} rows` : ""),
+              sampleUrl: ep.sample_url || "",
+            });
+          }
         }
-        items.sort((a, b) => a.path.localeCompare(b.path));
+        items.sort((a, b) => a.path.localeCompare(b.path) || a.method.localeCompare(b.method));
         catalogItems = items;
-        catalogVersion = data.version || "2.0.2";
+        catalogVersion = data.version || "2.1.0";
         catalogBearerCount = items.filter((it) => it.bearerOnly).length;
         catalogX402Count = items.length - catalogBearerCount;
         renderCatalogTable();
       } catch (e) {
         if (badge) badge.textContent = "Catalog unavailable";
-        const tbody = document.getElementById("cat-tbody");
+        const tbody = document.getElementById("cat-core-tbody");
         if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-secondary">Unable to reach https://api.basho.ca/v1/catalog — inspect <a href="https://api.basho.ca/openapi.json" class="underline accent-text">/openapi.json</a> directly.</td></tr>`;
       }
     }

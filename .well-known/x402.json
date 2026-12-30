@@ -7,7 +7,7 @@
   "scheme": "exact",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "asset_symbol": "USDC",
-  "payTo": "0x00e11e5F6807A02155eF1071358Db43634B03F8B",
+  "payTo": null,
   "facilitator": "https://facilitator.payai.network",
   "instructions": "Discover live coverage and free sample payloads at GET https://api.basho.ca/v1/catalog and GET https://api.basho.ca/v1/sample/{resource}, or read https://basho.ca/SKILL.md for @x402/mcp and REST quickstarts. 82 paid REST endpoints ($0.05/$0.25/$1.00/$2.50 USD) + 12 public MCP tools ($0.05–$1.00 USD).",
   "discovery": {
@@ -173,7 +173,7 @@
       "url": "https://api.basho.ca/v1/entity",
       "price_usd": "$0.25",
       "network": "eip155:8453",
-      "description": "Cross-referenced Canadian company dossier (244K+ entities)"
+      "description": "Cross-referenced Canadian company dossier (238K+ entities)"
     },
     {
       "method": "GET",

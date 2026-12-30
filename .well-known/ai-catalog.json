@@ -10,8 +10,8 @@
       "identifier": "urn:air:basho.ca:basho-intel:mcp",
       "displayName": "Bashō Canadian Public & Procurement Intelligence",
       "type": "application/mcp-server-card+json",
-      "version": "2.0.2",
-      "description": "3.7M+ CA/G7 records: 12 MCP tools, 82 REST routes, $0.05 triage & 36-check compliance (OFAC/UK/EU/SAM/WB).",
+      "version": "2.1.0",
+      "description": "3.7M+ CA/G7 records: 12 MCP tools, 82 REST routes, $0.05 triage & 36-check compliance (G7/SAM/WB).",
       "tags": [
         "mcp",
         "canada",
@@ -20,7 +20,7 @@
         "kyb",
         "government-data"
       ],
-      "updatedAt": "2026-12-30T23:00:00Z",
+      "updatedAt": "2026-12-30T23:30:00Z",
       "publisher": {
         "identifier": "basho.ca",
         "displayName": "Bashō",
@@ -36,8 +36,8 @@
         "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
         "name": "io.github.nicolaszindy/basho-intel",
         "title": "Bashō Canadian Public & Procurement Intelligence",
-        "description": "3.7M+ CA/G7 records: 12 MCP tools, 82 REST routes, $0.05 triage & 36-check compliance (OFAC/UK/EU/SAM/WB).",
-        "version": "2.0.2",
+        "description": "3.7M+ CA/G7 records: 12 MCP tools, 82 REST routes, $0.05 triage & 36-check compliance (G7/SAM/WB).",
+        "version": "2.1.0",
         "websiteUrl": "https://basho.ca",
         "icons": [
           {
