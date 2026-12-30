@@ -1,0 +1,83 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Bashō",
+    "identifier": "basho.ca",
+    "documentationUrl": "https://basho.ca/api.html"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:basho.ca:basho-intel:mcp",
+      "displayName": "Bashō Canadian Public & Procurement Intelligence",
+      "type": "application/mcp-server-card+json",
+      "version": "2.0.2",
+      "description": "3.7M+ CA/G7 records: 12 MCP tools, 80 REST routes, 36-check compliance (OFAC/UK/EU/SAM/WB).",
+      "tags": [
+        "mcp",
+        "canada",
+        "procurement",
+        "compliance",
+        "kyb",
+        "government-data"
+      ],
+      "updatedAt": "2026-12-30T17:02:00Z",
+      "publisher": {
+        "identifier": "basho.ca",
+        "displayName": "Bashō",
+        "identityType": "dns"
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://basho.ca/privacy.html",
+          "termsOfServiceUrl": "https://basho.ca/terms.html"
+        }
+      },
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "io.github.nicolaszindy/basho-intel",
+        "title": "Bashō Canadian Public & Procurement Intelligence",
+        "description": "3.7M+ CA/G7 records: 12 MCP tools, 80 REST routes, 36-check compliance (OFAC/UK/EU/SAM/WB).",
+        "version": "2.0.2",
+        "websiteUrl": "https://basho.ca",
+        "icons": [
+          {
+            "src": "https://basho.ca/favicon-192x192.png",
+            "mimeType": "image/png",
+            "sizes": [
+              "192x192"
+            ]
+          },
+          {
+            "src": "https://basho.ca/logo-512x512.png",
+            "mimeType": "image/png",
+            "sizes": [
+              "512x512"
+            ]
+          }
+        ],
+        "repository": {
+          "url": "https://github.com/nicolaszindy/basho-api",
+          "source": "github"
+        },
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://api.basho.ca/mcp",
+            "supportedProtocolVersions": [
+              "2025-03-26"
+            ],
+            "headers": [
+              {
+                "name": "Authorization",
+                "description": "Optional prepaid Bearer API key (Bearer bsh_...). Omit to pay per call via x402 USDC on Base (eip155:8453).",
+                "isRequired": false,
+                "isSecret": true,
+                "placeholder": "Bearer bsh_..."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
