@@ -236,7 +236,7 @@
             "url": "https://api.basho.ca/v1/city-permits",
             "price_usd": "$0.05",
             "network": "eip155:8453",
-            "description": "33,467 raw municipal building permits across 13 cities (MTL, LAV [thru Mar 2026], QC, OTT, TO, MISS, WPG, REG, CGY, EDM, SUR, VAN, VIC)"
+            "description": "35,019 raw municipal building permits across 13 cities (MTL, LAV [thru Mar 2026], QC, OTT, TO, MISS, WPG, REG, CGY, EDM, SUR, VAN, VIC)"
         },
         {
             "method": "GET",
@@ -652,7 +652,7 @@
             "url": "https://api.basho.ca/v1/federal-signals",
             "price_usd": "$0.05",
             "network": "eip155:8453",
-            "description": "Unified REST wrapper across 40 federal/provincial signal datasets (mirrors search_federal_signals)"
+            "description": "Unified REST wrapper across 37 federal/provincial signal datasets (mirrors search_federal_signals)"
         },
         {
             "method": "GET",
@@ -660,7 +660,7 @@
             "url": "https://api.basho.ca/v1/grid/hq",
             "price_usd": "$0.05",
             "network": "eip155:8453",
-            "description": "Hydro-Qu\u00e9bec hourly demand, generation mix & imports/exports (REST-only)"
+            "description": "Hydro-Qu\u00e9bec demand, generation mix & imports/exports (historical snapshot \u2014 live sync paused, REST-only)"
         },
         {
             "method": "GET",
@@ -668,7 +668,7 @@
             "url": "https://api.basho.ca/v1/grid/ieso",
             "price_usd": "$0.05",
             "network": "eip155:8453",
-            "description": "IESO Ontario hourly demand & generator output by fuel type (REST-only)"
+            "description": "IESO Ontario demand & generator output by fuel type (historical snapshot \u2014 live sync paused, REST-only)"
         },
         {
             "method": "GET",

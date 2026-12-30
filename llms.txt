@@ -1,6 +1,6 @@
 # Bashō Canadian Public & Procurement Intelligence API
 
-> Machine-payable (x402 USDC on Base eip155:8453) and Bearer-key API (v2.0.2 — 80 paid REST endpoints + 1 Remote MCP server exposing 12 public tools) serving 3.7M+ active edge records across 88 data tables / 3 Cloudflare D1 shards: 244,266 deduplicated Canadian entities, 738,242 deduplicated federal/SEAO/municipal contracts, 4,113 active public tenders across 7 portals & 2,398 pre-computed Go/No-Go briefs, 130,603 historical SEAO bid spreads (with StatCan BCPI & CMHC housing starts), 30,231 expiring incumbent awards & 9,069 standing offers (PSPC SOSA + ON VOR), 114,240 4-jurisdiction lobbying disclosures, 62,688 contractor risk records, 54,936 RBQ licences, 36-check Canadian & G7 compliance + KYB dossiers, Bid-Desk pre-RFP/incumbent/benchmark/sub-check intelligence, SpecGuard multi-addendum PDF diffing, CertLoop COI/CNESST/WSIB PDF verification (Private Beta), DB2 regulatory/insolvency/sanctions/USASpending/SEC EDGAR shards, DB3 Overture commercial places/Parliament/tribunal insights/municipal capex/BAPE dockets/major infra/council signals, and hourly Hydro-Québec & IESO grid data (REST-only).
+> Machine-payable (x402 USDC on Base eip155:8453) and Bearer-key API (v2.0.2 — 80 paid REST endpoints + 1 Remote MCP server exposing 12 public tools) serving 3.7M+ active edge records across 88 data tables / 3 Cloudflare D1 shards: 244,082 deduplicated Canadian entities, 739,123 deduplicated federal/SEAO/municipal contracts, 4,182 active public tenders across 7 portals & 2,734 pre-computed Go/No-Go briefs, 130,714 historical SEAO bid spreads (with StatCan BCPI & CMHC housing starts), 30,248 expiring incumbent awards & 9,069 standing offers (PSPC SOSA + ON VOR), 114,240 4-jurisdiction lobbying disclosures, 62,698 contractor risk records, 54,961 RBQ licences, 36-check Canadian & G7 compliance + KYB dossiers, Bid-Desk pre-RFP/incumbent/benchmark/sub-check intelligence, SpecGuard multi-addendum PDF diffing, CertLoop COI/CNESST/WSIB PDF verification (Private Beta), DB2 regulatory/insolvency/sanctions/USASpending/SEC EDGAR shards, DB3 Overture commercial places/Parliament/tribunal insights/municipal capex/BAPE dockets/major infra/council signals, and historical Hydro-Québec & IESO grid snapshot data (live sync paused, REST-only).
 
 - Base URL: https://api.basho.ca
 - Live Coverage Catalog (Free): https://api.basho.ca/v1/catalog
@@ -70,9 +70,9 @@
 - GET /v1/clinical-trials ($0.05): Health Canada Clinical Trials Database protocols & sponsors
 - GET /v1/alcohol-permits ($0.05): QC RACJ & BC LCRB active alcohol permits
 - GET /v1/labor-agreements ($0.05): Quebec active collective bargaining agreements
-- GET /v1/federal-signals ($0.05): Unified REST wrapper across 40 Canadian federal/provincial signal datasets
-- GET /v1/grid/hq ($0.05): Hydro-Québec demand, generation mix & imports/exports (hourly sync, REST-only)
-- GET /v1/grid/ieso ($0.05): IESO Ontario demand & generator output by fuel type (hourly sync, REST-only)
+- GET /v1/federal-signals ($0.05): Unified REST wrapper across 37 Canadian federal/provincial signal datasets
+- GET /v1/grid/hq ($0.05): Hydro-Québec demand, generation mix & imports/exports time series (historical snapshot — live sync paused, REST-only)
+- GET /v1/grid/ieso ($0.05): IESO Ontario demand & generator output by fuel type time series (historical snapshot — live sync paused, REST-only)
 - GET /v1/enforcement ($0.05): DB2 regulatory enforcement actions & QC MAPAQ corporate convictions
 - GET /v1/safety-recalls ($0.05): DB2 Health Canada recalls & safety alerts (>=2020)
 - GET /v1/health-registry ($0.05): DB2 StatCan ODHF facilities, HC DPD & MDALL active companies
@@ -124,7 +124,7 @@
 ## Remote MCP Server (POST /mcp — 12 Public Tools, $0.05–$1.00 USD)
 - $1.00: audit_canadian_entity, kyb_discrepancy_check
 - $0.25: score_tender_opportunity, get_tender_brief, map_entity_network, detect_anomalies, lookup_entity, pre_tender_radar, analyze_bid_spreads
-- $0.05: lookup_incumbents, search_federal_signals (40 datasets), search_procurement
+- $0.05: lookup_incumbents, search_federal_signals (37 datasets), search_procurement
 - Free JSON-RPC methods: initialize, notifications/initialized, ping, tools/list
 - Note: /v1/grid/hq and /v1/grid/ieso are REST-only.
 
