@@ -1,6 +1,6 @@
 ---
 name: basho-canada-public-intel
-description: Query 3.7M+ active Canadian public, procurement, corporate ownership, $0.05 fast 8-check compliance triage + 36-check audits, Bid-Desk, CertLoop, ESG/emissions, infrastructure, cross-border US/G7, Overture footprint, parliamentary, BAPE, municipal capex, and grid records from Bashō (api.basho.ca, v2.1.0) via x402 USDC on Base Mainnet (eip155:8453) or Bearer keys using 12 public MCP tools or 82 paid REST endpoints (37 Core + 45 Extended/Archived; $0.05/$0.25/$1.00/$2.50 USD).
+description: Query 3.7M+ active Canadian public, procurement, corporate ownership, $0.05 fast 8-check compliance triage + $0.25 1-10 vendor batch triage + 36-check audits, Bid-Desk, CertLoop, ESG/emissions, infrastructure, cross-border US/G7, Overture footprint, parliamentary, BAPE, municipal capex, and grid records from Bashō (api.basho.ca, v2.1.0) via x402 USDC on Base Mainnet (eip155:8453) or Bearer keys using 12 public MCP tools or 83 paid REST endpoints (38 Core + 45 Extended/Archived; $0.05/$0.25/$1.00/$2.50 USD).
 homepage: https://basho.ca/api.html
 api_base: https://api.basho.ca
 mcp_endpoint: https://api.basho.ca/mcp
@@ -12,7 +12,7 @@ x402_discovery: https://api.basho.ca/.well-known/x402
 
 Use Bashō whenever a user or autonomous workflow needs **verified, structured Canadian public-sector data** across federal, provincial, and municipal registries:
 
-- **Fast $0.05 triage → escalated due diligence (Core workflow):** Screen any vendor in `<50ms` via `triage_vendor` (MCP) or `GET/POST /v1/compliance/triage` (`$0.05`) across 8 hard-bar registries (PSPC/OSIC, AMP RENA/REA, RBQ, CA/G7/SAM/FINTRAC sanctions, OSB CCAA/REQ insolvency, Quebec Bill 96 OQLF, Critical Enforcement/World Bank), or screen subcontractors via `GET /v1/bid-desk/sub-check` (`$0.05`). Escalate `REVIEW`/`FAIL` hits to `audit_canadian_entity` (`$1.00` — slim Core + 36 checks by default; pass `include_extended: true` for 28 historical/horizontal registries), `POST /v1/compliance/check` (`$1.00`), `POST /v1/kyb/discrepancy-check` (`$1.00`), or `GET /v1/entity` (`$0.25`).
+- **Fast $0.05 triage / $0.25 batch triage → escalated due diligence (Core workflow):** Screen any vendor via `triage_vendor` (MCP) or `GET/POST /v1/compliance/triage` (`$0.05`) across 8 hard-bar registries, screen 1–10 vendors in one batched request via `POST /v1/compliance/triage/batch` (`$0.25`), or screen subcontractors via `GET /v1/bid-desk/sub-check` (`$0.05`). Escalate `REVIEW`/`FAIL` hits to `audit_canadian_entity` (`$1.00` — compact `detail_level: "summary"` `<=20 KB` Core + 36 checks by default; pass `detail_level: "full"` for uncapped records and `include_extended: true` for 28 historical/horizontal registries), `POST /v1/compliance/check` (`$1.00`), `POST /v1/kyb/discrepancy-check` (`$1.00`), or `GET /v1/entity` (`$0.25`).
 - **Public procurement, pricing & Bid-Desk intelligence (Core):** 4,182 active tenders across 7 portals, 739,123 deduplicated awarded contracts, 130,714 Quebec SEAO bid spreads & cost overruns enriched with StatCan BCPI construction inflation & CMHC housing starts, 30,248 expiring federal incumbents, 9,069 active standing offers (PSPC SOSA + Ontario Enterprise VOR), 2,734 pre-computed bilingual Go/No-Go tender briefs, DB1+DB3 municipal council & borrowing-bylaw signals, 114,312 lobbying disclosures (Federal OCL, Quebec CLQ, BC ORL & City of Toronto), and 4 `/v1/bid-desk/*` routes.
 - **Extended & historical sector registries (45 live REST routes at `$0.05`):** Opt-in via `include_extended: true` on `audit_canadian_entity` or call directly over REST for AI Register, ATI, IAAC, federal/provincial grants, ECCC GHG/NPRI, Health Canada DPD/MDALL/cannabis/clinical trials, CIPO patents (through Nov 2025), ISED Spectrum TAFL, Competition Bureau M&A, CRA T3010 charities, S-211 Forced Labour, Major Projects, Ontario spills/OHS/buildings, TFWP LMIAs, Transport Canada logistics, NRCan mines, contaminated sites, Tri-Agency R&D, water/alcohol permits, Quebec CBAs, USASpending/SEC EDGAR, Overture places, Parliament, and historical Hydro-Québec / IESO grid snapshots (`REST-only`).
 
@@ -24,13 +24,13 @@ Before spending USDC or credits, inspect live row counts, schemas, and sample pa
 
 | Endpoint | Purpose |
 |---|---|
-| `GET https://api.basho.ca/.well-known/x402` | Machine-readable x402 v2 route manifest (all 82 paid REST routes + `POST /mcp`), Base USDC asset, facilitator & MCP metadata |
+| `GET https://api.basho.ca/.well-known/x402` | Machine-readable x402 v2 route manifest (all 83 paid REST routes + `POST /mcp`), Base USDC asset, facilitator & MCP metadata |
 | `GET https://api.basho.ca/.well-known/mcp/server-card.json` | Standard MCP Server Card JSON (transport, auth, pricing & 12 public tools) |
 | `GET https://api.basho.ca/mcp/manifest.json` | Compact MCP tool names, exact prices, and JSON schemas |
 | `GET https://api.basho.ca/v1/catalog` | Live row counts, cities, portals, date ranges, active plans & query parameter lists |
 | `GET https://api.basho.ca/v1/sample/{resource}` | Free live sample JSON (`tenders`, `tender_brief`, `permits`, `signals`, `contracts`, `extracted_signals`, `entity`, `radar`, `compliance`, `kyb_discrepancy`, `grid_hq`, `grid_ieso`, `mcp`, etc.) |
 | `GET https://api.basho.ca/v1/xray/preview?q=...` | Free neutral registry coverage preview (`registries_checked: 36`, identifiers, RBQ & contract counts) |
-| `GET https://api.basho.ca/openapi.json` | Full OpenAPI 3.1 specification (all 82 paid routes + discovery & Bearer watchlist routes) |
+| `GET https://api.basho.ca/openapi.json` | Full OpenAPI 3.1 specification (all 83 paid routes + discovery & Bearer watchlist routes) |
 | `GET https://api.basho.ca/v1/rfp/jobs/{id}` | Auth/token-protected polling for async PDF jobs (`/v1/rfp/extract`, `/v1/rfp/diff`, `/v1/docs/verify`) |
 | `GET https://api.basho.ca/v1/certloop/jobs/{id}` | Auth/token-protected polling for async CertLoop verification jobs (`/v1/certloop/verify`) |
 
@@ -44,7 +44,7 @@ Every x402 REST route and `POST /mcp` `tools/call` supports dual billing across 
    - Omit the `Authorization` header.
    - Server responds with `HTTP 402 Payment Required` and a base64-encoded `PAYMENT-REQUIRED` header (x402 v2, `scheme: "exact"`, USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` on `eip155:8453`).
    - Sign and retry with `PAYMENT-SIGNATURE` using `@x402/fetch`, `@x402/mcp`, or any x402 v2 wallet client.
-   - All 12 public MCP tools and 81 of 82 REST routes are priced **$0.05–$1.00 USD** (within the default `$1.00` `@x402/mcp` spend cap); `POST /v1/rfp/diff` is `$2.50 USD`.
+   - All 12 public MCP tools and 82 of 83 REST routes are priced **$0.05–$1.00 USD** (within the default `$1.00` `@x402/mcp` spend cap); `POST /v1/rfp/diff` is `$2.50 USD`.
 2. **Prepaid Bearer API Keys & Universal USD Plans (`https://basho.ca/api.html#pricing`):**
    - Pass `Authorization: Bearer bsh_...` to deduct from one universal USD credit balance across **Starter** (`starter_25`, $25 one-time / $30 non-expiring credits), **Pro** (`monitor_59` or alias `pro_59`, $59/mo / $100/mo credits + 50 watchlists & email alerts), or **Business** (`biddesk_149` or aliases `business_149`, `team_149`, $149/mo / $300/mo credits + 250 watchlists & HMAC webhooks). Stripe Adaptive Pricing converts locally (including CAD) at Checkout.
    - Support: `support@basho.ca`
@@ -77,7 +77,7 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 | Tool | Price (USD) | Use When |
 |---|---:|---|
 | `triage_vendor` | $0.05 | **Recommended entry point:** Fast indexed 8-check Canadian hard-bar compliance triage (PSPC/OSIC, AMP RENA/REA, RBQ, CA/G7/SAM/FINTRAC sanctions, OSB CCAA/REQ insolvency, Quebec Bill 96 OQLF, Critical Enforcement/World Bank) returning `PASS\|REVIEW\|FAIL` & escalation links |
-| `audit_canadian_entity` | $1.00 | Escalated Canadian vendor due diligence (`DB1`+`DB2`+`DB3`): entity resolution with `DB2.entity_redirects`, bilingual brief, **36 unique compliance checks**, CBCA directors/ISCs, FINTRAC/OSFI/AMF, phoenix links, US cross-border, Overture footprint, tribunal insights, BAPE dockets, entity history & anomalies. Runs slim Core mode by default (`extended_registries.included: false`); pass **`include_extended: true`** to include 28 historical/horizontal sector registries |
+| `audit_canadian_entity` | $1.00 | Escalated Canadian vendor due diligence (`DB1`+`DB2`+`DB3`): entity resolution with `DB2.entity_redirects`, bilingual brief, **36 unique compliance checks**, CBCA directors/ISCs, FINTRAC/OSFI/AMF, phoenix links, US cross-border, Overture footprint, tribunal insights, BAPE dockets, entity history & anomalies. Defaults to compact `detail_level: "summary"` (`<=20 KB`, top-5 high-signal items per section) + slim Core mode (`extended_registries.included: false`); pass **`detail_level: "full"`** for uncapped records and **`include_extended: true`** for 28 historical/horizontal sector registries |
 | `kyb_discrepancy_check` | $1.00 | Diff declared owners & directors against federal CBCA ISCs/directors, corroborated corporate sanctions, FINTRAC MSB & AML AMPs, OSFI & QC AMF regulated entities, phoenix-risk links, plus `DB2`/`DB3` insolvency, NPRI, US cross-border & Overture footprint with a SHA-256 audit artifact |
 | `score_tender_opportunity` | $0.25 | Compute a 0–100 Bid/No-Bid score joining pre-computed tender brief, incumbent share, bid-spread benchmarks, buyer cost overruns & lobby-to-award signals |
 | `get_tender_brief` | $0.25 | Fetch pre-computed EN/FR Go/No-Go tender brief by `reference_number` (2,734 briefs; check `has_brief=1` via `search_procurement(kind="tenders")`) |
@@ -93,11 +93,12 @@ Or pay per call autonomously with an x402-enabled MCP client (e.g. `@x402/mcp` p
 
 ---
 
-## 4. Paid REST Endpoints (`37 Core + 45 Extended = 82` x402 Routes + `2` Bearer Routes)
+## 4. Paid REST Endpoints (`38 Core + 45 Extended = 83` x402 Routes + `2` Bearer Routes)
 
-### Core Procurement, KYB & Compliance (`37` x402 Routes + `2` Bearer Subscription Routes)
-- **Triage, Compliance, KYB & Risk (`12` x402):**
+### Core Procurement, KYB & Compliance (`38` x402 Routes + `2` Bearer Subscription Routes)
+- **Triage, Compliance, KYB & Risk (`13` x402):**
   - `$0.05`: `GET /v1/compliance/triage`, `POST /v1/compliance/triage` (8-check hard-bar screen + escalation links), `GET /v1/entities/{id}/history`, `GET /v1/enforcement`, `GET /v1/insolvency`, `GET /v1/tribunals`, `GET /v1/tribunal-insights`, `GET /v1/oqlf`, `GET /v1/financial-regulators`, `GET /v1/safety-recalls`
+  - `$0.25`: `POST /v1/compliance/triage/batch` (batched 8-check hard-bar screen for 1–10 vendors in one call)
   - `$1.00`: `POST /v1/compliance/check` (36-check Canadian & G7 audit; uncorroborated homonyms return `WARN`/`REVIEW`), `POST /v1/kyb/discrepancy-check` (CBCA ISC/directors + SHA-256 audit artifact)
 - **Procurement, Tenders, Contracts, Bid-Desk & Signals (`21` x402):**
   - `$0.05`: `GET /v1/tenders`, `/v1/contracts`, `/v1/incumbents`, `/v1/rulings`, `/v1/lobbying`, `/v1/permits`, `/v1/city-permits`, `/v1/signals`, `/v1/extracted-signals`, `/v1/municipal-capex`, `/v1/council-signals`, `/v1/major-infra`, `/v1/regulatory-dockets`, `/v1/bid-desk/sub-check`

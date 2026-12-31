@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Developer API &amp; Remote MCP — Bashō</title>
   <script>try{if(localStorage.getItem("basho-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
-  <meta name="description" content="Bashō REST API (82 paid endpoints) and Remote Streamable HTTP MCP server (12 public tools) on Base Mainnet x402 USDC or prepaid Bearer API keys." />
+  <meta name="description" content="Bashō REST API (83 paid endpoints) and Remote Streamable HTTP MCP server (12 public tools) on Base Mainnet x402 USDC or prepaid Bearer API keys." />
   <link rel="canonical" href="https://basho.ca/api.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -65,7 +65,7 @@
         <div class="max-w-3xl space-y-3">
           <div class="hero-eyebrow-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.1.0 · 37 Core + 45 Extended x402 REST Routes · 2 Bearer Routes · 12 Public MCP Tools · 36 Checks</p>
+            <p class="font-mono text-[11px] uppercase tracking-widest accent-text font-semibold" data-i18n="hero.eyebrow">v2.1.0 · 38 Core + 45 Extended x402 REST Routes · 2 Bearer Routes · 12 Public MCP Tools · 36 Checks</p>
           </div>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="hero.h1">Developer API &amp; Remote MCP</h1>
           <p class="text-sm sm:text-base text-secondary leading-relaxed" data-i18n="hero.sub">
@@ -197,7 +197,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
               <h3 class="text-sm font-bold" data-i18n="cat.coreTitle">Core Procurement, KYB &amp; Compliance API</h3>
               <p class="text-[11px] text-secondary" data-i18n="cat.coreSub">Primary agent &amp; workflow endpoints — daily synced procurement, $0.05 triage, 36-check compliance, KYB, Bid-Desk &amp; async PDF jobs.</p>
             </div>
-            <span id="cat-core-count" class="font-mono text-[11px] px-2.5 py-0.5 rounded-md badge-active tabular-nums">37 x402 + 2 Bearer</span>
+            <span id="cat-core-count" class="font-mono text-[11px] px-2.5 py-0.5 rounded-md badge-active tabular-nums">38 x402 + 2 Bearer</span>
           </div>
           <div class="table-scroll">
             <table class="data-table w-full text-left text-xs">
@@ -339,7 +339,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
     const I18N = {
       en: {
-        "hero.eyebrow": "v2.1.0 · 37 Core + 45 Extended x402 REST Routes · 2 Bearer Routes · 12 Public MCP Tools · 36 Checks",
+        "hero.eyebrow": "v2.1.0 · 38 Core + 45 Extended x402 REST Routes · 2 Bearer Routes · 12 Public MCP Tools · 36 Checks",
         "hero.h1": "Developer API & Remote MCP",
         "hero.sub": "Structured Canadian procurement, KYB, enforcement, and infrastructure feeds at api.basho.ca. Authenticate with a prepaid Bearer key or pay per call via x402 USDC on Base Mainnet (eip155:8453).",
         "qs.restTitle": "REST & x402 Quickstart",
@@ -382,7 +382,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
         "p.teamBtn": "Subscribe ($149/mo)",
       },
       fr: {
-        "hero.eyebrow": "v2.1.0 · 37 routes Cœur + 45 routes Étendues REST x402 · 2 routes Bearer · 12 outils MCP · 36 contrôles",
+        "hero.eyebrow": "v2.1.0 · 38 routes Cœur + 45 routes Étendues REST x402 · 2 routes Bearer · 12 outils MCP · 36 contrôles",
         "hero.h1": "API Développeurs et serveur MCP distant",
         "hero.sub": "Flux structurés de marchés publics, KYB, conformité et infrastructures sur api.basho.ca. Authentification par clé Bearer prépayée ou règlement à l'appel x402 USDC sur Base Mainnet (eip155:8453).",
         "qs.restTitle": "Démarrage rapide REST et x402",
@@ -428,7 +428,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
     const MCP_TOOLS = [
       { name: "triage_vendor", price: "$0.05", en: "Fast indexed 8-check Canadian hard-bar compliance triage (PSPC/OSIC, AMP RENA/REA, RBQ, Sanctions/SAM/FINTRAC, OSB CCAA, OQLF Bill 96, Critical Enforcement) with escalation links.", fr: "Triage rapide indexé sur 8 contrôles bloquants (SPAC/OSIC, AMP RENA/REA, RBQ, sanctions/SAM/CANAFE, LACC, OQLF Loi 96, sanctions critiques) avec liens d'escalade." },
-      { name: "audit_canadian_entity", price: "$1.00", en: "Unified due-diligence audit combining entity resolution, 36 compliance checks, G7 sanctions, SAM.gov, World Bank, CBCA directors/ISCs, US cross-border & Overture footprint. Slim Core mode by default; pass include_extended: true for 28 horizontal/historical sector registries.", fr: "Audit complet d'entité : résolution, 36 contrôles de conformité, sanctions G7, SAM.gov, Banque mondiale, administrateurs LCSA et empreinte physique. Mode Cœur léger par défaut ; ajoutez include_extended: true pour les 28 registres sectoriels." },
+      { name: "audit_canadian_entity", price: "$1.00", en: "Unified due-diligence audit combining entity resolution, 36 compliance checks, G7 sanctions, SAM.gov, World Bank, CBCA directors/ISCs, US cross-border & Overture footprint. Compact summary mode (<=20KB) by default; pass detail_level: 'full' for uncapped records and include_extended: true for 28 horizontal registries.", fr: "Audit complet d'entité : résolution, 36 contrôles de conformité, sanctions G7, SAM.gov, Banque mondiale, administrateurs LCSA et empreinte physique. Mode résumé compact (<=20 Ko) par défaut ; ajoutez detail_level: 'full' ou include_extended: true." },
       { name: "kyb_discrepancy_check", price: "$1.00", en: "Diff declared owners/directors against federal CBCA ISCs/directors, sanctions, FINTRAC MSB/AMPs, OSFI/QC AMF & phoenix-risk links with a SHA-256 audit hash.", fr: "Comparaison des propriétaires/dirigeants déclarés aux registres LCSA, sanctions, CANAFE, BSIF/AMF et liens phénix avec empreinte SHA-256." },
       { name: "score_tender_opportunity", price: "$0.25", en: "0–100 Bid/No-Bid score joining pre-computed tender briefs, incumbent win share, SEAO bid spreads, buyer overruns & lobbying signals.", fr: "Score Go/No-Go (0–100) combinant synthèses d'appels d'offres, part des titulaires, écarts SEAO, dépassements de coûts et lobbyisme." },
       { name: "get_tender_brief", price: "$0.25", en: "Pre-computed EN/FR Go/No-Go brief by reference_number (check has_brief=1 first via search_procurement).", fr: "Synthèse Go/No-Go précalculée EN/FR par numéro de référence (vérifier has_brief=1 via search_procurement)." },
@@ -443,6 +443,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
 
     const CORE_PATHS = new Set([
       "/v1/compliance/triage",
+      "/v1/compliance/triage/batch",
       "/v1/compliance/check",
       "/v1/kyb/discrepancy-check",
       "/v1/entities/{id}/history",
@@ -546,7 +547,7 @@ curl -s -D - -o /dev/null "https://api.basho.ca/v1/tenders?q=HVAC&amp;limit=5" \
     }
 
     let catalogVersion = "2.1.0";
-    let catalogX402Count = 82;
+    let catalogX402Count = 83;
     let catalogBearerCount = 2;
 
     function updateCatalogBadge(shownCount, coreShown, extShown) {
