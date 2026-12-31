@@ -74,10 +74,8 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
-          <div class="flex flex-wrap items-center gap-2 font-mono">
-            <span class="text-tertiary" data-i18n="hero.samplesLbl">Public Radar Brief Samples:</span>
-            <a href="/samples/qc-infra-radar-en.html" target="_blank" rel="noopener" class="reg-chip accent-text font-semibold">EN &nearr;</a>
-            <a href="/samples/qc-infra-radar-fr.html" target="_blank" rel="noopener" class="reg-chip accent-text font-semibold">FR &nearr;</a>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="/briefs/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-subtle border border-hairline hover:border-[#2E8B57] accent-text transition-colors" data-i18n="hero.briefsLink">Regional Municipal Briefs &rarr;</a>
           </div>
           <div class="text-secondary">
             <span data-i18n="hero.subPrompt">Vetting a subcontractor across 36 registries?</span>
@@ -120,10 +118,7 @@
           <!-- Sub-section A: Pre-RFP Pipeline -->
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-3">
-                <h2 class="text-base font-bold" data-i18n="p1.preTitle">Pre-RFP Municipal Capital Plans, Bylaws &amp; Crown Infra</h2>
-                <a href="/briefs/" class="btn-tactile inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-colors" data-i18n="p1.briefsLink">Regional Municipal Briefs &rarr;</a>
-              </div>
+              <h2 class="text-base font-bold" data-i18n="p1.preTitle">Pre-RFP Municipal Capital Plans, Bylaws &amp; Crown Infra</h2>
               <span class="font-mono text-[11px] text-tertiary tabular-nums">GET /v1/bid-desk/pre-rfp ($0.25 USD)</span>
             </div>
             <form class="command-bar rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="runPreRfp(event)">
@@ -293,8 +288,9 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
-              <button id="sg-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white" data-i18n="sg.diffBtn">Run SpecGuard Redline &rarr;</button>
-              <button type="button" onclick="loadSpecGuardSample()" class="px-4 py-2.5 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="sg.sampleBtn">Load Verified Sample</button>
+              <button id="sg-submit-btn" type="submit" disabled title="Attach 1 Base PDF and at least 1 Addendum PDF to run a live redline ($2.50)" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white opacity-50 cursor-not-allowed transition-opacity" data-i18n="sg.diffBtn">Run SpecGuard Redline &rarr;</button>
+              <button type="button" onclick="loadSpecGuardSample()" class="px-4 py-2.5 rounded-xl text-xs font-semibold surface-card hover:border-[#2E8B57]" data-i18n="sg.sampleBtn">Try Sample</button>
+              <button id="sg-clear-sample-btn" type="button" onclick="clearSpecGuardSample()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-subtle border border-hairline text-secondary hover:text-ink dark:hover:text-white transition-colors" data-i18n="sg.clearSampleBtn">Clear Sample</button>
             </div>
             <div id="out-diff" class="text-xs"></div>
           </form>
@@ -388,6 +384,7 @@
       baseFile: null,
       addendaFiles: [],
       report: null,
+      isSample: false,
       csvSummary: "",
       sevFilter: "ALL",
       supersededOnly: false,
@@ -400,7 +397,7 @@
         "hero.eyebrow": "Canadian Public-Procurement Capture & Estimating",
         "hero.h1": "Bashō Bid-Desk",
         "hero.sub": "Municipal capital plans, 0–365d expiring federal incumbents, historical SEAO bid spreads and buyer cost overruns, and cumulative PDF addendum redlines in one workspace.",
-        "hero.samplesLbl": "Public Radar Brief Samples:",
+        "hero.briefsLink": "Regional Municipal Briefs →",
         "hero.subPrompt": "Vetting a subcontractor across 36 registries?",
         "hero.subLink": "Open Vendor Risk X-Ray →",
         "tab.pipeline": "1. Pre-RFP & Expiring Incumbents",
@@ -412,7 +409,6 @@
         "ws.clearKey": "Clear",
         "ws.needKey": "Plans & credits ↓",
         "p1.preTitle": "Pre-RFP Municipal Capital Plans, Bylaws & Crown Infra",
-        "p1.briefsLink": "Regional Municipal Briefs →",
         "p1.incTitle": "Expiring Federal Contracts & Standing Offers",
         "f.province": "Province",
         "f.sector": "Sector",
@@ -459,7 +455,13 @@
         "sg.addendaPdf": "Addenda PDFs (1–5 files, combined ≤45 MB, chronological) *",
         "sg.addendaDrop": "Drop Addendum 1–5 PDFs here or click to add multiple",
         "sg.diffBtn": "Run SpecGuard Redline →",
-        "sg.sampleBtn": "Load Verified Sample",
+        "sg.sampleBtn": "Try Sample",
+        "sg.clearSampleBtn": "Clear Sample",
+        "sg.demoBadge": "DEMO SAMPLE",
+        "sg.sampleNote": "Pre-computed sample loaded — drop your own PDFs above to run a live redline ($2.50).",
+        "sg.baseDropSample": "Demo sample active — drop your own Base Tender PDF here to start a live run",
+        "sg.addendaDropSample": "Demo sample active — drop your own Addendum 1–5 PDFs here to start a live run",
+        "sg.disabledHint": "Attach 1 Base PDF and at least 1 Addendum PDF to run a live redline ($2.50)",
         "pr.eyebrow": "Universal USD Pricing · X-Ray, Bid-Desk & API",
         "pr.title": "One universal credit balance across every Bashō tool",
         "pr.note": "Base prices in USD. Automatic local currency (CAD) conversion is available at Stripe Checkout via Adaptive Pricing.",
@@ -483,7 +485,7 @@
         "hero.eyebrow": "Veille et estimation des marchés publics canadiens",
         "hero.h1": "Bashō Bid-Desk",
         "hero.sub": "Plans d'immobilisations municipaux, contrats fédéraux arrivant à échéance (0–365 jours), écarts de soumissions SEAO, dépassements de coûts et comparaison cumulative d'addendas PDF.",
-        "hero.samplesLbl": "Exemples publics de bulletins Radar :",
+        "hero.briefsLink": "Dossiers municipaux régionaux →",
         "hero.subPrompt": "Vérifier un sous-traitant sur 36 registres ?",
         "hero.subLink": "Ouvrir Rayon-X Fournisseur →",
         "tab.pipeline": "1. Pré-AO et titulaires à échéance",
@@ -495,7 +497,6 @@
         "ws.clearKey": "Effacer",
         "ws.needKey": "Forfaits et crédits ↓",
         "p1.preTitle": "Plans d'immobilisations municipaux, règlements et infrastructures",
-        "p1.briefsLink": "Bulletins municipaux régionaux →",
         "p1.incTitle": "Contrats fédéraux et offres à commandes arrivant à échéance",
         "f.province": "Province",
         "f.sector": "Secteur",
@@ -542,7 +543,13 @@
         "sg.addendaPdf": "Addendas PDF (1 à 5 fichiers, total ≤45 Mo, chronologique) *",
         "sg.addendaDrop": "Déposez les addendas 1 à 5 ici ou cliquez pour ajouter",
         "sg.diffBtn": "Lancer SpecGuard →",
-        "sg.sampleBtn": "Charger l'exemple vérifié",
+        "sg.sampleBtn": "Voir un exemple",
+        "sg.clearSampleBtn": "Effacer l'exemple",
+        "sg.demoBadge": "EXEMPLE DÉMO",
+        "sg.sampleNote": "Exemple pré-calculé chargé — déposez vos propres PDF ci-dessus pour lancer un comparatif en direct (2,50 $).",
+        "sg.baseDropSample": "Exemple démo actif — déposez votre PDF de base ici pour lancer une analyse en direct",
+        "sg.addendaDropSample": "Exemple démo actif — déposez vos addendas 1 à 5 ici pour lancer une analyse en direct",
+        "sg.disabledHint": "Joignez 1 PDF de base et au moins 1 PDF d'addenda pour lancer un comparatif en direct (2,50 $)",
         "pr.eyebrow": "Tarification universelle en USD · Rayon-X, Bid-Desk et API",
         "pr.title": "Un solde de crédits universel pour tous les outils Bashō",
         "pr.note": "Tarifs de base en USD. Conversion locale automatique (CAD) offerte sur Stripe Checkout via Adaptive Pricing.",
@@ -1201,17 +1208,38 @@
       const addEmpty = document.getElementById("sg-addenda-empty");
       const addList = document.getElementById("sg-addenda-list");
       const meter = document.getElementById("sg-size-meter");
+      const submitBtn = document.getElementById("sg-submit-btn");
+      const clearBtn = document.getElementById("sg-clear-sample-btn");
       if (!baseLbl || !addEmpty || !addList || !meter) return;
+      const dict = I18N[getLang()] || I18N.en;
       let total = sgState.baseFile ? sgState.baseFile.size : 0;
       sgState.addendaFiles.forEach((f) => { total += f.size; });
       const over = total > SPECGUARD_MAX_TOTAL;
-      meter.textContent = `${fmtBytesMb(total)} / 45.0 MB`;
-      meter.className = "px-2.5 py-1 rounded-full font-mono text-[10px] border " + (over ? "bg-red-500/15 border-red-500/40 text-red-700 dark:text-red-300 font-bold" : "bg-subtle border-hairline text-secondary");
+      const inPureSample = sgState.isSample && !sgState.baseFile && !sgState.addendaFiles.length;
+
+      if (inPureSample) {
+        meter.textContent = dict["sg.demoBadge"];
+        meter.className = "px-2.5 py-1 rounded-full font-mono text-[10px] border bg-blue-500/15 border-blue-500/35 text-blue-700 dark:text-blue-300 font-bold";
+      } else {
+        meter.textContent = `${fmtBytesMb(total)} / 45.0 MB`;
+        meter.className = "px-2.5 py-1 rounded-full font-mono text-[10px] border " + (over ? "bg-red-500/15 border-red-500/40 text-red-700 dark:text-red-300 font-bold" : "bg-subtle border-hairline text-secondary");
+      }
+
+      if (clearBtn) clearBtn.classList.toggle("hidden", !sgState.isSample);
+
+      if (submitBtn) {
+        const ready = Boolean(sgState.baseFile && sgState.addendaFiles.length > 0 && !over);
+        submitBtn.disabled = !ready;
+        submitBtn.title = ready ? "" : (over ? `${fmtBytesMb(total)} > 45.0 MB` : dict["sg.disabledHint"]);
+        submitBtn.className = ready
+          ? "px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] hover:bg-[#257347] text-white transition-opacity"
+          : "px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2E8B57] text-white opacity-50 cursor-not-allowed transition-opacity";
+      }
 
       if (sgState.baseFile) {
         baseLbl.innerHTML = `<div class="flex items-center justify-between gap-2 text-left"><span class="font-mono text-xs font-semibold truncate">BASE: ${esc(sgState.baseFile.name)} (${fmtBytesMb(sgState.baseFile.size)})</span><button type="button" onclick="event.stopPropagation(); sgState.baseFile=null; refreshSpecGuardFilesUI();" class="px-2 py-0.5 rounded bg-subtle border border-hairline text-[10px] hover:text-red-600">✕</button></div>`;
       } else {
-        baseLbl.textContent = I18N[getLang()]["sg.baseDrop"];
+        baseLbl.textContent = inPureSample ? dict["sg.baseDropSample"] : dict["sg.baseDrop"];
       }
 
       if (sgState.addendaFiles.length) {
@@ -1223,9 +1251,26 @@
             <button type="button" onclick="event.stopPropagation(); sgState.addendaFiles.splice(${i},1); refreshSpecGuardFilesUI();" class="text-[11px] text-secondary hover:text-red-600 px-1">✕</button>
           </div>`).join("") + (sgState.addendaFiles.length < 5 ? `<div class="text-[10px] text-center text-tertiary pt-0.5">+ Click or drop to add more (${sgState.addendaFiles.length}/5)</div>` : "");
       } else {
+        addEmpty.textContent = inPureSample ? dict["sg.addendaDropSample"] : dict["sg.addendaDrop"];
         addEmpty.classList.remove("hidden");
         addList.classList.add("hidden");
       }
+    }
+
+    function exitSpecGuardSampleIfActive() {
+      if (!sgState.isSample) return;
+      sgState.isSample = false;
+      sgState.report = null;
+      sgState.csvSummary = "";
+      const box = document.getElementById("sg-report-container");
+      if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+      const out = document.getElementById("out-diff");
+      if (out) out.innerHTML = "";
+    }
+
+    function clearSpecGuardSample() {
+      exitSpecGuardSampleIfActive();
+      refreshSpecGuardFilesUI();
     }
 
     function wireSpecGuardDropzones() {
@@ -1235,12 +1280,15 @@
       const aIn = document.getElementById("sg-addenda");
       if (!bZone || !bIn || !aZone || !aIn) return;
       bZone.addEventListener("click", (e) => { if (!e.target.closest("button")) bIn.click(); });
-      bIn.addEventListener("change", () => { if (bIn.files?.[0]) { sgState.baseFile = bIn.files[0]; refreshSpecGuardFilesUI(); } bIn.value = ""; });
+      bIn.addEventListener("change", () => { if (bIn.files?.[0]) { exitSpecGuardSampleIfActive(); sgState.baseFile = bIn.files[0]; refreshSpecGuardFilesUI(); } bIn.value = ""; });
       ["dragenter", "dragover"].forEach((ev) => bZone.addEventListener(ev, (e) => { e.preventDefault(); bZone.classList.add("border-[#2E8B57]"); }));
       ["dragleave", "drop"].forEach((ev) => bZone.addEventListener(ev, (e) => { e.preventDefault(); bZone.classList.remove("border-[#2E8B57]"); }));
-      bZone.addEventListener("drop", (e) => { const f = Array.from(e.dataTransfer?.files || []).find((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf"); if (f) { sgState.baseFile = f; refreshSpecGuardFilesUI(); } });
+      bZone.addEventListener("drop", (e) => { const f = Array.from(e.dataTransfer?.files || []).find((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf"); if (f) { exitSpecGuardSampleIfActive(); sgState.baseFile = f; refreshSpecGuardFilesUI(); } });
       const addMany = (files) => {
-        for (const f of files.filter((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf")) {
+        const pdfs = files.filter((x) => x.name.toLowerCase().endsWith(".pdf") || x.type === "application/pdf");
+        if (!pdfs.length) return;
+        exitSpecGuardSampleIfActive();
+        for (const f of pdfs) {
           if (sgState.addendaFiles.length >= 5) break;
           sgState.addendaFiles.push(f);
         }
@@ -1277,13 +1325,22 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    function renderSpecGuardSampleNote() {
+      const out = document.getElementById("out-diff");
+      if (!out || !sgState.isSample) return;
+      const dict = I18N[getLang()] || I18N.en;
+      out.innerHTML = `<div class="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30 flex flex-wrap items-center justify-between gap-2 text-secondary"><span class="font-mono text-[11px]"><strong class="text-blue-700 dark:text-blue-300">${esc(dict["sg.demoBadge"])}:</strong> ${esc(dict["sg.sampleNote"])}</span><button type="button" onclick="clearSpecGuardSample()" class="shrink-0 px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-subtle border border-hairline hover:border-[#2E8B57] text-secondary hover:text-ink dark:hover:text-white transition-colors">${esc(dict["sg.clearSampleBtn"])}</button></div>`;
+    }
+
     function loadSpecGuardSample() {
+      sgState.isSample = true;
       sgState.report = SPECGUARD_SAMPLE_REPORT;
       sgState.csvSummary = "";
       sgState.sevFilter = "ALL";
       sgState.supersededOnly = false;
       sgState.searchText = "";
-      document.getElementById("out-diff").innerHTML = `<div class="p-3 rounded-lg bg-subtle border border-hairline font-mono text-secondary">${getLang() === "fr" ? "Exemple cumulatif vérifié chargé (Devis de base + Addendas 01 et 02)." : "Loaded verified cumulative sample (Base + Addenda 01 & 02)."}</div>`;
+      renderSpecGuardSampleNote();
+      refreshSpecGuardFilesUI();
       renderSpecGuardReport();
     }
 
@@ -1311,6 +1368,9 @@
       const ocrBanner = warnings.length ? `<div class="rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 p-4 space-y-1.5"><div class="font-mono text-xs font-bold uppercase text-amber-800 dark:text-amber-300">SCANNED / IMAGE-ONLY PAGES DETECTED (${warnings.length})</div><ul class="space-y-0.5 font-mono text-[11px] text-amber-900 dark:text-amber-200">${warnings.map((w) => `<li>• ${esc(w.filename)} p.${esc(w.page_number)} (${esc(w.char_count)} chars — review scanned page manually)</li>`).join("")}</ul></div>` : "";
       const chainPills = [`<span class="px-2 py-0.5 rounded bg-subtle border border-hairline">BASE: ${esc(r.base_filename || "base.pdf")}</span>`, ...(r.addenda_filenames || []).map((fn, i) => `<span class="text-tertiary">&rarr;</span><span class="px-2 py-0.5 rounded badge-active">#${i + 1} ${esc(fn)}</span>`)].join(" ");
 
+      const dict = I18N[getLang()] || I18N.en;
+      const demoBadge = sgState.isSample ? `<span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/35">${esc(dict["sg.demoBadge"])}</span>` : "";
+
       box.innerHTML = `
         ${ocrBanner}
         <div class="surface-card rounded-2xl p-5 space-y-4">
@@ -1318,6 +1378,7 @@
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-mono text-[11px] uppercase accent-text font-semibold">SPECGUARD CUMULATIVE REDLINE</span>
+                ${demoBadge}
                 <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${riskCls}">${esc(r.overall_risk_level || "HIGH")} RISK</span>
               </div>
               <h3 class="text-lg font-bold">${esc(r.project_title || "Cumulative Addendum Redline")}</h3>
@@ -1415,9 +1476,11 @@
         if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
         const elapsed = ((Date.now() - startedMs) / 1000).toFixed(0);
         if (j.status === "COMPLETED" && j.result) {
+          sgState.isSample = false;
           sgState.report = j.result.report || j.result;
           sgState.csvSummary = j.result.csv_summary || "";
           out.innerHTML = `<div class="p-3 rounded-lg badge-active font-mono">SpecGuard complete (${elapsed}s) — ${esc((sgState.report.changes || []).length)} verified change(s).</div>`;
+          refreshSpecGuardFilesUI();
           renderSpecGuardReport();
           return;
         }
@@ -1439,7 +1502,7 @@
       const key = getSavedKey();
       if (!key) {
         toggleBidKeyPanel(true);
-        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">Enter your bsh_... API key above to run live PDFs through SpecGuard, or click "Load Verified Sample" to inspect an example immediately.</div>`;
+        out.innerHTML = `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">${getLang() === "fr" ? 'Saisissez votre clé API bsh_... ci-dessus pour analyser vos PDF dans SpecGuard, ou cliquez sur « Voir un exemple » pour consulter un rapport immédiatement.' : 'Enter your bsh_... API key above to run live PDFs through SpecGuard, or click "Try Sample" to inspect an example immediately.'}</div>`;
         return;
       }
       if (!sgState.baseFile || !sgState.addendaFiles.length) {
@@ -1482,6 +1545,10 @@
       window.BashoShell.registerI18n(I18N, () => {
         refreshAccountPill();
         refreshSpecGuardFilesUI();
+        if (sgState.isSample) {
+          renderSpecGuardSampleNote();
+          renderSpecGuardReport();
+        }
         renderPreviewBadge("pre-rfp");
         renderPreviewBadge("incumbents");
         renderPreviewBadge("benchmarks");
